@@ -44,7 +44,7 @@
       "open to connect & collaborate",
       "5 products · 50k+ users daily"
     ],
-    "tagline": "I ship interfaces that survive real data: marketing intelligence dashboards, microfrontend platforms for 50k+ daily users, and agentic AI products. Based in Bangalore · open to remote-friendly roles.",
+    "tagline": "I ship interfaces that survive real data: marketing intelligence dashboards, microfrontend platforms for 50k+ daily users, and agentic AI products. Based in Bangalore.",
     "ctaExperience": "View experience",
     "ctaCasebook": "The Casebook",
     "ctaResume": "Resume",
@@ -132,7 +132,7 @@
     },
     "lifesight": {
       "role": "Senior Software Engineer",
-      "desc": "Leading frontend development for Lifesight's Unified Measurement OS, a marketing intelligence SaaS combining MMM, incrementality testing, and causal attribution. Building SSR analytics dashboards, contributing to Mia (their agentic AI product), and establishing platform-wide testing and performance standards."
+      "desc": "Leading frontend for Lifesight's Unified Measurement OS, a marketing intelligence SaaS combining MMM, incrementality testing, and causal attribution. Built the multi-touch attribution and first-party Web SDK frontend, the Shopify integration UI, one pinning service for every module, and agentic AI features for Mia (Ask Lifesight). Led platform health: CI validation cut from a 25-minute to a 7-minute median, and layout shift fixed across every module."
     },
     "tekion": {
       "role": "Software Engineer",
