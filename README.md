@@ -16,7 +16,7 @@ Personal portfolio and technical writing — static site deployed via GitHub Pag
 | **Canonical** | https://anmshpndy.com |
 | **GitHub Pages origin** | https://animeshpandey.github.io |
 | **Casebook** | https://frontendcasebook.com/ (old `/cases/` URLs redirect there) |
-| **Recruiter mode** | https://anmshpndy.com/?recruiter=1 |
+| **Quick brief** | https://anmshpndy.com/?brief=1 |
 
 ---
 
@@ -61,7 +61,7 @@ flowchart TB
 | Feature | Entry / notes |
 |---------|----------------|
 | Section rail + hash nav | `history.pushState` / `replaceState` for `#section` URLs |
-| Recruiter briefing | `?recruiter=1`, header toggle; `profile-facts.js` + lazy panel JS |
+| Quick brief | `?brief=1` (or the old `?recruiter=1`), header toggle; `profile-facts.js` + lazy panel JS |
 | Resume modal | PDF iframe preview from `resume.pdf` |
 | Theme picker | 6 themes + FOUC guard (`theme.js`, `prefs-chrome.js`) |
 | Language picker | `en` / `hi` / `es` (`i18n.js`, partial homepage strings) |
@@ -114,7 +114,7 @@ Repo identity and commit author: **[`.github/REPO_IDENTITY.md`](.github/REPO_IDE
 
 | Change | Where |
 |--------|--------|
-| Facts, hero copy, recruiter dates | `index.html` + `assets/profile-facts.js` |
+| Facts, hero copy, brief dates | `index.html` + `assets/profile-facts.js` |
 | Platform chrome / themes / i18n | `assets/platform/`, `prefs-chrome.js`, `theme.js`, `i18n.js` |
 | Service worker | SW is pass-through — no cache to bump. CI auto-stamps `__AP_BUILD_ID__` on deploy. |
 | Platform shell | [docs/PLATFORM-SHELL.md](docs/PLATFORM-SHELL.md) · `./scripts/verify-platform-shell.sh` |
@@ -149,7 +149,7 @@ This is a personal site; external PRs are uncommon. If you fork for reference:
 
 - [ ] Theme + language pickers; no FOUC; persistence across reload
 - [ ] Section rail updates URL hash; back/forward restores section
-- [ ] Recruiter: `?recruiter=1` opens panel; facts match `profile-facts.js`
+- [ ] Quick brief: `?brief=1` opens panel; facts match `profile-facts.js`
 - [ ] Resume modal loads PDF; no layout clip on mobile
 - [ ] `/cases/<slug>/` redirects to `https://frontendcasebook.com/<slug>/`
 - [ ] Contact form: in-page success only (no `mailto:` on submit)

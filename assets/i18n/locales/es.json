@@ -19,8 +19,8 @@
     "preferences": "Preferencias",
     "language": "Idioma",
     "theme": "Tema",
-    "recruiter": "Informe para reclutadores",
-    "recruiterShort": "Reclutador"
+    "recruiter": "Resumen rápido",
+    "recruiterShort": "Resumen"
   },
   "a11y": {
     "skipToMain": "Saltar al contenido principal",
@@ -30,18 +30,18 @@
     "previewResumeHero": "Ver currículum — previsualizar o descargar",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
-    "openRecruiterBriefing": "Abrir briefing de reclutador",
-    "exitRecruiterMode": "Salir del modo reclutador",
+    "openRecruiterBriefing": "Abrir resumen rápido",
+    "exitRecruiterMode": "Cerrar resumen rápido",
     "backToTop": "Volver arriba"
   },
   "hero": {
-    "badge": "disponible para roles staff y senior",
+    "badge": "abierto a conectar y colaborar",
     "badge2": "5 productos · 50k+ usuarios diarios",
     "sub": "Ingeniero Frontend Senior · React, TypeScript, Next.js",
     "rotate": [
       "enviando interfaces desde 2017",
       "actualmente en Lifesight",
-      "abierto a roles staff y senior",
+      "abierto a conectar y colaborar",
       "5 productos · 50k+ usuarios diarios"
     ],
     "tagline": "Construyo interfaces que aguantan datos reales: dashboards de inteligencia de marketing, plataformas de microfrontends para 50k+ usuarios diarios y productos de IA agéntica. Desde Bangalore · abierto a roles remotos.",
@@ -51,23 +51,23 @@
     "ctaContact": "Hablemos",
     "cardRole": "Ingeniero Frontend Senior",
     "cardLocation": "Bangalore, India",
-    "cardOpen": "Abierto a oportunidades",
+    "cardOpen": "Abierto a conectar",
     "downloadResume": "Descargar Currículum",
     "cardCommentRole": "// líder frontend · medición e IA",
     "cardCommentCurrently": "// actualmente",
     "cardCommentLocation": "// ubicación",
     "cardCommentExperience": "// experiencia",
     "cardCommentStack": "// stack principal",
-    "cardOpenStatus": "Abierto a nuevos roles",
+    "cardOpenStatus": "Abierto a conectar",
     "viewResume": "Ver currículum",
-    "factOpen": "Abierto a roles",
+    "factOpen": "Abierto a colaborar",
     "factYears": "7+ años",
     "scrollCue": "desplazar"
   },
   "recruiter": {
-    "eyebrow": "briefing",
-    "title": "Informe para reclutadores",
-    "minimizeLabel": "Minimizar briefing - el modo reclutador sigue activo",
+    "eyebrow": "resumen",
+    "title": "Resumen rápido",
+    "minimizeLabel": "Minimizar el resumen rápido",
     "email": "Email",
     "copyBriefLabel": "Copiar resumen al portapapeles",
     "copyBrief": "Copiar resumen",
@@ -283,7 +283,7 @@
     "cpiLabel": "CPI / 10"
   },
   "contact": {
-    "intro": "Abierto a roles a tiempo completo, contratos y conversaciones interesantes.",
+    "intro": "Siempre dispuesto a conversar sobre frontend, sistemas de diseño o UI agéntica. Si estás construyendo algo interesante, escríbeme.",
     "emailMe": "Enviar email",
     "name": "Nombre",
     "email": "Email",
@@ -318,8 +318,8 @@
     "label": "// preguntas frecuentes",
     "items": [
       {
-        "q": "¿Está Animesh disponible para contratación?",
-        "aHtml": "Sí, abierto a roles senior/staff a tiempo completo y consultoría. Desde Bangalore, remoto global. Escríbeme a <a href=\"mailto:animeshpandey1909@gmail.com\">animeshpandey1909@gmail.com</a> o <a href=\"https://linkedin.com/in/pandeyanimesh\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn</a>."
+        "q": "¿Cómo puedo contactar a Animesh?",
+        "aHtml": "Encantado de conectar con ingenieros y equipos que trabajan en frontend, sistemas de diseño y UI agéntica, y abierto a colaborar en escritura u open source. Escribe a <a href=\"mailto:animeshpandey1909@gmail.com\">animeshpandey1909@gmail.com</a> o por <a href=\"https://linkedin.com/in/pandeyanimesh\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn</a>."
       },
       {
         "q": "¿En qué tecnologías se especializa Animesh?",

@@ -10,7 +10,7 @@
 
   function setActiveHash(hash, replace) {
     if (!hash || hash.charAt(0) !== '#') return;
-    var url = hash + window.location.search;
+    var url = window.location.pathname + window.location.search + hash;
     if (history.replaceState && replace) {
       history.replaceState(null, '', url);
     } else if (history.pushState) {

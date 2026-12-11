@@ -61,7 +61,8 @@
     // Update URL
     if (history.pushState) {
       var url = new URL(location.href);
-      url.searchParams.set('recruiter', '1');
+      url.searchParams.delete('recruiter');
+      url.searchParams.set('brief', '1');
       history.replaceState(null, '', url.toString());
     }
 
@@ -112,6 +113,7 @@
     if (history.replaceState) {
       var url = new URL(location.href);
       url.searchParams.delete('recruiter');
+      url.searchParams.delete('brief');
       history.replaceState(null, '', url.toString());
     }
 
@@ -302,7 +304,7 @@
 
   function buildFitSignals() {
     var signals = brief.fitSignals || [];
-    var section = mkSection('why-hire', 'Why hire');
+    var section = mkSection('strengths', 'Strengths');
     var list = d.createElement('div');
     list.className = 'rm-signals';
 
@@ -439,13 +441,12 @@
 
   function buildAvailability() {
     var meta = brief.meta || {};
-    var section = mkSection('availability', 'Availability & contact');
+    var section = mkSection('availability', 'Contact');
     var wrap = section.querySelector('.rm-section-body');
 
     var rows = [
       { label: 'status',   val: meta.status       },
-      { label: 'location', val: meta.location      },
-      { label: 'avail.',   val: meta.availability  }
+      { label: 'location', val: meta.location      }
     ];
 
     var avDiv = d.createElement('div');
@@ -526,7 +527,7 @@
     var skills    = brief.skillsTier || {};
 
     var lines = [
-      '== RECRUITER BRIEFING: ' + (meta.candidate || '') + ' ==',
+      '== QUICK BRIEF: ' + (meta.candidate || '') + ' ==',
       meta.title || '',
       meta.location || '',
       meta.status || '',
@@ -537,7 +538,7 @@
       '-- AT A GLANCE --',
       glance.map(function (i) { return i.label + ': ' + i.value; }).join('\n'),
       '',
-      '-- WHY HIRE --',
+      '-- STRENGTHS --',
       signals.map(function (s) { return '✓ ' + s; }).join('\n'),
       '',
       '-- SKILLS --',
@@ -550,7 +551,7 @@
       'LinkedIn: ' + (meta.linkedin || ''),
       'Resume: '   + (meta.resume   || ''),
       '',
-      'Generated from: https://anmshpndy.com/?recruiter=1'
+      'Generated from: https://anmshpndy.com/?brief=1'
     ];
 
     var text = lines.join('\n');
@@ -673,8 +674,8 @@
     toggles.forEach(function (toggle) {
       toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
       toggle.setAttribute('aria-label', on
-        ? 'Close recruiter briefing'
-        : 'Open recruiter briefing');
+        ? 'Close quick brief'
+        : 'Open quick brief');
     });
     var hdr = d.querySelector('.platform-header');
     if (hdr) hdr.classList.toggle('recruiter-active', on);

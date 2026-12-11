@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Animesh Pandey · Senior Frontend Engineer | React, TypeScript, Next.js",
-    "description": "Animesh Pandey is a Senior Frontend Engineer based in Bangalore with 7+ years building scalable SaaS platforms: MMM dashboards, microfrontends for 50k+ daily users, and agentic AI products. Open to senior & staff roles."
+    "description": "Animesh Pandey is a Senior Frontend Engineer based in Bangalore with 7+ years building scalable SaaS platforms: MMM dashboards, microfrontends for 50k+ daily users, and agentic AI products. Open to connect and collaborate."
   },
   "nav": {
     "about": "about",
@@ -19,8 +19,8 @@
     "preferences": "Preferences",
     "language": "Language",
     "theme": "Theme",
-    "recruiter": "Recruiter briefing",
-    "recruiterShort": "Recruiter"
+    "recruiter": "Quick brief",
+    "recruiterShort": "Brief"
   },
   "a11y": {
     "skipToMain": "Skip to main content",
@@ -30,18 +30,18 @@
     "previewResumeHero": "View resume — preview or download",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "openRecruiterBriefing": "Open recruiter briefing",
-    "exitRecruiterMode": "Exit recruiter mode",
+    "openRecruiterBriefing": "Open quick brief",
+    "exitRecruiterMode": "Exit quick brief",
     "backToTop": "Back to top"
   },
   "hero": {
-    "badge": "Open to senior & staff roles",
+    "badge": "Open to connect & collaborate",
     "badge2": "5 products · 50k+ users daily",
     "sub": "Senior Frontend Engineer · React, TypeScript, Next.js",
     "rotate": [
       "shipping interfaces since 2017",
       "currently @ Lifesight",
-      "open to staff & senior roles",
+      "open to connect & collaborate",
       "5 products · 50k+ users daily"
     ],
     "tagline": "I ship interfaces that survive real data: marketing intelligence dashboards, microfrontend platforms for 50k+ daily users, and agentic AI products. Based in Bangalore · open to remote-friendly roles.",
@@ -51,23 +51,23 @@
     "ctaContact": "Let's talk",
     "cardRole": "Senior Frontend Engineer",
     "cardLocation": "Bangalore, India",
-    "cardOpen": "Open to opportunities",
+    "cardOpen": "Open to connect",
     "downloadResume": "Download Resume",
     "cardCommentRole": "// frontend lead · measurement & AI",
     "cardCommentCurrently": "// currently",
     "cardCommentLocation": "// location",
     "cardCommentExperience": "// experience",
     "cardCommentStack": "// core stack",
-    "cardOpenStatus": "Open to new roles",
+    "cardOpenStatus": "Open to connect",
     "viewResume": "View resume",
-    "factOpen": "Open to roles",
+    "factOpen": "Open to collaborate",
     "factYears": "7+ years",
     "scrollCue": "scroll"
   },
   "recruiter": {
-    "eyebrow": "briefing",
-    "title": "Recruiter briefing",
-    "minimizeLabel": "Minimize briefing - recruiter mode stays on",
+    "eyebrow": "brief",
+    "title": "Quick brief",
+    "minimizeLabel": "Minimize the quick brief",
     "email": "Email",
     "copyBriefLabel": "Copy plain-text brief to clipboard",
     "copyBrief": "Copy brief",
@@ -284,7 +284,7 @@
     "cpiLabel": "CPI / 10"
   },
   "contact": {
-    "intro": "Open to full-time roles, contract work, and interesting conversations. If you're building something ambitious in the frontend or product engineering space, I'd love to hear about it.",
+    "intro": "Always up for a good conversation about frontend, design systems or agentic UI. If you're building something interesting, say hello.",
     "emailMe": "Email me",
     "name": "Name",
     "email": "Email",
@@ -319,8 +319,8 @@
     "label": "// common questions",
     "items": [
       {
-        "q": "Is Animesh available for hire?",
-        "aHtml": "Yes, currently open to full-time senior or staff frontend engineering roles and consulting engagements. Based in Bangalore, open to remote globally. Reach me at <a href=\"mailto:animeshpandey1909@gmail.com\">animeshpandey1909@gmail.com</a> or <a href=\"https://linkedin.com/in/pandeyanimesh\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn</a>."
+        "q": "How can I reach Animesh?",
+        "aHtml": "Happy to connect with engineers and teams working on frontend, design systems and agentic UI, and open to collaborating on writing or open source. Email <a href=\"mailto:animeshpandey1909@gmail.com\">animeshpandey1909@gmail.com</a> or message on <a href=\"https://linkedin.com/in/pandeyanimesh\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn</a>."
       },
       {
         "q": "What technologies does Animesh specialise in?",

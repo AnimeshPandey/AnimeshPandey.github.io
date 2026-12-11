@@ -666,10 +666,11 @@
     });
 
     /* Recruiter mode is opt-in only — reached via the header toggle (desktop More
-       menu / mobile drawer) or the ?recruiter=1 deep link. No unsolicited first-paint
+       menu / mobile drawer) or the ?brief=1 deep link (?recruiter=1 still works). No unsolicited first-paint
        promo card competing with hero CTAs. */
 
-    if (new URLSearchParams(location.search).get('recruiter') === '1') {
+    var qs = new URLSearchParams(location.search);
+    if (qs.get('brief') === '1' || qs.get('recruiter') === '1') {
       loadRecruiterModule().then(function (m) {
         if (m && m.open) m.open(headerToggle || headerToggleMobile);
       });
