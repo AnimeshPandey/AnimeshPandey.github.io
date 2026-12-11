@@ -130,7 +130,7 @@
   align-items: center;
   gap: 5px;
   font-family: var(--mono, monospace);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--sage, #4E7A68);
@@ -200,7 +200,7 @@
 }
 .rm-scan-title {
   font-family: var(--mono, monospace);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-3, #9B8C84);
@@ -220,7 +220,7 @@
   align-items: center;
   gap: 8px;
   font-family: var(--mono, monospace);
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--ink-3, #9B8C84);
   transition: color .2s;
 }
@@ -228,7 +228,7 @@
 .rm-scan-step.rm-step-done   { color: var(--ink-2, #5C4F47); }
 .rm-step-icon {
   width: 14px;
-  font-size: 10px;
+  font-size: 11px;
   text-align: center;
   flex-shrink: 0;
   color: var(--sage, #4E7A68);
@@ -267,7 +267,7 @@
 .rm-section:last-child { border-bottom: none; }
 .rm-section-title {
   font-family: var(--mono, monospace);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--ink-3, #9B8C84);
@@ -321,7 +321,7 @@
 }
 .rm-glance-label {
   font-family: var(--mono, monospace);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-3, #9B8C84);
@@ -419,7 +419,7 @@
 .rm-card-period,
 .rm-card-arrow {
   font-family: var(--mono, monospace);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--ink-3, #9B8C84);
   white-space: nowrap;
   flex-shrink: 0;
@@ -443,7 +443,7 @@
 }
 .rm-tag {
   font-family: var(--mono, monospace);
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--ink-3, #9B8C84);
   background: var(--bg, #FAF8F4);
   border: 1px solid var(--border, #DDD6C9);
@@ -459,7 +459,7 @@
 .rm-skills-tier:last-child { margin-bottom: 0; }
 .rm-tier-label {
   font-family: var(--mono, monospace);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-3, #9B8C84);
@@ -542,7 +542,7 @@
 }
 .rm-explore-note {
   font-family: var(--mono, monospace);
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--ink-3, #9B8C84);
   white-space: nowrap;
   flex-shrink: 0;
@@ -583,7 +583,7 @@
 }
 .rm-avail-label {
   font-family: var(--mono, monospace);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-3, #9B8C84);
@@ -647,7 +647,7 @@
   color: var(--bg, #FAF8F4);
 }
 .rm-honesty {
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--ink-3, #9B8C84);
   margin: 0;
   font-style: italic;

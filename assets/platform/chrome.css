@@ -71,7 +71,7 @@
 .nav-more__btn:hover,
 .nav-more__btn[aria-expanded="true"] {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink, var(--accent));
 }
 
 .nav-more__panel {
@@ -141,7 +141,7 @@
 
 .nav-more__section-label {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -160,7 +160,7 @@
 }
 .nav-more__contrast-link:hover,
 .nav-more__contrast-link:focus-visible {
-  color: var(--accent);
+  color: var(--accent-ink, var(--accent));
 }
 
 @media (max-width: 819px) {

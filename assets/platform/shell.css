@@ -61,7 +61,7 @@ body.platform-body--casebook :focus-visible {
 
 .theme-pick-btn:hover,
 .theme-pick-btn[aria-expanded="true"] {
-  color: var(--accent, var(--casebook-accent));
+  color: var(--accent-ink, var(--accent, var(--casebook-accent)));
   border-color: var(--accent, var(--casebook-accent));
   background: var(--accent-bg, var(--casebook-surface-2));
 }
@@ -145,7 +145,7 @@ body.platform-body--casebook main#main {
   transition: color 0.2s, background 0.2s;
 }
 .mobile-nav-close:hover {
-  color: var(--accent, #4E7A68);
+  color: var(--accent-ink, var(--accent, #4E7A68));
   background: var(--accent-bg, #E9E2D5);
 }
 
@@ -166,7 +166,7 @@ body.platform-body--casebook main#main {
 .mobile-nav-links a:hover,
 .mobile-nav-links a[aria-current="true"],
 .mobile-nav-links a[aria-current="page"] {
-  color: var(--accent, #4E7A68);
+  color: var(--accent-ink, var(--accent, #4E7A68));
   background: var(--accent-bg, #E9E2D5);
 }
 
@@ -179,7 +179,7 @@ body.platform-body--casebook main#main {
   display: flex; align-items: center; justify-content: center;
   transition: color 0.2s, background 0.2s;
 }
-.hamburger:hover { color: var(--accent, #4E7A68); background: var(--accent-bg, #E9E2D5); }
+.hamburger:hover { color: var(--accent-ink, var(--accent, #4E7A68)); background: var(--accent-bg, #E9E2D5); }
 
 @media (min-width: 820px) {
   .platform-header:not(.platform-header--casebook) .hamburger { display: none; }
