@@ -20,8 +20,7 @@
       currentRole:    'Senior Software Engineer',      // employer title at Lifesight
       currentCompany: 'Lifesight',
       location:       'Bangalore, India · remote-friendly',
-      status:         'Open to senior & staff roles',
-      availability:   'Available now',
+      status:         'Open to connect & collaborate',
       email:          'animeshpandey1909@gmail.com',
       linkedin:       'https://linkedin.com/in/pandeyanimesh',
       github:         'https://github.com/AnimeshPandey',

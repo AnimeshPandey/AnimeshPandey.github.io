@@ -37,8 +37,7 @@
       candidate:    id.name    || 'Animesh Pandey',
       title:        id.publicTitle || 'Senior Frontend Engineer',
       location:     id.location    || 'Bangalore, India · remote-friendly',
-      status:       id.status      || 'Open to senior & staff roles',
-      availability: id.availability || 'Available now',
+      status:       id.status      || 'Open to connect & collaborate',
       email:        id.email   || 'animeshpandey1909@gmail.com',
       linkedin:     id.linkedin || 'https://linkedin.com/in/pandeyanimesh',
       resume:       id.resume  || '/resume.pdf'
@@ -64,10 +63,9 @@
     ],
 
     fitSignals: [
-      'Staff-ready: platform architecture, CI performance guardrails, team-wide engineering standards',
-      'Strong in data-dense interfaces - MMM curves, time-series attribution, geospatial dashboards',
-      'Agentic AI experience: real-time LLM streaming, tool-call UX, progressive disclosure of confidence',
-      'Open to senior & staff roles · remote-friendly · Bangalore base'
+      'Platform architecture: CI performance guardrails and team-wide engineering standards',
+      'Data-dense interfaces: MMM curves, time-series attribution, geospatial dashboards',
+      'Agentic AI: real-time LLM streaming, tool-call UX, progressive disclosure of confidence'
     ],
 
     /* Experience highlights — derived from employment facts */
@@ -153,7 +151,7 @@
       {
         label: 'About & values',
         href:  '/#about',
-        note:  'Background, what I\'m looking for'
+        note:  'Background and values'
       }
     ]
 
