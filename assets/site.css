@@ -2294,3 +2294,34 @@ code.article-title-code {
   max-width: 56ch; margin-bottom: 20px;
 }
 .casebook-cta__btn { display: inline-flex; align-items: center; gap: 6px; }
+.casebook-cta { animation: none; }
+.casebook-cta__inner { background: none; padding: 0; border-radius: 0; }
+@media (max-width: 519px) {
+  .casebook-cta { padding: 22px 20px; }
+}
+
+/* ── Touch: hover-only tooltip must not widen the layout viewport ── */
+@media (hover: none), (max-width: 519px) {
+  .foot-l::after { display: none; }
+}
+.article-prose { overflow-wrap: break-word; }
+
+/* ── Touch: 44px hit areas without moving inline text ── */
+@media (pointer: coarse) {
+  .t-co, .breadcrumbs a { display: inline-block; padding-block: 13px; margin-block: -13px; }
+  .pc-read-more { min-height: 44px; }
+  .article-author-links a, .article-footer-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .article-cta-chip { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 16px; }
+  .skills-heading-trigger, .profile-chip { min-height: 44px; }
+  .sv-chip { min-height: 36px; padding-inline: 12px; }
+}
+
+/* ── Touch: one tidy floating stack ── */
+@media (pointer: coarse) {
+  .progress-ring-outer { display: none; }
+  body:has(.contact-fab.fab-visible) .back-top { bottom: calc(max(24px, env(safe-area-inset-bottom, 0px)) + 68px); right: 26px; }
+  footer { padding-bottom: calc(max(28px, env(safe-area-inset-bottom)) + 72px); }
+}
+@media (max-width: 819px) {
+  .timeline { margin-left: 8px; }
+}

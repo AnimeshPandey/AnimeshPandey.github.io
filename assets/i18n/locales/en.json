@@ -311,8 +311,8 @@
     "modalTitle": "Animesh Pandey — Resume",
     "downloadPdf": "Download PDF",
     "closePreview": "Close resume preview",
-    "fallbackText": "PDF preview isn't available in this browser.",
-    "fallbackDownload": "Download PDF instead",
+    "fallbackText": "Open the resume in your device's PDF viewer, or download it.",
+    "openPdf": "Open PDF",
     "iframeTitle": "Resume PDF preview"
   },
   "faq": {

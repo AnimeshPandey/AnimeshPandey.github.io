@@ -56,12 +56,12 @@
       if (first) first.focus();
     }
 
-    function closeMenu() {
+    function closeMenu(keepFocus) {
       mobileNav.classList.remove('open');
       if (overlay) overlay.classList.remove('open');
       document.body.style.overflow = '';
       hamburger.setAttribute('aria-expanded', 'false');
-      hamburger.focus();
+      if (keepFocus !== true) hamburger.focus();
     }
 
     hamburger.addEventListener('click', function () {
@@ -69,6 +69,10 @@
     });
     if (closeBtn) closeBtn.addEventListener('click', closeMenu);
     if (overlay) overlay.addEventListener('click', closeMenu);
+    var briefBtn = document.getElementById('header-rm-toggle-mobile');
+    if (briefBtn) briefBtn.addEventListener('click', function () {
+      if (mobileNav.classList.contains('open')) closeMenu(true);
+    });
 
     mobileNav.querySelectorAll('a[href]').forEach(function (a) {
       a.addEventListener('click', function (e) {
@@ -296,7 +300,10 @@
 
     function openModal() {
       lastFocus = document.activeElement;
-      if (embed && fallback) {
+      var nativeOnly = navigator.pdfViewerEnabled === false || window.matchMedia('(pointer: coarse)').matches;
+      if (embed && fallback && nativeOnly) {
+        showFallback();
+      } else if (embed && fallback) {
         embed.hidden = false;
         fallback.hidden = true;
         /* Lazy iframe src — an eager PDF embed disables back/forward cache for every visit, not just ones that open this modal */

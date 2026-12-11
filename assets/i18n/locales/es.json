@@ -310,8 +310,8 @@
     "modalTitle": "Animesh Pandey — Currículum",
     "downloadPdf": "Descargar PDF",
     "closePreview": "Cerrar vista previa del currículum",
-    "fallbackText": "La vista previa del PDF no está disponible en este navegador.",
-    "fallbackDownload": "Descargar PDF en su lugar",
+    "fallbackText": "Abre el currículum en el visor de PDF de tu dispositivo o descárgalo.",
+    "openPdf": "Abrir PDF",
     "iframeTitle": "Vista previa del currículum PDF"
   },
   "faq": {
