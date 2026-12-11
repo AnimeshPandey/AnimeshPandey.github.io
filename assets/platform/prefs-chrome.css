@@ -21,7 +21,7 @@
 .nav-sections__btn:hover,
 .nav-sections__btn[aria-expanded="true"] {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink, var(--accent));
 }
 
 .nav-sections__menu {
@@ -59,7 +59,7 @@
 
 .nav-sections__menu a:hover,
 .nav-sections__menu a[aria-current="true"] {
-  color: var(--accent);
+  color: var(--accent-ink, var(--accent));
   background: var(--accent-bg);
 }
 
@@ -152,7 +152,7 @@
 
 .mobile-nav-prefs .prefs-cell-label {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -210,7 +210,7 @@
 
 .section-rail a:hover,
 .section-rail a[aria-current="true"] {
-  color: var(--accent);
+  color: var(--accent-ink, var(--accent));
   border-color: var(--accent);
   background: var(--accent-bg);
 }
@@ -397,7 +397,7 @@
 
 .theme-pick-btn:hover,
 .theme-pick-btn[aria-expanded="true"] {
-  color: var(--accent, var(--casebook-accent));
+  color: var(--accent-ink, var(--accent, var(--casebook-accent)));
   border-color: var(--accent, var(--casebook-accent));
   background: var(--accent-bg, var(--casebook-surface-2));
 }
@@ -452,7 +452,7 @@
 .theme-menu-item[aria-selected="true"],
 .theme-menu-item[aria-checked="true"] {
   background: var(--accent-bg, var(--casebook-surface-2));
-  color: var(--accent, var(--casebook-accent));
+  color: var(--accent-ink, var(--accent, var(--casebook-accent)));
   font-weight: 500;
 }
 
@@ -480,7 +480,7 @@
 
 .lang-pick-label {
   font-family: var(--mono, monospace);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.06em;
 }
@@ -505,13 +505,13 @@
   display: block;
   padding: 8px 12px 10px;
   font-size: 12px;
-  color: var(--accent, var(--casebook-accent));
+  color: var(--accent-ink, var(--accent, var(--casebook-accent)));
 }
 
 /* Casebook display prefs */
 .prefs-section-label {
   font-family: var(--mono, monospace);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--casebook-ink-faint, var(--ink-3));

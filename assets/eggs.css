@@ -5,7 +5,7 @@
 
 /* ── Shared hint text ── */
 .egg-hint {
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
   color: var(--accent); text-transform: uppercase;
   margin-top: 10px; margin-bottom: 0;
   opacity: 0; transition: opacity .4s ease;
@@ -33,7 +33,7 @@
 }
 .egg-card-inner { padding: 24px 22px 28px; }
 .egg-card-label {
-  font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
   color: var(--accent); text-transform: uppercase; margin-bottom: 18px;
 }
 .egg-rows { display: flex; flex-direction: column; gap: 0; }
@@ -51,7 +51,7 @@
   color: var(--ink-2); text-transform: uppercase;
 }
 .egg-note {
-  font-family: var(--mono); font-size: 10px; letter-spacing: .06em;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .06em;
   color: var(--ink-3); text-align: center; margin-top: 14px; margin-bottom: 0;
 }
 .egg-close {
@@ -94,11 +94,11 @@
   }
 }
 .egg-spark-label {
-  font-family: var(--mono); font-size: 9px; letter-spacing: .1em;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
   text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px;
 }
 .egg-spark-caption {
-  font-family: var(--mono); font-size: 9px;
+  font-family: var(--mono); font-size: 11px;
   color: var(--ink-3); margin-top: 6px; letter-spacing: .04em;
 }
 .egg-spark-canvas { display: block; margin: 0 auto; }
@@ -123,7 +123,7 @@
   color: rgba(250,248,244,.45); text-transform: uppercase;
 }
 .egg-desktop-hint {
-  font-family: var(--mono); font-size: 10px; letter-spacing: .1em;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
   color: rgba(250,248,244,.28); text-transform: uppercase;
 }
 .egg-desktop-close {
@@ -161,7 +161,7 @@
   color: rgba(250,248,244,.4); text-transform: uppercase;
 }
 .egg-orbit-hint {
-  font-family: var(--mono); font-size: 10px; letter-spacing: .1em;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
   color: rgba(250,248,244,.25); text-transform: uppercase;
 }
 .egg-orbit-close {
@@ -182,7 +182,7 @@
 }
 /* Trigger hint injected by JS */
 .egg-orbit-cue {
-  display: block; font-family: var(--mono); font-size: 10px;
+  display: block; font-family: var(--mono); font-size: 11px;
   letter-spacing: .1em; text-transform: uppercase; color: var(--sage, #4E7A68);
   margin-top: 6px; opacity: 0; transition: opacity .4s ease;
   pointer-events: none; user-select: none;
@@ -217,7 +217,7 @@
 .egg-tm-dot-y { background: #FFBD2E; }
 .egg-tm-dot-g { background: #28C840; }
 .egg-tm-title {
-  font-family: var(--mono); font-size: 10px; letter-spacing: .1em;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
   color: rgba(255,255,255,.3); text-transform: uppercase;
 }
 .egg-tm-close-btn {

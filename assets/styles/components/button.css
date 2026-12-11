@@ -71,7 +71,7 @@
 /* Accent ghost — used in hero secondary CTA */
 .btn--accent {
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-ink, var(--accent));
   border-color: var(--accent);
 }
 
@@ -87,7 +87,7 @@
   .btn--ghost:hover,
   .btn-outline:hover {
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-ink, var(--accent));
     transform: translateY(-2px);
   }
 
@@ -126,7 +126,7 @@
   font-family: var(--mono);
   font-size: var(--text-xs);
   letter-spacing: .05em;
-  color: var(--accent);
+  color: var(--accent-ink, var(--accent));
   border-color: var(--accent);
   background: transparent;
   padding: 8px 12px;
