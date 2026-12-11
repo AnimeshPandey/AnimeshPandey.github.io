@@ -1,4 +1,4 @@
-# Animesh Pandey — Senior Frontend Engineer
+# Animesh Pandey, Senior Frontend Engineer
 
 > Senior Frontend Engineer based in Bangalore, India. 7+ years building scalable SaaS platforms, microfrontends serving 50k+ daily users, and agentic AI product interfaces. Open to connect and collaborate.
 
@@ -9,9 +9,9 @@ Animesh Pandey is a Senior Frontend Engineer currently at Lifesight (Bangalore),
 ## Experience
 
 - Lifesight: Senior Software Engineer, Dec 2025 to present. Unified Measurement OS: multi-touch attribution and a first-party Web SDK, Shopify integration, one pinning service for every module, agentic AI features for Mia (Ask Lifesight), and platform health (CI validation cut from a 25-minute to a 7-minute median, layout shift fixed across every module).
-- Tekion — Software Engineer, Apr 2022–Sept 2025. Microfrontend platform (Module Federation) for 50k+ daily users, 30% faster loads.
-- Tekion — Associate Software Engineer, Jan 2021–Apr 2022. 10+ enterprise automotive-retail modules.
-- Vassar Labs — Software Development Engineer, Jun 2019–Jan 2021. Kerala-WRIS GovTech water-intelligence platform (geospatial dashboards, D3.js).
+- Tekion: Software Engineer, Apr 2022–Sept 2025. Microfrontend platform (Module Federation) for 50k+ daily users, 30% faster loads.
+- Tekion: Associate Software Engineer, Jan 2021–Apr 2022. 10+ enterprise automotive-retail modules.
+- Vassar Labs: Software Development Engineer, Jun 2019–Jan 2021. Kerala-WRIS GovTech water-intelligence platform (geospatial dashboards, D3.js).
 
 ## Skills
 
@@ -20,7 +20,7 @@ Also: Node.js, Playwright, Design Systems, D3.js, GraphQL, Storybook, Agentic AI
 
 ## Education
 
-B.Tech, Computer Science and Engineering — IIITDM Jabalpur (2015–2019).
+B.Tech in Computer Science and Engineering, IIITDM Jabalpur (2015–2019).
 
 ## The Frontend Casebook
 

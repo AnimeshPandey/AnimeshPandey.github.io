@@ -21,6 +21,7 @@ const scripts = [
   'assert-html-contracts.mjs',
   'assert-portfolio-reading-time-honesty.mjs',
   'assert-no-hardcoded-metrics.mjs',
+  'assert-no-em-dashes.mjs',
 ];
 
 let failed = 0;

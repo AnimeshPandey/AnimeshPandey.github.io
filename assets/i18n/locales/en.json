@@ -25,9 +25,9 @@
   "a11y": {
     "skipToMain": "Skip to main content",
     "skipToArticle": "Skip to article",
-    "home": "AP. — Animesh Pandey, home",
+    "home": "Animesh Pandey, home",
     "previewResume": "Preview or download resume",
-    "previewResumeHero": "View resume — preview or download",
+    "previewResumeHero": "View resume: preview or download",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "openRecruiterBriefing": "Open quick brief",
@@ -71,7 +71,7 @@
     "email": "Email",
     "copyBriefLabel": "Copy plain-text brief to clipboard",
     "copyBrief": "Copy brief",
-    "honesty": "Synthesized from this portfolio's public content - not a live AI model."
+    "honesty": "Built from this portfolio's public content. No live AI model is involved."
   },
   "sections": {
     "about": {
@@ -86,7 +86,7 @@
     "skills": {
       "label": "// skills",
       "title": "Stack & craft",
-      "intro": "Production tools from recent platforms - not a buzzword dump."
+      "intro": "The tools I've shipped with on recent platforms."
     },
     "projects": {
       "label": "// projects",
@@ -95,12 +95,12 @@
     "writing": {
       "label": "// writing",
       "title": "On the craft",
-      "intro": "I write about the JavaScript patterns, system design decisions, and frontend engineering trade-offs I encounter at work - the stuff that doesn't make it into the docs.",
+      "intro": "I write about the JavaScript patterns, system design decisions and frontend trade-offs I run into at work. Most of it never makes it into the docs.",
       "onThisSite": "On this site",
       "publishedElsewhere": "Published elsewhere",
       "pipeline": "// in the pipeline",
-      "pipelineNote": "Essays in progress — topics from production frontend engineering.",
-      "pipelineFooter": "Want early access? <a href=\"#contact\">Say hi</a> - happy to share drafts with engineers evaluating similar problems."
+      "pipelineNote": "Essays in progress, on topics from production frontend engineering.",
+      "pipelineFooter": "Want early access? <a href=\"#contact\">Say hi</a>. I'm happy to share drafts with engineers working on similar problems."
     },
     "contact": {
       "label": "// contact",
@@ -113,7 +113,7 @@
   "about": {
     "p1": "I'm a Senior Frontend Engineer based in Bangalore, India, with 7+ years of experience building scalable SaaS platforms across analytics, automotive retail, and geospatial domains.",
     "p2": "At Lifesight, I lead frontend development for a unified marketing intelligence platform, building the dashboards and AI-powered interfaces that help enterprise brands make smarter decisions. Before that, I spent 4+ years at Tekion scaling frontend systems used by 50,000+ daily users.",
-    "p3": "I believe great frontend engineering lives at the intersection of technical rigour and product empathy. I care about the milliseconds, the accessibility, the test coverage, not just the code that ships.",
+    "p3": "I believe great frontend engineering lives at the intersection of technical rigour and product empathy. I care about the milliseconds, the accessibility and the test coverage as much as the code that ships.",
     "faqLabel": "// common questions"
   },
   "stats": {
@@ -212,7 +212,7 @@
   "writing": {
     "casebookKicker": "// case studies",
     "casebookTitle": "The Frontend Casebook",
-    "casebookDesc": "31 live, scrollable frontend case studies — skeleton screens, perceived performance, streaming UIs. With interactive demos and reading levels for junior, mid, and staff engineers.",
+    "casebookDesc": "31 live, scrollable frontend case studies on skeleton screens, perceived performance and streaming UIs. Each has an interactive demo and reading levels for junior, mid and staff engineers.",
     "casebookBtn": "Explore the Casebook",
     "onSite": "On site",
     "alsoOn": "Also on",
@@ -228,7 +228,7 @@
       },
       "streamingAgent": {
         "title": "Streaming Agent UI Without the Chatbot Clipart",
-        "excerpt": "How to build a streaming AI agent UI that feels native to your product. SSE lifecycle, tool-call panels, AbortController, UX states for thinking / streaming / error - and why skipping the chat bubble is the right call."
+        "excerpt": "How to build a streaming AI agent UI that feels native to your product. SSE lifecycle, tool-call panels, AbortController, UX states for thinking, streaming and error, and why skipping the chat bubble is the right call."
       },
       "hackerNoonThis": {
         "excerpt": "An in-depth look at JavaScript's most misunderstood keyword: implicit, explicit, and new binding rules demystified with real examples."
@@ -249,7 +249,7 @@
       "mfeProduction": {
         "date": "Coming Q4 2026",
         "title": "Microfrontends: Lessons from Three Years in Production",
-        "excerpt": "Module Federation worked until it didn't - versioning, shared dependencies, and the debugging stories nobody puts in the sales deck."
+        "excerpt": "Module Federation worked until it didn't: versioning, shared dependencies, and the debugging stories nobody puts in the sales deck."
       },
       "dataDense": {
         "date": "Researching",
@@ -259,7 +259,7 @@
       "react18": {
         "date": "Coming 2026",
         "title": "From React 16 to 18 Across a Monorepo in Days",
-        "excerpt": "The migration playbook we used at Tekion - codemods, feature flags, and the tests that caught what types missed."
+        "excerpt": "The migration playbook we used at Tekion: codemods, feature flags, and the tests that caught what types missed."
       },
       "portfolioUx": {
         "date": "Exploring",
@@ -269,12 +269,12 @@
       "canvasVsDom": {
         "date": "Backlog",
         "title": "Canvas vs DOM for Marketing Hero Effects",
-        "excerpt": "When particles earn their keep - and when prefers-reduced-motion should win."
+        "excerpt": "When particles earn their keep, and when prefers-reduced-motion should win."
       },
       "staticSites": {
         "date": "Backlog",
         "title": "Static Sites That Feel Premium Without a Framework",
-        "excerpt": "Tokens, lazy features, and discipline - how this portfolio is structured and why."
+        "excerpt": "Tokens, lazy features and discipline: how this portfolio is structured and why."
       }
     }
   },
@@ -308,7 +308,7 @@
     "resume": "Resume"
   },
   "resume": {
-    "modalTitle": "Animesh Pandey — Resume",
+    "modalTitle": "Animesh Pandey's resume",
     "downloadPdf": "Download PDF",
     "closePreview": "Close resume preview",
     "fallbackText": "Open the resume in your device's PDF viewer, or download it.",
