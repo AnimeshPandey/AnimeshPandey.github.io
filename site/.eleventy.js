@@ -12,6 +12,12 @@ module.exports = function (eleventyConfig) {
     return { words: words, minutes: minutes };
   });
 
+  eleventyConfig.addFilter('isoDate', (d) => new Date(d).toISOString().slice(0, 10));
+  eleventyConfig.addFilter('rfc822', (d) => new Date(d).toUTCString());
+  eleventyConfig.addCollection('articles', (api) =>
+    api.getAll().filter((p) => p.data.publishedAt && !p.data.noindex)
+      .sort((a, b) => new Date(b.data.publishedAt) - new Date(a.data.publishedAt)));
+
   eleventyConfig.addPassthroughCopy({ '../assets': 'assets' });
   eleventyConfig.addPassthroughCopy({ '../favicon.svg': 'favicon.svg' });
   eleventyConfig.addPassthroughCopy({ '../resume.pdf': 'resume.pdf' });
