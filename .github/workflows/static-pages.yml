@@ -31,29 +31,10 @@ jobs:
           # real fact into a fake one.
           fetch-depth: 0
 
-      # ── Build Casebook (Eleventy) ──────────────────────────────────────────
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '24'
-
-      - name: Install casebook dependencies
-        working-directory: cases
-        run: npm install
-
-      - name: Build casebook
-        working-directory: cases
-        run: npm run build
-
-      - name: Verify live case pages built
-        working-directory: cases
-        run: node scripts/assert-live-cases.mjs
-
-      # design-backlog idea #5: regenerate the portfolio's skill-tag
-      # cross-link stats from the casebook's own hub-facets.json before the
-      # portfolio site build below, which passthrough-copies assets/ as-is.
-      - name: Generate Casebook stats bridge for portfolio skill links
-        run: node scripts/generate-casebook-stats.mjs
 
       - name: Install portfolio site dependencies
         working-directory: site
@@ -63,17 +44,12 @@ jobs:
         working-directory: site
         run: npm run build
 
-      # ── Stage merged artifact ──────────────────────────────────────────────
-      # Root site from site/_site/; casebook at /cases/
       - name: Stage deployment artifact
         run: |
           set -euo pipefail
           mkdir -p _deploy
 
           rsync -a site/_site/ _deploy/
-
-          mkdir -p _deploy/cases
-          rsync -a cases/_site/ _deploy/cases/
 
           # Root /brand/* (Casey favicon, PWA icons, OG, webmanifest) lives
           # outside Eleventy output — copy verbatim into the Pages artifact.
@@ -136,18 +112,6 @@ jobs:
           cd tests
           npm install
           npm run test:static
-          npm run test:unit
-
-      - name: Post-stamp deploy artifact checks
-        env:
-          DEPLOY_DIR: ${{ github.workspace }}/_deploy
-        run: |
-          cd tests
-          node static/assert-casey-fur-deploy.mjs
-          node static/assert-casey-extremities-deploy.mjs
-          node static/assert-casey-no-checker-deploy.mjs
-          node static/assert-casey-floor-matte-deploy.mjs
-          node static/assert-casey-html-bust.mjs
 
       # ── Inject secrets ─────────────────────────────────────────────────────
 
@@ -177,7 +141,7 @@ jobs:
             echo "::warning::No Web3Forms secret — set W3F_ACCESS_KEY in repo Settings → Secrets"
           fi
 
-          # Cloudflare beacon token → all HTML (portfolio + casebook)
+          # Cloudflare beacon token → all HTML 
           if [ -n "$CF_TOKEN" ]; then
             find _deploy -name "*.html" \
               -exec sed -i "s|YOUR_CF_BEACON_TOKEN|${CF_TOKEN}|g" {} +

@@ -4,27 +4,20 @@ import path from 'path';
 import { deployRoot } from './deploy-root.mjs';
 
 const DEPLOY = deployRoot();
+const REQUIRED = ['index.html', '404.html', 'assets/sw-migrate.js', 'sw.js', 'contrast-audit/index.html', 'cases/index.html'];
+const errors = REQUIRED.filter((rel) => !fs.existsSync(path.join(DEPLOY, rel))).map((rel) => `missing ${rel}`);
 
-const REQUIRED = [
-  'index.html',
-  '404.html',
-  'assets/sw-migrate.js',
-  'sw.js',
-  'cases/index.html',
-  'cases/about/index.html',
-  'cases/library/index.html',
-  'cases/account/index.html',
-  'cases/whats-new/index.html',
-  'cases/feed.xml',
-  'cases/sitemap.xml',
-  'cases/llms.txt',
-  'cases/companies/index.html',
-];
+const redirects = JSON.parse(fs.readFileSync(new URL('../../site/src/_data/casesRedirects.json', import.meta.url), 'utf8'));
+for (const target of redirects) {
+  const file = path.join(DEPLOY, 'cases', target, 'index.html');
+  const want = `<link rel="canonical" href="https://frontendcasebook.com/${target}">`;
+  if (!fs.existsSync(file)) errors.push(`missing redirect cases/${target}`);
+  else if (!fs.readFileSync(file, 'utf8').includes(want)) errors.push(`cases/${target} does not point at frontendcasebook.com/${target}`);
+}
 
-const missing = REQUIRED.filter((rel) => !fs.existsSync(path.join(DEPLOY, rel)));
-if (missing.length) {
-  console.error('Missing required deploy routes:');
-  missing.forEach((m) => console.error('  -', m));
+if (errors.length) {
+  console.error('Deploy route failures:');
+  errors.slice(0, 20).forEach((e) => console.error('  -', e));
   process.exit(1);
 }
-console.log('OK:', REQUIRED.length, 'required deploy routes exist');
+console.log('OK:', REQUIRED.length, 'routes and', redirects.length, '/cases/ redirects to frontendcasebook.com');

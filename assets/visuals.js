@@ -1045,7 +1045,7 @@
   function initCasebookCount() {
     var cta = document.querySelector('.casebook-cta__title');
     if (!cta) return;
-    fetch('/cases/')
+    fetch('https://frontendcasebook.com/')
       .then(function (r) { return r.text(); })
       .then(function (html) {
         /* Count <article> or .case-card occurrences */

@@ -20,9 +20,6 @@ const DEPLOY =
 const SITE_OUT = process.env.ELEVENTY_OUTPUT_DIR
   ? path.join(process.env.ELEVENTY_OUTPUT_DIR, 'site')
   : path.join(ROOT, 'site', '_site');
-const CASES_OUT = process.env.ELEVENTY_OUTPUT_DIR
-  ? path.join(process.env.ELEVENTY_OUTPUT_DIR, 'cases')
-  : path.join(ROOT, 'cases', '_site');
 
 function run(cmd, args, cwd, env) {
   const r = spawnSync(cmd, args, {
@@ -48,28 +45,6 @@ function copyDir(src, dest) {
   }
 }
 
-console.log('→ Syncing live slug fixture…');
-run('node', ['scripts/sync-live-slugs.mjs'], path.join(ROOT, 'tests'));
-
-console.log('→ Installing casebook dependencies…');
-run('npm', ['install'], path.join(ROOT, 'cases'));
-
-// Must run before the casebook build below — writes into src/assets/,
-// which that build passthrough-copies verbatim.
-console.log('→ Building search index…');
-run('node', ['scripts/build-search-index.mjs'], path.join(ROOT, 'cases'));
-
-console.log('→ Building casebook…');
-run('npm', ['run', 'build'], path.join(ROOT, 'cases'), { ELEVENTY_OUTPUT_DIR: CASES_OUT });
-excludeFromICloudSync(CASES_OUT);
-
-// design-backlog idea #5: regenerate the portfolio's skill-tag cross-link
-// stats from the casebook's own hub-facets.json BEFORE the portfolio site
-// build below, since that build passthrough-copies assets/ verbatim — this
-// file must exist on disk first or the copy just won't include it.
-console.log('→ Generating Casebook stats bridge for portfolio skill links…');
-run('node', ['scripts/generate-casebook-stats.mjs'], ROOT);
-
 console.log('→ Installing portfolio site dependencies…');
 run('npm', ['install'], path.join(ROOT, 'site'));
 
@@ -82,8 +57,6 @@ rmrf(DEPLOY);
 fs.mkdirSync(DEPLOY, { recursive: true });
 excludeFromICloudSync(DEPLOY);
 copyDir(SITE_OUT, DEPLOY);
-fs.mkdirSync(path.join(DEPLOY, 'cases'), { recursive: true });
-copyDir(CASES_OUT, path.join(DEPLOY, 'cases'));
 
 // Root /brand/* (Casey favicon, PWA icons, OG, webmanifest) is outside
 // Eleventy output — stage it the same way CI static-pages.yml does.

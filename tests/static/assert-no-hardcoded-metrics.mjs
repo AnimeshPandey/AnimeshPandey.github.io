@@ -24,7 +24,7 @@ import { fileURLToPath } from 'url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-const SCAN_DIRS = [path.join(ROOT, 'site/src'), path.join(ROOT, 'cases/src')];
+const SCAN_DIRS = [path.join(ROOT, 'site/src')];
 
 // "<file relative to ROOT>:<1-based line number>" — each entry here is a
 // known-external, unverifiable-locally reading time (see module comment).

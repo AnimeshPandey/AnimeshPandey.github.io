@@ -2,10 +2,8 @@
  * skills-casebook-links.js — annotates the portfolio's #skills chips with
  * real Casebook article counts and links (design-backlog idea #5).
  *
- * The counts come from /assets/casebook-stats.json, generated at build
- * time by scripts/generate-casebook-stats.mjs from the Casebook's own
- * cases/src/_data/hub-facets.json — the same source of truth the Casebook
- * itself renders category chip counts from. This script never invents a
+ * The counts come from https://frontendcasebook.com/casebook-stats.json,
+ * built by the Casebook from its own hub-facets data. This script never invents a
  * number; if the fetch fails or a skill isn't in SKILL_TO_CATEGORY, that
  * chip is left exactly as it was.
  *
@@ -59,7 +57,7 @@
 
     var link = document.createElement('a');
     link.className = chip.className;
-    link.href = '/cases/library/?category=' + encodeURIComponent(category);
+    link.href = 'https://frontendcasebook.com/library/?category=' + encodeURIComponent(category);
     link.title =
       entry.count + ' Casebook article' + (entry.count !== 1 ? 's' : '') + ' on ' + entry.label;
     link.setAttribute('data-skill-casebook-link', category);
@@ -82,7 +80,7 @@
     var chips = document.querySelectorAll('.sv-chip');
     if (!chips.length) return;
 
-    fetch('/assets/casebook-stats.json', { credentials: 'omit' })
+    fetch('https://frontendcasebook.com/casebook-stats.json', { credentials: 'omit' })
       .then(function (res) {
         if (!res.ok) throw new Error('casebook-stats.json not available');
         return res.json();

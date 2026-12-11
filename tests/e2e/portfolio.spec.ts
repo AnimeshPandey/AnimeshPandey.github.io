@@ -11,14 +11,13 @@ test.describe('Portfolio home', () => {
   test('links to Casebook', async ({ page }) => {
     await page.goto('/');
     const link = page.getByRole('link', { name: /casebook|explore the casebook/i }).first();
-    await expect(link).toHaveAttribute('href', /\/cases\/?/);
+    await expect(link).toHaveAttribute('href', 'https://frontendcasebook.com/');
   });
 
-  test('navigates to Casebook hub', async ({ page }) => {
-    await page.goto('/');
-    await page.getByRole('link', { name: /explore the casebook/i }).click();
-    await expect(page).toHaveURL(/\/cases\/?/);
-    await expect(page.getByRole('heading', { name: /frontend casebook/i })).toBeVisible();
+  test('old /cases/ URLs redirect to frontendcasebook.com', async ({ page }) => {
+    await page.route('https://frontendcasebook.com/**', (route) => route.fulfill({ body: 'moved' }));
+    await page.goto('/cases/key-prop-identity/?track=react#takeaway');
+    await expect(page).toHaveURL('https://frontendcasebook.com/key-prop-identity/?track=react#takeaway');
   });
 
   test('theme control exists in header', async ({ page }) => {
@@ -44,11 +43,10 @@ test.describe('Portfolio home', () => {
 // casebook's own hub-facets.json) — never a hand-typed number.
 test.describe('Skill chip Casebook cross-links', () => {
   test('mapped skill chip becomes a real, counted Casebook link', async ({ page }) => {
-    const statsRes = await page.request.get('/assets/casebook-stats.json');
-    expect(statsRes.ok()).toBeTruthy();
-    const stats = await statsRes.json();
-    const reactCount = stats.categories.react.count;
-    expect(reactCount).toBeGreaterThan(0);
+    const reactCount = 66;
+    await page.route('https://frontendcasebook.com/casebook-stats.json', (route) =>
+      route.fulfill({ json: { categories: { react: { label: 'React', count: reactCount } } } })
+    );
 
     await page.goto('/');
     // "React", "React Native" and "React Query" all map to the same
@@ -58,7 +56,7 @@ test.describe('Skill chip Casebook cross-links', () => {
     const reactLink = page
       .locator('a.sv-chip')
       .filter({ has: page.locator('.sv-chip-text', { hasText: /^React$/ }) });
-    await expect(reactLink).toHaveAttribute('href', '/cases/library/?category=react');
+    await expect(reactLink).toHaveAttribute('href', 'https://frontendcasebook.com/library/?category=react');
     await expect(reactLink).toHaveAttribute('data-skill-casebook-link', 'react');
     await expect(reactLink.locator('.sv-chip-text')).toHaveText('React');
     await expect(reactLink.locator('.sv-chip-count')).toHaveText(String(reactCount));
