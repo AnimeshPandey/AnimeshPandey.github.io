@@ -45,7 +45,7 @@
         start:     '2025-12',           // Dec 2025
         end:       null,                // Present
         display:   'Dec 2025 – Present',
-        detail:    'Unified Measurement OS · SSR dashboards · Mia agentic AI',
+        detail:    'Unified Measurement OS · attribution and Web SDK · Mia agentic AI · platform health',
         anchor:    '#experience'
       },
       {

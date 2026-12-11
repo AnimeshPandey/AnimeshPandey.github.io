@@ -44,7 +44,7 @@
       "abierto a conectar y colaborar",
       "5 productos · 50k+ usuarios diarios"
     ],
-    "tagline": "Construyo interfaces que aguantan datos reales: dashboards de inteligencia de marketing, plataformas de microfrontends para 50k+ usuarios diarios y productos de IA agéntica. Desde Bangalore · abierto a roles remotos.",
+    "tagline": "Construyo interfaces que aguantan datos reales: dashboards de inteligencia de marketing, plataformas de microfrontends para 50k+ usuarios diarios y productos de IA agéntica. Desde Bangalore.",
     "ctaExperience": "Ver experiencia",
     "ctaCasebook": "El Casebook",
     "ctaResume": "Currículum",
@@ -131,7 +131,7 @@
     },
     "lifesight": {
       "role": "Ingeniero de software senior",
-      "desc": "Lidero el frontend del Unified Measurement OS de Lifesight: SaaS de inteligencia de marketing con MMM, pruebas de incrementalidad y atribución causal. Dashboards SSR y producto de IA agéntica Mia."
+      "desc": "Lidero el frontend del Unified Measurement OS de Lifesight: SaaS de inteligencia de marketing con MMM, pruebas de incrementalidad y atribución causal. Construí el frontend de atribución multitouch y del Web SDK propio, la integración con Shopify, un servicio de fijado para todos los módulos y funciones de IA agéntica para Mia (Ask Lifesight). Reduje la validación de CI de 25 a 7 minutos (mediana) y eliminé los saltos de diseño en todos los módulos."
     },
     "tekion": {
       "role": "Ingeniero de software",
