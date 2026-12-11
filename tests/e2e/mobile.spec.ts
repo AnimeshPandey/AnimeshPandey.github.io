@@ -1,0 +1,46 @@
+import { test, expect, type Page } from '@playwright/test';
+
+const PAGES = ['/', '/how-well-do-you-know-this/', '/fundamentals-of-functional-javascript/', '/streaming-agent-ui-without-chatbot-clipart/', '/contrast-audit/', '/404.html'];
+
+async function phoneProblems(page: Page) {
+  // isMobile widens the layout viewport to fit overflow, so compare with the configured width.
+  return page.evaluate((screenW) => {
+    const shown = (el: Element) => {
+      const cs = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+    };
+    const out: string[] = [];
+    const docW = document.documentElement.scrollWidth;
+    if (docW > screenW) out.push(`page is ${docW}px wide on a ${screenW}px screen`);
+    for (const el of document.querySelectorAll('input:not([type=hidden],[type=checkbox],[type=radio],[type=range]),select,textarea')) {
+      const fs = parseFloat(getComputedStyle(el).fontSize);
+      if (shown(el) && fs < 16) out.push(`${el.tagName.toLowerCase()}#${el.id} is ${fs}px (iOS zooms under 16px)`);
+    }
+    for (const el of document.querySelectorAll('body *')) {
+      const text = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim());
+      const fs = parseFloat(getComputedStyle(el).fontSize);
+      if (text && fs < 11 && shown(el)) out.push(`${el.tagName.toLowerCase()}.${el.className} text is ${fs}px`);
+    }
+    return out.slice(0, 10);
+  }, page.viewportSize()!.width);
+}
+
+test.describe('Phone layout at 320px', () => {
+  test.use({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true });
+
+  for (const path of PAGES) {
+    test(`${path} fits, no input zoom, no text under 11px`, async ({ page }) => {
+      await page.goto(path);
+      expect(await phoneProblems(page)).toEqual([]);
+    });
+  }
+
+  test('brief sheet opened from the menu closes the menu', async ({ page }) => {
+    await page.goto('/');
+    await page.tap('#hamburger');
+    await page.tap('#header-rm-toggle-mobile');
+    await expect(page.locator('#mobile-nav')).not.toHaveClass(/open/);
+    expect(await phoneProblems(page)).toEqual([]);
+  });
+});
