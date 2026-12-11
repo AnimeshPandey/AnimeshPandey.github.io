@@ -220,7 +220,7 @@
     "article": {
       "functionalJs": {
         "title": "Fundamentos de JavaScript Funcional",
-        "excerpt": "Qué hace pura a una función, por qué los procedimientos no son funciones, y cómo el pensamiento declarativo transforma la forma en que escribes JavaScript."
+        "excerpt": "Qué es una función, por qué los procedimientos no son funciones, código declarativo frente a imperativo, y cómo las funciones reciben entradas y devuelven salidas."
       },
       "knowThis": {
         "excerpt": "El this de JavaScript es un enlace en tiempo de ejecución determinado por el contexto del sitio de llamada. Este artículo recorre las cuatro reglas de enlace en orden de precedencia."
