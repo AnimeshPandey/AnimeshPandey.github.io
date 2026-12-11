@@ -1,0 +1,42 @@
+name: Resume PDF
+
+on:
+  pull_request:
+    paths: ["animesh_pandey_resume.tex", ".github/workflows/resume.yml"]
+  push:
+    branches: ["main"]
+    paths: ["animesh_pandey_resume.tex", ".github/workflows/resume.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Tectonic and Poppler
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
+      - name: Compile
+        run: ./tectonic animesh_pandey_resume.tex
+
+      - name: Check the PDF reads cleanly as text
+        run: |
+          pdfinfo animesh_pandey_resume.pdf
+          pdffonts animesh_pandey_resume.pdf
+          pdftotext animesh_pandey_resume.pdf resume.txt
+          for s in "Animesh Pandey" "animeshpandey1909@gmail.com" "Senior Frontend Engineer" "Summary" "Skills" "Work Experience" "Projects" "Education" "React" "TypeScript" "Lifesight" "Tekion" "Dec 2025"; do
+            grep -qF "$s" resume.txt || { echo "::error::'$s' not found in extracted text"; exit 1; }
+          done
+          if grep -q $'—' resume.txt; then echo "::error::em dash in resume text"; exit 1; fi
+          if grep -qP '[\x{FB00}-\x{FB06}]' resume.txt; then echo "::error::ligature glyphs in extracted text"; exit 1; fi
+          cat resume.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resume-pdf
+          path: |
+            animesh_pandey_resume.pdf
+            resume.txt
