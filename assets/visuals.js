@@ -896,8 +896,16 @@
     var fab = document.getElementById('contactFab');
     if (!fab || !caps.coarsePointer) return;
 
+    var nearContact = new Set();
     function toggleFab() {
-      fab.classList.toggle('fab-visible', window.scrollY > 400);
+      fab.classList.toggle('fab-visible', window.scrollY > 400 && nearContact.size === 0);
+    }
+    if (caps.iob) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { e.isIntersecting ? nearContact.add(e.target) : nearContact.delete(e.target); });
+        toggleFab();
+      });
+      document.querySelectorAll('#contact, footer').forEach(function (el) { io.observe(el); });
     }
     window.addEventListener('scroll', toggleFab, { passive: true });
     toggleFab();
@@ -1259,7 +1267,7 @@
       el.setAttribute('aria-label', text); // preserve full text for screen readers
       el.textContent = '';
       text.split('').forEach(function (ch, i) {
-        setTimeout(function () { el.textContent += ch; }, i * CHAR_DELAY);
+        setTimeout(function () { el.textContent = text.slice(0, i + 1); }, i * CHAR_DELAY);
       });
     }
 

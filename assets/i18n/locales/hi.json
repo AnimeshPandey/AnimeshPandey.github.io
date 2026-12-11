@@ -310,8 +310,8 @@
     "modalTitle": "अनिमेश पाण्डेय — रेज़्यूमे",
     "downloadPdf": "PDF डाउनलोड करें",
     "closePreview": "रेज़्यूमे प्रीव्यू बंद करें",
-    "fallbackText": "इस ब्राउज़र में PDF प्रीव्यू उपलब्ध नहीं है।",
-    "fallbackDownload": "इसके बजाय PDF डाउनलोड करें",
+    "fallbackText": "रिज़्यूमे को अपने डिवाइस के PDF व्यूअर में खोलें, या डाउनलोड करें।",
+    "openPdf": "PDF खोलें",
     "iframeTitle": "रेज़्यूमे PDF प्रीव्यू"
   },
   "faq": {

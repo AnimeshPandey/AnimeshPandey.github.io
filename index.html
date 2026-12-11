@@ -1402,10 +1402,9 @@
       <!-- src set lazily by nav.js on first open — an eager PDF embed disables the whole page's back/forward cache eligibility -->
       <iframe data-src="/resume.pdf#view=FitH&amp;toolbar=0&amp;navpanes=0" class="resume-embed" title="Resume PDF preview" data-i18n-attr="title" data-i18n="resume.iframeTitle"></iframe>
       <div class="resume-embed-fallback" hidden>
-        <p data-i18n="resume.fallbackText">PDF preview isn't available in this browser.</p>
-        <a href="/resume.pdf" download="Animesh_Pandey_Resume.pdf" class="btn btn-dark">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-download"/></svg>
-          <span data-i18n="resume.fallbackDownload">Download PDF instead</span>
+        <p data-i18n="resume.fallbackText">Open the resume in your device's PDF viewer, or download it.</p>
+        <a href="/resume.pdf" target="_blank" rel="noopener" class="btn btn-dark">
+          <span data-i18n="resume.openPdf">Open PDF</span>
         </a>
       </div>
     </div>

@@ -711,3 +711,8 @@ body.recruiter-mode #skills {
   outline: 3px solid var(--accent, #BF5A32);
   outline-offset: 2px;
 }
+
+@media (pointer: coarse) {
+  .rm-panel-btn { width: 44px; height: 44px; }
+  .rm-foot-btn { min-height: 44px; }
+}
