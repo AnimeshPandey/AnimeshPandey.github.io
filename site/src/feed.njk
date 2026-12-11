@@ -1,0 +1,23 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Animesh Pandey: writing</title>
+  <link>https://anmshpndy.com/</link>
+  <atom:link href="https://anmshpndy.com/feed.xml" rel="self" type="application/rss+xml" />
+  <description>Articles on frontend engineering by Animesh Pandey. Long-form case studies live at https://frontendcasebook.com/.</description>
+  <language>en</language>
+  {%- for post in collections.articles %}
+  <item>
+    <title>{{ post.data.title }}</title>
+    <link>{{ post.data.canonical }}</link>
+    <guid isPermaLink="true">{{ post.data.canonical }}</guid>
+    <pubDate>{{ post.data.publishedAt | rfc822 }}</pubDate>
+    <description>{{ post.data.description }}</description>
+  </item>
+  {%- endfor %}
+</channel>
+</rss>

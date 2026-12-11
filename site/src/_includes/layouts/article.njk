@@ -18,6 +18,36 @@
   {% set product = 'portfolio-article' %}
   {% set productStylesheet = '/assets/site.css' %}
   {% include "partials/platform-shell-styles.njk" %}
+  <link rel="alternate" type="application/rss+xml" title="Animesh Pandey: writing" href="https://anmshpndy.com/feed.xml" />
+  {% if publishedAt and canonical %}
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="{{ canonical }}" />
+  <meta property="og:title" content="{{ title }}" />
+  <meta property="og:description" content="{{ description }}" />
+  <meta property="og:site_name" content="Animesh Pandey" />
+  <meta property="og:image" content="https://anmshpndy.com/assets/og-image.png" />
+  <meta property="article:published_time" content="{{ publishedAt | isoDate }}" />
+  <meta property="article:author" content="https://anmshpndy.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@anmshpndy" />
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": canonical,
+    "url": canonical,
+    "mainEntityOfPage": canonical,
+    "headline": title,
+    "description": description,
+    "datePublished": publishedAt | isoDate,
+    "dateModified": (updatedAt or publishedAt) | isoDate,
+    "wordCount": (content | wordStats).words,
+    "image": "https://anmshpndy.com/assets/og-image.png",
+    "inLanguage": "en",
+    "author": { "@type": "Person", "@id": "https://anmshpndy.com/#person", "name": "Animesh Pandey", "url": "https://anmshpndy.com/" },
+    "publisher": { "@id": "https://anmshpndy.com/#person" },
+    "isPartOf": { "@id": "https://anmshpndy.com/#website" }
+  } | dump | safe }}</script>
+  {% endif %}
   {% if structuredData %}{{ structuredData | safe }}{% endif %}
 </head>
 <body>
