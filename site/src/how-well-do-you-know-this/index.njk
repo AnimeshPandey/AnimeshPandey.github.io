@@ -5,9 +5,380 @@ title: 'How Well Do You Know "this"?'
 description: 'A deep dive into JavaScript''s this keyword: the four binding rules, call-site context, and how to predict what this refers to at runtime.'
 canonical: https://anmshpndy.com/how-well-do-you-know-this/
 publishedAt: 2021-02-28
+updatedAt: 2026-12-11
 ---
 <main id="article-content">
   <div class="article-shell">
+
+    {% set articleProseHtml %}{% raw %}
+<h2>What’s “this”?</h2>
+<p>In the simplest of terms, the JavaScript keyword <code>this</code> refers to the object it belongs to on runtime, depending upon its <strong>call-site</strong> (where it is called).</p>
+<p>However, understanding what it would refer to in any given context, requires a slightly deeper understanding of some relevant concepts, which will be covered in this article.</p>
+<p>Just to start with, <code>this</code> can have the following values depending upon where it is accessed :</p>
+<ul>
+<li>
+<p><em><strong>By default</strong></em> : <code>this</code> refers to the <code>global</code> object.</p>
+</li>
+<li>
+<p><em><strong>Inside a function</strong></em> : <code>this</code> refers to the <code>global</code> object. In <code>strict</code> mode, however, <code>this</code> will be <code>undefined</code>.</p>
+</li>
+<li>
+<p><em><strong>Inside a method</strong></em> : <code>this</code> refers to the owner object. (A method is a function that belongs inside an object. In other words, it’s a function that’s an object’s property.)</p>
+</li>
+<li>
+<p><em><strong>In an event</strong></em>: <code>this</code> refers to the element on which the event was triggered.</p>
+</li>
+<li>
+<p><em><strong>Inside an Immediately Invoked Function Expression (IIFE)</strong></em> : <code>this</code> refers to the <code>global</code> object. In <code>strict</code> mode, <code>this</code> will be <code>undefined</code>, just like any other function in a global context.</p>
+</li>
+<li>
+<p><em><strong>Inside a Fat-Arrow function</strong></em>: When a fat arrow <code>()=&gt;</code> is used to define a function, it doesn’t create a new value for <code>this</code>, instead, it keeps referring to the same object it was referring to outside of the function.</p>
+</li>
+</ul>
+<p>This article hopes to give you an understanding of how these values are assigned to <code>this</code>, and how this knowledge can be utilized to suit our requirements.</p>
+<h2>Call-Site and Call-Stack</h2>
+<p>As discussed in the last section, we got to know that this is a <em><strong>runtime-binding</strong></em> made for each function invocation, which entirely depends upon where exactly it was called.</p>
+<p>This location in the code where the concerned function was called, is called the <strong>call-site</strong>. An understanding of determining the <strong>call-site</strong> is crucial towards understanding what this would be bound to, at any given point of the execution.</p>
+<p>While finding the <em><strong>call-site</strong></em> is generally as simple as locating where a function was called from, it might not always be that clear because of certain coding patterns that might obscure it.</p>
+<p>Hence, it’s important to think about the <em><strong>call-stack</strong></em>, the stack of functions that have been called to get us to the current stage of the execution which we’re concerned with.</p>
+<p>Let us take a simple example to illustrate how a <em><strong>call-stack</strong></em> and <em><strong>call-site</strong></em> could be determined.</p>
+<pre><code class="language-js">// Example 1. Call-sites and Call-stacks
+function thunderbolt(){
+   debugger;
+   console.log(&quot;Using Thunderbolt!&quot;);
+}
+
+function attack(){
+    console.log(&quot;Attacking!&quot;);
+    thunderbolt(); // &lt;- Call-site for thunderbolt()
+}
+
+function choosePikachu(){
+    console.log(&quot;Pikachu, I choose you!&quot;);
+    attack(); // &lt;- Call-site for attack()
+}
+
+choosePikachu(); // &lt;- Call-site for choosePikachu()
+
+// Execution starts when choosePikachu() is called.
+// Call stack : 0) choosePikachu
+// choosePikachu() calls attack()
+// Call stack : 0) choosePikachu, 1) attack
+// attack() calls thunderbolt()
+// Call stack : 0) choosePikachu, 1) attack, 2) thunderbolt
+</code></pre>
+<p>By following the chain of function calls in order, you can determine the <strong>call-stack and call-sites.</strong></p>
+<h3>* Tip for determining call-stack</h3>
+<p>Utilize the built-in JS <code>debugger</code> provided with any modern browser’s developer tools.</p>
+<p>In the execution of any JS code, you can set a breakpoint by using the keyword <code>debugger</code>, to stop the execution at that point in the browser.</p>
+<p>Let’s say, we add a breakpoint when <code>thunderbolt()</code> was called.</p>
+<figure class="article-figure"><img src="/assets/articles/this-call-stack.png" alt="Chrome DevTools paused on the debugger statement inside thunderbolt(). The Call Stack panel lists thunderbolt, attack, choosePikachu and (anonymous)." width="1360" height="610" loading="lazy" decoding="async" /><figcaption>The <strong>debugger</strong> stops the execution at the custom breakpoint, and the function <strong>call-stack</strong> at that point can be viewed on the right side.</figcaption></figure>
+<p>In the image above, we can see that the execution was stopped at the point where we mentioned the <code>debugger</code> keyword, as soon as <code>thunderbolt()</code> is called. At this point, we will not observe any execution of code that comes after the <code>debugger</code> (just the <code>thunderbolt()</code> log, in this case).</p>
+<p>Our primary point of interest right now, is the <strong>call-stack</strong> which is clearly illustrated on the right-hand side, same as we determined in the example above. <code>(anonymous)</code> at the bottom of the stack, refers to the initial global call to <code>choosePikachu()</code>.</p>
+<h2>Binding rules for “this”</h2>
+<p>Now that we understand what a <strong>call-site</strong> and a <strong>call-stack</strong> is, we can learn about how a <strong>call-site</strong> determines what this will hold during execution.</p>
+<p>There are <strong>four general rules</strong> which apply. First, let’s understand them <em>independently</em>, and then, their <em>order of precedence</em> when multiple rules can apply to the <strong>call-site</strong>.</p>
+<h2>1. Default Binding</h2>
+<p>This is the default catch-all rule, when none others apply. It comes from the most common case of a function invocation, which a standalone function call.</p>
+<p>Let’s look at the below example.</p>
+<pre><code class="language-js">// Example 2. Default Binding.
+function getPokémon(){
+    console.log(&quot;Pokémon in Ultra Ball is : &quot;, this.ultraBall);
+}
+
+var ultraBall = &quot;Articuno&quot;;
+getPokémon();
+// Output
+// Pokémon in Ultra Ball is : Articuno
+</code></pre>
+<p>The variable <code>ultraBall</code> declared in <code>global</code> scope is the same as declaring a property on the <code>global</code> object of the same name.</p>
+<p>Inside <code>getPokemon()</code>, the reference to this defaults to the <code>global</code> object. Hence, we would see the value of <code>this.ultraBall</code> getting logged.</p>
+<p>However, if <code>strict</code> mode is in effect globally or inside <code>getPokemon</code>, the <code>global</code> object is not permitted default binding. In that case, we will see the error <code>TypeError : 'this' is 'undefined'</code>.</p>
+<h2>2. Implicit Binding</h2>
+<p>If the call-site has a context object (if a function is called through an owning or containing object, as its property), implicit binding applies.</p>
+<p>The rule states that, when there is a context object for a function reference, it’s <em>that</em> object that should be used for its method calls’ <code>this</code> binding.</p>
+<p>Let’s look at a few examples to illustrate the different cases which can arise.</p>
+<pre><code class="language-js">// Example 3. Simple Implicit Binding
+function getBaseSpeed(){
+    console.log(&quot;Base Speed Stat is : &quot;, this.baseSpeed);
+}
+
+var pikachu = {
+    baseSpeed : 90,
+    getBaseSpeed : getBaseSpeed
+};
+
+pikachu.getBaseSpeed();
+// Output
+// Base Speed Stat is : 90
+</code></pre>
+<p>Since the object <code>pikachu</code> is the <code>this</code> for the <code>getBaseSpeed</code> call, <code>this.baseSpeed</code> is synonymous to <code>pikachu.baseSpeed</code>.</p>
+<p>Let’s look at another example to see how only the top or last level of an Object property reference chain matters to the call-site for implicit <code>this</code> binding.</p>
+<pre><code class="language-js">// Example 4. Last level of an Object property chain
+//            matters for Implicit 'this' binding
+function getBaseSpeed(){
+    console.log(&quot;Base Speed Stat is : &quot;, this.baseSpeed);
+}
+
+var pikachu = {
+    baseSpeed : 90,
+    getBaseSpeed : getBaseSpeed
+};
+
+var raichu = {
+    baseSpeed : 110,
+    pikachu : pikachu
+};
+
+raichu.pikachu.getBaseSpeed();
+// Output
+// Base Speed Stat is : 90
+</code></pre>
+<p>As we can see, the <code>baseSpeed</code> value is still <code>90</code>. That’s because the call to <code>getBaseSpeed</code> is bound to its direct caller, <code>pikachu</code>, which serves as its <code>this</code> binding. In this context, the <code>baseSpeedvalue</code> is <code>90</code>.</p>
+<p>Let’s look at a few more examples to show common cases where implicit binding can seem unexpected.</p>
+<pre><code class="language-js">// Example 5. Lost implicit &quot;this&quot; binding #1
+function getBaseSpeed(){
+    console.log(&quot;Base Speed Stat is : &quot;, this.baseSpeed);
+}
+
+var pikachu = {
+    baseSpeed : 90,
+    getBaseSpeed : getBaseSpeed
+};
+
+var baseSpeedFunction = pikachu.getBaseSpeed;
+var baseSpeed = 50;
+baseSpeedFunction();
+// Output
+// Base Speed Stat is : 50
+</code></pre>
+<p>In this example, we have lost our implicit <code>this</code> binding to <code>pikachu</code> in case of assigning <code>pikachu.getBaseSpeed</code> to a different variable <code>baseSpeedFunction</code>. Now, for <code>baseSpeedFunction</code>, <code>this</code> refers to the <code>global</code> object (<em>default binding</em> takes place). Hence, for the call, <code>this.baseSpeed</code> will be <code>50</code>.</p>
+<p>Now, a more common and not-so-obvious way this loss of implicit binding can occur is when we pass a callback function. Consider the following example :</p>
+<pre><code class="language-js">// Example 6. Lost implicit &quot;this&quot; binding #2
+function getBaseSpeed(){
+    console.log(&quot;Base Speed Stat is : &quot;, this.baseSpeed);
+}
+
+function executeFunction(fn) {
+    fn();
+}
+
+var pikachu = {
+    baseSpeed : 90,
+    getBaseSpeed : getBaseSpeed
+};
+
+var baseSpeed = 50;
+// Execute getBaseSpeed of pikachu via callback
+executeFunction(pikachu.getBaseSpeed);
+// Output
+// Base Speed Stat is : 50
+</code></pre>
+<p>Once again, inside the callback function executor <code>executeFunction</code>, we are effectively passing a reference to <code>pikachu.getBaseSpeedfunction</code>. Upon execution, <code>this</code> will be bound to the <code>global</code> object again (or throw a <code>TypeError</code>, if <code>strict</code> mode is enabled), instead of <code>pikachu</code>.</p>
+<p>It’s quite common for function callbacks to lose their <code>this</code> binding. Another unexpected outcome can arise when the function we’ve passed our callback to, intentionally alters the <code>this</code> for the call. For example, <em>Event handlers</em> in popular JavaScript libraries often modify <code>this</code> to point to the <code>DOM element</code> that triggered the event.</p>
+<p>You are not really in control of how your callback function reference will be executed. So far, you don’t have any way of controlling the call-site to assign the binding you intended. This is where <em><strong>explicit binding</strong></em> comes into play.</p>
+<h2>3. Explicit Binding</h2>
+<p>To resolve the unintended loss of <code>this</code> with implicit binding, we can explicitly set the value of <code>this</code> to a given object for a function call.</p>
+<p>There are several in-built methods that can help us achieve <strong>explicit binding</strong>, like :</p>
+<h3>The bind() method</h3>
+<p><code>bind()</code> is a method of the <code>Function.prototype</code> property. This means <code>bind()</code> can be used by every single function.</p>
+<p>The <code>bind()</code> method creates a new function that, when called, has its this keyword set to the provided value, with a given sequence of arguments preceding any provided when the new function is called.</p>
+<p>In other words, <code>bind()</code> returns a new function that is hardcoded to call the original function with the <code>this</code> context set as specified.</p>
+<pre><code class="language-js">// Example 7. 'this' binding with bind()
+var bulbasaur = {
+  pokédexNo: &quot;001&quot;,
+  getPokédexNo: function() {
+    return this.pokédexNo;
+  }
+};
+
+var unboundGetPokédexNo = bulbasaur.getPokédexNo;
+console.log(unboundGetPokédexNo());
+// The function gets invoked at the global scope
+// Output: undefined
+
+var boundGetPokédexNo = unboundGetPokédexNo.bind(bulbasaur);
+console.log(boundGetPokédexNo());
+// Output: &quot;001&quot;
+</code></pre>
+<h3>The call() and apply() methods</h3>
+<p><code>call()</code> and <code>apply()</code> are also methods of the <code>Function.prototype</code> property, with similar but slightly different usage.</p>
+<p>The <code>call()</code> method calls a function with a given <code>this</code> value and arguments provided individually.</p>
+<p>Whereas, the <code>apply()</code> method calls a function with a given <code>this</code> value, and arguments provided as an array (or an <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections#working_with_array-like_objects">array-like object</a>).</p>
+<pre><code class="language-js">// Example 8. 'this' binding with call() or apply()
+function Pokémon(name, type) {
+  this.name = name;
+  this.type = type;
+}
+
+function PokémonExtension(name, type, species) {
+  // with call()
+  Pokémon.call(this, name, type);
+  // with apply()
+  // Pokémon.apply(this, [name, type]);
+  this.species = species;
+}
+
+var quilava = new PokémonExtension(&quot;Quilava&quot;, &quot;Fire&quot;, &quot;Volcano Pokémon&quot;);
+console.log(quilava.name, quilava.type, quilava.species);
+// Output
+// &quot;Quilava&quot; &quot;Fire&quot; &quot;Volcano Pokémon&quot;
+</code></pre>
+<p>Invoking <code>Pokémon</code> with explicit binding by <code>Pokémon.call()</code> or <code>Pokémon.apply()</code> allows us to force its <code>this</code> to be the <code>this</code> of function <code>PokémonExtension</code>.</p>
+<p>Also, a noteworthy aspect of the above example is that all instances of <code>PokémonExtension</code> will bind their respective <code>this</code> to the execution of <code>Pokémon</code> within them. Such an explicit binding is also called <strong>hard binding.</strong></p>
+<h2>4. new Binding</h2>
+<p>In JavaScript, there is really no such thing as “constructor functions”, but rather construction call of functions.</p>
+<p>When a function is invoked with <code>new</code> in front of it, otherwise known as a constructor call, the following things are done automatically.</p>
+<ol>
+<li>
+<p>A brand new object is created (aka constructed) out of thin air.</p>
+</li>
+<li>
+<p>The newly constructed object is <code>[[Prototype]]</code>-linked. (Out of the scope of this article)</p>
+</li>
+<li>
+<p>The newly constructed object is set as the this binding for that function call.</p>
+</li>
+<li>
+<p>Unless the function returns its own alternate object, the new invoked function call will <em>automatically</em> return the newly constructed object.</p>
+</li>
+</ol>
+<pre><code class="language-js">// Example 9. Simple 'this' binding in case of new
+function setPokémon(name) {
+    this.name = name;
+}
+
+var catchPokémon = new setPokémon(&quot;Blastoise&quot;);
+console.log(catchPokémon.name);
+// Output
+// &quot;Blastoise&quot;
+</code></pre>
+<h2>All binding rules in action</h2>
+<p>It should be clear that the <em>default binding</em> is the lowest priority rule of the four.</p>
+<p>Let’s compare <em>implicit binding, explicit binding,</em> and <em>new</em> binding with each other.</p>
+<h3>Implicit versus Explicit</h3>
+<pre><code class="language-js">// Example 10. Implicit versus Explicit
+function catchPokémon() {
+    console.log(&quot;Pokémon caught : &quot;, this.name);
+}
+
+var firstAttempt = {
+    name : &quot;Flareon&quot;,
+    catchPokémon : catchPokémon
+}
+
+var secondAttempt = {
+    name : &quot;Vaporeon&quot;,
+    catchPokémon : catchPokémon
+}
+
+//// Implicit binding
+firstAttempt.catchPokémon();
+// &quot;Pokémon Caught : Flareon&quot;
+secondAttempt.catchPokémon();
+// &quot;Pokémon Caught : Vaporeon&quot;
+//// Explicit binding to swap contexts
+firstAttempt.catchPokémon.call(secondAttempt);
+// &quot;Pokémon Caught : Vaporeon&quot;
+secondAttempt.catchPokémon.call(firstAttempt);
+// &quot;Pokémon Caught : Flareon&quot;
+</code></pre>
+<p>As we saw, the <em>explicit binding</em> of <code>firstAttempt.catchPokémon</code> with <code>secondAttempt</code> took precedence over its own <em>implicit binding</em>, as it did for the second case as well.</p>
+<p>Hence, <em>explicit binding</em> is of higher precedence than <em>implicit binding</em>.</p>
+<h3>Implicit versus new</h3>
+<pre><code class="language-js">// Example 11. Implicit versus new
+function catchPokémon(name) {
+    this.name = name;
+}
+
+var firstAttempt = {
+    catchPokémon : catchPokémon
+};
+
+var secondAttempt = {};
+firstAttempt.catchPokémon(&quot;Jolteon&quot;);
+console.log(firstAttempt.name);
+// Output : &quot;Jolteon&quot;
+
+firstAttempt.catchPokémon.call(secondAttempt, &quot;Umbreon&quot;);
+console.log(secondAttempt.name);
+// Output : &quot;Umbreon&quot;
+
+var thirdAttempt = new firstAttempt.catchPokémon(&quot;Eevee&quot;);
+console.log(firstAttempt.name);
+// Output : &quot;Jolteon&quot;
+console.log(thirdAttempt.name);
+// Output : &quot;Eevee&quot;
+</code></pre>
+<p>So, <em>new binding</em> is more precedent than <em>implicit binding</em>.</p>
+<h3>Explicit versus new?</h3>
+<p><code>new</code> and <code>call</code> or <code>apply</code> cannot be used together, so something like <code>var fourthAttempt = new catchPokémon.call(firstAttempt);</code> is not allowed to test <em>new binding</em> directly against <em>explicit binding</em>. But, we can still use a <em>hard binding</em> to test the precedence of the two.</p>
+<pre><code class="language-js">// Example 12. Explicit versus new through hard-binding
+function catchPokémon(name) {
+    this.name = name;
+}
+
+var firstAttempt = {};
+var attemptBinder = catchPokémon.bind(firstAttempt);
+attemptBinder(&quot;Onix&quot;);
+console.log(firstAttempt.name);
+// Output : &quot;Onix&quot;
+
+var secondAttempt = new attemptBinder(&quot;Steelix&quot;);
+console.log(firstAttempt.name);
+// Output : &quot;Onix&quot;
+console.log(secondAttempt.name);
+// Output : &quot;Steelix&quot;
+</code></pre>
+<p><code>attemptBinder</code> is hard-bound against <code>firstAttempt</code>, but <code>new attemptBinder(“Steelix”)</code> did not change <code>firstAttempt.name</code> to <code>&quot;Steelix&quot;</code>, as we may have expected, but it remained <code>&quot;Onix&quot;</code>.</p>
+<p>Instead, the hard-bound call to <code>attemptBinder(&quot;Steelix&quot;)</code> is able to be overridden with <code>new</code> . Since <code>new</code> was applied, we got the newly created object back, which we named <code>secondAttempt</code>, and we see that <code>secondAttempt.name</code> indeed has the value <code>&quot;Steelix&quot;</code>.</p>
+<p>Thus, the newly created this is used, rather than the previously specified <em>hard-binding</em> for this. Effectively, <code>new</code> is able to override <em>hard-binding</em>.</p>
+<p>The primary reason for this behaviour is to create a function that essentially ignores the this <em>hard-binding</em>, and presets some or all of the function’s arguments.</p>
+<h2>Finally, determining “this”</h2>
+<p>We can summarize the rules for determining this from a function call’s <strong>call-site</strong>, in their order of precedence.</p>
+<p>Here they are :</p>
+<ol>
+<li>
+<p>Is the function called with <code>new</code> ? If so, this is the newly constructed object <em>(New binding).</em> Example, <code>var attempt = new catchPokémon(&quot;Pidgey&quot;);</code></p>
+</li>
+<li>
+<p>Is the function called with <code>call</code> or <code>apply</code> , even hidden inside a <code>bind</code> <em>hard-binding</em>? If so, this is the explicitly specified object (<em>Explicit binding)</em>. Example, <code>var attempt = catchPokémon.call(&quot;Pidgeotto&quot;);</code></p>
+</li>
+<li>
+<p>Is the function called with a context, otherwise known as an owning or containing object? If so, <code>this</code> is that context object (<em>Implicit binding)</em>. Example, <code>var attempt = firstAttempt.catchPokémon(&quot;Pidgeot&quot;);</code></p>
+</li>
+<li>
+<p>Otherwise, this defaults to the <code>global</code> object, or <code>undefined</code> in <code>strict</code> mode (<em>Default binding).</em></p>
+</li>
+</ol>
+<h2>Summary</h2>
+<p>Determining the this binding for an executing function requires finding the direct <strong>call-site</strong> of that function.</p>
+<p>Once examined, four rules can be applied to the call site, in this order of precedence.</p>
+<ol>
+<li>
+<p>Called with <code>new</code>? Use the newly constructed object.</p>
+</li>
+<li>
+<p>Called with <code>call</code> or <code>apply</code> or <code>bind</code>? Use the specified object.</p>
+</li>
+<li>
+<p>Called with a context object owning the call? Use that context object.</p>
+</li>
+<li>
+<p>Default : <code>undefined</code> in <code>strict</code> mode, <code>global</code> object otherwise.</p>
+</li>
+</ol>
+<h2>Credits</h2>
+<ol>
+<li>
+<p>Official documentation: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this</a></p>
+</li>
+<li>
+<p>You Don’t Know JS: this and Object Prototypes, by Kyle Simpson.</p>
+</li>
+</ol>
+    {% endraw %}{% endset %}
+    {% set stats = articleProseHtml | wordStats %}
 
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="/">Home</a>
@@ -25,37 +396,22 @@ publishedAt: 2021-02-28
         <span>·</span>
         <time datetime="2021-02-28">February 28, 2021</time>
         <span>·</span>
-        <span>5 min read</span>
+        <span title="{{ stats.words }} words, measured from this article's actual prose">{{ stats.minutes }} min read</span>
       </div>
     </header>
 
     <div class="article-prose">
-      <p>JavaScript's <code>this</code> keyword is one of the most misunderstood features in the language. Unlike other languages where <code>this</code> refers to the enclosing class instance, in JavaScript <code>this</code> is a <strong>runtime binding</strong> determined entirely by how and where a function is called: its call site.</p>
-
-      <p>There are four binding rules, applied in order of precedence. Understanding them lets you predict exactly what <code>this</code> will refer to in any context, without guessing or reaching for <code>.bind()</code> by reflex.</p>
-
-      <h2>The four binding rules</h2>
-
-      <p><strong>1. new binding:</strong> When a function is called with <code>new</code>, a brand new object is created and <code>this</code> inside the function refers to that object.</p>
-
-      <p><strong>2. Explicit binding:</strong> Using <code>.call()</code>, <code>.apply()</code>, or <code>.bind()</code> explicitly sets <code>this</code> to the provided object, regardless of call site.</p>
-
-      <p><strong>3. Implicit binding:</strong> When a function is called as a method of an object (<code>obj.fn()</code>), <code>this</code> refers to that object. The binding can be lost if the function is extracted and called independently.</p>
-
-      <p><strong>4. Default binding:</strong> The fallback when none of the above apply. In strict mode, <code>this</code> is <code>undefined</code>; in non-strict mode, it falls back to the global object.</p>
-
-      <blockquote>
-        The full article on Medium walks through each rule with annotated code examples, explains binding loss, and covers arrow functions, which don't have their own <code>this</code> at all.
-      </blockquote>
+      {{ articleProseHtml | safe }}
     </div>
 
     <div class="article-cta">
-      <p class="article-cta-label">// Read the full article</p>
-      <a href="https://anmshpndy.medium.com/how-well-do-you-know-this-ff6c22e21f00" target="_blank" rel="noopener noreferrer" class="article-cta-btn">
-        Read on Medium ↗
+      <p class="article-cta-label">// Keep reading</p>
+      <a href="https://frontendcasebook.com/" class="article-cta-btn">
+        Read more at The Frontend Casebook ↗
       </a>
       <div class="article-cta-also">
         <span class="article-cta-also-label">Also on:</span>
+        <a href="https://anmshpndy.medium.com/how-well-do-you-know-this-ff6c22e21f00" target="_blank" rel="noopener noreferrer" class="article-cta-chip">Medium</a>
         <a href="https://dev.to/anmshpndy/how-well-do-you-know-this-2cg1" target="_blank" rel="noopener noreferrer" class="article-cta-chip">Dev.to</a>
         <a href="https://hackernoon.com/everything-you-need-to-know-about-this-vo2933yg" target="_blank" rel="noopener noreferrer" class="article-cta-chip">HackerNoon</a>
       </div>
@@ -65,7 +421,7 @@ publishedAt: 2021-02-28
       <p class="article-series-label">// Also by Animesh</p>
       <a href="/fundamentals-of-functional-javascript/" class="article-series-link">
         <span class="article-series-title">Fundamentals of Functional JavaScript</span>
-        <span class="article-series-meta">21 min read</span>
+        <span class="article-series-meta">2021</span>
       </a>
     </div>
 

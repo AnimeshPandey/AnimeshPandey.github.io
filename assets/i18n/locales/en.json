@@ -221,7 +221,7 @@
     "article": {
       "functionalJs": {
         "title": "Fundamentals of Functional JavaScript",
-        "excerpt": "What makes a function pure, why procedures aren't functions, and how declarative thinking transforms the way you write JavaScript. A primer on functional programming fundamentals."
+        "excerpt": "What a function is, why procedures aren't functions, declarative versus imperative code, and how functions take inputs and return outputs. A primer on functional JavaScript."
       },
       "knowThis": {
         "excerpt": "JavaScript's this is a runtime binding determined by call-site context. This piece works through all four binding rules (new, explicit, implicit, default) in order of precedence."

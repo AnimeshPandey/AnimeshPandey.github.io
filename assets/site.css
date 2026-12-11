@@ -2157,7 +2157,7 @@ h1.article-title-main {
 .article-prose li { margin-bottom: 8px; }
 .article-prose pre {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: 10px; padding: 18px 20px; margin: 24px 0;
+  border-radius: 10px; padding: 18px 20px; margin: 24px 0; line-height: 1.6;
   overflow-x: auto; -webkit-overflow-scrolling: touch;
 }
 .article-prose code {
@@ -2166,6 +2166,9 @@ h1.article-title-main {
   border: 1px solid var(--border);
 }
 .article-prose pre code { background: none; border: none; padding: 0; font-size: .85em; }
+.article-prose figure { margin: 28px 0; }
+.article-prose figure img { display: block; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+.article-prose figcaption { margin-top: 10px; font-size: .88em; color: var(--ink-3); }
 .article-prose blockquote {
   border-left: 4px solid var(--accent); padding-left: 22px;
   margin: 28px 0; color: var(--ink-2); font-style: italic;

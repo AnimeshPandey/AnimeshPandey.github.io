@@ -28,13 +28,7 @@ const SCAN_DIRS = [path.join(ROOT, 'site/src')];
 
 // "<file relative to ROOT>:<1-based line number>" — each entry here is a
 // known-external, unverifiable-locally reading time (see module comment).
-const ALLOWLIST = new Set([
-  'site/src/fundamentals-of-functional-javascript/index.njk:28',
-  'site/src/fundamentals-of-functional-javascript/index.njk:72',
-  'site/src/how-well-do-you-know-this/index.njk:28',
-  'site/src/how-well-do-you-know-this/index.njk:68',
-  'site/src/streaming-agent-ui-without-chatbot-clipart/index.njk:307',
-]);
+const ALLOWLIST = new Set([]);
 
 const SUSPECT_PATTERNS = [
   /(?<!\{\{[^}]{0,40})\b\d+\s*min read\b/, // literal digit, not from a {{ }} expression just before it

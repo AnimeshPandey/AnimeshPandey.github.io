@@ -5,9 +5,614 @@ title: Fundamentals of Functional JavaScript
 description: 'An introduction to functional programming concepts in JavaScript: pure functions, first-class functions, higher-order functions, immutability, and declarative thinking.'
 canonical: https://anmshpndy.com/fundamentals-of-functional-javascript/
 publishedAt: 2021-03-06
+updatedAt: 2026-12-11
 ---
 <main id="article-content">
   <div class="article-shell">
+
+    {% set articleProseHtml %}{% raw %}
+<h2>Introduction</h2>
+<p>Is <em>Functional Programming</em> any style of code that utilizes <em>functions</em>? If only it was that simple!
+Functions are indeed at the core of <em>Functional Programming</em>, but it's how we <em>use</em> those functions that make our implementation <em>functional</em>.</p>
+<p>This article aims to lay down some fundamentals of <em>Functional Programming</em>, while mainly pertaining to their application in <code>JavaScript</code>, that will help you understand :</p>
+<ol>
+<li>What are <strong>Functions</strong>?</li>
+<li><strong>Functions</strong> <em>versus</em> <strong>Procedures</strong></li>
+<li><strong>Declarative</strong> <em>versus</em> <strong>Imperative</strong> Programming</li>
+<li>Understanding Function <strong>Inputs</strong> and <strong>Outputs</strong></li>
+</ol>
+<p>These foundations will immensely aid you in grasping further concepts of <em>Functional JavaScript</em>, to be covered in future articles, if this one helps.</p>
+<p>The next article will cover :</p>
+<ol>
+<li><strong>Function Purity</strong> (Pure <em>versus</em> Impure Functions)</li>
+<li><strong>Side Effects</strong></li>
+<li>Extracting and Containing <strong>Impurity</strong></li>
+<li>How all of this collectively defines <em>what</em> <strong>Functional Programming</strong> is, and <em>why</em> it is used</li>
+<li>Is <code>JavaScript</code> a <em>Functional Programming</em> Language?</li>
+<li>Why consider <em><strong>Functional Programming</strong></em> style for your code?</li>
+</ol>
+<p>Stay tuned!</p>
+<h2>1. What are <em>Functions</em>?</h2>
+<p>Well, like any introductory programming class will tell you, a function is a <em>reusable piece of code that performs some task upon execution</em>. While this definition is reasonable, it misses out an important perspective that is the core of a function as it applies to Functional Programming.</p>
+<p>Let's try to understand <strong>Functions</strong> more completely, with the example of very basic Mathematics.</p>
+<p>You may remember reading about <code>f(x)</code> in school, or the equation <code>y = f(x)</code>.
+Let's assume the equation <code>f(x) = x<sup>2</sup> - 1</code>. What does that mean? What does it mean to graph that equation? Here's the graph:</p>
+<figure class="article-figure"><img src="/assets/articles/fjs-plot.png" alt="Plot of f(x) = x^2 - 1, a parabola crossing the x-axis at -1 and 1" width="400" height="342" loading="lazy" decoding="async" /><figcaption>Plot for <code>f(x) = x^2 - 1</code></figcaption></figure>
+<p>It's equivalent to :</p>
+<pre><code class="language-javascript">function f(x) {
+   return Math.pow(x,2) - 1;
+}
+</code></pre>
+<p>What you can notice is that for any value of <code>x</code>, say <code>1</code>, if you plug it into the equation, you get <code>0</code>. What is <code>0</code>, though? It's the return value of the <code>f(x)</code> function, which we earlier said represents a <code>y</code> value.</p>
+<p>In math, a function always takes input(s), and always gives an output. A term you'll often hear around FP is &quot;morphism&quot;; this is a fancy way of describing a set of values that maps to another set of values, like the inputs of a function related to the outputs of that function.</p>
+<p>In our code, however, we can define functions with all sorts of input(s) and output(s), even though they'll rarely be interpreted as a visually plotted curve on a graph.</p>
+<p>As such, a more complete definition of function would be :</p>
+<blockquote>
+<p><em><strong>A function is the semantic relationship between input and computed output.</strong></em></p>
+</blockquote>
+<blockquote>
+<p>Also note the usage of <code>function</code> and <em>function</em> throughout this article. While <em>function</em> is the concept we're discussing, <code>function</code> is just the <code>JavaScript keyword</code>.</p>
+</blockquote>
+<p>Essentially, <em>Functional Programming</em> is about embracing using <code>functions</code> as <em>functions in this mathematical sense</em>.</p>
+<h2>2. Functions vs Procedures?</h2>
+<p>The terms <strong>Functions</strong> and <strong>Procedures</strong> are often used interchangeably, but they actually mean different things.</p>
+<p>A <strong>Procedure</strong> is an arbitrary collection of functionality. It may have inputs, it may not. It may have an output (as a <code>return</code> value), it may not.</p>
+<p>Whereas, a <strong>Function</strong> takes input(s) and definitely always has a <code>return</code> value.</p>
+<p>For <strong>Functional Programming</strong>, we use <em>functions</em> as much as possible, and trying to avoid <em>procedures</em> wherever possible. All your <em>functions</em> should take input(s) and return output(s).</p>
+<p>Based upon this knowledge, let's consider the following example :</p>
+<pre><code class="language-javascript">// Example 1: Function or Procedure?
+
+function addPokémon(team1 = 0, team2 = 0, team3 = 0) {
+    var total = team1 + team2 + team3;
+    console.log(total);
+}
+
+function countPokémon(currentTeam = 6, ...args) {
+    return addPokémon(currentTeam, ...args);
+}
+
+countPokémon();
+// Output : 6
+
+countPokémon(6, 5, 6);
+// Output : 17
+</code></pre>
+<p>Try to assess whether <code>function</code> <code>addPokémon</code> and <code>countPokémon</code> are <em>functions</em> or <em>procedures</em>?</p>
+<p>Here are some basic observations :</p>
+<ol>
+<li><code>addPokémon</code> has a defined input, but no output specified by <code>return</code>. It should be a <em>procedure</em>.</li>
+<li><code>countPokémon</code> has a defined input and a defined <code>return</code>, so it should be a <em>function</em>?</li>
+</ol>
+<p>We're correct about <code>addPokémon</code> being a <em>procedure</em>, but <code>countPokémon</code> is also a <em>procedure</em>, and not a <em>function</em>, since it makes a call to a <em>procedure</em> within itself.</p>
+<p>In summary :</p>
+<blockquote>
+<p>Note that a <code>function</code> that calls a <em>procedure</em> within itself, is also a <em>procedure</em>. The <strong>&quot;impurity&quot;</strong> of a <em>procedure</em>, which is a concept to be explained further down, trickles down and &quot;pollutes&quot; all those who directly or indirectly call it.</p>
+</blockquote>
+<p>Now, we would probably like to understand how to convert the last example's <em>procedures</em> into <em>functions</em>?</p>
+<p>Based on the more complete definition of a <em>function</em> mentioned in the last section, try to make changes to the last example, before looking ahead for one of many possible solutions. For this example, it should be pretty straight-forward.</p>
+<pre><code class="language-javascript">// Example 2: Converting Procedures to Functions?
+
+function addPokémon(team1 = 0, team2 = 0, team3 = 0) {
+    var total = team1 + team2 + team3;
+    return total;
+    // Instead of logging a value, we returned it,
+    // so there's a proper output/return now.
+}
+
+function countPokémon(currentTeam = 6, ...args) {
+    return addPokémon(currentTeam, ...args);
+    // Now, a call to a function, not a procedure, is returned
+}
+
+console.log(countPokémon());
+// Output : 6
+
+console.log(countPokémon(6, 5, 6));
+// Output : 17
+</code></pre>
+<p>Let's look at one more example for differentiating <em>procedures</em> and <em>functions</em>.</p>
+<pre><code class="language-javascript">// Example 3. Identifying functions and procedures
+
+function neighbouringPokémonID(x) {
+    x = Number(x);
+    return [x - 1, x + 1];
+}
+
+function generateNeighboursForTeam(team) {
+    var teamIDs = Object.keys(team);
+    teamIDs.forEach(element =&gt; 
+        console.log(neighbouringPokémonID(element)));
+}
+
+var myTeam = {
+    25: &quot;Pikachu&quot;,
+    155: &quot;Cyndaquil&quot;
+};
+
+generateNeighboursForTeam(myTeam);
+// Output :
+// [24, 26]
+// [154, 156]
+</code></pre>
+<p>This snippet effectively returns the Pokédex IDs of the immediate neighbours of a Pokémon, given its own ID.</p>
+<p>Clearly, <code>neighbouringPokémonID</code> is a <em>function</em>, as it has an input and <code>return</code>s an output based upon it.</p>
+<p>Also, <code>generateNeighboursForTeam</code> is a <em>procedure</em>, as it doesn't <code>return</code> anything.</p>
+<p>Once again, we can modify this example such that both are <em>functions</em>.</p>
+<pre><code class="language-javascript">// Example 4. Converting the procedure to a function
+
+function neighbouringPokémonID(x) {
+    x = Number(x);
+    return [x - 1, x + 1];
+}
+
+function generateNeighboursForTeam(team) {
+    var teamIDs = Object.keys(team);
+    var neighbourIDs = [];
+    // Use a temporary array to store computation
+    teamIDs.forEach(element =&gt;
+        neighbourIDs.push(neighbouringPokémonID(element)));
+    return neighbourIDs;
+}
+
+var myTeam = {
+    25: &quot;Pikachu&quot;,
+    155: &quot;Cyndaquil&quot;
+};
+
+generateNeighboursForTeam(myTeam);
+// Output :
+// [[24, 26],[154, 156]]
+</code></pre>
+<h2>3. Declarative vs Imperative Programming?</h2>
+<p>Another basic concept to be familiar with is, the distinction between <strong>Declarative</strong> and <strong>Imperative</strong> styles of coding, which is honestly a bit relative in its meaning.</p>
+<p>There's no style that's absolutely <strong>Declarative</strong> or absolutely <strong>Imperative</strong>. <em>It's a spectrum in itself.</em></p>
+<p>That said, let's introduce ourselves to a common, simple definition.</p>
+<blockquote>
+<p>“<em>Imperative</em> programming is like <em>how</em> you do something, and <em>Declarative</em> programming is more like <em>what</em> you do.”</p>
+</blockquote>
+<p>It's a bit ambiguous and open-ended, so let's take a small example.</p>
+<p>Suppose, you are trying to help your little brother with the basics of the latest Pokémon game. Specifically, about catching wild Pokémon.</p>
+<blockquote>
+<p><em>Declarative</em>: Throw a pokéball when the pokémon is weak. <em>(What to do)</em></p>
+</blockquote>
+<blockquote>
+<p><em>Imperative</em>: When the health bar of the pokémon is below 30%, press X to throw a pokéball. <em>(Exactly how to do it)</em></p>
+</blockquote>
+<p>In general, explicitly listing out all the steps one by one, is <strong>Imperative</strong>. It's rather robotic to understand, and requires going through it line by line.</p>
+<p>And utilizing some level of abstraction and trusted helper functions, to list the steps in a manner in which it only presents the basic idea, is <strong>Declarative</strong>. It's easier to understand, as we don't need to bother about <strong>how</strong> something is happening, rather <strong>what</strong> is happening.</p>
+<p>As <em><strong>what</strong></em> and <em><strong>how</strong></em> can be rather subjective, we can't draw a hard boundary around what is <em>declarative</em> or <em>imperative</em>.</p>
+<p>For example, for a person programming in machine language, which is super imperative, Java can seem rather declarative. Or for a person who works on a purely functional language, like Haskell or Clojure, even <em>functional</em> implementations in JavaScript can feel rather imperative.</p>
+<p>Our concern at the moment, which is to set the foundations of <strong>Functional Programming</strong> and <strong>Functional JavaScript</strong>, we need to understand that we should make our code as <strong>declarative</strong> as possible, by utilizing <em><strong>functions</strong></em>.</p>
+<p>Moving on, let's understand a bit more about <em><strong>Function Inputs and Outputs</strong></em>.</p>
+<h2>4. Function Inputs</h2>
+<p>This section covers some more aspects of <em>Function Inputs</em>, chiefly :</p>
+<ul>
+<li>Arguments and Parameters</li>
+<li>Defaulting Parameters</li>
+<li>Counting Inputs</li>
+<li>Arrays of Arguments</li>
+<li>Parameter Destructuring</li>
+<li>Benefits of Declarative Style</li>
+<li>Named Arguments</li>
+<li>Unordered Parameters</li>
+</ul>
+<p>Let's get started.</p>
+<h3>a. Arguments and Parameters</h3>
+<p>There's often a slight confusion about the difference between <strong>arguments</strong> and <strong>parameters</strong>.</p>
+<p>Put simply, <strong>arguments</strong> are the values you pass into a <code>function</code>, and <strong>parameters</strong> are the named variables inside the <code>function</code> that receive those values.</p>
+<blockquote>
+<p>Note: In JavaScript, <em>the number of arguments do not need to match the number of parameters</em>. If you pass more arguments than you have declared parameters to receive them, the values pass in just fine.</p>
+</blockquote>
+<blockquote>
+<p>These extra arguments can be accessed in a few ways, including the <code>args</code> object. If you pass fewer arguments, each unmatched parameter is assigned <code>undefined</code>.</p>
+</blockquote>
+<h3>b. Defaulting Parameters</h3>
+<p>Parameters can declare default values. In the case where the argument for that parameter is not passed, or it's passed the value <code>undefined</code>, the default assignment expression is substituted.</p>
+<pre><code class="language-javascript">function f(x = 10) {
+    console.log(x);
+}
+
+f();                // Output : 10
+f(undefined);       // Output : 10
+f(null);            // Output : null
+f(0);               // Output : 0
+</code></pre>
+<p>It's always a good practice to think about any default cases that can aid the usability of your functions.</p>
+<h3>c. Arity, or Count of Inputs</h3>
+<p>The number of arguments a <code>function</code> &quot;expects&quot; is determined by the number of parameters that are declared.</p>
+<pre><code class="language-javascript">function f(x,y,z,w) {
+    // something
+}
+
+f.length;
+// Output :
+// 4
+</code></pre>
+<p><code>f(..)</code> expects <code>4</code> arguments, as it has <code>4</code> declared parameters. This count has a special term: <strong>Arity</strong>, which is the number of parameters in a <code>function</code> declaration. The <strong>arity</strong> of <code>f(..)</code> is <code>4</code>.</p>
+<p>Furthermore, a <code>function</code> with <strong>arity</strong> 1 is additionally called <strong>unary</strong>, a <code>function</code> with <strong>arity</strong> 2 is also called <strong>binary</strong>, and a <code>function</code> with <strong>arity</strong> 3 or higher is named <strong>n-ary</strong>.</p>
+<p>The <code>length</code> property of that <code>function</code> reference returns its <strong>arity</strong>.</p>
+<p>While this may sound simple, the implications are far-reaching.</p>
+<p>One reason for determining the <strong>arity</strong> during execution would be if a piece of code received a function reference from multiple sources, and has to send different values depending on the <strong>arity</strong> of each.</p>
+<p>For example, let's say a <code>fn</code> function reference could expect one, two, or three arguments, but you always want to just pass a variable <code>x</code> in the last position:</p>
+<pre><code class="language-js">// `fn` is set to some function reference
+// `x` exists with some value
+
+if (fn.length == 1) {
+    fn(x);
+}
+else if (fn.length == 2) {
+    fn(undefined, x);
+}
+else if (fn.length == 3) {
+    fn(undefined, undefined, x);
+}
+</code></pre>
+<blockquote>
+<p><strong>Tip:</strong> The <code>length</code> property of a function is read-only and it's determined at the time you declare the function. It should be thought of as essentially a piece of metadata that describes something about the intended usage of the function.</p>
+</blockquote>
+<blockquote>
+<p>One gotcha to be aware of is that certain kinds of parameter list variations can make the <code>length</code> property of the function report something different than you might expect:</p>
+</blockquote>
+<pre><code class="language-js">function foo(x,y = 2) {
+    // something
+}
+
+function bar(x,...args) {
+    // something
+}
+
+function baz( {a,b} ) {
+    // something
+}
+
+foo.length;             // Output : 1
+bar.length;             // Output : 1
+baz.length;             // Output : 1
+</code></pre>
+<p>What about counting the number of arguments the current function call received? This was once trivial, but now the situation is slightly more complicated. Each function has an <code>arguments</code> object (array-like) available that holds a reference to each of the arguments passed in. You can then inspect the <code>length</code> property of <code>arguments</code> to figure out how many were actually passed:</p>
+<pre><code class="language-js">function f(x,y,z) {
+    console.log(arguments.length);
+}
+
+f(3, 4);   
+// Output : 
+// 2
+</code></pre>
+<p>As of ES5 (and strict mode, specifically), <code>arguments</code> is considered by some to be sort of deprecated; many avoid using it if possible. However, <code>arguments.length</code>, and only that, is okay to keep using for those cases where you need to care about the passed number of arguments.</p>
+<blockquote>
+<p>A function signature that accepts an indeterminate amount of arguments is referred to as a <em><strong>variadic</strong></em> function.</p>
+</blockquote>
+<p>Say you do need to access the arguments in a positional array-like way, possibly because you're accessing an argument that doesn't have a formal parameter at that position. How do we do it?</p>
+<p>ES6 to the rescue! Let's declare our function with the <code>...</code> operator, referred to as &quot;spread&quot;, &quot;rest&quot;, or &quot;gather&quot;:</p>
+<pre><code class="language-js">function f(x,y,z,...args) {
+    // something
+}
+</code></pre>
+<p>The <code>...args</code> in the parameter list is an ES6 declarative form that tells the engine to collect all remaining arguments (if any) not assigned to named parameters, and put them in a real array named <code>args</code>. <code>args</code> will always be an array, even if it's empty. But it <strong>will not</strong> include values that are assigned to the <code>x</code>, <code>y</code>, and <code>z</code> parameters, only anything else that's passed in beyond those first three values.</p>
+<pre><code class="language-js">function f(x,y,z,...args) {
+    console.log(x, y, z, args);
+}
+
+f();                // undefined undefined undefined []
+f(1, 2, 3);         // 1 2 3 []
+f(1, 2, 3, 4);      // 1 2 3 [ 4 ]
+f(1, 2, 3, 4, 5);   // 1 2 3 [ 4, 5 ]
+</code></pre>
+<p>So, if you want to design a function that can account for an arbitrary number of arguments, use <code>...args</code>.</p>
+<p>You can use the <code>...</code> operator in the parameter list even if there are no other formal parameters declared.</p>
+<pre><code class="language-js">function (...args) {
+    // something
+}
+</code></pre>
+<p><code>args</code> will now be the complete array of arguments, whatever they are, and you can use <code>args.length</code> to know exactly how many arguments have been passed in.</p>
+<h3>d. Arrays of Arguments</h3>
+<p>What if you wanted to pass along an array of values as the arguments to a function call?</p>
+<pre><code class="language-js">function f(...args) {
+    console.log(args[3]);
+}
+
+var arr = [1, 2, 3, 4, 5];
+f(...arr);  
+// Output :                    
+// 4
+</code></pre>
+<p>Our new friend, the <code>...</code> operator is used here, but now not just in the parameter list; it's also used in the argument list at the call-site.</p>
+<p>It has the opposite behavior in this context.
+In a parameter list, we said it <em>gathered</em> arguments together. In an argument list, it <em>spreads</em> them out. So the contents of <code>arr</code> are actually spread out as individual arguments to the <code>f(..)</code> call.</p>
+<p>Also, multiple values and <code>...</code> spreadings can be interweaved, as needed:</p>
+<pre><code class="language-js">var arr = [2];
+
+f(1, ...arr, 3, ...[4,5]);  
+// Output :   
+// 4
+</code></pre>
+<blockquote>
+<p>Think of <code>...</code> in this symmetric sense: in a value-list position, it <em>spreads</em>. In an assignment position -- like a parameter list, because arguments get <em>assigned to</em> parameters -- it <em>gathers</em>.</p>
+</blockquote>
+<blockquote>
+<p><code>...</code> makes working with arrays of arguments much easier.</p>
+</blockquote>
+<h3>e. Parameter Destructuring</h3>
+<p>Consider the variadic <code>f(..)</code> from the previous section:</p>
+<pre><code class="language-js">function f(...args) {
+    // something
+}
+
+f( ...[1,2,3]);
+</code></pre>
+<p>What if we wanted to change that interaction so the caller of our function passes in an array of values instead of individual argument values? Just drop the two <code>...</code> usages:</p>
+<pre><code class="language-js">function f(args) {
+    // something
+}
+
+f([1,2,3]);
+</code></pre>
+<p>Simple enough. But what if now we wanted to give a parameter name to each of the first two values in the passed-in array? We aren't declaring individual parameters anymore, so it seems we lost that ability.</p>
+<p>Thankfully, ES6 <strong>destructuring</strong> is the answer. <strong>Destructuring</strong> is a way to declare a <em>pattern</em> for the kind of structure (object, array, etc.) that you expect to see, and how decomposition (assignment) of its individual parts should be processed.</p>
+<p>Consider:</p>
+<pre><code class="language-js">function f([x,y,...args] = []) {
+    // something
+}
+
+f([1,2,3]);
+</code></pre>
+<p>Do you spot the <code>[ .. ]</code> brackets around the parameter list now? This is called <strong>array parameter destructuring</strong>.</p>
+<p>In this example, destructuring tells the engine that an array is expected in this assignment position (aka parameter). The pattern says to take the first value of that array and assign it to a local parameter variable called <code>x</code>, the second to <code>y</code>, and whatever is left is <em>gathered</em> into <code>args</code>.</p>
+<h3>f. Benefits of Declarative Style</h3>
+<p>Considering the destructured <code>f(..)</code> we just looked at, we could instead have processed the parameters manually:</p>
+<pre><code class="language-js">function f(params) {
+    var x = params[0];
+    var y = params[1];
+    var args = params.slice(2);
+    // something
+}
+</code></pre>
+<p>But here we highlight a principle that <strong>declarative</strong> code communicates more effectively than <strong>imperative</strong> code.</p>
+<p><strong>Declarative</strong> code (for example, the <strong>destructuring</strong> in the former <code>f(..)</code> snippet, or the <code>...</code> operator usages) focuses on what the outcome of a piece of code should be.</p>
+<p><strong>Imperative</strong> code (such as the manual assignments in the latter snippet) focuses more on how to get the outcome. The outcome is <em>coded</em> there, but it's not as clear because it's crowded by the details of <em>how</em> we got there.</p>
+<p>The earlier <code>f(..)</code> is regarded as more readable, because the <strong>destructuring</strong> hides the unnecessary details of <em>how</em> to manage the parameter inputs.</p>
+<p>Wherever possible, <strong>we should strive for declarative, self-explanatory code.</strong></p>
+<h3>g. Named Arguments</h3>
+<p>Just as we can destructure array parameters, we can destructure object parameters:</p>
+<pre><code class="language-js">function f({x,y} = {}) {
+    console.log(x, y);
+}
+
+f({
+    y: 3
+});
+// Output :                                      
+// undefined 3
+</code></pre>
+<p>We pass in an object as the single argument, and it's destructured into two separate parameter variables <code>x</code> and <code>y</code>, which are assigned the values of those corresponding property names from the object passed in. It didn't matter that the <code>x</code> property wasn't on the object; it just ended up as a variable with <code>undefined</code> like you'd expect.</p>
+<p>With a normal call-site like <code>f(undefined,3)</code>, <strong>position</strong> is used to map from argument to parameter; we put the <code>3</code> in the second position to get it assigned to a <code>y</code> parameter.</p>
+<p>But at this call-site where parameter destructuring is involved, a simple <strong>object-property</strong> indicates which parameter (<code>y</code>) the argument value <code>3</code> should be assigned to.</p>
+<p>Some languages have an explicit feature for this: <em><strong>named arguments</strong></em>. In other words, at the call-site, labeling an input value to indicate which parameter it maps to. JavaScript doesn't have named arguments, but parameter object destructuring is the next best thing.</p>
+<h3>h. Unordered Parameters</h3>
+<p>Another key benefit is that named arguments, by virtue of being specified as object properties, are not fundamentally ordered. That means we can specify inputs in whatever order we want:</p>
+<pre><code class="language-js">function f({x,y} = {}) {
+    console.log(x, y);
+}
+
+f({
+    y: 3
+});  
+// Output :                  
+// undefined 3
+</code></pre>
+<p>The call-site is no longer cluttered by ordered-placeholders like <code>undefined</code> to skip a parameter.</p>
+<h2>Function Outputs</h2>
+<p>This section covers some more aspects of <em>Function Outputs</em>.</p>
+<p>In JavaScript, <code>functions</code> always <code>return</code> a value. These three functions all have identical <code>return</code> behavior:</p>
+<pre><code class="language-js">function foo() {}
+
+function bar() {
+    return;
+}
+
+function baz() {
+    return undefined;
+}
+</code></pre>
+<p>The <code>undefined</code> value is implicitly <code>returned</code> if you have no <code>return</code> or if you just have an empty <code>return;</code>.</p>
+<p>But keeping as much with the spirit of <strong>Functional Programming function</strong> definition as possible -- using functions and not procedures -- our functions should always have outputs, which means they should explicitly <code>return</code> a value, and usually not <code>undefined</code>.</p>
+<p>A <code>return</code> statement can only return a single value. So if your function needs to return multiple values, your only viable option is to collect them into a compound value like an array or an object:</p>
+<pre><code class="language-js">function f() {
+    var retValue1 = 1;
+    var retValue2 = 3;
+    return [retValue1, retValue2];
+}
+</code></pre>
+<p>Then, we'll assign <code>x</code> and <code>y</code> from two respective items in the array that comes back from <code>f()</code>:</p>
+<pre><code class="language-js">var [x, y] = f();
+console.log(x + y);
+// Output : 4
+</code></pre>
+<p>Collecting multiple values into an array (or object) to return, and subsequently destructuring those values back into distinct assignments, is a way to transparently express multiple outputs for a function.</p>
+<p>Let's cover some concepts related to <em>Function Outputs</em>, chiefly :</p>
+<ul>
+<li>Early Returns</li>
+<li>Un<code>return</code>ed Outputs</li>
+<li>Higher-Order Functions (HOFs or Functions of Functions)</li>
+</ul>
+<h3>a. Early Returns</h3>
+<p>The <code>return</code> statement doesn't just return a value from a <code>function</code>. It's also a flow control structure; it ends the execution of the <code>function</code> at that point.</p>
+<p>A <code>function</code> with multiple <code>return</code> statements thus has multiple possible exit points, meaning that it may be harder to read a function to understand its output behavior if there are many paths that could produce that output.</p>
+<p>Consider:</p>
+<pre><code class="language-js">function f(x) {
+    if (x &gt; 10) return x + 1;
+
+    var y = x / 2;
+
+    if (y &gt; 3) {
+        if (x % 2 == 0) return x;
+    }
+
+    if (y &gt; 1) return y;
+
+    return x;
+}
+
+f(2);    // Output : 2
+f(4);    // Output : 2
+f(8);    // Output : 8
+f(12);   // Output : 13
+</code></pre>
+<p>First off, <code>f(x)</code> is highly unreadable and difficult to follow. Dry-running this in your mind is quite tedious. That's because we're using <code>return</code> not just to return different values, but also as a flow control construct to quit a function's execution early in certain cases.</p>
+<p>Consider this version of the code:</p>
+<pre><code class="language-js">function f(x) {
+    var retValue;
+
+    if (retValue == undefined &amp;&amp; x &gt; 10) {
+        retValue = x + 1;
+    }
+
+    var y = x / 2;
+
+    if (y &gt; 3) {
+        if (retValue == undefined &amp;&amp; x % 2 == 0) {
+            retValue = x;
+        }
+    }
+
+    if (retValue == undefined &amp;&amp; y &gt; 1) {
+        retValue = y;
+    }
+
+    if (retValue == undefined) {
+        retValue = x;
+    }
+
+    return retValue;
+}
+</code></pre>
+<p>This version is unquestionably more verbose. But it is slightly simpler logic to follow, because every branch where <code>retValue</code> can get set is <em>guarded</em> by the condition that checks if it's already been set.</p>
+<p>Rather than <code>return</code>ing from the function early, we used normal flow control (<code>if</code> logic) to determine the <code>retValue</code>'s assignment. At the end, we simply <code>return retValue</code>.</p>
+<p>In summary, it's more readable to have just a single <code>return</code> at the end. Try to figure out the most explicit way to express the logic.</p>
+<h3>b. Un<code>return</code>ed Outputs</h3>
+<p>One technique that you've probably used in most code you've written, and maybe didn't even think about it much, is to have a function output some or all of its values by simply changing variables outside itself.</p>
+<p>Remember our <code>f(x) = x<sup>2</sup> - 1</code> function from earlier? We could have defined it like this in JS:</p>
+<pre><code class="language-js">var y;
+function f(x) {
+    y = (2 * Math.pow( x, 2 )) + 3;
+}
+</code></pre>
+<p>We could just as easily have <code>return</code>d the value instead of setting it into <code>y</code> from within the function:</p>
+<pre><code class="language-js">function f(x) {
+    return (2 * Math.pow( x, 2 )) + 3;
+}
+</code></pre>
+<p>Both functions accomplish the same task, so is there any reason we should pick one version over the other?</p>
+<p>One way to explain the difference is that the <code>return</code> in the latter version signals an <strong>explicit output</strong>, whereas the <code>y</code> assignment in the former is an <strong>implicit output</strong>.</p>
+<p>But changing a variable in an outer scope, as we did with the <code>y</code> assignment inside of <code>f(..)</code>, is just one way of achieving an implicit output. A more subtle example is making changes to non-local values via reference.</p>
+<p>Consider:</p>
+<pre><code class="language-js">function sum(list) {
+    var total = 0;
+    for (let i = 0; i &lt; list.length; i++) {
+        if (!list[i]) list[i] = 0;
+        total = total + list[i];
+    }
+    return total;
+}
+
+var nums = [ 1, 3, 9, 27, , 84 ];
+sum(nums);
+// Output : 
+// 124
+</code></pre>
+<p>The most obvious output from this function is the sum <code>124</code>, which we explicitly <code>return</code>ed. But instead of an <code>undefined</code> empty slot value in position <code>4</code>, now there's a <code>0</code>.</p>
+<p>The harmless looking <code>list[i] = 0</code> operation ended up affecting the array value on the outside, even though we operated on a local <code>list</code> parameter variable.</p>
+<p>Why? Because <code>list</code> holds a reference-copy of the <code>nums</code> reference, not a value-copy of the <code>[1,3,9,..]</code> array value. JavaScript uses references and reference-copies for arrays, objects, and functions, so we may create an accidental output from our function all too easily.</p>
+<p>This implicit function output has a special name in the FP world: <strong>Side Effects</strong>. And a function that has <em>no side effects</em> also has a special name: <strong>Pure Function</strong>. Both these concepts will be covered in the next article.</p>
+<h3>c. <em>Higher-Order</em> Functions (HOFs or Functions of Functions)</h3>
+<p>Functions can receive and return values of any type. A function that receives or returns one or more other function values has the special name: <em><strong>higher-order function</strong></em>.</p>
+<p>Consider:</p>
+<pre><code class="language-js">function forEach(list,fn) {
+    for (let v of list) {
+        fn( v );
+    }
+}
+
+forEach( [1,2,3,4,5], function each(val){
+    console.log( val );
+} );
+
+// Output :
+// 1 2 3 4 5
+</code></pre>
+<p><code>forEach(..)</code> is a higher-order function because it receives a function as an argument.</p>
+<p>A higher-order function can also output another function, like:</p>
+<pre><code class="language-js">function f() {
+    return function upper(x){
+        return x.toUpperCase();
+    };
+}
+
+var g = f();
+g(&quot;Hello!&quot;);
+
+// Output :
+// HELLO!
+</code></pre>
+<p><code>return</code> is not the only way to &quot;output&quot; an inner function:</p>
+<pre><code class="language-js">function f() {
+    return g(function upper(x){
+        return x.toUpperCase();
+    } );
+}
+
+function g(func) {
+    return func(&quot;Hello!&quot;);
+}
+
+f();
+
+// Output :
+// HELLO!
+</code></pre>
+<p>Functions that treat other functions as values are <strong>higher-order functions</strong> by definition. These are very crucial to Functional Programming!</p>
+<h2>Summary</h2>
+<p>We covered the following concepts in this article :</p>
+<ol>
+<li>What are <strong>Functions</strong>?</li>
+<li><strong>Functions</strong> <em>versus</em> <strong>Procedures</strong></li>
+<li><strong>Declarative</strong> <em>versus</em> <strong>Imperative</strong> Programming</li>
+<li>Function <strong>Inputs</strong>
+<ul>
+<li>Arguments and Parameters</li>
+<li>Defaulting Parameters</li>
+<li>Counting Inputs</li>
+<li>Arrays of Arguments</li>
+<li>Parameter Destructuring</li>
+<li>Benefits of Declarative Style</li>
+<li>Named Arguments</li>
+<li>Unordered Parameters</li>
+</ul>
+</li>
+<li>Function <strong>Outputs</strong>
+<ul>
+<li>Early Returns</li>
+<li>Un<code>return</code>ed Outputs</li>
+<li>Higher-Order Functions (HOFs or Functions of Functions)</li>
+</ul>
+</li>
+</ol>
+<p>The next article will cover :</p>
+<ol>
+<li><strong>Function Purity</strong> (Pure <em>versus</em> Impure Functions)</li>
+<li><strong>Side Effects</strong></li>
+<li>Extracting and Containing <strong>Impurity</strong></li>
+<li>How all of this collectively defines <em>what</em> <strong>Functional Programming</strong> is, and <em>why</em> it is used</li>
+<li>Is <code>JavaScript</code> a <em>Functional Programming</em> Language?</li>
+<li>Why consider <em><strong>Functional Programming</strong></em> style for your code?</li>
+</ol>
+<h3>Credits</h3>
+<ul>
+<li>Functional-Light JS book by Kyle Simpson, for inspiring this article, as well as,</li>
+<li>FrontEnd Masters : Functional-Light JavaScript</li>
+</ul>
+    {% endraw %}{% endset %}
+    {% set stats = articleProseHtml | wordStats %}
 
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="/">Home</a>
@@ -25,41 +630,22 @@ publishedAt: 2021-03-06
         <span>·</span>
         <time datetime="2021-03-06">March 6, 2021</time>
         <span>·</span>
-        <span>21 min read</span>
+        <span title="{{ stats.words }} words, measured from this article's actual prose">{{ stats.minutes }} min read</span>
       </div>
     </header>
 
     <div class="article-prose">
-      <p>JavaScript is a multi-paradigm language: it supports object-oriented, procedural, and functional styles. But functional programming, despite being one of the oldest paradigms in computer science, remains widely misunderstood in the JavaScript community. This article cuts through that confusion at the foundational level.</p>
-
-      <p>The biggest misconception is that simply using <code>map</code>, <code>filter</code>, and <code>reduce</code> makes your code "functional." It doesn't. <strong>Functional programming is about values, expressions, and transformations</strong>, not just which array methods you reach for. It begins with understanding the precise difference between a procedure and a function.</p>
-
-      <p>A <strong>pure function</strong> is deterministic: same inputs always produce the same output. It has no side effects, doesn't mutate external state, and doesn't depend on anything outside its parameters. This property makes functions trivially testable, safely composable, and easy to reason about, especially in concurrent environments.</p>
-
-      <p>Functions in JavaScript are <strong>first-class citizens</strong>: they can be assigned to variables, passed as arguments, and returned from other functions. This enables <strong>higher-order functions</strong>: functions that accept or return other functions. Higher-order functions are the fundamental building blocks of functional composition and are what make patterns like currying and partial application possible in JavaScript.</p>
-
-      <h2>Topics covered in the full article</h2>
-      <ul>
-        <li>The precise difference between a procedure and a true function, and why it matters for correctness</li>
-        <li>Pure functions: determinism, side-effect freedom, and referential transparency</li>
-        <li>First-class and higher-order functions in JavaScript, with real examples</li>
-        <li>Immutability and why mutating shared state is a source of hard-to-trace bugs</li>
-        <li>Declarative vs. imperative thinking, and how to shift your mental model</li>
-        <li>Point-free style, partial application, and function composition patterns</li>
-      </ul>
-
-      <blockquote>
-        Read the complete article on Medium (JavaScript in Plain English), or on Dev.to and Daily.dev.
-      </blockquote>
+      {{ articleProseHtml | safe }}
     </div>
 
     <div class="article-cta">
-      <p class="article-cta-label">// Read the full article</p>
-      <a href="https://javascript.plainenglish.io/functional-javascript-fundamentals-469859265014" target="_blank" rel="noopener noreferrer" class="article-cta-btn">
-        Read on Medium · JavaScript in Plain English ↗
+      <p class="article-cta-label">// Keep reading</p>
+      <a href="https://frontendcasebook.com/" class="article-cta-btn">
+        Read more at The Frontend Casebook ↗
       </a>
       <div class="article-cta-also">
         <span class="article-cta-also-label">Also on:</span>
+        <a href="https://javascript.plainenglish.io/functional-javascript-fundamentals-469859265014" target="_blank" rel="noopener noreferrer" class="article-cta-chip">Medium</a>
         <a href="https://dev.to/anmshpndy/functional-javascript-fundamentals-44f2" target="_blank" rel="noopener noreferrer" class="article-cta-chip">Dev.to</a>
         <a href="https://app.daily.dev/posts/fundamentals-of-functional-javascript-kl1qrpj68" target="_blank" rel="noopener noreferrer" class="article-cta-chip">Daily.dev</a>
       </div>
@@ -69,7 +655,7 @@ publishedAt: 2021-03-06
       <p class="article-series-label">// Also by Animesh</p>
       <a href="/how-well-do-you-know-this/" class="article-series-link">
         <span class="article-series-title">How Well Do You Know <code>this</code>?</span>
-        <span class="article-series-meta">5 min read</span>
+        <span class="article-series-meta">2021</span>
       </a>
     </div>
 
