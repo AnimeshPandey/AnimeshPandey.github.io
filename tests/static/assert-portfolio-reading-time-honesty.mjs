@@ -31,7 +31,7 @@ function listHtmlFiles(dir) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, ent.name);
     if (ent.isDirectory()) {
-      if (ent.name === 'cases') continue; // Casebook has its own guard
+      if (ent.name === 'cases') continue; // redirect stubs to frontendcasebook.com
       out.push(...listHtmlFiles(p));
     } else if (ent.name === 'index.html') {
       out.push(p);

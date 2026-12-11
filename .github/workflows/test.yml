@@ -1,4 +1,4 @@
-name: Test portfolio and Casebook
+name: Test portfolio
 
 on:
   push:
@@ -37,10 +37,6 @@ jobs:
       - name: Static contract tests
         working-directory: tests
         run: npm run test:static
-
-      - name: Unit tests
-        working-directory: tests
-        run: npm run test:unit
 
       - name: Install Playwright browsers
         working-directory: tests

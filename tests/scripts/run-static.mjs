@@ -14,29 +14,13 @@ function runNode(script, cwd) {
 }
 const STATIC = path.join(TESTS, '..', 'static');
 
-runNode(path.join(TESTS, 'sync-live-slugs.mjs'), path.join(TESTS, '..'));
 
 const scripts = [
-  'assert-casey-fur.mjs',
-  'assert-casey-extremities.mjs',
-  'assert-casey-no-checker.mjs',
-  'assert-casey-floor-matte.mjs',
-  'assert-casey-pose-coverage.mjs',
-  'assert-live-cases.mjs',
   'assert-deploy-routes.mjs',
   'assert-critical-assets.mjs',
   'assert-html-contracts.mjs',
-  'assert-seo-structured-data.mjs',
-  'assert-case-continue.mjs',
-  'assert-manifest-consistency.mjs',
-  'assert-reading-time-honesty.mjs',
   'assert-portfolio-reading-time-honesty.mjs',
-  'assert-internal-links-sample.mjs',
-  'assert-json-embeds.mjs',
   'assert-no-hardcoded-metrics.mjs',
-  'assert-library-slug-uniqueness.mjs',
-  'assert-manifest-frontmatter-parity.mjs',
-  'assert-category-chip-counts.mjs',
 ];
 
 let failed = 0;

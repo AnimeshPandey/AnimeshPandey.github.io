@@ -1,0 +1,22 @@
+---
+pagination:
+  data: casesRedirects
+  size: 1
+  alias: target
+permalink: "/cases/{{ target }}index.html"
+eleventyExcludeFromCollections: true
+---
+{%- set url = "https://frontendcasebook.com/" + target -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Frontend Casebook has moved</title>
+<link rel="canonical" href="{{ url }}">
+<meta http-equiv="refresh" content="0; url={{ url }}">
+<script>location.replace({{ url | dump | safe }} + location.search + location.hash);</script>
+</head>
+<body>
+<p>The Frontend Casebook now lives at <a href="{{ url }}">{{ url }}</a>.</p>
+</body>
+</html>
