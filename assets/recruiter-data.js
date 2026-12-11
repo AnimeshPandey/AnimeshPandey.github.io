@@ -44,7 +44,7 @@
     },
 
     executiveSummary: [
-      'Senior frontend engineer with 7+ years shipping data-dense SaaS products - MMM dashboards, microfrontend platforms for 50k+ daily users, and agentic AI interfaces.',
+      'Senior frontend engineer with 7+ years shipping data-dense SaaS products: MMM dashboards, microfrontend platforms for 50k+ daily users, and agentic AI interfaces.',
       'At Lifesight, leads frontend for the Unified Measurement OS: multi-touch attribution and a first-party Web SDK, the Shopify integration, agentic AI features for Mia, and platform health (CI validation cut from a 25-minute to a 7-minute median).',
       'At Tekion, owned 10+ enterprise automotive retail modules, cut load times 30% via Webpack Module Federation, and automated the React 16→18 migration across the entire codebase in days.'
     ],

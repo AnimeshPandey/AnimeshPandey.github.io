@@ -25,9 +25,9 @@
   "a11y": {
     "skipToMain": "Saltar al contenido principal",
     "skipToArticle": "Saltar al artículo",
-    "home": "AP. — Animesh Pandey, inicio",
+    "home": "Animesh Pandey, inicio",
     "previewResume": "Ver o descargar currículum",
-    "previewResumeHero": "Ver currículum — previsualizar o descargar",
+    "previewResumeHero": "Ver currículum: previsualizar o descargar",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
     "openRecruiterBriefing": "Abrir resumen rápido",
@@ -71,7 +71,7 @@
     "email": "Email",
     "copyBriefLabel": "Copiar resumen al portapapeles",
     "copyBrief": "Copiar resumen",
-    "honesty": "Sintetizado del contenido público de este portfolio - no es un modelo de IA en vivo."
+    "honesty": "Creado a partir del contenido público de este portfolio. No interviene ningún modelo de IA en vivo."
   },
   "sections": {
     "about": {
@@ -86,7 +86,7 @@
     "skills": {
       "label": "// habilidades",
       "title": "Stack y oficio",
-      "intro": "Herramientas de producción de plataformas recientes - no una lista de palabras de moda."
+      "intro": "Las herramientas con las que he entregado en plataformas recientes."
     },
     "projects": {
       "label": "// proyectos",
@@ -99,8 +99,8 @@
       "onThisSite": "En este sitio",
       "publishedElsewhere": "Publicado en otros lugares",
       "pipeline": "// en desarrollo",
-      "pipelineNote": "Ensayos en progreso — temas de ingeniería frontend en producción.",
-      "pipelineFooter": "¿Quieres acceso anticipado? <a href=\"#contact\">Escríbeme</a> - encantado de compartir borradores con ingenieros que evalúan problemas similares."
+      "pipelineNote": "Ensayos en progreso, sobre temas de ingeniería frontend en producción.",
+      "pipelineFooter": "¿Quieres acceso anticipado? <a href=\"#contact\">Escríbeme</a>. Comparto borradores con gusto con ingenieros que trabajan en problemas similares."
     },
     "contact": {
       "label": "// contacto",
@@ -211,7 +211,7 @@
   "writing": {
     "casebookKicker": "// casos de estudio",
     "casebookTitle": "El Casebook de Frontend",
-    "casebookDesc": "31 casos de estudio de frontend en vivo, desplazables — skeleton screens, rendimiento percibido, UIs de streaming. Con demos interactivas y niveles de lectura para ingenieros junior, mid y staff.",
+    "casebookDesc": "31 casos de estudio de frontend en vivo y desplazables sobre skeleton screens, rendimiento percibido y UIs de streaming. Cada uno tiene una demo interactiva y niveles de lectura para ingenieros junior, mid y staff.",
     "casebookBtn": "Explorar el Casebook",
     "onSite": "En este sitio",
     "alsoOn": "También en",
@@ -248,7 +248,7 @@
       "mfeProduction": {
         "date": "Próximamente Q4 2026",
         "title": "Microfrontends: Lecciones de Tres Años en Producción",
-        "excerpt": "Module Federation funcionó hasta que no — versionado, dependencias compartidas y las historias de depuración que nadie pone en el discurso de ventas."
+        "excerpt": "Module Federation funcionó hasta que dejó de hacerlo: versionado, dependencias compartidas y las historias de depuración que nadie pone en el discurso de ventas."
       },
       "dataDense": {
         "date": "Investigando",
@@ -258,7 +258,7 @@
       "react18": {
         "date": "Próximamente 2026",
         "title": "De React 16 a 18 en un Monorepo en Días",
-        "excerpt": "El manual de migración que usamos en Tekion — codemods, feature flags y los tests que atraparon lo que los tipos no pudieron."
+        "excerpt": "El manual de migración que usamos en Tekion: codemods, feature flags y los tests que atraparon lo que los tipos no pudieron."
       },
       "portfolioUx": {
         "date": "Explorando",
@@ -268,12 +268,12 @@
       "canvasVsDom": {
         "date": "Pendiente",
         "title": "Canvas vs DOM para Efectos Hero de Marketing",
-        "excerpt": "Cuándo las partículas merecen la pena — y cuándo prefers-reduced-motion debería ganar."
+        "excerpt": "Cuándo las partículas merecen la pena, y cuándo debería ganar prefers-reduced-motion."
       },
       "staticSites": {
         "date": "Pendiente",
         "title": "Sitios Estáticos que se Sienten Premium Sin un Framework",
-        "excerpt": "Tokens, funcionalidades lazy y disciplina — cómo está estructurado este portfolio y por qué."
+        "excerpt": "Tokens, funcionalidades lazy y disciplina: cómo está estructurado este portfolio y por qué."
       }
     }
   },
@@ -307,7 +307,7 @@
     "resume": "Currículum"
   },
   "resume": {
-    "modalTitle": "Animesh Pandey — Currículum",
+    "modalTitle": "Currículum de Animesh Pandey",
     "downloadPdf": "Descargar PDF",
     "closePreview": "Cerrar vista previa del currículum",
     "fallbackText": "Abre el currículum en el visor de PDF de tu dispositivo o descárgalo.",
