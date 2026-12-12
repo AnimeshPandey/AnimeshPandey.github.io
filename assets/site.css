@@ -780,3 +780,8 @@ svg.swap { animation-name: icon-swap; animation-duration: var(--dur-quick); }
 }
 @keyframes wipe { from { clip-path: inset(0 100% 0 0); } }
 @media (prefers-reduced-motion: reduce) { .st-status.is-loading { animation: none; background: none; color: var(--ink-2); } }
+@media (forced-colors: active) {
+  .chip[aria-pressed="true"], .seg input:checked + span { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }
+  .chip[aria-pressed="true"]::before, .seg input:checked + span::before { background: HighlightText; }
+  .nav::after, .st-split::before, .progress-bar { forced-color-adjust: none; background: CanvasText; }
+}
