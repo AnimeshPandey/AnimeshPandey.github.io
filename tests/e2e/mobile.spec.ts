@@ -102,7 +102,7 @@ test.describe('Header', () => {
     await expect(rail).toBeVisible();
     await expect(rail.getByRole('link')).toHaveCount(5);
     await rail.getByRole('link', { name: 'About', exact: true }).click();
-    await expect(rail.getByRole('link', { name: 'About', exact: true })).toHaveAttribute('aria-current', 'true');
+    await expect(rail.getByRole('link', { name: 'About', exact: true })).toHaveAttribute('aria-current', 'location');
     const top = await page.locator('#about').evaluate((el) => el.getBoundingClientRect().top);
     expect(top).toBeGreaterThanOrEqual(56);
   });

@@ -73,11 +73,21 @@
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         links.forEach(function (a) {
-          if (a.getAttribute('href') === '#' + en.target.id) a.setAttribute('aria-current', 'true');
+          if (a.getAttribute('href') === '#' + en.target.id) a.setAttribute('aria-current', 'location');
           else a.removeAttribute('aria-current');
         });
+        place();
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
+    var nav = document.querySelector('.nav');
+    function place() {
+      var a = nav && nav.querySelector('a[aria-current]');
+      if (!nav) return;
+      nav.style.setProperty('--ux', a ? a.offsetLeft + 'px' : '0px');
+      nav.style.setProperty('--uw', a ? a.offsetWidth : 0);
+    }
+    addEventListener('resize', place);
+    if (document.fonts) document.fonts.ready.then(place);
     ['hero', 'work', 'writing', 'about', 'contact'].forEach(function (id) { if ($(id)) io.observe($(id)); });
   }
 
@@ -190,6 +200,9 @@
       lastY = y;
     }, { passive: true });
     h.addEventListener('focusin', function () { h.classList.remove('is-tucked'); });
+    var hero = $('hero');
+    if (hero && 'IntersectionObserver' in window) new IntersectionObserver(function (en) { h.classList.toggle('is-past-hero', !en[0].isIntersecting); }).observe(hero);
+    else h.classList.add('is-past-hero');
   }
 
   function initColophon() {
