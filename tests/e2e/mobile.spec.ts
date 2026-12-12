@@ -254,3 +254,21 @@ test.describe('Language switch', () => {
     await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
   });
 });
+
+test.describe('Phone bar', () => {
+  test('tucks away scrolling down, returns scrolling up, and on keyboard focus', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const bar = page.locator('.site-header');
+    const to = (y: number) => page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), y);
+    await to(1200);
+    await expect(bar).toHaveClass(/is-tucked/);
+    await expect(bar.locator('.brand-name')).toBeHidden();
+    await to(900);
+    await expect(bar).not.toHaveClass(/is-tucked/);
+    await to(1500);
+    await expect(bar).toHaveClass(/is-tucked/);
+    await page.locator('#hamburger').focus();
+    await expect(bar).not.toHaveClass(/is-tucked/);
+  });
+});
