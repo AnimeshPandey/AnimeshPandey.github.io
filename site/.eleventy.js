@@ -18,6 +18,8 @@ module.exports = function (eleventyConfig) {
     api.getAll().filter((p) => p.data.publishedAt && !p.data.noindex)
       .sort((a, b) => new Date(b.data.publishedAt) - new Date(a.data.publishedAt)));
 
+  eleventyConfig.on('eleventy.after', ({ dir }) => require('./build-locales')(dir.output));
+
   eleventyConfig.addPassthroughCopy({ '../assets': 'assets' });
   eleventyConfig.addPassthroughCopy({ '../favicon.svg': 'favicon.svg' });
   eleventyConfig.addPassthroughCopy({ '../resume.pdf': 'resume.pdf' });

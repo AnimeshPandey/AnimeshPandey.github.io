@@ -215,4 +215,38 @@ test.describe('Language switch', () => {
       expect(Math.abs((await group.boundingBox())!.y - before)).toBeLessThanOrEqual(2);
     }
   });
+
+  test('/es/ and /hi/ ship translated HTML with their own canonical and hreflang links', async ({ request }) => {
+    for (const [loc, h1] of [['es', 'Construyo frontends'], ['hi', 'फ्रंटएंड बनाता']]) {
+      const html = await (await request.get(`/${loc}/`)).text();
+      expect(html).toMatch(new RegExp(`<html[^>]*lang="${loc}"`));
+      expect(html).toContain(h1);
+      expect(html).toContain(`rel="canonical" href="https://anmshpndy.com/${loc}/"`);
+      expect(html).toContain('hreflang="x-default" href="https://anmshpndy.com/"');
+      expect(html).toMatch(new RegExp(`<input checked[^>]*value="${loc}"`));
+    }
+  });
+
+  test('a saved language opens its own page with no layout shift', async ({ page }) => {
+    await page.addInitScript(() => {
+      if (!localStorage.getItem('locale')) localStorage.setItem('locale', 'hi');
+      (window as any).__cls = 0;
+      new PerformanceObserver((l) => l.getEntries().forEach((e: any) => { if (!e.hadRecentInput) (window as any).__cls += e.value; })).observe({ type: 'layout-shift', buffered: true });
+    });
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/hi\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
+    await page.waitForTimeout(800);
+    expect(await page.evaluate(() => (window as any).__cls)).toBeLessThan(0.01);
+  });
+
+  test('switching language on the home page moves the address to that language', async ({ page }) => {
+    await page.goto('/');
+    const group = page.locator('.site-footer [data-lang-control]');
+    await group.scrollIntoViewIfNeeded();
+    await group.locator('label:has(input[value=es])').click();
+    await expect(page).toHaveURL(/\/es\/$/);
+    await group.locator('label:has(input[value=en])').click();
+    await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
+  });
 });

@@ -8,6 +8,7 @@ home: true
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <script>(function(){try{var l=localStorage.getItem('locale')||(navigator.language||'').slice(0,2).toLowerCase();if(location.pathname==='/'&&(l==='es'||l==='hi'))location.replace('/'+l+'/'+location.search+location.hash)}catch(e){}})()</script>
   <!-- Deploy injects the public Web3Forms key -->
   <meta name="web3forms-access-key" content="YOUR_WEB3FORMS_ACCESS_KEY" />
   {% include "partials/head.njk" %}
@@ -27,6 +28,10 @@ home: true
   <meta name="theme-color" content="#F7F7F5" />
   <meta name="color-scheme" content="light dark" />
   <link rel="canonical" href="https://anmshpndy.com/" />
+  <link rel="alternate" hreflang="en" href="https://anmshpndy.com/" />
+  <link rel="alternate" hreflang="es" href="https://anmshpndy.com/es/" />
+  <link rel="alternate" hreflang="hi" href="https://anmshpndy.com/hi/" />
+  <link rel="alternate" hreflang="x-default" href="https://anmshpndy.com/" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
   <!-- Identity verification -->

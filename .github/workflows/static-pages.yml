@@ -138,11 +138,11 @@ jobs:
           CF_TOKEN="${CF_BEACON_TOKEN:-}"
           if [ -z "$CF_TOKEN" ]; then CF_TOKEN="${CLOUDFLARE_BEACON_TOKEN:-}"; fi
 
-          # Web3Forms key → portfolio contact.js + index.html only
+          # Web3Forms key → contact.js + the three home pages
           if [ -n "$W3F_KEY" ]; then
-            sed -i "s|YOUR_WEB3FORMS_ACCESS_KEY|${W3F_KEY}|g" \
-              _deploy/assets/contact.js _deploy/index.html
-            if grep -q "YOUR_WEB3FORMS_ACCESS_KEY" _deploy/assets/contact.js _deploy/index.html 2>/dev/null; then
+            W3F_FILES=(_deploy/assets/contact.js _deploy/index.html _deploy/es/index.html _deploy/hi/index.html)
+            sed -i "s|YOUR_WEB3FORMS_ACCESS_KEY|${W3F_KEY}|g" "${W3F_FILES[@]}"
+            if grep -q "YOUR_WEB3FORMS_ACCESS_KEY" "${W3F_FILES[@]}" 2>/dev/null; then
               echo "::error::Web3Forms placeholder still present after inject"
               exit 1
             fi
