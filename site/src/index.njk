@@ -196,7 +196,7 @@ home: true
         "@type": "Article",
         "@id": "https://hackernoon.com/everything-you-need-to-know-about-this-vo2933yg",
         "headline": "Everything You Need to Know About \"this\" in JavaScript",
-        "description": "An in-depth explanation of the deceptively simple concepts around 'this' and its binding (implicit, explicit, and new) in JavaScript.",
+        "description": "How JavaScript decides what 'this' refers to: implicit, explicit and new binding, with examples.",
         "url": "https://hackernoon.com/everything-you-need-to-know-about-this-vo2933yg",
         "datePublished": "2021-03-11",
         "dateModified": "2021-03-11",
@@ -411,7 +411,7 @@ home: true
           <span class="t-industry" data-i18n="experience.industries.automotiveRetail">Automotive Retail</span>
         </div>
         <h4 class="t-role" data-i18n="experience.tekion.role">Software Engineer</h4>
-        <p class="t-outcome" data-i18n="experience.tekion.outcome">Owned 10+ mission-critical modules on an automotive retail platform used by 50k+ people a day.</p>
+        <p class="t-outcome" data-i18n="experience.tekion.outcome">Owned 10+ modules of an automotive retail platform that 50k+ people use every day.</p>
         <p class="t-desc" data-i18n="experience.tekion.desc">Designed microfrontend architecture on Webpack Module Federation and Storybook-documented component libraries. Lazy loading, code splitting and Lighthouse audits cut load times by up to 30%.</p>
         <div class="tags" aria-label="Technologies used">
           <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Redux</span><span class="tag">Module Federation</span><span class="tag">GitHub Actions</span>
@@ -421,7 +421,7 @@ home: true
             <span class="t-date"><time datetime="2021-01">Jan 2021</time> <span data-i18n="experience.to">to</span> <time datetime="2022-04">Apr 2022</time></span>
           </div>
           <h4 class="t-role" data-i18n="experience.tekionAssociate.role">Associate Software Engineer</h4>
-          <p class="t-desc" data-i18n="experience.tekionAssociate.desc">Developed enterprise automotive retail applications using ReactJS, Redux, and React Native. Built <strong>20+ reusable UI components</strong> and microfrontend modules documented in Storybook, accelerating feature delivery across engineering teams.</p>
+          <p class="t-desc" data-i18n="experience.tekionAssociate.desc">Built automotive retail apps in React, Redux and React Native, plus 20+ reusable UI components and microfrontend modules, documented in Storybook and used across engineering teams.</p>
           <div class="tags" aria-label="Technologies used">
             <span class="tag">React</span><span class="tag">Redux</span><span class="tag">React Native</span><span class="tag">Storybook</span>
           </div>
@@ -447,7 +447,7 @@ home: true
             <span class="t-date"><time datetime="2018-05">May 2018</time> <span data-i18n="experience.to">to</span> <time datetime="2018-11">Nov 2018</time></span>
           </div>
           <h4 class="t-role" data-i18n="experience.vassarIntern.role">Software Development Intern</h4>
-          <p class="t-desc" data-i18n="experience.vassarIntern.desc">Developed a real-time SCADA monitoring system for Andhra Pradesh Water Resources using AngularJS and D3.js, enabling operational dashboards for field teams.</p>
+          <p class="t-desc" data-i18n="experience.vassarIntern.desc">Built a real-time SCADA monitoring system for Andhra Pradesh Water Resources in AngularJS and D3.js, with dashboards for field teams.</p>
           <div class="tags" aria-label="Technologies used">
             <span class="tag">AngularJS</span><span class="tag">D3.js</span>
           </div>
@@ -458,64 +458,177 @@ home: true
     </div>
     <div class="sub" id="projects">
       <h3 class="sub-title" data-i18n="projects.atWork">At work</h3>
+    <fieldset class="pf">
+      <legend class="visually-hidden" data-i18n="projects.filter.label">Show</legend>
+      <label class="pf-opt"><input type="radio" name="pf" value="top" checked><span data-i18n="projects.filter.top">Highlights</span><span class="pf-n" aria-hidden="true">6</span></label>
+      <label class="pf-opt"><input type="radio" name="pf" value="speed"><span data-i18n="projects.filter.speed">Speed</span><span class="pf-n" aria-hidden="true">4</span></label>
+      <label class="pf-opt"><input type="radio" name="pf" value="rel"><span data-i18n="projects.filter.rel">Reliability</span><span class="pf-n" aria-hidden="true">4</span></label>
+      <label class="pf-opt"><input type="radio" name="pf" value="prod"><span data-i18n="projects.filter.prod">Product</span><span class="pf-n" aria-hidden="true">4</span></label>
+      <label class="pf-opt"><input type="radio" name="pf" value="earlier"><span data-i18n="projects.filter.earlier">Earlier roles</span><span class="pf-n" aria-hidden="true">3</span></label>
+      <label class="pf-opt"><input type="radio" name="pf" value="all"><span data-i18n="projects.filter.all">All</span><span class="pf-n" aria-hidden="true">15</span></label>
+    </fieldset>
     <div class="projects-grid">
 
-      <article class="pc wide" id="proj-planner">
-        <p class="pc-type" data-i18n="projects.planner.type">Product · Lifesight</p>
-        <h4 class="pc-name" data-i18n="projects.planner.title">Jobs that take minutes, shown honestly</h4>
-        <p class="pc-desc" data-i18n="projects.planner.desc">My largest piece of work at Lifesight. People build a scenario in a multi-step wizard, then start a server job that runs for minutes. I built the wizard and the run screen: progress that reflects what the server is really doing and recovers when a run fails, saved scenarios that reopen with their own results, and a warning before unsaved edits are lost.</p>
-        <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-clock"/></svg>
-          <span data-i18n="projects.planner.metric">Honest progress · unsaved edits protected</span>
-        </div>
-        <div class="tags" aria-label="Technologies used">
-          <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">TanStack Router</span><span class="tag">TanStack Query</span><span class="tag">Zustand</span><span class="tag">Vitest</span>
-        </div>
-      </article>
-
-      <article class="pc" id="proj-speed">
-        <p class="pc-type" data-i18n="projects.speed.type">Platform · Lifesight</p>
-        <h4 class="pc-name" data-i18n="projects.speed.title">Keeping a large React app fast</h4>
-        <p class="pc-desc" data-i18n="projects.speed.desc">Measured before cutting. Checks on every pull request had a 26-minute median; moving layout tests to a nightly run, removing a duplicate typecheck and fixing the lint cache brought them under 8, so each change lands about 18 minutes sooner. The entry bundle went from 540 back to 287 kB, and budgets on it and 61 routes now fail the build before a slow page ships. Layout shift on the worst phone page went from 0.136, over Google's 0.1 "good" line, to 0.004.</p>
+      <article class="pc" id="proj-ci" data-g="top speed">
+        <p class="pc-type" data-i18n="projects.ci.type">Speed · Lifesight</p>
+        <h4 class="pc-name" data-i18n="projects.ci.title">Pull requests that merge 18 minutes sooner</h4>
+        <p class="pc-desc" data-i18n="projects.ci.desc">Checks on every pull request had a 26-minute median, and nobody had measured why. I timed each step: browser layout tests took 45% of the run, the typecheck ran twice, and the lint cache never hit on a fresh checkout. Layout tests moved to a nightly run, the second typecheck went, and the cache now matches files by content.</p>
         <div class="pc-metric">
           <svg class="icon-sm" aria-hidden="true"><use href="#i-bolt"/></svg>
-          <span data-i18n="projects.speed.metric">Changes land ~18 min sooner · CLS 0.136 → 0.004</span>
+          <span data-i18n="projects.ci.metric">CI median 26 → under 8 min</span>
         </div>
         <div class="tags" aria-label="Technologies used">
-          <span class="tag">Vite</span><span class="tag">GitHub Actions</span><span class="tag">Playwright</span><span class="tag">Lighthouse</span><span class="tag">knip</span>
+          <span class="tag">GitHub Actions</span><span class="tag">ESLint</span><span class="tag">Vitest</span>
         </div>
       </article>
 
-      <article class="pc" id="proj-errors">
-        <p class="pc-type" data-i18n="projects.errors.type">Platform · Lifesight</p>
-        <h4 class="pc-name" data-i18n="projects.errors.title">One error framework, built twice</h4>
-        <p class="pc-desc" data-i18n="projects.errors.desc">A server error used to sign people out. Now a failing essential API shows a recovery screen and keeps the session, bad data is caught where it enters (API responses, forms, routes, storage), and every error report carries the session, viewport and recent actions, so bugs arrive ready to reproduce. Built first in the older React and Redux app, then again in the TanStack rewrite.</p>
+      <article class="pc" id="proj-bundle" data-g="speed">
+        <p class="pc-type" data-i18n="projects.bundle.type">Speed · Lifesight</p>
+        <h4 class="pc-name" data-i18n="projects.bundle.title">A bundle budget that catches regressions before release</h4>
+        <p class="pc-desc" data-i18n="projects.bundle.desc">The entry bundle has a 400 kB budget. It broke three times in six months, and each time the bundle analyzer led back to imports routed through barrel files; one import line had added 135 kB. One fix took the bundle from 540 to 287 kB. Each of 61 routes now has its own budget, and the build fails when one is crossed.</p>
+        <div class="pc-metric">
+          <svg class="icon-sm" aria-hidden="true"><use href="#i-layers"/></svg>
+          <span data-i18n="projects.bundle.metric">Entry bundle 540 → 287 kB · 61 route budgets</span>
+        </div>
+        <div class="tags" aria-label="Technologies used">
+          <span class="tag">Vite</span><span class="tag">Rollup</span><span class="tag">GitHub Actions</span>
+        </div>
+      </article>
+
+      <article class="pc" id="proj-firstload" data-g="speed">
+        <p class="pc-type" data-i18n="projects.firstload.type">Speed · Lifesight</p>
+        <h4 class="pc-name" data-i18n="projects.firstload.title">Signed-in pages that paint a second sooner</h4>
+        <p class="pc-desc" data-i18n="projects.firstload.desc">Every page waited for a 77 kB provider that most screens never used, and pulled in about a hundred small script files. I deferred the provider until after first paint, folded chunks under 10 kB into their neighbours, and started requests that did not depend on each other at the same time.</p>
+        <div class="pc-metric">
+          <svg class="icon-sm" aria-hidden="true"><use href="#i-bolt"/></svg>
+          <span data-i18n="projects.firstload.metric">LCP 1.1 to 1.6 s sooner on 4 routes · 41 to 57 fewer requests</span>
+        </div>
+        <div class="tags" aria-label="Technologies used">
+          <span class="tag">Vite</span><span class="tag">Lighthouse</span><span class="tag">TanStack Query</span>
+        </div>
+      </article>
+
+      <article class="pc" id="proj-cls" data-g="top speed">
+        <p class="pc-type" data-i18n="projects.cls.type">Speed · Lifesight</p>
+        <h4 class="pc-name" data-i18n="projects.cls.title">Pages that hold still while they load</h4>
+        <p class="pc-desc" data-i18n="projects.cls.desc">On a phone with a slow connection, the worst page scored 0.136 for layout shift, past Google's 0.1 limit for "good". Placeholders now take the size of what replaces them, cards wait for their data before drawing (for five seconds at most), and headers that arrive late stay hidden until they are ready. I measured 16 pages before and after.</p>
+        <div class="pc-metric">
+          <svg class="icon-sm" aria-hidden="true"><use href="#i-check"/></svg>
+          <span data-i18n="projects.cls.metric">Worst phone page CLS 0.136 → 0.004</span>
+        </div>
+        <div class="tags" aria-label="Technologies used">
+          <span class="tag">React</span><span class="tag">Playwright</span><span class="tag">Web Vitals</span>
+        </div>
+      </article>
+
+      <article class="pc" id="proj-session" data-g="top rel">
+        <p class="pc-type" data-i18n="projects.session.type">Reliability · Lifesight</p>
+        <h4 class="pc-name" data-i18n="projects.session.title">Server errors that keep people signed in</h4>
+        <p class="pc-desc" data-i18n="projects.session.desc">Any failed token refresh used to count as an expired session, so a brief server error signed people out. The app now tells an invalid token (401) apart from a failed call (5XX, timeout, offline), retries its start-up requests twice on server errors, and gives each essential API a recovery screen. A link to a deleted record makes one request and opens the default view.</p>
         <div class="pc-metric">
           <svg class="icon-sm" aria-hidden="true"><use href="#i-alert"/></svg>
-          <span data-i18n="projects.errors.metric">Server errors no longer sign people out</span>
+          <span data-i18n="projects.session.metric">No sign-out on a 5XX · dead links 26 s → 6.6 s</span>
         </div>
         <div class="tags" aria-label="Technologies used">
-          <span class="tag">React</span><span class="tag">Redux-saga</span><span class="tag">TanStack Router</span><span class="tag">Zod</span>
+          <span class="tag">TanStack Query</span><span class="tag">TanStack Router</span><span class="tag">React</span>
         </div>
       </article>
 
-      <article class="pc" id="proj-visits">
-        <p class="pc-type" data-i18n="projects.visits.type">Product · Lifesight</p>
-        <h4 class="pc-name" data-i18n="projects.visits.title">A data-import and reporting module, end to end</h4>
-        <p class="pc-desc" data-i18n="projects.visits.desc">Took one module from first screen to shareable result: people set up an analysis, bring their own data from CSV files or their Amazon S3 and Google Cloud Storage buckets, follow results day by day, and print a finished report.</p>
+      <article class="pc" id="proj-errors" data-g="top rel">
+        <p class="pc-type" data-i18n="projects.errors.type">Reliability · Lifesight</p>
+        <h4 class="pc-name" data-i18n="projects.errors.title">The same error framework, built twice</h4>
+        <p class="pc-desc" data-i18n="projects.errors.desc">In the older Redux-saga app I built an error framework with five parts. The error boundary went into 141 places, while retries, classification, breadcrumbs and an API-to-component map were never called. In the TanStack rewrite I kept the boundary and moved the rest to where errors happen: typed errors from one API client, retries in the query client, and one logging path that 138 files use.</p>
         <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-pin"/></svg>
-          <span data-i18n="projects.visits.metric">Own data in · printable report out</span>
+          <svg class="icon-sm" aria-hidden="true"><use href="#i-code"/></svg>
+          <span data-i18n="projects.errors.metric">About a third of the code: 6,500 → 2,100 lines</span>
         </div>
         <div class="tags" aria-label="Technologies used">
-          <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">TanStack Query</span><span class="tag">Vitest</span>
+          <span class="tag">React</span><span class="tag">Redux-saga</span><span class="tag">TanStack Query</span>
         </div>
       </article>
 
-      <article class="pc" id="proj-microfrontend">
+      <article class="pc" id="proj-honest" data-g="rel">
+        <p class="pc-type" data-i18n="projects.honest.type">Reliability · Lifesight</p>
+        <h4 class="pc-name" data-i18n="projects.honest.title">Screens that say what went wrong</h4>
+        <p class="pc-desc" data-i18n="projects.honest.desc">I made each request on a screen fail in turn (server error, not found, no access, offline) and wrote down what a person would see. Some failures looked like empty data, a form reported success after a timer with no server behind it, and a blocked browser dialog left a button doing nothing. Screens now check for loading, error, filtered and empty states in that order, and offer a retry.</p>
+        <div class="pc-metric">
+          <svg class="icon-sm" aria-hidden="true"><use href="#i-alert"/></svg>
+          <span data-i18n="projects.honest.metric">Errors no longer pass as empty data</span>
+        </div>
+        <div class="tags" aria-label="Technologies used">
+          <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Playwright</span>
+        </div>
+      </article>
+
+      <article class="pc" id="proj-deploys" data-g="rel">
+        <p class="pc-type" data-i18n="projects.deploys.type">Reliability · Lifesight</p>
+        <h4 class="pc-name" data-i18n="projects.deploys.title">Open tabs that notice a new release</h4>
+        <p class="pc-desc" data-i18n="projects.deploys.desc">After a release, tabs left open kept running old code and asked for files that no longer existed. The app now checks for a new build every five minutes and whenever the window regains focus, offers a reload in a toast, and recovers once by itself if a code chunk fails to load.</p>
+        <div class="pc-metric">
+          <svg class="icon-sm" aria-hidden="true"><use href="#i-check"/></svg>
+          <span data-i18n="projects.deploys.metric">No hard refresh after a release</span>
+        </div>
+        <div class="tags" aria-label="Technologies used">
+          <span class="tag">Vite</span><span class="tag">React</span>
+        </div>
+      </article>
+
+      <article class="pc" id="proj-jobs" data-g="top prod">
+        <p class="pc-type" data-i18n="projects.jobs.type">Product · Lifesight</p>
+        <h4 class="pc-name" data-i18n="projects.jobs.title">Honest progress for jobs that take minutes</h4>
+        <p class="pc-desc" data-i18n="projects.jobs.desc">An optimisation run takes seconds to minutes, and the server only reports "running" or "done". I estimate the duration from a table of past runs and draw a curve that slows as it goes, stopping at 92% until the server confirms. Values that arrive late get their own small loaders. Saved scenarios reopen with their results, and the app asks before it drops unsaved edits.</p>
+        <div class="pc-metric">
+          <svg class="icon-sm" aria-hidden="true"><use href="#i-clock"/></svg>
+          <span data-i18n="projects.jobs.metric">Never shows 100% early · asks before dropping edits</span>
+        </div>
+        <div class="tags" aria-label="Technologies used">
+          <span class="tag">React</span><span class="tag">TanStack Query</span><span class="tag">Zustand</span>
+        </div>
+      </article>
+
+      <article class="pc" id="proj-graph" data-g="prod">
+        <p class="pc-type" data-i18n="projects.graph.type">Product · Lifesight</p>
+        <h4 class="pc-name" data-i18n="projects.graph.title">A cause-and-effect graph that reads left to right</h4>
+        <p class="pc-desc" data-i18n="projects.graph.desc">The first layout put cards in three fixed columns, so long chains piled into one column and arrows ran backwards. I replaced it with longest-path layering: inputs on the left, outcomes on the right, and each step one column after its latest cause. Fourteen graph shapes have test fixtures, and a person's own arrangement is saved per graph and reset with one button.</p>
+        <div class="pc-metric">
+          <svg class="icon-sm" aria-hidden="true"><use href="#i-layers"/></svg>
+          <span data-i18n="projects.graph.metric">Arrows run one way · arrangements remembered</span>
+        </div>
+        <div class="tags" aria-label="Technologies used">
+          <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vitest</span>
+        </div>
+      </article>
+
+      <article class="pc" id="proj-blocks" data-g="prod">
+        <p class="pc-type" data-i18n="projects.blocks.type">Platform · Lifesight</p>
+        <h4 class="pc-name" data-i18n="projects.blocks.title">One table, one form builder, one date picker</h4>
+        <p class="pc-desc" data-i18n="projects.blocks.desc">Tables, forms and date inputs had each been built several ways. I wrote one config-driven table on TanStack Table and Virtual, a form builder driven by config and Zod, and merged four date pickers into one, which also exposed a locale bug in its label. One table that had grown to 900 rows and 44,000 pixels now renders only what is on screen.</p>
+        <div class="pc-metric">
+          <svg class="icon-sm" aria-hidden="true"><use href="#i-code"/></svg>
+          <span data-i18n="projects.blocks.metric">4 date pickers → 1 · long tables virtualised</span>
+        </div>
+        <div class="tags" aria-label="Technologies used">
+          <span class="tag">TanStack Table</span><span class="tag">Zod</span><span class="tag">React</span>
+        </div>
+      </article>
+
+      <article class="pc" id="proj-report" data-g="prod">
+        <p class="pc-type" data-i18n="projects.report.type">Product · Lifesight</p>
+        <h4 class="pc-name" data-i18n="projects.report.title">A data-import and reporting module, end to end</h4>
+        <p class="pc-desc" data-i18n="projects.report.desc">I built one module from its first screen to a printable result. People set up an analysis, bring their own data from CSV files or their Amazon S3 and Google Cloud Storage buckets, follow results day by day, and print the finished report. The print view is a 5 kB chunk loaded on demand, with no PDF service behind it.</p>
+        <div class="pc-metric">
+          <svg class="icon-sm" aria-hidden="true"><use href="#i-download"/></svg>
+          <span data-i18n="projects.report.metric">Own data in · print view in 5 kB</span>
+        </div>
+        <div class="tags" aria-label="Technologies used">
+          <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Zod</span>
+        </div>
+      </article>
+
+      <article class="pc" id="proj-microfrontend" data-g="top earlier">
         <p class="pc-type" data-i18n="projects.microfrontend.type">Architecture · Tekion</p>
         <h4 class="pc-name" data-i18n="projects.microfrontend.title">Microfrontends on Module Federation</h4>
-        <p class="pc-desc" data-i18n="projects.microfrontend.desc">Designed microfrontend architecture on Webpack Module Federation for an automotive retail platform used by 50k+ people a day, across the 10+ modules I owned. Lazy loading, code splitting and Lighthouse audits cut load times by up to 30%.</p>
+        <p class="pc-desc" data-i18n="projects.microfrontend.desc">I designed the microfrontend setup on Webpack Module Federation for an automotive retail platform that 50k+ people use each day, and owned 10+ of its modules. Lazy loading, code splitting and Lighthouse audits cut load times by up to 30%.</p>
         <div class="pc-metric">
           <svg class="icon-sm" aria-hidden="true"><use href="#i-users"/></svg>
           <span data-i18n="projects.microfrontend.metric">50k+ daily users · load times down up to 30%</span>
@@ -525,12 +638,12 @@ home: true
         </div>
       </article>
 
-      <article class="pc" id="proj-components">
+      <article class="pc" id="proj-components" data-g="earlier">
         <p class="pc-type" data-i18n="projects.componentLib.type">Design system · Tekion</p>
         <h4 class="pc-name" data-i18n="projects.componentLib.title">Shared component library</h4>
-        <p class="pc-desc" data-i18n="projects.componentLib.desc">Built 20+ reusable UI components documented in Storybook and shared across product modules, with frontend standards that cut duplicate code by 25%.</p>
+        <p class="pc-desc" data-i18n="projects.componentLib.desc">I built 20+ reusable components, documented them in Storybook and shared them across product modules. Shared frontend standards cut duplicate code by 25%.</p>
         <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-code"/></svg>
+          <svg class="icon-sm" aria-hidden="true"><use href="#i-layers"/></svg>
           <span data-i18n="projects.componentLib.metric">20+ components · duplicate code down 25%</span>
         </div>
         <div class="tags" aria-label="Technologies used">
@@ -538,10 +651,10 @@ home: true
         </div>
       </article>
 
-      <article class="pc" id="proj-wris">
+      <article class="pc" id="proj-wris" data-g="earlier">
         <p class="pc-type" data-i18n="projects.wris.type">GovTech · Vassar Labs</p>
         <h4 class="pc-name" data-i18n="projects.wris.title">Kerala-WRIS Water Intelligence Platform</h4>
-        <p class="pc-desc" data-i18n="projects.wris.desc">Led frontend development of the Government of Kerala's water resource information system: real-time dashboards in Angular 8 with Highcharts charts and Leaflet maps, for government teams and millions of residents. Frontend and network optimisation cut API overhead by 30%.</p>
+        <p class="pc-desc" data-i18n="projects.wris.desc">I led the frontend of the Government of Kerala's water resource information system: live dashboards in Angular 8 with Highcharts charts and Leaflet maps, for government teams and millions of residents. Frontend and network work cut API overhead by 30%.</p>
         <div class="pc-metric">
           <svg class="icon-sm" aria-hidden="true"><use href="#i-bolt"/></svg>
           <span data-i18n="projects.wris.metric">Statewide · API overhead down 30%</span>
@@ -581,7 +694,7 @@ home: true
         <h4 class="sv-head"><svg class="icon" aria-hidden="true"><use href="#i-beaker"/></svg><span data-i18n="skills.groups.ship">Test &amp; ship</span></h4>
         <ul class="sv-chips">
           <li><a class="sv-chip sv-feat" href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/tree/main/tests/e2e"><span>Playwright</span><span class="sv-proof" data-i18n="skills.proof.code">code</span></a></li>
-          <li><a class="sv-chip" href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/tree/main/.github/workflows"><span data-i18n="skills.items.ci">CI pipelines</span><span class="sv-proof" data-i18n="skills.proof.code">code</span></a></li>
+          <li><a class="sv-chip" href="#proj-ci"><span data-i18n="skills.items.ci">CI pipelines</span><span class="sv-proof" data-i18n="skills.proof.project">project</span></a></li>
           <li><a class="sv-chip" href="https://frontendcasebook.com/secrets-in-client-bundle/"><span data-i18n="skills.items.security">Frontend security</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
         </ul>
       </div>
@@ -624,7 +737,7 @@ home: true
             Fundamentals of Functional JavaScript
           </a>
         </h4>
-        <p class="article-excerpt" data-i18n="writing.article.functionalJs.excerpt">What a function is, why procedures aren't functions, declarative versus imperative code, and how functions take inputs and return outputs. A primer on functional JavaScript.</p>
+        <p class="article-excerpt" data-i18n="writing.article.functionalJs.excerpt">What a function is, why a procedure isn't one, declarative versus imperative code, and how functions take inputs and return outputs.</p>
       </div>
 
       <div class="article-item" role="listitem">
@@ -647,7 +760,7 @@ home: true
             How Well Do You Know <code>this</code>?
           </a>
         </h4>
-        <p class="article-excerpt" data-i18n="writing.article.knowThis.excerpt">JavaScript's <code>this</code> is a runtime binding determined by call-site context. This piece works through all four binding rules (new, explicit, implicit, default) in order of precedence.</p>
+        <p class="article-excerpt" data-i18n="writing.article.knowThis.excerpt">JavaScript's this is a runtime binding set by the call site, and four rules decide it: new, explicit, implicit and default, in that order of precedence.</p>
       </div>
 
       <div class="article-item article-item--featured" role="listitem">
@@ -689,7 +802,7 @@ home: true
             <svg class="icon-sm ext-icon" aria-hidden="true"><use href="#i-external"/></svg>
           </a>
         </h4>
-        <p class="article-excerpt" data-i18n="writing.article.hackerNoonThis.excerpt">An in-depth look at JavaScript's most misunderstood keyword: implicit, explicit, and new binding rules demystified with real examples.</p>
+        <p class="article-excerpt" data-i18n="writing.article.hackerNoonThis.excerpt">JavaScript's most misunderstood keyword, with real examples of implicit, explicit and new binding.</p>
       </div>
 
     </div>
@@ -737,7 +850,7 @@ home: true
       </div>
 
     </div>
-    <p class="writing-pipeline-footer" data-i18n-html="sections.writing.pipelineFooter">Want early access? <a href="#contact">Say hi</a>. I'm happy to share drafts with engineers working on similar problems.</p>
+    <p class="writing-pipeline-footer" data-i18n-html="sections.writing.pipelineFooter">I share drafts with engineers working on similar problems. <a href="#contact">Say hi</a> if you'd like one.</p>
   </section>
   <section id="about" aria-labelledby="about-heading">
     <h2 id="about-heading"><span data-i18n="sections.about.title">I measure first,</span> <em data-i18n="sections.about.titleEm">then I fix</em></h2>

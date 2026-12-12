@@ -9,9 +9,9 @@ Animesh Pandey is a Senior Frontend Engineer currently at Lifesight (Bangalore),
 ## Experience
 
 - Lifesight: Senior Software Engineer, Dec 2025 to present. Frontend for a data-heavy analytics product, on its older React and Redux-saga app and the Vite and TanStack rewrite. Screens for jobs that run for minutes (progress that tells the truth and recovers when a run fails, saved scenarios, a warning before unsaved edits are lost); a data-import and reporting module (CSV, Amazon S3, Google Cloud Storage, printable report); an error framework that keeps people signed in when an essential API fails. Platform health: checks on every change cut from a 26-minute median to under 8 (each change lands about 18 minutes sooner); the entry bundle back from 540 to 287 kB with budgets on 61 routes; layout shift on the worst phone page cut from 0.136 to 0.004.
-- Tekion: Software Engineer, Apr 2022–Sept 2025. Owned 10+ automotive retail modules used by 50k+ people a day; microfrontends on Webpack Module Federation; Storybook component library; load times down by up to 30%.
-- Tekion: Associate Software Engineer, Jan 2021–Apr 2022. 10+ enterprise automotive-retail modules.
-- Vassar Labs: Software Development Engineer, Jun 2019–Jan 2021. Led the Kerala-WRIS water resource dashboards (Angular 8, Highcharts, Leaflet); API overhead down 30%.
+- Tekion: Software Engineer, Apr 2022 to Sept 2025. Owned 10+ automotive retail modules used by 50k+ people a day; microfrontends on Webpack Module Federation; Storybook component library; load times down by up to 30%.
+- Tekion: Associate Software Engineer, Jan 2021 to Apr 2022. 10+ enterprise automotive-retail modules.
+- Vassar Labs: Software Development Engineer, Jun 2019 to Jan 2021. Led the Kerala-WRIS water resource dashboards (Angular 8, Highcharts, Leaflet); API overhead down 30%.
 
 ## Skills
 
@@ -20,7 +20,7 @@ Also: Vite, Vitest, Jest, Playwright, Storybook, Design Systems, WCAG 2.1, Light
 
 ## Education
 
-B.Tech in Computer Science and Engineering, IIITDM Jabalpur (2015–2019).
+B.Tech in Computer Science and Engineering, IIITDM Jabalpur (2015 to 2019).
 
 ## The Frontend Casebook
 

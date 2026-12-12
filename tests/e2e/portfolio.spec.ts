@@ -63,6 +63,18 @@ test.describe('Portfolio home', () => {
   });
 });
 
+test.describe('At work', () => {
+  test('the filter shows highlights first and every group on demand', async ({ page }) => {
+    await page.goto('/');
+    const visible = page.locator('#projects .pc:visible');
+    await expect(visible).toHaveCount(6);
+    await page.locator('.pf-opt', { hasText: 'Speed' }).click();
+    await expect(visible).toHaveCount(4);
+    await page.locator('.pf-opt', { hasText: 'All' }).click();
+    await expect(visible).toHaveCount(15);
+  });
+});
+
 test.describe('Skills', () => {
   test('every skill chip links to its proof', async ({ page }) => {
     await page.goto('/');

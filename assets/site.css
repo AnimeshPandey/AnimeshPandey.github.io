@@ -329,18 +329,30 @@ a.shelf-item:hover .shelf-name { color: var(--accent-ink); text-decoration: unde
 }
 
 .projects-grid { display: grid; gap: var(--sp-3); }
+.pf { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0 0 var(--sp-4); padding: 0; border: 0; }
+.pf-opt { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--border-2); border-radius: 999px; font-size: var(--fs-small); color: var(--ink-2); cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+.pf-opt input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.pf-opt:hover { border-color: var(--ink-3); color: var(--ink); }
+.pf-opt:has(:checked) { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.pf-opt:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pf-n { font: 500 var(--fs-micro)/1 var(--mono); color: var(--ink-3); }
+.pf-opt:has(:checked) .pf-n { color: inherit; }
+@media (pointer: coarse) { .pf-opt { min-height: 44px; } }
+#projects:has([value="top"]:checked) .pc:not([data-g~="top"]):not(:target),
+#projects:has([value="speed"]:checked) .pc:not([data-g~="speed"]):not(:target),
+#projects:has([value="rel"]:checked) .pc:not([data-g~="rel"]):not(:target),
+#projects:has([value="prod"]:checked) .pc:not([data-g~="prod"]):not(:target),
+#projects:has([value="earlier"]:checked) .pc:not([data-g~="earlier"]):not(:target) { display: none; }
 .pc { display: grid; align-content: start; gap: var(--sp-2); padding: var(--sp-5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); scroll-margin-top: calc(var(--nav-h) + var(--sp-4)); }
 .pc:target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
 .pc-type { font: 500 var(--fs-micro)/1.3 var(--mono); color: var(--ink-3); }
 .pc-name { font: 600 var(--fs-h3)/var(--lh-snug) var(--sans); }
 .pc-desc { color: var(--ink-2); font-size: var(--fs-small); }
-.pc.wide .pc-desc { max-width: 72ch; }
 .pc-metric { display: flex; gap: var(--sp-2); align-items: flex-start; margin-top: var(--sp-1); font-size: var(--fs-small); font-weight: 500; color: var(--ok); }
 .pc-metric .icon-sm { margin-top: 3px; }
 .projects-show-more { margin-top: var(--sp-4); }
 @media (min-width: 720px) {
   .projects-grid { grid-template-columns: 1fr 1fr; }
-  .pc.wide { grid-column: 1 / -1; }
 }
 
 .skills-heading-trigger { padding: 0; background: none; border: 0; font: inherit; color: inherit; text-align: left; cursor: default; }

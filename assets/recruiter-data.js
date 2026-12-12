@@ -99,9 +99,9 @@
     ],
 
     topProjects: [
-      { name: 'Jobs that take minutes, shown honestly', metric: 'Honest progress · unsaved edits protected', anchor: '#proj-planner', tags: ['React', 'TanStack Query', 'Zustand'] },
-      { name: 'Keeping a large React app fast', metric: 'Changes land ~18 min sooner · CLS 0.136 → 0.004', anchor: '#proj-speed', tags: ['Vite', 'GitHub Actions', 'Playwright'] },
-      { name: 'Microfrontends on Module Federation', metric: '50k+ daily users · load times down up to 30%', anchor: '#proj-microfrontend', tags: ['Module Federation', 'React', 'TypeScript'] }
+      { name: "Honest progress for jobs that take minutes", metric: "Never shows 100% early · asks before dropping edits", anchor: '#proj-jobs', tags: ["React", "TanStack Query", "Zustand"] },
+      { name: "Pull requests that merge 18 minutes sooner", metric: "CI median 26 → under 8 min", anchor: '#proj-ci', tags: ["GitHub Actions", "ESLint", "Vitest"] },
+      { name: "Server errors that keep people signed in", metric: "No sign-out on a 5XX · dead links 26 s → 6.6 s", anchor: '#proj-session', tags: ["TanStack Query", "TanStack Router", "React"] }
     ],
 
     skillsTier: {
