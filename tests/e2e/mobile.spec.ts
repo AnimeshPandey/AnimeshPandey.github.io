@@ -92,7 +92,8 @@ test.describe('Hero', () => {
 });
 
 test.describe('Header', () => {
-  test('one bar on desktop: section links sit in the header and mark the current section', async ({ page }) => {
+  test('one bar on desktop: section links sit in the header and mark the current section', async ({ page, isMobile }) => {
+    test.skip(!!isMobile, 'desktop layout; the phone projects cover the menu');
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     const rail = page.locator('.platform-header nav[aria-label="Page sections"]');
