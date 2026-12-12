@@ -256,3 +256,31 @@ test.describe('Motion kit', () => {
   });
 });
 
+test.describe('Chrome states', () => {
+  test('desktop header: name joins the monogram past the hero, underline follows the current section', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    const name = page.locator('.site-header .brand-name');
+    await expect(name).toHaveCSS('opacity', '0');
+    await page.evaluate(() => document.getElementById('work')!.scrollIntoView({ behavior: 'instant' }));
+    await expect(name).toHaveCSS('opacity', '1');
+    const work = page.locator('.nav a[href="#work"]');
+    await expect(work).toHaveAttribute('aria-current', 'location');
+    const [ux, uw, left, width] = await work.evaluate((a) => { const n = a.closest('.nav') as HTMLElement; return [n.style.getPropertyValue('--ux'), n.style.getPropertyValue('--uw'), (a as HTMLElement).offsetLeft, (a as HTMLElement).offsetWidth]; });
+    expect(ux).toBe(left + 'px');
+    expect(Number(uw)).toBe(width);
+  });
+
+  test('segmented control marks the choice with a check; theme toggle shows its tooltip on focus', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.locator('label:has(input[name="theme-foot"][value="dark"])').click();
+    const span = page.locator('input[name="theme-foot"][value="dark"] + span');
+    await expect.poll(() => span.evaluate((el) => getComputedStyle(el, '::before').width)).toBe('11px');
+    await page.locator('#theme-toggle').focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect.poll(() => page.locator('#theme-toggle').evaluate((el) => getComputedStyle(el, '::after').opacity)).toBe('1');
+  });
+});
+
