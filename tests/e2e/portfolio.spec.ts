@@ -48,7 +48,8 @@ test.describe('Portfolio home', () => {
     await expect(status).toContainText('dash');
     await page.locator('[data-break=empty]').click();
     await expect(page.locator('.st-empty')).toBeVisible();
-    await expect(page.locator('#st-case a')).toHaveAttribute('href', /frontendcasebook\.com/);
+    await expect(page.locator('#st-case a')).toHaveAttribute('href', 'https://frontendcasebook.com/empty-state-action/');
+    await expect(page.locator('#st-case a')).toHaveAttribute('title', 'Empty States With One Clear Action');
   });
 
   test('stress card holds its height and keeps names readable at 320', async ({ page }) => {
