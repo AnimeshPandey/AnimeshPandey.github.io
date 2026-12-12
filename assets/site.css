@@ -200,6 +200,8 @@ main > section:last-child { padding-bottom: var(--section-gap); }
 main > section > h2, .contact-intro > h2 {
   max-width: var(--text-max); font: 500 var(--fs-h2)/var(--lh-tight) var(--serif); letter-spacing: -.015em; text-wrap: balance;
 }
+.sec-label { margin-bottom: var(--sp-3); font: 500 var(--fs-micro)/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.sec-n { color: var(--accent-ink); }
 main > section > h2 em, .contact-intro > h2 em { font-style: italic; color: var(--accent-ink); }
 .section-intro, .writing-intro { max-width: var(--measure); margin-top: var(--sp-4); font-size: var(--fs-lead); color: var(--ink-2); text-wrap: pretty; }
 .writing-intro + .writing-intro { font-size: var(--fs-body); margin-top: var(--sp-3); }
