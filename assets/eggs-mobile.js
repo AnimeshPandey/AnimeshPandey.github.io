@@ -16,7 +16,7 @@
      (migrated from initMobileEgg in visuals.js)
      ══════════════════════════════════════════════════ */
   function initM1(caps) {
-    var badge = document.querySelector('#hero .badge');
+    var badge = document.querySelector('#hero .hero-sub');
     if (!badge) return;
 
     /* Hint — shown once per session */
@@ -36,7 +36,7 @@
       var hint = document.createElement('p');
       hint.className = 'egg-hint';
       hint.setAttribute('aria-hidden', 'true');
-      hint.textContent = '✦  Tap badge for career snapshot';
+      hint.textContent = '✦  Tap my name for a career snapshot';
       badge.parentNode.insertBefore(hint, badge.nextSibling);
       setTimeout(function () { hint.classList.add('visible'); }, 1500);
       setTimeout(function () {

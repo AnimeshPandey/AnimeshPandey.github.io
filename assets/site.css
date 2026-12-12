@@ -254,6 +254,7 @@ h2 > button {
   display: flex;
   flex-direction: column;
   gap: 32px;
+  width: 100%; /* auto margins in #hero's flex column would size it to content, which shifts on font swap */
   padding-top: calc(var(--nav-h) + 56px);
   padding-bottom: 56px;
   padding-left: var(--page-pad);
@@ -284,56 +285,19 @@ h2 > button {
 }
 #hero > * { position: relative; z-index: 1; }
 
-/* Hero card — hidden on mobile */
-.hero-card { display: none; }
-
-.badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  /* color: var(--sage-ink), not --sage — text-on-sage-bg is exactly what
-     --sage-ink was engineered for (see theme.css); raw --sage reads as low
-     as 3.34:1 here in the light theme, failing WCAG 1.4.3's 4.5:1. */
-  background: var(--sage-bg); color: var(--sage-ink);
-  font-family: var(--mono); font-size: 11.5px;
-  padding: 5px 14px; border-radius: 100px;
-  margin-bottom: 28px; width: fit-content;
-}
-.badge-dot {
-  width: 7px; height: 7px; background: var(--sage);
-  border-radius: 50%; flex-shrink: 0;
-  position: relative;
-}
-/* Sonar rings — two offset rings expand and fade outward */
-.badge-dot::before,
-.badge-dot::after {
-  content: '';
-  position: absolute; inset: -1px;
-  border-radius: 50%;
-  background: var(--sage);
-  opacity: 0;
-  animation: sonar-ring 2.6s ease-out infinite;
-  pointer-events: none;
-}
-.badge-dot::after { animation-delay: 1.1s; }
-@keyframes sonar-ring {
-  0%   { transform: scale(1); opacity: 0.6; }
-  100% { transform: scale(4.2); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .badge-dot::before, .badge-dot::after { animation: none; opacity: 0; }
-}
 @keyframes pulse {
   0%,100% { opacity:1; transform:scale(1); }
   50%      { opacity:.45; transform:scale(.75); }
 }
 
-.hero-name {
+.hero-title {
   font-family: var(--serif);
-  font-size: clamp(44px, 11vw, 86px);
-  font-weight: 400; line-height: 1.05; letter-spacing: -.03em;
-  color: var(--ink); margin-bottom: 10px;
-  overflow-wrap: break-word;
+  font-size: clamp(32px, 9.6vw, 52px);
+  font-weight: 400; line-height: 1.08; letter-spacing: -.025em;
+  color: var(--ink); margin-bottom: 14px;
+  text-wrap: balance; overflow-wrap: break-word;
 }
-.hero-name .dot { color: var(--accent-ink, var(--accent)); }
+.hero-title .dot { color: var(--accent-ink, var(--accent)); }
 .hero-sub {
   font-family: var(--serif); font-style: italic;
   font-size: clamp(16px, 2.8vw, 22px); color: var(--ink-2); margin-bottom: 20px;
@@ -361,30 +325,6 @@ h2 > button {
   .btn-outline:hover { border-color: var(--accent); color: var(--accent-ink, var(--accent)); transform: translateY(-2px); }
 }
 
-/* Hero facts strip — shown on mobile when card is hidden */
-.hero-facts {
-  display: flex; flex-wrap: nowrap; gap: 8px;
-  overflow-x: auto; -webkit-overflow-scrolling: touch;
-  scroll-snap-type: x proximity;
-  padding-bottom: 4px;
-  scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
-  mask-image: linear-gradient(to right, black 85%, transparent 100%);
-}
-.hero-facts::-webkit-scrollbar { display: none; }
-.hero-fact {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-family: var(--mono); font-size: 11px; letter-spacing: .04em;
-  color: var(--ink-2); white-space: nowrap;
-  background: var(--surface); border: 1px solid var(--border);
-  padding: 6px 12px; border-radius: 100px; flex-shrink: 0;
-  scroll-snap-align: start;
-}
-.hero-fact .fact-dot {
-  width: 6px; height: 6px; background: var(--sage);
-  border-radius: 50%; flex-shrink: 0;
-}
-
 /* Scroll cue — hidden on mobile */
 /* scroll cue visibility: controlled by .hero-chrome-rail at ≥820px */
 
@@ -393,12 +333,10 @@ h2 > button {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: none; }
 }
-#hero .badge  { animation: hero-in .6s var(--ease-out) both; }
-.hero-name    { animation: hero-in .7s var(--ease-out) .1s both; }
+.hero-title   { animation: hero-in .7s var(--ease-out) .1s both; }
 .hero-sub     { animation: hero-in .6s var(--ease-out) .22s both; }
 .hero-tag     { animation: hero-in .6s var(--ease-out) .3s both; }
 .ctas         { animation: hero-in .6s var(--ease-out) .48s both; }
-.hero-facts   { animation: hero-in .6s var(--ease-out) .56s both; }
 .hero-card    { animation: hero-in .8s var(--ease-out) .28s both; }
 
 
@@ -443,9 +381,7 @@ h2 > button {
    diegetic to the card's own "console readout" styling (hc-comment/hc-val). */
 .hc-boot .hc-comment,
 .hc-boot .hc-val,
-.hc-boot .hc-stack,
 .hc-boot .hc-vitals,
-.hc-boot .hc-status,
 .hc-boot .hc-dl {
   animation: hc-boot-line .4s ease both;
   animation-delay: calc(var(--boot-i, 0) * 45ms + .5s);
@@ -457,9 +393,7 @@ h2 > button {
 @media (prefers-reduced-motion: reduce) {
   .hc-boot .hc-comment,
   .hc-boot .hc-val,
-  .hc-boot .hc-stack,
   .hc-boot .hc-vitals,
-  .hc-boot .hc-status,
   .hc-boot .hc-dl { animation: none; }
 }
 
@@ -471,12 +405,6 @@ h2 > button {
 .hc-link { color: #E07A52; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
 .hc-link:hover { text-decoration-thickness: 2px; }
 .hc-divider { border: none; border-top: 1px solid rgba(255,255,255,.07); margin: 13px 0; }
-.hc-stack { display: flex; flex-wrap: wrap; gap: 5px; }
-.hc-stack span {
-  font-family: var(--mono); font-size: 11px;
-  background: rgba(255,255,255,.07); color: rgba(250,248,244,.72);
-  padding: 3px 9px; border-radius: 4px;
-}
 .hc-vitals {
   display: flex; gap: 14px; margin: 0;
 }
@@ -493,20 +421,11 @@ h2 > button {
 }
 /* Thresholds mirror the standard Web Vitals bands (good / needs-improvement / poor).
    Colors are scoped to this one always-dark card (see --hero-card-bg, color-scheme:dark
-   above), not new site-wide tokens — #6db899 already exists here as the hc-pulse green. */
+   above), not new site-wide tokens — #6db899 is this card's "good" green. */
 .hc-vital dd.hc-vital--good  { color: #6db899; }
 .hc-vital dd.hc-vital--ok    { color: #d3a15a; }
 .hc-vital dd.hc-vital--poor  { color: #e0806b; }
 
-.hc-status {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--mono); font-size: 12.5px; color: #6db899;
-}
-.hc-pulse {
-  width: 7px; height: 7px; background: #6db899; border-radius: 50%;
-  flex-shrink: 0; animation: pulse 2.2s ease-in-out infinite;
-  will-change: transform, opacity;
-}
 .hc-dl {
   display: flex; align-items: center; justify-content: center; gap: 7px;
   margin-top: 18px; font-family: var(--mono); font-size: 11px; letter-spacing: .05em;
@@ -1131,6 +1050,9 @@ a.sv-chip:hover .sv-chip-count, a.sv-chip:focus-visible .sv-chip-count {
     display: flex;
   }
 }
+@media (pointer: coarse) {
+  .egg-key-hint { display: none; }
+}
 
 /* (Egg overlay CSS moved to lazy-loaded eggs.css) */
 
@@ -1445,7 +1367,7 @@ html.theme-transitioning footer {
 
 /* ── Forced colors (Windows High Contrast) ── */
 @media (forced-colors: active) {
-  .badge-dot, .hc-pulse, .t-dot { forced-color-adjust: none; background: Highlight; }
+  .t-dot { forced-color-adjust: none; background: Highlight; }
   .btn-dark { forced-color-adjust: none; background: ButtonText; color: ButtonFace; border: 2px solid ButtonText; }
   .theme-pick-btn, .hamburger, .back-top { border: 1px solid ButtonText; }
   .skip-link { border: 2px solid LinkText; }
@@ -1476,8 +1398,7 @@ html.theme-transitioning footer {
   body { color: #000; background: #fff; }
   section { padding: 24px 0; }
   a { color: #000; }
-  .hero-name { font-size: 48px; }
-  .badge { display: none; }
+  .hero-title { font-size: 36px; }
 }
 
 /* ═══════════════════════════════════════
@@ -1528,7 +1449,6 @@ html.theme-transitioning footer {
     align-items: center;
   }
   .hero-card { display: flex; flex-direction: column; }
-  .hero-facts { display: none; }
 
   .timeline { padding-left: 30px; }
   .t-dot { left: -34px; }
@@ -1558,7 +1478,7 @@ html.theme-transitioning footer {
     grid-template-columns: minmax(0, 1fr) 340px;
     gap: clamp(48px, 4.5vw, 64px);
   }
-  .hero-name { font-size: clamp(60px, 6.5vw, 96px); }
+  .hero-title { font-size: clamp(48px, 4.8vw, 68px); }
   .hero-tag  { font-size: 16.5px; max-width: 600px; }
 
   /* ── About — 2-col: text left, FAQ right ── */
@@ -1605,7 +1525,7 @@ html.theme-transitioning footer {
     grid-template-columns: minmax(0, 1fr) 390px;
     gap: clamp(56px, 5vw, 72px);
   }
-  .hero-name { font-size: clamp(72px, 6.2vw, 108px); }
+  .hero-title { font-size: clamp(60px, 4.9vw, 78px); }
 
   /* ── About cols wider ── */
   .about-cols { grid-template-columns: 1fr 420px; gap: 64px; }
@@ -1621,29 +1541,6 @@ html.theme-transitioning footer {
 /* ══════════════════════════════════════════════════
    CATEGORY A — MOTION & ANIMATION IMPROVEMENTS
    ══════════════════════════════════════════════════ */
-
-/* A2 — Hero name: letter-by-letter reveal */
-.hero-name--split {
-  /* Disable whole-element hero-in animation; chars animate individually */
-  animation: none !important;
-}
-.hero-char {
-  display: inline-block;
-  opacity: 0;
-  animation: char-in 0.42s var(--ease-out) both;
-  will-change: opacity, transform;
-}
-@keyframes char-in {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-name--split {
-    /* Restore the original whole-element animation for reduced-motion */
-    animation: hero-in .7s var(--ease-out) .1s both !important;
-  }
-  .hero-char { animation: none !important; opacity: 1 !important; transform: none !important; }
-}
 
 /* A5 — View Transitions: theme ripple from picker button */
 @media (prefers-reduced-motion: no-preference) {
@@ -1952,21 +1849,6 @@ html.theme-transitioning footer {
   .contact-fab { display: flex; }
 }
 
-/* E31 — Hero facts strip scroll indicator dots */
-.facts-dots {
-  display: flex; align-items: center; justify-content: center;
-  gap: 5px; padding-top: 8px;
-}
-.facts-dot {
-  width: 4px; height: 4px; border-radius: 50%;
-  background: var(--border-2);
-  transition: background .2s, transform .2s;
-}
-.facts-dot--active {
-  background: var(--accent);
-  transform: scale(1.4);
-}
-
 /* ══════════════════════════════════════════════════
    CATEGORY F — ACCESSIBILITY & STANDARDS
    ══════════════════════════════════════════════════ */
@@ -1991,13 +1873,13 @@ html.theme-transitioning footer {
   .contact-quick, .form, .form-privacy, #mobile-nav, #nav-overlay,
   .hamburger, .theme-picker, .lang-picker, .back-top, .progress-bar,
   .section-rail, #rm-panel, .rm-promo, .contact-fab, .cursor-spotlight,
-  .progress-ring-outer, .facts-dots, .hero-chrome-rail, .nav-sections,
-  .nav-utilities, .badge, .hero-rotate, .pc-read-more, .casebook-cta__btn,
+  .progress-ring-outer, .hero-chrome-rail, .nav-sections,
+  .nav-utilities, .hero-rotate, .pc-read-more, .casebook-cta__btn,
   .faq-icon, .writing-profiles { display: none !important; }
 
   body { color: #111 !important; background: #fff !important; font-size: 11pt; }
   section { padding: 16pt 0; max-width: none; page-break-inside: avoid; }
-  .hero-name { font-size: 32pt; }
+  .hero-title { font-size: 26pt; }
   .hero-sub  { font-size: 13pt; margin-bottom: 6pt; }
   .hero-tag  { font-size: 10pt; color: #555; }
   h2 { font-size: 18pt; margin-bottom: 10pt; }
@@ -2012,7 +1894,7 @@ html.theme-transitioning footer {
   .pc-desc { -webkit-line-clamp: unset !important; display: block !important; }
   .hero-card { display: block !important; background: none !important; box-shadow: none !important;
     color: #111 !important; border: 1px solid #ccc; padding: 12pt; }
-  .hc-val, .hc-comment, .hc-status { color: #333 !important; }
+  .hc-val, .hc-comment { color: #333 !important; }
   footer { border-top: 1px solid #ddd; padding-top: 12pt; }
   @page { margin: 2cm; }
 }

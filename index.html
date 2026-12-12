@@ -625,68 +625,42 @@
 
     <!-- Left column -->
     <div class="hero-left">
-      <div class="badge"><span class="badge-dot" aria-hidden="true"></span><span data-i18n="hero.badge">Open to connect &amp; collaborate</span></div>
-      <h1 class="hero-name">Animesh<br>Pandey<span class="dot" aria-hidden="true">.</span></h1>
-      <p class="hero-sub" data-i18n="hero.sub">Senior Frontend Engineer · React, TypeScript, Next.js</p>
-      <p class="hero-tag" data-i18n="hero.tagline">I ship interfaces that survive real data: marketing intelligence dashboards, microfrontend platforms for 50k+ daily users, and agentic AI products. Based in Bangalore.</p>
+      <h1 class="hero-title"><span data-i18n-html="hero.title">I ship interfaces <br>that survive <br>real data</span><span class="dot" aria-hidden="true">.</span></h1>
+      <p class="hero-sub" data-i18n="hero.byline">Animesh Pandey, Senior Frontend Engineer in Bangalore</p>
+      <p class="hero-tag" data-i18n="hero.tagline">Marketing-measurement dashboards, microfrontend platforms and agentic AI products, for 7+ years.</p>
       <div class="ctas">
-        <a href="#experience" class="btn btn-dark">
-          <span data-i18n="hero.ctaExperience">View experience</span>
-          <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-        </a>
-        <a href="#contact" class="btn btn-outline">
-          <span data-i18n="hero.ctaContact">Let's talk</span>
+        <button type="button" class="btn btn-dark" id="hero-brief-btn">
+          <span data-i18n="hero.ctaBrief">Read the 60-second brief</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg>
+        </button>
+        <a href="mailto:animeshpandey1909@gmail.com" class="btn btn-outline">
+          <span data-i18n="hero.ctaEmail">Email me</span>
           <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
         </a>
       </div>
-
-      <!-- Fact strip — mobile only, card hidden -->
-      <div class="hero-facts" aria-label="Quick facts" role="list">
-        <span class="hero-fact" role="listitem"><span class="fact-dot" aria-hidden="true"></span><span data-i18n="hero.factOpen">Open to collaborate</span></span>
-        <span class="hero-fact" role="listitem">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-pin"/></svg>Bangalore
-        </span>
-        <span class="hero-fact" role="listitem" data-i18n="hero.factYears">7+ years</span>
-      </div>
     </div>
 
-    <!-- Right column: info card — desktop only -->
-    <div class="hero-card hc-boot" aria-label="Quick facts">
-      <span class="hc-comment" style="--boot-i:0" data-i18n="hero.cardCommentRole">// frontend lead · measurement &amp; AI</span>
-      <hr class="hc-divider" />
-      <span class="hc-comment" style="--boot-i:1" data-i18n="hero.cardCommentCurrently">// currently</span>
-      <p class="hc-val" style="--boot-i:2">Senior Software Engineer at <a href="https://lifesight.io" class="hc-link" target="_blank" rel="noopener noreferrer">Lifesight</a></p>
+    <div class="hero-card hc-boot" role="group" data-i18n-attr="aria-label" data-i18n="hero.cardLabel" aria-label="Selected work and this page, live">
+      <span class="hc-comment" style="--boot-i:0" data-i18n="hero.cardCommentCasebook">// the frontend casebook</span>
+      <p class="hc-val" style="--boot-i:1"><a href="https://frontendcasebook.com/" class="hc-link"><span id="hc-case-count">31</span> <span data-i18n="hero.cardCasebook">interactive frontend cases</span></a></p>
       <hr class="hc-divider" />
 
-      <span class="hc-comment" style="--boot-i:3" data-i18n="hero.cardCommentLocation">// location</span>
-      <p class="hc-val" style="--boot-i:4">Bangalore, India</p>
+      <span class="hc-comment" style="--boot-i:2" data-i18n="hero.cardCommentBook">// frontend-design-mastery</span>
+      <p class="hc-val" style="--boot-i:3"><a href="https://github.com/AnimeshPandey/frontend-design-mastery" class="hc-link" data-i18n="hero.cardBook">An open book on frontend system design, 100+ chapters</a></p>
       <hr class="hc-divider" />
 
-      <span class="hc-comment" style="--boot-i:5" data-i18n="hero.cardCommentExperience">// experience</span>
-      <p class="hc-val" style="--boot-i:6">7+ years · SaaS &amp; GovTech</p>
+      <span class="hc-comment" style="--boot-i:4" data-i18n="hero.cardCommentProd">// in production</span>
+      <p class="hc-val" style="--boot-i:5" data-i18n="hero.cardProd">A microfrontend platform for 50k+ daily users</p>
       <hr class="hc-divider" />
 
-      <span class="hc-comment" style="--boot-i:7" data-i18n="hero.cardCommentStack">// core stack</span>
-      <div class="hc-stack" style="--boot-i:8">
-        <span>React</span><span>TypeScript</span><span>Next.js</span>
-        <span>Microfrontends</span><span>Node.js</span>
-      </div>
-      <hr class="hc-divider" />
-
-      <span class="hc-comment" style="--boot-i:9">// this page, live</span>
-      <dl class="hc-vitals" style="--boot-i:10" aria-label="Real-time performance of this page" title="Measured from this single page load, not averaged across visitors">
+      <span class="hc-comment" style="--boot-i:6">// this page, live</span>
+      <dl class="hc-vitals" style="--boot-i:7" aria-label="Real-time performance of this page" title="Measured from this single page load, not averaged across visitors">
         <div class="hc-vital"><dt>LCP</dt><dd id="hc-vital-lcp">—</dd></div>
         <div class="hc-vital"><dt>CLS</dt><dd id="hc-vital-cls">—</dd></div>
         <div class="hc-vital"><dt>TTFB</dt><dd id="hc-vital-ttfb">—</dd></div>
       </dl>
-      <hr class="hc-divider" />
 
-      <span class="hc-status" style="--boot-i:11">
-        <span class="hc-pulse" aria-hidden="true"></span>
-        <span data-i18n="hero.cardOpenStatus">Open to connect</span>
-      </span>
-
-      <button type="button" class="hc-dl" id="resume-preview-hc" style="--boot-i:12" aria-haspopup="dialog"
+      <button type="button" class="hc-dl" id="resume-preview-hc" style="--boot-i:8" aria-haspopup="dialog"
               data-i18n-attr="aria-label" data-i18n="a11y.previewResumeHero">
         <svg class="icon-sm" aria-hidden="true"><use href="#i-download"/></svg>
         <span data-i18n="hero.viewResume">View resume</span>

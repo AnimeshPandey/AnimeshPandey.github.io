@@ -62,17 +62,7 @@
     });
 
     applyListTemplates(dict);
-    applyHeroRotate(dict);
     applyFaqList(dict);
-  }
-
-  function applyHeroRotate(dict) {
-    var lines = dict && dict.hero && dict.hero.rotate;
-    if (!Array.isArray(lines)) return;
-    var spans = document.querySelectorAll('.hero-rotate span');
-    spans.forEach(function (el, i) {
-      if (lines[i] != null) el.textContent = lines[i];
-    });
   }
 
   function applyFaqList(dict) {
