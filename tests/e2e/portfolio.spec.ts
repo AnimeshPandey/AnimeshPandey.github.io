@@ -51,6 +51,22 @@ test.describe('Portfolio home', () => {
     await expect(page.locator('#st-case a')).toHaveAttribute('href', /frontendcasebook\.com/);
   });
 
+  test('stress card holds its height and keeps names readable at 320', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto('/');
+    const card = page.locator('#stress');
+    const h0 = (await card.boundingBox())!.height;
+    for (const k of ['long', 'rtl', 'huge', 'missing', 'slow', 'empty']) {
+      await page.locator(`[data-break=${k}]`).click();
+      expect(Math.abs((await card.boundingBox())!.height - h0)).toBeLessThanOrEqual(1);
+    }
+    await page.locator('[data-break=empty]').click();
+    await page.waitForTimeout(1300);
+    expect((await page.locator('#st-body th[scope=row]').first().boundingBox())!.width).toBeGreaterThan(60);
+    await expect(page.locator('#st-frame thead .st-ar').first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+
   test('sw-migrate script is present', async ({ page }) => {
     await page.goto('/');
     const res = await page.request.get('/assets/sw-migrate.js');

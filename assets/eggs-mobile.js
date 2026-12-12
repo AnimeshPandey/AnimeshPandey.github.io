@@ -18,10 +18,6 @@
     var badge = document.querySelector('#hero .hero-sub');
     if (!badge) return;
 
-    /* Hint — shown once per session */
-    var hintShown = false;
-    try { hintShown = sessionStorage.getItem('egg_hint_career') === '1'; } catch (e) {}
-
     /* Derive the accessible name from the badge's own (possibly localized)
        visible text so it always contains that text verbatim — avoids
        label/content mismatches (e.g. "&" vs "and") across locales. */
@@ -30,19 +26,6 @@
     badge.setAttribute('tabindex', '0');
     badge.setAttribute('aria-label', badgeText + ' - tap for career snapshot');
     badge.style.cursor = 'pointer';
-
-    if (!hintShown) {
-      var hint = document.createElement('p');
-      hint.className = 'egg-hint';
-      hint.setAttribute('aria-hidden', 'true');
-      hint.textContent = '✦  Tap my name for a career snapshot';
-      badge.parentNode.insertBefore(hint, badge.nextSibling);
-      setTimeout(function () { hint.classList.add('visible'); }, 1500);
-      setTimeout(function () {
-        hint.classList.remove('visible');
-        try { sessionStorage.setItem('egg_hint_career', '1'); } catch (e) {}
-      }, 7000);
-    }
 
     /* Build card */
     var rows = (data.snapshot || []).map(function (r) {

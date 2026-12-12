@@ -3,15 +3,7 @@
    Z-index: overlays 1000 · sparkline 9997 · toast 9999
    ═══════════════════════════════════════════════════════════════ */
 
-/* ── Shared hint text ── */
-.egg-hint {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
-  color: var(--accent); text-transform: uppercase;
-  margin-top: 10px; margin-bottom: 0;
-  opacity: 0; transition: opacity .4s ease;
-}
-.egg-hint.visible { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .egg-hint { transition: none; } }
+.hero-sub[role="button"] { text-decoration: underline dotted var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: .3em; }
 
 /* ══════════════════════════════════════════════════
    M1 — Career snapshot: slide-up card

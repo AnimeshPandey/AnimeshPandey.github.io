@@ -9,11 +9,11 @@
   var t = function (k, f) { return (window.AP_I18N && window.AP_I18N.t('st.' + k)) || f; };
 
   var BASE = [
-    ['Juniper & Co', 'Juniper & Company Home Goods International (Asia-Pacific) Private Limited', 'جونيبر وشركاه', 12400, 182],
-    ['Kestrel Labs', 'Kestrel Laboratories for Applied Robotics and Embedded Systems Research', 'مختبرات كيستريل', 9800, 96],
-    ['Halcyon', 'Halcyon Hospitality Group, Resorts, Spas and Boutique Hotels Division', 'هالسيون', 5600, 41],
-    ['Brightwater', 'Brightwater Municipal Utilities Cooperative of the Greater Northern Region', 'برايت ووتر', 4300, 233],
-    ['Orchard Co-op', 'Orchard Farmers Cooperative Society for Organic Produce and Dairy', 'تعاونية البستان', 1200, 18]
+    ['Juniper & Co', 'Juniper & Company Home Goods International (Asia-Pacific) Private Limited', 'جونيبر وشركاه', 12400, 182, 'جونيبر وشركاه للسلع المنزلية الدولية (آسيا والمحيط الهادئ) المحدودة'],
+    ['Kestrel Labs', 'Kestrel Laboratories for Applied Robotics and Embedded Systems Research', 'مختبرات كيستريل', 9800, 96, 'مختبرات كيستريل للروبوتات التطبيقية وأبحاث الأنظمة المدمجة'],
+    ['Halcyon', 'Halcyon Hospitality Group, Resorts, Spas and Boutique Hotels Division', 'هالسيون', 5600, 41, 'مجموعة هالسيون للضيافة والمنتجعات والفنادق البوتيكية'],
+    ['Brightwater', 'Brightwater Municipal Utilities Cooperative of the Greater Northern Region', 'برايت ووتر', 4300, 233, 'تعاونية برايت ووتر للمرافق البلدية في المنطقة الشمالية الكبرى'],
+    ['Orchard Co-op', 'Orchard Farmers Cooperative Society for Organic Produce and Dairy', 'تعاونية البستان', 1200, 18, 'جمعية البستان التعاونية للمزارعين والمنتجات العضوية والألبان']
   ];
   var CASES = {
     long: ['horizontal-scroll-one-pixel', 'The One Pixel That Broke the Layout'],
@@ -38,8 +38,9 @@
 
   function row(i) {
     var b = BASE[i % 5], n = Math.floor(i / 5);
-    var name = on.rtl ? b[2] : on.long ? b[1] : b[0];
+    var name = on.rtl ? b[on.long ? 5 : 2] : b[on.long ? 1 : 0];
     if (n) name += ' ' + (n + 1);
+    if (on.missing && i % 5 === 3) name = null;
     var revenue = n ? Math.round(b[3] * (0.4 + rnd(i, 1) * 1.2)) : b[3];
     var orders = n ? Math.max(1, Math.round(b[4] * (0.6 + rnd(i, 2) * 0.8))) : b[4];
     if (on.huge) { revenue *= 98765; orders *= 98765; }
@@ -52,7 +53,7 @@
     return new Intl.NumberFormat(on.rtl ? 'ar' : 'en-US', on.huge ? { notation: 'compact', maximumFractionDigits: 1 } : {}).format(v);
   };
   var money = function (v) {
-    return new Intl.NumberFormat(on.rtl ? 'ar' : 'en-US', on.huge ? { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', notation: 'compact', maximumFractionDigits: 1 } : { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(v);
+    return new Intl.NumberFormat(on.rtl ? 'ar' : 'en-US', on.huge ? { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', notation: 'compact', maximumFractionDigits: 1 } : { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(v).replace('US$', 'US$\u200e');
   };
   function spark(v) {
     var lo = Math.min.apply(null, v), span = (Math.max.apply(null, v) - lo) || 1;
@@ -63,7 +64,8 @@
 
   function tr(i) {
     var r = row(i);
-    return '<tr><th scope="row"><span class="st-name"' + (on.long ? ' title="' + esc(r.name) + '"' : '') + '>' + esc(r.name) + '</span></th>' +
+    var name = r.name == null ? (on.rtl ? 'بلا اسم' : t('unnamed', 'No name')) + ' · \u2066#' + (4821 + i) + '\u2069' : r.name;
+    return '<tr><th scope="row"><span class="st-name' + (r.name == null ? ' is-missing' : '') + '" title="' + esc(name) + '">' + esc(name) + '</span></th>' +
       '<td class="num' + (r.revenue == null ? ' is-missing' : '') + '">' + (r.revenue == null ? DASH : money(r.revenue)) + '</td>' +
       '<td class="num' + (r.orders == null ? ' is-missing' : '') + '">' + (r.orders == null ? DASH : count0(r.orders)) + '</td>' +
       '<td class="trend">' + (r.orders == null ? '' : '<svg viewBox="0 0 56 16" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + spark(r.trend) + '"/></svg>') + '</td></tr>';
