@@ -17,8 +17,11 @@
     </nav>
     <div class="bar-actions">
       <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-pressed="false" data-i18n-attr="aria-label" data-i18n="theme.darkToggle" aria-label="Dark theme" data-tip>
-        <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-        <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon tt" viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="tt-cut"><rect width="24" height="24" fill="#fff"/><circle class="tt-cut" cx="30" cy="-6" r="7" fill="#000"/></mask>
+          <g mask="url(#tt-cut)"><circle class="tt-disc" cx="12" cy="12" r="5" fill="currentColor"/></g>
+          <path class="tt-rays" d="M12 1.5v2M12 20.5v2M4.6 4.6L6 6M18 18l1.4 1.4M1.5 12h2M20.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
       </button>
       <a href="/resume.pdf" class="btn btn-secondary bar-resume" id="nav-resume-preview" data-resume data-i18n="nav.resume">Resume</a>
       {% if home %}<button type="button" class="btn btn-primary bar-brief" id="header-rm-toggle" data-brief aria-haspopup="dialog" data-i18n="nav.brief">Brief</button>{% else %}<a href="/?brief=1" class="btn btn-primary bar-brief" data-i18n="nav.brief">Brief</a>{% endif %}

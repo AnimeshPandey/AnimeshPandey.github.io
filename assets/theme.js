@@ -28,8 +28,8 @@
     var st = root.style;
     st.setProperty('--vt-x', x + 'px');
     st.setProperty('--vt-y', y + 'px');
-    st.setProperty('--vt-max', Math.ceil(r + 8) + 'px');
-    st.setProperty('--vt-dur', Math.round(Math.min(1100, Math.max(700, r * .7))) + 'ms');
+    st.setProperty('--vt-max', Math.ceil(r + 48) + 'px');
+    st.setProperty('--vt-dur', Math.round(Math.min(1100, Math.max(700, r * .65))) + 'ms');
     var id = ++wave.id;
     root.classList.add('vt-wave');
     document.startViewTransition(fn).finished.finally(function () { if (id === wave.id) root.classList.remove('vt-wave'); });
