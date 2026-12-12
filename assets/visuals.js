@@ -49,6 +49,50 @@
     });
   }
 
+  function initSpines() {
+    var row = $('cb-spines');
+    if (!row) return;
+    var cap = row.parentNode.querySelector('.spine-t');
+    function group(c) { return /access|ux|psych/i.test(c) ? 'b' : /perf|build|network/i.test(c) ? 'a' : /\bai\b|agent/i.test(c) ? 'c' : 'd'; }
+    function show(el) {
+      var on = row.querySelector('.is-on');
+      if (on) on.classList.remove('is-on');
+      if (el) el.classList.add('is-on');
+      cap.textContent = el ? el.dataset.t : '';
+    }
+    row.addEventListener('mouseover', function (e) { show(e.target.closest('.spine')); });
+    row.addEventListener('mouseleave', function () { show(null); });
+    row.addEventListener('click', function (e) { var s = e.target.closest('.spine'); if (s) location.href = s.dataset.href; });
+    (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () {
+      fetch('https://frontendcasebook.com/feed.xml').then(function (r) { return r.text(); }).then(function (xml) {
+        // ponytail: cap at 48; past that bars get too thin
+        var items = [].slice.call(new DOMParser().parseFromString(xml, 'application/xml').querySelectorAll('item'), 0, 48);
+        items.forEach(function (it) {
+          var t = it.querySelector('title').textContent, c = (it.querySelector('category') || {}).textContent || '';
+          var s = document.createElement('span');
+          s.className = 'spine spine--' + group(c);
+          s.style.setProperty('--sh', (40 + (t.length * 7) % 25) + 'px');
+          s.dataset.t = c + ' · ' + t;
+          s.dataset.href = it.querySelector('link').textContent;
+          row.appendChild(s);
+        });
+      }).catch(function () {});
+    });
+  }
+
+  function initFlip() {
+    document.querySelectorAll('[data-flip]').forEach(function (el) {
+      var btn = el.querySelector('.flip-btn'), front = el.querySelector('.flip-front'), back = el.querySelector('.flip-back');
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(open));
+        el.classList.toggle('is-flipped', open);
+        front.inert = open; back.inert = !open;
+      });
+    });
+  }
+
   function initFoldTarget() {
     function open() {
       var t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -178,6 +222,8 @@
     initShowMore();
     initCaseCount();
     initFoldTarget();
+    initSpines();
+    initFlip();
     initCareerBar();
     initKeys();
     initEggs();

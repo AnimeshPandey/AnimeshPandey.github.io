@@ -357,18 +357,35 @@ home: true
       </div>
     </div>
     <ul class="shelf" data-i18n-attr="aria-label" data-i18n="hero.shelfLabel" aria-label="Proof">
-      <li><a class="shelf-item" href="https://frontendcasebook.com/">
+      <li><div class="shelf-item">
+        <div class="spines" id="cb-spines" aria-hidden="true"></div>
+        <p class="spine-cap" aria-hidden="true"><span data-i18n="hero.spinesHint">Each bar is one case.</span><span class="spine-t" lang="en"></span></p>
         <span class="shelf-num mono" id="hc-case-count">31</span>
         <span class="shelf-what" data-i18n="hero.cardCasebook">interactive frontend cases</span>
-        <span class="shelf-name">The Frontend Casebook</span>
+        <a class="shelf-name" href="https://frontendcasebook.com/">The Frontend Casebook</a>
         <span class="src" data-i18n="hero.srcStats">Daily, from casebook-stats.json</span>
-      </a></li>
-      <li><a class="shelf-item" href="https://anmshpndy.com/frontend-design-mastery/">
-        <span class="shelf-num mono">100+</span>
-        <span class="shelf-what" data-i18n="hero.shelfChapters">chapters of runnable system design</span>
-        <span class="shelf-name">Frontend Design Mastery</span>
-        <span class="src" data-i18n="hero.srcBook">Open book, on GitHub</span>
-      </a></li>
+      </div></li>
+      <li><div class="shelf-item flip" data-flip>
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <span class="shelf-num mono">100+</span>
+            <span class="shelf-what" data-i18n="hero.shelfChapters">chapters of runnable system design</span>
+            <a class="shelf-name" href="https://anmshpndy.com/frontend-design-mastery/">Frontend Design Mastery</a>
+            <span class="src" data-i18n="hero.srcBook">Open book, on GitHub</span>
+          </div>
+          <div class="flip-face flip-back" inert>
+            <p class="flip-head" data-i18n="hero.bookHead">Contents</p>
+            <ol class="flip-toc" lang="en">
+              <li>The browser, data and interaction</li>
+              <li>Platform architecture</li>
+              <li>Security, identity and privacy</li>
+              <li>Agentic AI interfaces</li>
+            </ol>
+            <a class="flip-all" href="https://anmshpndy.com/frontend-design-mastery/" data-i18n="hero.bookAll">Full contents</a>
+          </div>
+        </div>
+        <button type="button" class="chip flip-btn" aria-pressed="false" hidden data-i18n="hero.bookContents">Contents</button>
+      </div></li>
       <li><div class="shelf-item">
         <span class="shelf-num mono">50k+</span>
         <span class="shelf-what" data-i18n="hero.shelfDaily">daily users on a microfrontend platform I helped build</span>

@@ -136,3 +136,20 @@ test.describe('Folded detail', () => {
     await expect(page.locator('#proj-bundle details.fold')).toHaveAttribute('open', '');
   });
 });
+
+test.describe('Proof shelf', () => {
+  test('one bar per Casebook case, and the book turns to its contents', async ({ page }) => {
+    const item = (t: string, c: string) => `<item><title>${t}</title><link>https://frontendcasebook.com/${c}/</link><category>${c}</category></item>`;
+    await page.route('https://frontendcasebook.com/feed.xml', (r) =>
+      r.fulfill({ contentType: 'application/xml', body: `<rss><channel>${item('A', 'Accessibility')}${item('B', 'Performance CWV')}${item('C', 'React')}</channel></rss>` }));
+    await page.goto('/');
+    await expect(page.locator('#cb-spines .spine')).toHaveCount(3);
+    await expect(page.locator('#cb-spines .spine').first()).toHaveClass(/spine--b/);
+    const btn = page.locator('.flip-btn');
+    await expect(page.locator('.flip-back')).toHaveAttribute('inert', '');
+    await btn.click();
+    await expect(btn).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.flip-front')).toHaveAttribute('inert', '');
+    await expect(page.locator('.flip-all')).toBeVisible();
+  });
+});
