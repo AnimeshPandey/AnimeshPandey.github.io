@@ -206,3 +206,14 @@ test.describe('Contact form feedback', () => {
     await expect(page.locator('#fmsg')).toHaveValue('Hello');
   });
 });
+
+test.describe('200% text', () => {
+  for (const path of ['/', '/es/', '/hi/', '/404.html', '/redesign-2026/']) {
+    test(`${path} has no sideways scroll at 320 px`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.goto(path);
+      await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    });
+  }
+});
