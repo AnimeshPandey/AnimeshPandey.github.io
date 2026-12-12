@@ -140,16 +140,35 @@
   var currentLocale = DEFAULT_LOCALE;
   var dictCache = {};
 
-  function setLocale(locale, silent) {
+  function setLocale(locale, silent, anchor) {
     if (LOCALES.indexOf(locale) === -1) locale = DEFAULT_LOCALE;
 
     function finish(dict) {
       dictCache[locale] = dict;
-      currentLocale = locale;
-      applyTranslations(dict);
-      applyLangMeta(locale);
-      applyMeta(dict);
-      syncPicker(locale);
+      var pin = anchor && !anchor.closest('#mobile-nav') ? anchor.getBoundingClientRect().top : null;
+      function apply() {
+        currentLocale = locale;
+        applyTranslations(dict);
+        applyLangMeta(locale);
+        applyMeta(dict);
+        syncPicker(locale);
+        // Copy length differs per language; keep the pressed control where the finger is.
+        if (pin !== null) {
+          var root = document.documentElement, sb = root.style.scrollBehavior;
+          root.style.scrollBehavior = 'auto';
+          document.body.style.paddingBottom = '';
+          window.scrollBy(0, anchor.getBoundingClientRect().top - pin);
+          // At the page end a shorter page clamps the scroll; give the lost height back below.
+          var left = anchor.getBoundingClientRect().top - pin;
+          if (left > 1) { document.body.style.paddingBottom = Math.ceil(left) + 'px'; window.scrollBy(0, left); }
+          root.style.scrollBehavior = sb;
+        }
+      }
+      var root = document.documentElement;
+      if (!silent && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('vt-fade');
+        document.startViewTransition(apply).finished.finally(function () { root.classList.remove('vt-fade'); });
+      } else apply();
       try { localStorage.setItem('locale', locale); } catch (e) {}
       if (!silent) announce('Language changed to ' + locale);
     }
@@ -172,7 +191,7 @@
   }
 
   document.addEventListener('change', function (e) {
-    if (e.target.matches && e.target.matches('[data-lang-control] input')) setLocale(e.target.value);
+    if (e.target.matches && e.target.matches('[data-lang-control] input')) setLocale(e.target.value, false, e.target.closest('[data-lang-control]'));
   });
 
   if (document.readyState === 'loading') {

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Animesh Pandey · Senior Frontend Engineer | React, TypeScript, Next.js",
-    "description": "Animesh Pandey is a Senior Frontend Engineer based in Bangalore with 7+ years building scalable SaaS platforms: MMM dashboards, microfrontends for 50k+ daily users, and agentic AI products. Open to connect and collaborate."
+    "description": "Animesh Pandey is a Senior Frontend Engineer in Bangalore with 7+ years of product frontends: marketing measurement at Lifesight, automotive retail at Tekion (50k+ daily users) and government water dashboards. Open to connect and collaborate."
   },
   "nav": {
     "about": "About",
@@ -41,7 +41,7 @@
     "close": "Close"
   },
   "hero": {
-    "tagline": "Marketing-measurement dashboards, microfrontend platforms and agentic AI products, for 7+ years.",
+    "tagline": "Product frontends for marketing measurement, automotive retail and government data, for 7+ years.",
     "ctaCasebook": "The Casebook",
     "ctaResume": "Resume",
     "downloadResume": "Download Resume",
@@ -67,7 +67,7 @@
     "srcStats": "Daily, from casebook-stats.json",
     "shelfChapters": "chapters of runnable system design",
     "srcBook": "Open book, on GitHub",
-    "shelfDaily": "daily users on a microfrontend platform I built",
+    "shelfDaily": "daily users on a microfrontend platform I helped build",
     "srcProd": "In production, 2021 to 2025"
   },
   "recruiter": {
@@ -114,7 +114,7 @@
   },
   "about": {
     "p1": "I'm a Senior Frontend Engineer in Bangalore, India. For 7+ years I've built SaaS frontends for marketing analytics, automotive retail and government water data.",
-    "p2": "At Lifesight I lead frontend for a marketing intelligence platform: the dashboards and AI features brands use to decide where their budget goes. Before that I spent 4+ years at Tekion scaling frontend systems for automotive retail.",
+    "p2": "At Lifesight I build the frontend of a marketing measurement platform: the budget planner, store-visit measurement and attribution screens, and the CI and speed work that keeps a large React app quick. Before that I spent 4+ years at Tekion scaling frontend systems for automotive retail.",
     "p3": "How I work: find the slow or broken screen with real data, write the test that fails, then fix it. The live LCP, INP and CLS readout at the top of this page is that habit, applied to this site.",
     "careerNow": "2025–now"
   },
@@ -128,12 +128,12 @@
     },
     "lifesight": {
       "role": "Senior Software Engineer",
-      "desc": "Lead frontend for Lifesight's Unified Measurement OS, a marketing intelligence SaaS combining MMM, incrementality testing and causal attribution. Built the multi-touch attribution and first-party Web SDK frontend, the Shopify integration UI, one pinning service for every module, and agentic AI features for Mia (Ask Lifesight).",
-      "outcome": "Cut CI validation from a 25-minute to a 7-minute median and removed layout shift from every module."
+      "desc": "Frontend for Lifesight's Unified Measurement OS: marketing mix modeling, incrementality testing and causal attribution. Since June, on the new Vite and TanStack app: the budget planner, store-visit measurement, creatives, attribution and the causal graph view, plus CI, bundle budgets and layout shift. Before that, about 185 merged pull requests on the older React and Redux-saga app: an error framework, route guards, workspace switching, and the planner and model screens.",
+      "outcome": "Merged 405 pull requests in six months on the new frontend, and cut the checks on every merge from a 26-minute median to under 8."
     },
     "tekion": {
       "role": "Software Engineer",
-      "desc": "Built Storybook-documented component libraries and a microfrontend architecture on Webpack Module Federation.",
+      "desc": "Designed microfrontend architecture on Webpack Module Federation and Storybook-documented component libraries. Lazy loading, code splitting and Lighthouse audits cut load times by up to 30%.",
       "outcome": "Owned 10+ mission-critical modules on an automotive retail platform used by 50k+ people a day."
     },
     "tekionAssociate": {
@@ -152,62 +152,49 @@
   },
   "projects": {
     "intro": "Two public projects you can open today, then selected work across SaaS analytics, automotive retail and GovTech.",
-    "showMore": "Show 3 more projects",
     "microfrontend": {
       "type": "Architecture · Tekion",
-      "title": "Microfrontend Architecture at Scale",
-      "desc": "Architected and shipped a production microfrontend system using Webpack Module Federation across 10+ mission-critical enterprise automotive retail modules, each owned by an independent squad. Code splitting and Lighthouse budgets in CI guarded load time across dealership and OEM workflows.",
-      "metric": "10+ independent teams · Module Federation · Lighthouse budgets in CI"
+      "title": "Microfrontends on Module Federation",
+      "desc": "Designed microfrontend architecture on Webpack Module Federation for an automotive retail platform used by 50k+ people a day, across the 10+ modules I owned. Lazy loading, code splitting and Lighthouse audits cut load times by up to 30%.",
+      "metric": "50k+ daily users · load times down up to 30%"
     },
     "wris": {
       "type": "GovTech · Vassar Labs",
       "title": "Kerala-WRIS Water Intelligence Platform",
-      "desc": "Led frontend development for the Government of Kerala's statewide water resource information system. Built real-time geospatial dashboards over Leaflet with district-level overlays, time-series hydrology charts in Highcharts, and D3.js data-layer visualisations, with frontend caching and request batching to keep API load down.",
-      "metric": "Statewide GovTech · millions of residents served"
-    },
-    "mia": {
-      "type": "AI Product · Lifesight",
-      "title": "Mia: Agentic AI Analytics Interface",
-      "desc": "Built the frontend for Lifesight's agentic AI assistant, which interprets complex marketing datasets and surfaces attribution insights through a streaming conversational interface. Implemented real-time LLM response streaming, tool-call visualisation panels, and deep integration with the Unified Measurement OS data layer.",
-      "metric": "Agentic AI · Streaming UI · Tool-call visualisation"
-    },
-    "anomaly": {
-      "type": "AI Feature · Lifesight",
-      "title": "Attribution Anomaly Intelligence",
-      "desc": "Embedded AI layer within the Lifesight attribution dashboard that continuously monitors media spend signals and proactively surfaces anomalies. Statistical changepoint detection runs on the data pipeline; results are handed to an LLM that generates plain-English explanations of what shifted and what action to consider.",
-      "metric": "AI anomaly detection · LLM narration · Proactive insights"
-    },
-    "marketingDash": {
-      "type": "Analytics Platform · Lifesight",
-      "title": "Marketing Intelligence Dashboard",
-      "desc": "Delivered enterprise-grade analytics dashboards powering Lifesight's Unified Measurement OS: MMM curves, incrementality test results, and causal attribution breakdowns for enterprise brands. Built with Next.js SSR for fast first-paint, enforced Core Web Vitals budgets in CI, and established platform-wide Playwright testing standards.",
-      "metric": "SSR · Core Web Vitals · Playwright coverage"
+      "desc": "Led frontend development of the Government of Kerala's water resource information system: real-time dashboards in Angular 8 with Highcharts charts and Leaflet maps, for government teams and millions of residents. Frontend and network optimisation cut API overhead by 30%.",
+      "metric": "Statewide · API overhead down 30%"
     },
     "componentLib": {
-      "type": "Design System · Tekion",
-      "title": "Enterprise Component Library",
-      "desc": "Designed and maintained a Storybook-documented shared component library used across 10+ product modules at Tekion. Built 20+ reusable, accessible UI components with full TypeScript typing, WCAG 2.1 compliance, and interactive documentation.",
-      "metric": "20+ components · Storybook · WCAG 2.1"
+      "type": "Design system · Tekion",
+      "title": "Shared component library",
+      "desc": "Built 20+ reusable UI components documented in Storybook and shared across product modules, with frontend standards that cut duplicate code by 25%.",
+      "metric": "20+ components · duplicate code down 25%"
     },
-    "aiTooling": {
-      "type": "AI Tooling · Tekion",
-      "title": "AI Dev Tooling Suite",
-      "desc": "Internal CLI and VS Code extension that automated the highest-toil parts of Tekion's frontend development cycle. The scaffolder generates a fully wired microfrontend module from a single command. An AI-assisted PR review workflow flags accessibility regressions and performance anti-patterns before human review.",
-      "metric": "React 18 migration automated · one-command MFE scaffolder"
+    "atWork": "At work",
+    "planner": {
+      "type": "Product · Lifesight",
+      "title": "A budget planner for optimizer runs that take minutes",
+      "desc": "The budget planner took the largest share of my work on Lifesight's new frontend. Marketers build a scenario in a wizard, set channel bounds and month-by-month pacing, then run an optimizer that takes minutes. I built the wizard, a run screen with an honest progress bar that recovers when a run fails, saved plans that keep their own results and controls, and a prompt before unsaved edits are dropped.",
+      "metric": "110 merged pull requests · long runs shown honestly"
     },
-    "dealerApp": {
-      "type": "Mobile · Tekion",
-      "title": "Dealer Operations Mobile App",
-      "desc": "React Native companion to Tekion's web-based dealer management platform, designed for dealership staff on the shop floor. Covers real-time inventory lookup with VIN scanning, live service queue visibility, and customer CRM access. Built offline-first with SQLite-backed local state that syncs over a conflict-free delta protocol.",
-      "metric": "Offline-first · VIN scanning · Shared Redux state"
+    "speed": {
+      "type": "Platform · Lifesight",
+      "title": "Keeping a large React app fast",
+      "desc": "Measured before cutting. The checks on every merge took a 26-minute median; moving the layout tests to a nightly run, dropping a duplicate typecheck and fixing ESLint's cache brought it under 8. Held the entry bundle under its 400 kB budget (one regression went from 540 back to 287 kB), added budgets for 61 routes, and cut layout shift on the worst phone page from 0.136 to 0.004.",
+      "metric": "CI 26 → 8 min median · layout shift 0.136 → 0.004"
     },
-    "perfGuard": {
-      "type": "Developer Tooling · Tekion",
-      "title": "Performance CI Guard",
-      "desc": "GitHub Actions pipeline that runs Lighthouse CI against a Playwright-rendered preview deployment on every pull request, automatically blocking merges when Core Web Vitals or bundle size regresses. Posts a generated PR comment with before/after metric tables, a bundle diff, and a 30-day trend sparkline.",
-      "metric": "12 regressions caught in month 1 · full CI coverage"
+    "errors": {
+      "type": "Platform · Lifesight",
+      "title": "One error framework, built twice",
+      "desc": "Errors that say what happened and what to do next, built first in the older React and Redux-saga app, then again in the new TanStack one. Validation failures are handled where they happen (API, forms, routes, storage), a 5XX from an essential API shows a recovery screen instead of signing people out, and every report carries the session, viewport and recent actions.",
+      "metric": "Two stacks · one model for failure"
     },
-    "atWork": "At work"
+    "visits": {
+      "type": "Product · Lifesight",
+      "title": "Store-visit measurement, end to end",
+      "desc": "Built the module that measures store visits for a campaign: setting up a study, importing data from CSV, Amazon S3 or Google Cloud Storage, the daily visit analysis, and a printable report for a finished study.",
+      "metric": "41 merged pull requests · one module, end to end"
+    }
   },
   "writing": {
     "casebookTitle": "The Frontend Casebook",
@@ -297,7 +284,8 @@
     "proof": {
       "case": "case",
       "project": "project",
-      "code": "code"
+      "code": "code",
+      "article": "article"
     }
   },
   "footer": {
@@ -335,11 +323,11 @@
       },
       {
         "q": "What do you specialise in?",
-        "aHtml": "React, TypeScript and Next.js; microfrontends with Webpack Module Federation; design systems; performance and accessibility (WCAG 2.1); Playwright and Jest testing; and CI with GitHub Actions."
+        "aHtml": "React and TypeScript; TanStack Router and Query, Zustand and Redux; microfrontends with Webpack Module Federation; design systems; performance budgets and Core Web Vitals; accessibility (WCAG 2.1); testing with Vitest, Jest and Playwright; and CI with GitHub Actions."
       },
       {
         "q": "Where do you work now?",
-        "aHtml": "I'm a Senior Software Engineer at <a href=\"https://lifesight.io\" target=\"_blank\" rel=\"noopener noreferrer\">Lifesight</a>, a marketing intelligence SaaS in Bangalore, where I lead frontend for the Unified Measurement OS."
+        "aHtml": "I'm a Senior Software Engineer at <a href=\"https://lifesight.io\" target=\"_blank\" rel=\"noopener noreferrer\">Lifesight</a>, a marketing measurement company in Bangalore, where I work on the frontend of its Unified Measurement OS."
       }
     ]
   },
@@ -351,7 +339,7 @@
     "hc": "High contrast"
   },
   "st": {
-    "title": "Channel ROAS, this week",
+    "title": "Customers, this week",
     "src": "Sample data",
     "ask": "Throw real data at it:",
     "long": "Long names",
@@ -361,21 +349,22 @@
     "huge": "Huge numbers",
     "rtl": "Arabic",
     "empty": "Empty",
-    "caption": "Ad spend and return on ad spend by channel, last 7 days",
-    "colChannel": "Channel",
-    "colSpend": "Spend",
+    "caption": "Revenue and orders by customer, last 7 days",
     "colTrend": "7 days",
-    "idle": "5 channels. Press a chip to break it.",
+    "idle": "5 customers. Press a chip to break it.",
     "srcMeter": "Live, your device",
     "loading": "Loading on a slow connection…",
     "rendered": "{n} rows rendered in {ms} ms",
     "virtual": "({p} in the page at once)",
     "missingNote": "Missing values show a dash.",
     "notReported": "not reported",
-    "emptyMsg": "No spend recorded for this week yet.",
+    "emptyMsg": "No orders this week yet.",
     "lastWeek": "Show last week",
     "emptyStatus": "Empty state shown instead of a blank table.",
-    "why": "How this holds:"
+    "why": "How this holds:",
+    "colName": "Customer",
+    "colRevenue": "Revenue",
+    "colOrders": "Orders"
   },
   "shortcuts": {
     "title": "Keyboard shortcuts",

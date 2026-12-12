@@ -9,11 +9,11 @@
   var t = function (k, f) { return (window.AP_I18N && window.AP_I18N.t('st.' + k)) || f; };
 
   var BASE = [
-    ['Google Search', 'Google Search · Brand terms · Exact match · India and Southeast Asia, Q4 retargeting', 'بحث جوجل', 12400, 4.2],
-    ['Meta Ads', 'Meta Ads · Advantage+ shopping · Lookalike 1% of 180-day purchasers', 'إعلانات ميتا', 9800, 3.1],
-    ['TikTok', 'TikTok · Spark Ads · Creator whitelisting, autumn launch, 18 to 34', 'تيك توك', 5600, 2.4],
-    ['YouTube', 'YouTube · Demand Gen · In-feed and Shorts, remarketing website visitors', 'يوتيوب', 4300, 1.8],
-    ['Email', 'Email · Lifecycle · Abandoned cart, three-step sequence with dynamic product blocks', 'البريد الإلكتروني', 1200, 6.7]
+    ['Juniper & Co', 'Juniper & Company Home Goods International (Asia-Pacific) Private Limited', 'جونيبر وشركاه', 12400, 182],
+    ['Kestrel Labs', 'Kestrel Laboratories for Applied Robotics and Embedded Systems Research', 'مختبرات كيستريل', 9800, 96],
+    ['Halcyon', 'Halcyon Hospitality Group, Resorts, Spas and Boutique Hotels Division', 'هالسيون', 5600, 41],
+    ['Brightwater', 'Brightwater Municipal Utilities Cooperative of the Greater Northern Region', 'برايت ووتر', 4300, 233],
+    ['Orchard Co-op', 'Orchard Farmers Cooperative Society for Organic Produce and Dairy', 'تعاونية البستان', 1200, 18]
   ];
   var CASES = {
     long: ['horizontal-scroll-one-pixel', 'The One Pixel That Broke the Layout'],
@@ -28,14 +28,17 @@
     var b = BASE[i % 5], n = Math.floor(i / 5);
     var name = on.rtl ? b[2] : on.long ? b[1] : b[0];
     if (n) name += ' ' + (n + 1);
-    var spend = n ? Math.round(b[3] * (0.4 + rnd(i, 1) * 1.2)) : b[3];
-    var roas = n ? Math.round(b[4] * (0.6 + rnd(i, 2) * 0.8) * 10) / 10 : b[4];
-    if (on.huge) spend *= 98765;
-    if (on.missing && i % 3 === 1) spend = null;
-    if (on.missing && i % 4 === 2) roas = null;
-    return { name: name, spend: spend, roas: roas, trend: [0, 1, 2, 3, 4, 5, 6].map(function (k) { return b[4] * (0.8 + rnd(i, k + 3) * 0.4); }) };
+    var revenue = n ? Math.round(b[3] * (0.4 + rnd(i, 1) * 1.2)) : b[3];
+    var orders = n ? Math.max(1, Math.round(b[4] * (0.6 + rnd(i, 2) * 0.8))) : b[4];
+    if (on.huge) { revenue *= 98765; orders *= 98765; }
+    if (on.missing && i % 3 === 1) revenue = null;
+    if (on.missing && i % 4 === 2) orders = null;
+    return { name: name, revenue: revenue, orders: orders, trend: [0, 1, 2, 3, 4, 5, 6].map(function (k) { return b[4] * (0.8 + rnd(i, k + 3) * 0.4); }) };
   }
 
+  var count0 = function (v) {
+    return new Intl.NumberFormat(on.rtl ? 'ar' : 'en-US', on.huge ? { notation: 'compact', maximumFractionDigits: 1 } : {}).format(v);
+  };
   var money = function (v) {
     return new Intl.NumberFormat(on.rtl ? 'ar' : 'en-US', on.huge ? { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', notation: 'compact', maximumFractionDigits: 1 } : { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(v);
   };
@@ -49,9 +52,9 @@
   function tr(i) {
     var r = row(i);
     return '<tr><th scope="row"><span class="st-name"' + (on.long ? ' title="' + esc(r.name) + '"' : '') + '>' + esc(r.name) + '</span></th>' +
-      '<td class="num' + (r.spend == null ? ' is-missing' : '') + '">' + (r.spend == null ? DASH : money(r.spend)) + '</td>' +
-      '<td class="num' + (r.roas == null ? ' is-missing' : '') + '">' + (r.roas == null ? DASH : new Intl.NumberFormat(on.rtl ? 'ar' : 'en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(r.roas) + '×') + '</td>' +
-      '<td class="trend">' + (r.roas == null ? '' : '<svg viewBox="0 0 56 16" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + spark(r.trend) + '"/></svg>') + '</td></tr>';
+      '<td class="num' + (r.revenue == null ? ' is-missing' : '') + '">' + (r.revenue == null ? DASH : money(r.revenue)) + '</td>' +
+      '<td class="num' + (r.orders == null ? ' is-missing' : '') + '">' + (r.orders == null ? DASH : count0(r.orders)) + '</td>' +
+      '<td class="trend">' + (r.orders == null ? '' : '<svg viewBox="0 0 56 16" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + spark(r.trend) + '"/></svg>') + '</td></tr>';
   }
   function pad(h) { return h > 0 ? '<tr class="st-pad" aria-hidden="true"><td colspan="4" style="height:' + h + 'px"></td></tr>' : ''; }
 
@@ -77,7 +80,7 @@
       body.innerHTML = '';
       var e = document.createElement('div');
       e.className = 'st-empty';
-      e.innerHTML = '<p>' + t('emptyMsg', 'No spend recorded for this week yet.') + '</p><button type="button" class="btn btn-secondary btn-sm">' + t('lastWeek', 'Show last week') + '</button>';
+      e.innerHTML = '<p>' + t('emptyMsg', 'No orders this week yet.') + '</p><button type="button" class="btn btn-secondary btn-sm">' + t('lastWeek', 'Show last week') + '</button>';
       e.querySelector('button').addEventListener('click', function () { toggle(card.querySelector('[data-break="empty"]')); });
       frame.appendChild(e);
       return say(t('emptyStatus', 'Empty state shown instead of a blank table.'));
@@ -108,7 +111,7 @@
     if (next && CASES[k]) lastCase = k;
     if (!next && lastCase === k) lastCase = Object.keys(CASES).filter(function (c) { return on[c]; })[0] || null;
     caseEl.innerHTML = lastCase ? t('why', 'How this holds:') + ' <a href="https://frontendcasebook.com/' + CASES[lastCase][0] + '/">' + CASES[lastCase][1] + '</a>' : '';
-    if (!Object.keys(on).some(function (x) { return on[x]; })) { render(); return say(t('idle', '5 channels. Press a chip to break it.')); }
+    if (!Object.keys(on).some(function (x) { return on[x]; })) { render(); return say(t('idle', '5 customers. Press a chip to break it.')); }
     render();
   }
 

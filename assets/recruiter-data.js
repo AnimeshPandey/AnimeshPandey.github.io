@@ -44,15 +44,15 @@
     },
 
     executiveSummary: [
-      'Senior frontend engineer with 7+ years shipping data-dense SaaS products: MMM dashboards, microfrontend platforms for 50k+ daily users, and agentic AI interfaces.',
-      'At Lifesight, leads frontend for the Unified Measurement OS: multi-touch attribution and a first-party Web SDK, the Shopify integration, agentic AI features for Mia, and platform health (CI validation cut from a 25-minute to a 7-minute median).',
-      'At Tekion, owned 10+ enterprise automotive retail modules, built its microfrontend platform on Webpack Module Federation, and automated the React 16→18 migration across the entire codebase in days.'
+      'Senior frontend engineer with 7+ years of product frontends: marketing measurement at Lifesight, automotive retail at Tekion (50k+ daily users), and government water dashboards at Vassar Labs.',
+      'At Lifesight, works on the frontend of the Unified Measurement OS: 405 merged pull requests in six months on the new Vite and TanStack app (mostly the budget planner, then store-visit measurement, creatives and attribution), and the checks on every merge cut from a 26-minute median to under 8.',
+      'At Tekion, owned 10+ automotive retail modules, designed microfrontends on Webpack Module Federation, and built a Storybook component library; load times dropped by up to 30%.'
     ],
 
     atAGlance: [
       { label: 'Experience',  value: '7+ years' },
       { label: 'Scale',       value: '50k+ daily users' },
-      { label: 'Core stack',  value: 'React · TS · Next.js' },
+      { label: 'Core stack',  value: 'React · TS · TanStack' },
       { label: 'Domains',     value: 'SaaS · MMM · Automotive · GovTech' },
       {
         label: 'Education',
@@ -61,9 +61,9 @@
     ],
 
     fitSignals: [
-      'Platform architecture: CI performance guardrails and team-wide engineering standards',
-      'Data-dense interfaces: MMM curves, time-series attribution, geospatial dashboards',
-      'Agentic AI: real-time LLM streaming, tool-call UX, progressive disclosure of confidence'
+      'Platform health: CI time, bundle and route budgets, layout shift, measured before and after',
+      'Data-dense product screens: a budget planner, attribution tables, geospatial dashboards',
+      'Failure handling: one error framework, built in two stacks'
     ],
 
     /* Experience highlights — derived from employment facts */
@@ -72,14 +72,14 @@
         label:  (lifesightJobs[0] && lifesightJobs[0].company) || 'Lifesight',
         role:   (lifesightJobs[0] && lifesightJobs[0].role)    || 'Senior Software Engineer',
         period: period(lifesightJobs[0]),
-        detail: (lifesightJobs[0] && lifesightJobs[0].detail)  || 'Unified Measurement OS · SSR dashboards · Mia agentic AI',
+        detail: (lifesightJobs[0] && lifesightJobs[0].detail)  || 'Unified Measurement OS · budget planner · CI 26 → 8 min',
         anchor: '#experience'
       },
       {
         label:  (tekionJobs[0] && tekionJobs[0].company) || 'Tekion',
         role:   (tekionJobs[0] && tekionJobs[0].role)    || 'Software Engineer',
         period: period(tekionJobs[0]) + (tekionJobs[1] ? ' (SWE) · ' + period(tekionJobs[1]) + ' (Assoc)' : ''),
-        detail: '10+ MFE modules · Webpack Module Federation · 50k+ daily users',
+        detail: '10+ modules · Webpack Module Federation · 50k+ daily users',
         anchor: '#experience'
       },
       {
@@ -93,36 +93,21 @@
         label:  (edu.school) || 'IIITDM Jabalpur',
         role:   (edu.degree) || 'B.Tech Computer Science and Engineering',
         period: (edu.start || 2015) + ' – ' + (edu.end || 2019),
-        detail: 'ACM ICPC participant',
+        detail: 'CPI 7.9 / 10',
         anchor: '#education'
       }
     ],
 
     topProjects: [
-      {
-        name:   'Microfrontend Architecture at Scale',
-        metric: '10+ independent teams · Module Federation · Lighthouse budgets in CI',
-        anchor: '#projects',
-        tags:   ['Module Federation', 'React', 'TypeScript']
-      },
-      {
-        name:   'Mia: Agentic AI Analytics Interface',
-        metric: 'Real-time LLM streaming · tool-call panels · progressive confidence UI',
-        anchor: '#projects',
-        tags:   ['Agentic AI', 'LangChain', 'Streaming']
-      },
-      {
-        name:   'Marketing Intelligence Dashboard',
-        metric: 'Enterprise MMM · incrementality · SSR · Core Web Vitals CI',
-        anchor: '#projects',
-        tags:   ['Next.js', 'SSR', 'Playwright']
-      }
+      { name: 'A budget planner for optimizer runs that take minutes', metric: '110 merged PRs · long runs shown honestly', anchor: '#proj-planner', tags: ['React', 'TanStack Query', 'Zustand'] },
+      { name: 'Keeping a large React app fast', metric: 'CI 26 → 8 min median · layout shift 0.136 → 0.004', anchor: '#proj-speed', tags: ['Vite', 'GitHub Actions', 'Playwright'] },
+      { name: 'Microfrontends on Module Federation', metric: '50k+ daily users · load times down up to 30%', anchor: '#proj-microfrontend', tags: ['Module Federation', 'React', 'TypeScript'] }
     ],
 
     skillsTier: {
-      primary:   (F.skills && F.skills.primary)   || ['React', 'TypeScript', 'Next.js', 'Microfrontends', 'Module Federation'],
-      secondary: (F.skills && F.skills.secondary) || ['Node.js', 'Playwright', 'Design Systems', 'D3.js', 'GraphQL', 'Storybook'],
-      also:      (F.skills && F.skills.also)       || ['Agentic AI', 'LangChain', 'WCAG 2.1', 'AWS', 'Docker', 'RAG', 'Highcharts']
+      primary:   (F.skills && F.skills.primary)   || ['React', 'TypeScript', 'TanStack Query', 'Zustand', 'Microfrontends', 'Module Federation'],
+      secondary: (F.skills && F.skills.secondary) || ['Vite', 'Vitest', 'Playwright', 'Redux', 'Design Systems', 'Storybook', 'Next.js'],
+      also:      (F.skills && F.skills.also)       || ['WCAG 2.1', 'Lighthouse', 'Highcharts', 'Leaflet', 'D3.js', 'Node.js', 'Angular']
     },
 
     scanSteps: [

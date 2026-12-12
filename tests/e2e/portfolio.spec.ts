@@ -71,6 +71,7 @@ test.describe('Skills', () => {
     for (const chip of await chips.all()) {
       const href = (await chip.getAttribute('href'))!;
       if (href.startsWith('#')) await expect(page.locator(`.pc${href}`)).toHaveCount(1);
+      else if (href.startsWith('/')) expect((await page.request.get(href)).ok()).toBe(true);
       else expect(href).toMatch(/^https:\/\/(frontendcasebook\.com\/[a-z0-9-]+\/|github\.com\/AnimeshPandey\/AnimeshPandey\.github\.io\/tree\/main\/)/);
     }
   });

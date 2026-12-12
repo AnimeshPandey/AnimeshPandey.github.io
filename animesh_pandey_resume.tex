@@ -56,13 +56,13 @@
 \section*{Summary}
 \textbf{Senior Frontend Engineer} with \textbf{7+ years} of experience building scalable, high-performance SaaS platforms and enterprise applications across marketing analytics, automotive retail, and geospatial domains.
 Expert in \textbf{React}, \textbf{TypeScript}, and frontend platform engineering, with deep experience in \textbf{design systems}, \textbf{microfrontends}, \textbf{server-side rendering (SSR)}, \textbf{accessibility (WCAG)}, and \textbf{performance optimization (Core Web Vitals)}.
-Proven track record of shipping customer-facing platforms serving \textbf{50k+ daily users}, building \textbf{agentic AI product interfaces}, and leading teams on scalable UI infrastructure, testing strategy, and frontend platform health.
+Proven track record of shipping customer-facing platforms serving \textbf{50k+ daily users} and leading teams on scalable UI infrastructure, testing strategy, and frontend platform health.
 
 % ===== Highlights =====
 \section*{Highlights}
 \begin{itemize}
   \item Delivered scalable frontend platform systems powering enterprise SaaS products and customer workflows for \textbf{50k+ daily active users}.
-  \item Cut frontend CI validation time from a \textbf{25-minute to a 7-minute median} and fixed layout shift (CLS) across every product module of a marketing analytics platform.
+  \item Cut the checks on every merge from a \textbf{26-minute median to under 8 minutes}, and layout shift on the worst phone page from \textbf{0.136 to 0.004}, on a marketing measurement platform.
   \item Built reusable design systems, \textbf{Storybook}-documented component libraries, and frontend standards, reducing duplicate code by \textbf{25\%} and improving delivery velocity across multiple squads.
   \item Introduced \textbf{AI-driven engineering workflows} (agentic AI, LLM-assisted tooling) that reduced repetitive developer effort by \textbf{30\%}, freeing engineers for higher-leverage product work.
 \end{itemize}
@@ -84,17 +84,12 @@ Proven track record of shipping customer-facing platforms serving \textbf{50k+ d
 \companyfirst{Lifesight, Bangalore}
 \role{Senior Software Engineer}{Dec 2025 -- Present}
 \begin{itemize}
-  \item Leading frontend platform development for \textbf{Lifesight's Unified Measurement OS}, a marketing intelligence SaaS combining \textbf{marketing mix modeling (MMM)}, incrementality testing, and causal attribution that helps enterprise brands optimize campaign ROI across channels.
-  \item Built the frontend for \textbf{multi-touch attribution (MTA)} and a \textbf{first-party Web SDK}: per-domain event capture and container setup, taxonomy rules with undo, and touchpoint-to-conversion attribution views.
-  \item Built frontend features for \textbf{Mia (Ask Lifesight)}, Lifesight's \textbf{agentic AI} marketing analyst: value cards and in-chat prompt flows grounded in each workspace's measurement data.
-  \item Designed and built \textbf{one pinning service for every product module}, from the backend design and per-kind API contract to a frontend that degrades gracefully while the backend rolls out.
-  \item Shipped the \textbf{Shopify integration} UI (storefront pixel setup and data-transformation configuration) and cloud storage integrations (CSV, Amazon S3, Google Cloud Storage) with printable PDF reports.
-  \item Led \textbf{frontend platform health}: cut CI validation from a \textbf{25-minute to a 7-minute median}, removed unused code across six stacked pull requests with \textbf{knip}, tightened the component size budget from 200 to 120 lines, and fixed \textbf{layout shift (CLS)} across every module.
-  \item Architected \textbf{SSR-capable analytics dashboards} and reporting workflows using \textbf{React}, \textbf{TypeScript}, and \textbf{Next.js}, optimized for high-volume enterprise datasets; the current platform runs on \textbf{Vite}, \textbf{TanStack Router/Query}, and \textbf{Zustand}.
-  \item Established \textbf{performance budgets} and frontend observability, including \textbf{Lighthouse} audits, Core Web Vitals monitoring, and bundle optimization, for responsive, reliable interfaces for global enterprise users.
-  \item Implemented \textbf{A/B testing} and experimentation infrastructure for growth engineering workflows; drove \textbf{accessibility (WCAG 2.1)} and semantic HTML standards across the platform.
-  \item Introduced \textbf{automated testing} (unit, integration, end-to-end) with \textbf{Vitest}, \textbf{Jest}, \textbf{React Testing Library}, \textbf{Mock Service Worker}, and \textbf{Playwright}, improving release confidence and reducing regression cycles.
-  \item Mentored engineers on frontend architecture and performance, led architecture reviews, and partnered with product, data, and backend teams in an \textbf{Agile/Scrum} environment.
+  \item Frontend for \textbf{Lifesight's Unified Measurement OS}, a marketing measurement platform combining \textbf{marketing mix modeling (MMM)}, incrementality testing and causal attribution: \textbf{405 merged pull requests} in six months on the new \textbf{Vite}, \textbf{TanStack Router/Query} and \textbf{Zustand} app, after about 185 on the older \textbf{React} and \textbf{Redux-saga} app.
+  \item Built the \textbf{budget planner} (110 merged PRs): the scenario wizard with channel bounds and month-by-month pacing, a run screen with an honest progress bar and failure recovery for optimizer runs that take minutes, and saved plans that keep their own results and controls.
+  \item Built the \textbf{store-visit measurement} module end to end (41 merged PRs): study setup, data imports from CSV, Amazon S3 and Google Cloud Storage, daily visit analysis and a printable report; plus screens in creatives, attribution (a virtualised breakdown table) and the causal graph view.
+  \item Led \textbf{frontend platform health}: cut the checks on every merge from a \textbf{26-minute median to under 8}, held the entry bundle under a \textbf{400 kB budget} and added budgets for 61 routes, cut layout shift on the worst phone page from \textbf{0.136 to 0.004}, removed unused code with \textbf{knip}, and capped components at 120 lines.
+  \item Built a \textbf{context-aware error framework} twice, in the Redux-saga app and again in the TanStack app: validation failures handled per domain, recovery screens instead of sign-outs when an essential API returns a 5XX, and debugging breadcrumbs; in the older app also route guards, workspace switching and \textbf{PostHog} product analytics.
+  \item Wrote tests with \textbf{Vitest}, \textbf{React Testing Library}, \textbf{Mock Service Worker} and \textbf{Playwright}.
 \end{itemize}
 
 \company{Tekion, Bangalore}

@@ -200,3 +200,19 @@ test.describe('Menu drawer swipe', () => {
     await expect(page.locator('#hamburger')).toBeFocused();
   });
 });
+
+test.describe('Language switch', () => {
+  test('the pressed language control stays put while the copy reflows', async ({ page }) => {
+    await page.goto('/');
+    const group = page.locator('.site-footer [data-lang-control]');
+    for (const lang of ['hi', 'es', 'en']) {
+      await group.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(200);
+      const before = (await group.boundingBox())!.y;
+      await group.locator(`label:has(input[value=${lang}])`).click();
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await page.waitForTimeout(500);
+      expect(Math.abs((await group.boundingBox())!.y - before)).toBeLessThanOrEqual(2);
+    }
+  });
+});

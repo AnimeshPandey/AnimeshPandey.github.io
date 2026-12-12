@@ -37,7 +37,7 @@
         start:     '2025-12',           // Dec 2025
         end:       null,                // Present
         display:   'Dec 2025 – Present',
-        detail:    'Unified Measurement OS · attribution and Web SDK · Mia agentic AI · platform health',
+        detail:    'Unified Measurement OS · budget planner · store-visit measurement · CI 26 → 8 min',
         anchor:    '#experience'
       },
       {
@@ -47,7 +47,7 @@
         start:     '2022-04',           // Apr 2022
         end:       '2025-09',           // Sept 2025
         display:   'Apr 2022 – Sept 2025',
-        detail:    'MFE platform · Module Federation · 50k+ daily users',
+        detail:    'Microfrontends on Module Federation · 50k+ daily users',
         anchor:    '#experience'
       },
       {
@@ -96,21 +96,19 @@
 
     /* Matches .pc-name values in index.html */
     projects: [
-      { name: 'Microfrontend Architecture at Scale',   metric: '10+ teams · Module Federation · CI budgets', anchor: '#projects', tags: ['Module Federation', 'React', 'TypeScript'] },
-      { name: 'Kerala-WRIS Water Intelligence Platform', metric: 'GovTech · geospatial dashboards · D3.js', anchor: '#projects', tags: ['GovTech', 'D3.js', 'Node.js'] },
-      { name: 'Mia: Agentic AI Analytics Interface',   metric: 'Real-time LLM streaming · tool-call panels', anchor: '#projects', tags: ['Agentic AI', 'LangChain', 'Streaming'] },
-      { name: 'Attribution Anomaly Intelligence',      metric: 'AI layer · PELT changepoint detection',     anchor: '#projects', tags: ['AI', 'Attribution', 'Lifesight'] },
-      { name: 'Marketing Intelligence Dashboard',      metric: 'Enterprise MMM · SSR · Core Web Vitals CI', anchor: '#projects', tags: ['Next.js', 'SSR', 'Playwright'] },
-      { name: 'Enterprise Component Library',          metric: '20+ components · Storybook · WCAG 2.1',  anchor: '#projects', tags: ['Design Systems', 'Storybook', 'WCAG 2.1'] },
-      { name: 'AI Dev Tooling Suite',                  metric: 'React 16→18 migration · MFE scaffolder',    anchor: '#projects', tags: ['CLI', 'GitHub Actions', 'GPT-4'] },
-      { name: 'Dealer Operations Mobile App',          metric: 'Offline-first · SQLite sync · React Native', anchor: '#projects', tags: ['React Native', 'Redux', 'SQLite'] },
-      { name: 'Performance CI Guard',                  metric: 'Webpack bundle budgets · automated regress', anchor: '#projects', tags: ['CI', 'Webpack', 'Performance'] }
+      { name: 'A budget planner for optimizer runs that take minutes', metric: '110 merged PRs · long runs shown honestly', anchor: '#projects', tags: ['React', 'TanStack Query', 'Zustand'] },
+      { name: 'Keeping a large React app fast',          metric: 'CI 26 → 8 min median · CLS 0.136 → 0.004', anchor: '#projects', tags: ['Vite', 'GitHub Actions', 'Playwright'] },
+      { name: 'One error framework, built twice',        metric: 'Redux-saga app, then TanStack app',      anchor: '#projects', tags: ['React', 'Redux-saga', 'Zod'] },
+      { name: 'Store-visit measurement, end to end',     metric: '41 merged PRs',                          anchor: '#projects', tags: ['React', 'TypeScript'] },
+      { name: 'Microfrontends on Module Federation',     metric: '50k+ daily users · load times down up to 30%', anchor: '#projects', tags: ['Module Federation', 'React', 'TypeScript'] },
+      { name: 'Shared component library',                metric: '20+ components · duplicate code down 25%', anchor: '#projects', tags: ['Storybook', 'React'] },
+      { name: 'Kerala-WRIS Water Intelligence Platform', metric: 'Statewide · API overhead down 30%',      anchor: '#projects', tags: ['Angular 8', 'Highcharts', 'Leaflet'] }
     ],
 
     skills: {
-      primary:   ['React', 'TypeScript', 'Next.js', 'Microfrontends', 'Module Federation'],
-      secondary: ['Node.js', 'Playwright', 'Design Systems', 'D3.js', 'GraphQL', 'Storybook'],
-      also:      ['Agentic AI', 'LangChain', 'WCAG 2.1', 'AWS', 'Docker', 'RAG', 'Highcharts']
+      primary:   ['React', 'TypeScript', 'TanStack Query', 'Zustand', 'Microfrontends', 'Module Federation'],
+      secondary: ['Vite', 'Vitest', 'Playwright', 'Redux', 'Design Systems', 'Storybook', 'Next.js'],
+      also:      ['WCAG 2.1', 'Lighthouse', 'Highcharts', 'Leaflet', 'D3.js', 'Node.js', 'Angular']
     }
 
   };
