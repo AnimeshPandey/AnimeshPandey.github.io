@@ -15,7 +15,7 @@ window.__EGG_DATA = {
   orbitNodes: [
     { label: 'React',       color: '#61DAFB' },
     { label: 'TypeScript',  color: '#6baed6' },
-    { label: 'Next.js',     color: '#BF5A32' },
+    { label: 'Next.js',     color: '#D9481F' },
     { label: 'MFE',         color: '#4E7A68' },
     { label: 'D3.js',       color: '#F9A825' },
     { label: 'Node.js',     color: '#68A063' },

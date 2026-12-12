@@ -13,67 +13,67 @@
 @font-face { font-family: 'Newsreader Fallback'; font-style: italic; src: local('Georgia Italic'), local('Georgia-Italic'); size-adjust: 91.1%; ascent-override: 81.2%; descent-override: 28.5%; line-gap-override: 0%; }
 @font-face { font-family: 'Plus Jakarta Sans Fallback'; src: local('Arial'), local('Helvetica'); size-adjust: 104.6%; ascent-override: 99.4%; descent-override: 21%; line-gap-override: 0%; }
 
-/* ── Design tokens — light / warm paper (default) ── */
+/* ── Design tokens — light / neutral paper (default) ── */
 :root {
   color-scheme: light;
-  --bg:             #FAF8F4;
-  --error:          #B0352A;
-  --error-bg:       rgba(176,53,42,.08);
-  --surface:        #F2EDE4;
-  --surface-2:      #E9E2D5;
-  --ink:            #1C1714;
-  --ink-2:          #5C4F47;
-  --ink-3:          #685D57; /* darkened from #9B8C84 — raw value was 2.52:1 vs --surface-2 (worst-case realistic bg, fails WCAG AA at small text sizes); 4.95:1 */
-  --accent:         #BF5A32;
-  --accent-bg:      #F8E5DA;
-  --accent-dim:     rgba(191,90,50,.12);
-  --accent-contrast: #000000; /* text-on-accent-bg; #BF5A32 is 4.45:1 vs white (fails WCAG AA), 4.72:1 vs black */
-  --accent-ink:     #994828; /* text-on-page-bg (accent used as body text, not a button fill); raw #BF5A32 is 3.81:1 vs --surface-2 (fails), darkened 20% toward black passes 4.92:1 */
+  --bg:             #F7F7F5;
+  --error:          #B3203E;
+  --error-bg:       rgba(179,32,62,.08);
+  --surface:        #EEEEEA;
+  --surface-2:      #E4E4DF;
+  --ink:            #141414;
+  --ink-2:          #4E4E4B;
+  --ink-3:          #61615D;
+  --accent:         #D9481F;
+  --accent-bg:      #FBE2D9;
+  --accent-dim:     rgba(217,72,31,.12);
+  --accent-contrast: #000000;
+  --accent-ink:     #A93716;
   --sage:           #4E7A68;
   --sage-bg:        #D3E8DF;
-  --sage-ink:       #375549; /* text-on-sage-bg; raw #4E7A68 is 3.80:1 vs --sage-bg (fails). Flat sRGB math for the prior #456d5d (11% darker) came out to 4.55:1, but a real rendered-pixel audit (small 11.5px mono text, anti-aliased) measured only 3.92:1 — flat-color contrast math understates real text rendering at small sizes, so don't tune to the bare 4.5:1 minimum. Darkened 30% toward black for 6.40:1 headroom, verified 4.5:1+ via live audit. */
-  --border:         #DDD6C9;
-  --border-2:       #CAC2B4;
-  --line-strong:    #8A7E74;
-  --ok:             #2E6B4B;
+  --sage-ink:       #1F6A48;
+  --border:         #E0E0DB;
+  --border-2:       #CACAC4;
+  --line-strong:    #7A7A75;
+  --ok:             #1F6A48;
   --warn:           #8A5300;
-  --grid:           rgba(28,23,20,.05);
+  --grid:           rgba(20,20,20,.05);
   --focus:          var(--accent-ink);
-  --header-bg:      rgba(250,248,244,.92);
+  --header-bg:      rgba(247,247,245,.92);
   --serif:          'Newsreader', 'Newsreader Fallback', Georgia, serif;
   --sans:           'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, sans-serif;
   --mono:           'JetBrains Mono', Menlo, 'Courier New', monospace;
-  --theme-color-val: #FAF8F4;
+  --theme-color-val: #F7F7F5;
 }
 
 /* ── Dark / Charcoal ── */
 [data-theme="dark"] {
   color-scheme: dark;
-  --error:          #F2806E;
-  --error-bg:       rgba(224,92,75,.12);
-  --bg:             #141210;
-  --surface:        #1C1916;
-  --surface-2:      #252220;
-  --ink:            #F5F0E8;
-  --ink-2:          #C4B8AE;
-  --ink-3:          #938882; /* darkened from #7A6E68 — raw value was 3.21:1 vs --surface-2 (worst-case realistic bg, fails WCAG AA at small text sizes); 4.58:1 */
-  --accent:         #E07A52;
-  --accent-bg:      rgba(224,122,82,.14);
-  --accent-dim:     rgba(224,122,82,.10);
-  --accent-contrast: #000000; /* #E07A52 is 2.97:1 vs white (fails WCAG AA), 7.08:1 vs black */
-  --accent-ink:     #E07A52; /* already passes as body text: 6.30:1 vs --bg */
+  --error:          #F47C93;
+  --error-bg:       rgba(244,124,147,.12);
+  --bg:             #111111;
+  --surface:        #191918;
+  --surface-2:      #222221;
+  --ink:            #F2F2EF;
+  --ink-2:          #BDBDB8;
+  --ink-3:          #93938E;
+  --accent:         #F0643A;
+  --accent-bg:      rgba(240,100,58,.14);
+  --accent-dim:     rgba(240,100,58,.10);
+  --accent-contrast: #000000;
+  --accent-ink:     #F0643A;
   --sage:           #7BAF98;
   --sage-bg:        rgba(78,122,104,.18);
-  --sage-ink:       #7BAF98; /* already passes as text-on-sage-bg: 5.59:1 */
-  --border:         #2E2926;
-  --border-2:       #3D3632;
-  --line-strong:    #7A6F68;
-  --ok:             #6FC28F;
+  --sage-ink:       #6CC490;
+  --border:         #2A2A29;
+  --border-2:       #383836;
+  --line-strong:    #737370;
+  --ok:             #6CC490;
   --warn:           #E2AE4A;
-  --grid:           rgba(245,240,232,.05);
+  --grid:           rgba(242,242,239,.05);
   --focus:          var(--accent-ink);
-  --header-bg:      rgba(20,18,16,.92);
-  --theme-color-val: #141210;
+  --header-bg:      rgba(17,17,17,.92);
+  --theme-color-val: #111111;
 }
 
 /* ── Sage mist — light base, forest-green accent ── */
@@ -199,28 +199,30 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --bg:             #141210;
-    --surface:        #1C1916;
-    --surface-2:      #252220;
-    --ink:            #F5F0E8;
-    --ink-2:          #C4B8AE;
-    --ink-3:          #938882;
-    --accent:         #E07A52;
-    --accent-bg:      rgba(224,122,82,.14);
-    --accent-dim:     rgba(224,122,82,.10);
+    --error:          #F47C93;
+    --error-bg:       rgba(244,124,147,.12);
+    --bg:             #111111;
+    --surface:        #191918;
+    --surface-2:      #222221;
+    --ink:            #F2F2EF;
+    --ink-2:          #BDBDB8;
+    --ink-3:          #93938E;
+    --accent:         #F0643A;
+    --accent-bg:      rgba(240,100,58,.14);
+    --accent-dim:     rgba(240,100,58,.10);
     --accent-contrast: #000000;
-    --accent-ink:     #E07A52;
+    --accent-ink:     #F0643A;
     --sage:           #7BAF98;
     --sage-bg:        rgba(78,122,104,.18);
-    --sage-ink:       #7BAF98; /* mirrors [data-theme="dark"]; already passes as text-on-sage-bg: 5.59:1 */
-    --border:         #2E2926;
-    --border-2:       #3D3632;
-    --line-strong:    #7A6F68;
-    --ok:             #6FC28F;
+    --sage-ink:       #6CC490;
+    --border:         #2A2A29;
+    --border-2:       #383836;
+    --line-strong:    #737370;
+    --ok:             #6CC490;
     --warn:           #E2AE4A;
-    --grid:           rgba(245,240,232,.05);
+    --grid:           rgba(242,242,239,.05);
     --focus:          var(--accent-ink);
-    --header-bg:      rgba(20,18,16,.92);
-    --theme-color-val: #141210;
+    --header-bg:      rgba(17,17,17,.92);
+    --theme-color-val: #111111;
   }
 }

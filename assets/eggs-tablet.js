@@ -163,7 +163,7 @@
       /* Draw hub */
       ctx.beginPath();
       ctx.arc(cx, cy, 4, 0, 6.2832);
-      ctx.fillStyle = 'rgba(191,90,50,.6)';
+      ctx.fillStyle = 'rgba(217,72,31,.6)';
       ctx.fill();
 
       /* Draw nodes + labels */
@@ -182,7 +182,7 @@
 
         /* Label */
         ctx.font = '11px "JetBrains Mono",monospace';
-        ctx.fillStyle = 'rgba(250,248,244,.9)';
+        ctx.fillStyle = 'rgba(247,247,245,.9)';
         ctx.textAlign  = nx > cx ? 'left' : 'right';
         var lx = nx > cx ? nx + 13 : nx - 13;
         ctx.fillText(n.label, lx, ny + 4);
