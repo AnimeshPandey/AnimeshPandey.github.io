@@ -214,6 +214,8 @@
     "casebookTitle": "The Frontend Casebook",
     "casebookDesc": "31 live, scrollable frontend case studies on skeleton screens, perceived performance and streaming UIs. Each has an interactive demo and reading levels for junior, mid and staff engineers.",
     "casebookBtn": "Explore the Casebook",
+    "fdmLead": "Also by me:",
+    "fdmDesc": ", an open book of runnable frontend system design with demos, challenges and interview mocks.",
     "onSite": "On site",
     "alsoOn": "Also on",
     "minRead": "min read",
