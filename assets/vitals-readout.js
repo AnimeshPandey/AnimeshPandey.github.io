@@ -107,5 +107,7 @@
 
   btn.addEventListener('click', function () { setOpen(panel.hidden); });
   next.addEventListener('click', function () { if (at < beats.length - 1) show(at + 1); else close(); });
-  panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+  (panel.closest('.hero-card') || panel).addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { e.stopPropagation(); close(); }
+  });
 }());

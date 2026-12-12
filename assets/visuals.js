@@ -843,6 +843,11 @@
     if (!nav || !caps.coarsePointer) return;
     var startX = 0, startY = 0, tracking = false;
 
+    function settle() {
+      nav.style.transition = '';
+      nav.style.transform = '';
+    }
+
     nav.addEventListener('touchstart', function (e) {
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;
@@ -853,21 +858,20 @@
       if (!tracking) return;
       var dx = e.touches[0].clientX - startX;
       var dy = Math.abs(e.touches[0].clientY - startY);
-      if (dx >= 0 || dy > Math.abs(dx) * 1.2) { tracking = false; return; }
-      nav.style.transform = 'translateX(' + (-dx) + 'px)';
+      if (dx <= 0 || dy > dx * 1.2) { if (dx < 0 || dy > 10) { tracking = false; settle(); } return; }
+      nav.style.transition = 'none';
+      nav.style.transform = 'translateX(' + dx + 'px)';
     }, { passive: true });
 
     nav.addEventListener('touchend', function (e) {
       if (!tracking) return;
       tracking = false;
       var dx = e.changedTouches[0].clientX - startX;
-      nav.style.transition = 'transform .3s cubic-bezier(.16,1,.3,1)';
-      if (dx < -80) {
+      settle();
+      if (dx > 80) {
         var closeBtn = document.getElementById('mobile-nav-close');
         if (closeBtn) closeBtn.click();
       }
-      nav.style.transform = '';
-      setTimeout(function () { nav.style.transition = ''; }, 320);
     }, { passive: true });
   }
 
