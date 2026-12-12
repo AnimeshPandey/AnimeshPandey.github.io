@@ -1,83 +1,81 @@
-/* === theme.js ===
- * Owns theme application only. Menu binding is handled by prefs-chrome.js
- * autoBootMenus(), which uses a lazy reference to window.applyTheme.
- */
 (function () {
   'use strict';
+  var root = document.documentElement;
+  var THEMES = ['light', 'dark', 'sage', 'slate', 'dusk', 'high-contrast'];
+  var DARK = { dark: 1, slate: 1, dusk: 1, 'high-contrast': 1 };
+  var EGGS = ['sage', 'slate', 'dusk'];
+  var mqDark = matchMedia('(prefers-color-scheme: dark)');
+  var mqMore = matchMedia('(prefers-contrast: more)');
 
-  var THEMES = [
-    { id: 'light', label: 'Warm paper' },
-    { id: 'dark', label: 'Charcoal' },
-    { id: 'sage', label: 'Sage mist' },
-    { id: 'slate', label: 'Slate studio' },
-    { id: 'dusk', label: 'Dusk editorial' },
-    { id: 'high-contrast', label: 'High contrast' }
-  ];
+  function stored() { try { var t = localStorage.getItem('theme'); return THEMES.indexOf(t) > -1 ? t : null; } catch (e) { return null; } }
+  function system() { return mqMore.matches ? 'high-contrast' : mqDark.matches ? 'dark' : 'light'; }
 
-  function isValidTheme(id) {
-    for (var i = 0; i < THEMES.length; i++) {
-      if (THEMES[i].id === id) return true;
-    }
-    return false;
-  }
-
-  function getStoredTheme() {
-    try {
-      var t = localStorage.getItem('theme');
-      return isValidTheme(t) ? t : 'light';
-    } catch (e) { return 'light'; }
-  }
-
-  var DARK_THEMES = { dark: 1, slate: 1, dusk: 1, 'high-contrast': 1 };
-
-  function applyTheme(id) {
-    if (!isValidTheme(id)) id = 'light';
-
-    document.documentElement.dataset.theme = id;
-    try { localStorage.setItem('theme', id); } catch (e) {}
-
+  function paint(id) {
+    root.dataset.theme = id;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var v = getComputedStyle(root).getPropertyValue('--theme-color-val').trim();
+    if (meta && v) meta.content = v;
+    var btn = document.getElementById('theme-toggle');
+    if (btn) btn.setAttribute('aria-pressed', DARK[id] ? 'true' : 'false');
+    var choice = stored() || 'auto';
+    document.querySelectorAll('[data-theme-control] input').forEach(function (r) { r.checked = r.value === choice; });
     document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: id } }));
-
-    requestAnimationFrame(function () {
-      /* H45 — sync theme-color meta */
-      var metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) {
-        var v = getComputedStyle(document.documentElement)
-          .getPropertyValue('--theme-color-val').trim();
-        if (v) metaTheme.content = v;
-      }
-      /* H45 — sync color-scheme meta */
-      var metaCS = document.querySelector('meta[name="color-scheme"]');
-      if (metaCS) metaCS.content = DARK_THEMES[id] ? 'dark' : 'light';
-    });
-
-    var items = document.querySelectorAll('.theme-menu-item[data-t]');
-    for (var i = 0; i < items.length; i++) {
-      items[i].setAttribute('aria-selected', items[i].dataset.t === id ? 'true' : 'false');
-    }
-
-    var label = 'High contrast';
-    for (var j = 0; j < THEMES.length; j++) {
-      if (THEMES[j].id === id) { label = THEMES[j].label; break; }
-    }
-    document.querySelectorAll('.theme-pick-btn').forEach(function (btn) {
-      if (btn.classList.contains('lang-pick-btn')) return;
-      btn.setAttribute('aria-label', 'Theme: ' + label + '. Change');
-    });
-
-    /* F37 — announce theme change to screen readers */
-    var announceEl = document.getElementById('shortcut-announce');
-    if (announceEl) {
-      announceEl.textContent = 'Theme changed to ' + label;
-      setTimeout(function () {
-        if (announceEl.textContent.indexOf('Theme') === 0) announceEl.textContent = '';
-      }, 2500);
-    }
   }
 
-  // Expose globally so prefs-chrome.js autoBootMenus callbacks can call it lazily
-  window.applyTheme = applyTheme;
+  function wave(x, y, fn) {
+    if (!document.startViewTransition || x == null || matchMedia('(prefers-reduced-motion: reduce)').matches) return fn();
+    var r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    var st = root.style;
+    st.setProperty('--vt-x', x + 'px');
+    st.setProperty('--vt-y', y + 'px');
+    st.setProperty('--vt-max', Math.ceil(r + 8) + 'px');
+    st.setProperty('--vt-dur', Math.round(Math.min(1100, Math.max(700, r * .7))) + 'ms');
+    var id = ++wave.id;
+    root.classList.add('vt-wave');
+    document.startViewTransition(fn).finished.finally(function () { if (id === wave.id) root.classList.remove('vt-wave'); });
+  }
 
-  // Apply stored theme on boot
-  applyTheme(getStoredTheme());
+  wave.id = 0;
+
+  var quick = [], eggIdx = 0;
+  function set(choice, x, y) {
+    var now = Date.now();
+    quick = quick.filter(function (t) { return now - t < 3000; });
+    quick.push(now);
+    if (quick.length >= 5) {
+      quick = [];
+      choice = EGGS[eggIdx++ % EGGS.length];
+      var toast = document.getElementById('copyToast');
+      var winks = (window.__EGG_DATA && window.__EGG_DATA.themeWinks) || ['Found the hidden themes. This one is ' + choice + '.'];
+      if (toast) {
+        toast.textContent = winks[(eggIdx - 1) % winks.length] + ' (' + choice + ')';
+        toast.classList.add('show');
+        setTimeout(function () { toast.classList.remove('show'); }, 2800);
+      }
+    }
+    try { choice === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', choice); } catch (e) {}
+    wave(x, y, function () { paint(choice === 'auto' ? system() : choice); });
+  }
+
+  function onSystem() { if (!stored()) paint(system()); }
+  mqDark.addEventListener('change', onSystem);
+  mqMore.addEventListener('change', onSystem);
+
+  function boot() {
+    paint(stored() || system());
+    var btn = document.getElementById('theme-toggle');
+    if (btn) btn.addEventListener('click', function () {
+      var r = btn.getBoundingClientRect();
+      set(DARK[root.dataset.theme] ? 'light' : 'dark', r.left + r.width / 2, r.top + r.height / 2);
+    });
+    document.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t.matches || !t.matches('[data-theme-control] input')) return;
+      var r = t.closest('label').getBoundingClientRect();
+      set(t.value, r.left + r.width / 2, r.top + r.height / 2);
+    });
+  }
+
+  window.applyTheme = set;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

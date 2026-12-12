@@ -73,6 +73,7 @@
         setThreshold(els.cls, clsValue, 0.1, 0.25);
       });
       clsObserver.observe({ type: 'layout-shift', buffered: true });
+      if (els.cls.textContent === '—') { els.cls.textContent = '0.00'; setThreshold(els.cls, 0, 0.1, 0.25); }
     } catch (e) { /* leave as "—" */ }
   }
 }());

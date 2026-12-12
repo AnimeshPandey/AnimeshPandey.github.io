@@ -5,7 +5,7 @@ import path from 'path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const SITE_SRC = fs.readdirSync(path.join(ROOT, 'site/src'), { recursive: true })
   .filter((f) => /\.(njk|md|html)$/.test(f)).map((f) => path.join('site/src', f));
-const FILES = ['index.html', '404.html', 'llms.txt', 'assets/recruiter-data.js',
+const FILES = ['llms.txt', 'assets/recruiter-data.js',
   'assets/i18n/locales/en.json', 'assets/i18n/locales/es.json', 'assets/i18n/locales/hi.json', ...SITE_SRC];
 
 const hits = [];

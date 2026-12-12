@@ -49,6 +49,7 @@ console.log('→ Installing portfolio site dependencies…');
 run('npm', ['install'], path.join(ROOT, 'site'));
 
 console.log('→ Building portfolio site…');
+rmrf(SITE_OUT);
 run('npm', ['run', 'build'], path.join(ROOT, 'site'), { ELEVENTY_OUTPUT_DIR: SITE_OUT });
 excludeFromICloudSync(SITE_OUT);
 

@@ -1,0 +1,16 @@
+<script>
+(function(){var d=document.documentElement,s=localStorage,m=function(q){return matchMedia(q).matches};
+try{if(s.getItem('themev')!=='2'){s.removeItem('theme');s.setItem('themev','2')}}catch(e){}
+var t=null;try{t=s.getItem('theme')}catch(e){}
+if(['light','dark','sage','slate','dusk','high-contrast'].indexOf(t)===-1)t=m('(prefers-contrast: more)')?'high-contrast':m('(prefers-color-scheme: dark)')?'dark':'light';
+d.dataset.theme=t;var l=null;try{l=s.getItem('locale')}catch(e){}if(l)d.lang=l;})();
+</script>
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+<script src="/assets/sw-migrate.js?v=__AP_BUILD_ID__"></script>
+<link rel="stylesheet" href="/assets/styles/foundation.css?v=__AP_BUILD_ID__" />
+<link rel="stylesheet" href="/assets/theme.css?v=__AP_BUILD_ID__" />
+<link rel="stylesheet" href="/assets/site.css?v=__AP_BUILD_ID__" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="alternate" type="application/rss+xml" title="Animesh Pandey: writing" href="https://anmshpndy.com/feed.xml" />

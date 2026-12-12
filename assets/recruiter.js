@@ -26,13 +26,12 @@
   var panel    = d.getElementById('rm-panel');
   var backdrop = panel && panel.querySelector('.rm-panel-backdrop');
   var sheet    = panel && panel.querySelector('.rm-panel-sheet');
-  var scanEl   = d.getElementById('rm-scan');
   var bodyEl   = d.getElementById('rm-body');
   var closeBtn = d.getElementById('rm-panel-close');
   var minBtn   = d.getElementById('rm-panel-minimize');
   var copyBtn  = d.getElementById('rm-copy-brief');
 
-  if (!panel || !scanEl || !bodyEl) return; // guard — wrong page
+  if (!panel || !bodyEl) return;
 
   /* ════════════════════════════════════════════════
      OPEN / CLOSE
@@ -78,13 +77,7 @@
     } else {
       // Full clear + re-render
       if (bodyEl) { bodyEl.scrollTop = 0; bodyEl.innerHTML = ''; }
-      if (scanEl) { scanEl.innerHTML = ''; scanEl.classList.remove('rm-scan-done'); }
-
-      if (reducedMotion) {
-        renderAllImmediate();
-      } else {
-        runPhases(_sessionId);
-      }
+      renderAllImmediate();
     }
 
     // Close any open egg overlays before showing panel (avoid stacked modals)
@@ -143,143 +136,6 @@
   /* ════════════════════════════════════════════════
      THREE-PHASE ANIMATION
   ════════════════════════════════════════════════ */
-  function runPhases(sid) {
-    runPhase1(sid, function () {
-      runPhase2(sid, function () {
-        runPhase3(sid);
-      });
-    });
-  }
-
-  /* Phase 1 — scan checklist (200ms per step) */
-  function runPhase1(sid, done) {
-    var steps = brief.scanSteps || [];
-
-    scanEl.innerHTML = '';
-    var title = d.createElement('p');
-    title.className = 'rm-scan-title';
-    title.setAttribute('aria-hidden', 'true');
-    title.textContent = 'Scanning profile…';
-    scanEl.appendChild(title);
-
-    var ul = d.createElement('ul');
-    ul.className = 'rm-scan-steps';
-    ul.setAttribute('aria-hidden', 'true');
-
-    var items = steps.map(function (step) {
-      var li = d.createElement('li');
-      li.className = 'rm-scan-step';
-      li.innerHTML =
-        '<span class="rm-step-icon" aria-hidden="true">◯</span>' +
-        '<span class="rm-step-label">' + esc(step.label) + '</span>';
-      ul.appendChild(li);
-      return li;
-    });
-    scanEl.appendChild(ul);
-
-    var spinChars = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
-    var spinIndex = 0;
-    var spinTimer = null;
-
-    function activateStep(i) {
-      if (i >= items.length) {
-        clearInterval(spinTimer);
-        // Announce to screen readers
-        var liveMsg = d.createElement('span');
-        liveMsg.className = 'visually-hidden';
-        liveMsg.textContent = 'Profile scan complete.';
-        scanEl.appendChild(liveMsg);
-        setTimeout(function () { if (sid === _sessionId) collapseScan(done); }, 200);
-        return;
-      }
-      if (sid !== _sessionId) return;
-
-      var el = items[i];
-      el.classList.add('rm-step-active');
-      var icon = el.querySelector('.rm-step-icon');
-
-      clearInterval(spinTimer);
-      spinTimer = setInterval(function () {
-        if (sid !== _sessionId) { clearInterval(spinTimer); return; }
-        icon.textContent = spinChars[spinIndex % spinChars.length];
-        spinIndex++;
-      }, 80);
-
-      setTimeout(function () {
-        if (sid !== _sessionId) { clearInterval(spinTimer); return; }
-        clearInterval(spinTimer);
-        el.classList.remove('rm-step-active');
-        el.classList.add('rm-step-done');
-        icon.textContent = '✓'; // ✓
-        activateStep(i + 1);
-      }, 200 + (i === items.length - 1 ? 100 : 0));
-    }
-
-    activateStep(0);
-  }
-
-  function collapseScan(done) {
-    scanEl.classList.add('rm-scan-done');
-    setTimeout(function () { if (done) done(); }, 420);
-  }
-
-  /* Phase 2 — executive summary sentence reveal */
-  function runPhase2(sid, done) {
-    if (sid !== _sessionId) return;
-
-    var sentences = brief.executiveSummary || [];
-    var section = mkSection('executive-summary', 'Executive summary');
-    var summaryDiv = d.createElement('div');
-    summaryDiv.className = 'rm-summary';
-
-    var elems = sentences.map(function (text) {
-      var p = d.createElement('p');
-      p.className = 'rm-sentence';
-      p.textContent = text;
-      summaryDiv.appendChild(p);
-      return p;
-    });
-    section.querySelector('.rm-section-body').appendChild(summaryDiv);
-    bodyEl.appendChild(section);
-
-    var delay = 0;
-    elems.forEach(function (el, i) {
-      setTimeout(function () {
-        if (sid !== _sessionId) return;
-        el.classList.add('rm-in');
-      }, delay);
-      delay += reducedMotion ? 0 : 320;
-    });
-
-    setTimeout(function () {
-      if (done) done();
-    }, reducedMotion ? 0 : delay + 100);
-  }
-
-  /* Phase 3 — all remaining cards stagger in */
-  function runPhase3(sid) {
-    if (sid !== _sessionId) return;
-    _lastRenderMs = Date.now(); // R9: mark cache valid (body is now being built)
-
-    var allItems = [];
-    allItems = allItems.concat(buildAtAGlance());
-    allItems = allItems.concat(buildFitSignals());
-    allItems = allItems.concat(buildHighlights());
-    allItems = allItems.concat(buildProjects());
-    allItems = allItems.concat(buildSkills());
-    allItems = allItems.concat(buildAlsoExplore());
-    allItems = allItems.concat(buildAvailability());
-
-    var delay = 0;
-    allItems.forEach(function (el) {
-      setTimeout(function () {
-        if (sid !== _sessionId) return;
-        el.classList.add('rm-in');
-      }, delay);
-      delay += reducedMotion ? 0 : 50;
-    });
-  }
-
   /* ════════════════════════════════════════════════
      SECTION BUILDERS
      Each returns an array of animatable elements.
@@ -305,26 +161,6 @@
     return elems;
   }
 
-  function buildFitSignals() {
-    var signals = brief.fitSignals || [];
-    var section = mkSection('strengths', 'Strengths');
-    var list = d.createElement('div');
-    list.className = 'rm-signals';
-
-    var elems = signals.map(function (text) {
-      var el = d.createElement('div');
-      el.className = 'rm-signal';
-      el.innerHTML =
-        '<span class="rm-signal-check" aria-hidden="true">✓</span>' +
-        '<span>' + esc(text) + '</span>';
-      list.appendChild(el);
-      return el;
-    });
-    section.querySelector('.rm-section-body').appendChild(list);
-    bodyEl.appendChild(section);
-    return elems;
-  }
-
   function buildHighlights() {
     var items = brief.highlights || [];
     var section = mkSection('experience', 'Experience highlights');
@@ -334,7 +170,6 @@
     var elems = items.map(function (h) {
       var el = d.createElement('button');
       el.className = 'rm-card';
-      el.setAttribute('aria-label', 'Jump to ' + h.label + ' section');
       el.innerHTML =
         '<div class="rm-card-head">' +
           '<span class="rm-card-label">' + esc(h.label) + '</span>' +
@@ -346,98 +181,6 @@
       return el;
     });
     section.querySelector('.rm-section-body').appendChild(cards);
-    bodyEl.appendChild(section);
-    return elems;
-  }
-
-  function buildProjects() {
-    var items = brief.topProjects || [];
-    var section = mkSection('projects', 'Top projects');
-    var cards = d.createElement('div');
-    cards.className = 'rm-cards';
-
-    var elems = items.map(function (p) {
-      var el = d.createElement('button');
-      el.className = 'rm-card';
-      el.setAttribute('aria-label', 'Jump to ' + p.name + ' in projects section');
-      var tagsHtml = (p.tags || []).map(function (t) {
-        return '<span class="rm-tag">' + esc(t) + '</span>';
-      }).join('');
-      el.innerHTML =
-        '<div class="rm-card-head">' +
-          '<span class="rm-card-label">' + esc(p.name) + '</span>' +
-          '<span class="rm-card-arrow" aria-hidden="true">↗</span>' +
-        '</div>' +
-        '<div class="rm-card-metric">' + esc(p.metric) + '</div>' +
-        '<div class="rm-card-tags">' + tagsHtml + '</div>';
-      el.addEventListener('click', function () { jumpTo(p.anchor); });
-      cards.appendChild(el);
-      return el;
-    });
-    section.querySelector('.rm-section-body').appendChild(cards);
-    bodyEl.appendChild(section);
-    return elems;
-  }
-
-  function buildSkills() {
-    var tiers = brief.skillsTier || {};
-    var section = mkSection('skills', 'Skills');
-    var wrap = section.querySelector('.rm-section-body');
-
-    function mkTier(label, chips, cls) {
-      var el = d.createElement('div');
-      el.className = 'rm-skills-tier';
-      el.innerHTML = '<div class="rm-tier-label">' + esc(label) + '</div>';
-      var chipWrap = d.createElement('div');
-      chipWrap.className = 'rm-tier-chips';
-      (chips || []).forEach(function (name) {
-        var span = d.createElement('span');
-        span.className = 'rm-chip ' + cls;
-        span.textContent = name;
-        chipWrap.appendChild(span);
-      });
-      el.appendChild(chipWrap);
-      wrap.appendChild(el);
-      return el;
-    }
-
-    var elems = [
-      mkTier('Primary', tiers.primary,   'rm-chip-primary'),
-      mkTier('Also use', tiers.secondary, 'rm-chip-secondary'),
-      mkTier('Familiar', tiers.also,      'rm-chip-also')
-    ];
-    bodyEl.appendChild(section);
-    return elems;
-  }
-
-  function buildAlsoExplore() {
-    var items = brief.alsoExplore || [];
-    if (!items.length) return [];
-    var section = mkSection('also-explore', 'Also explore');
-    var list = d.createElement('div');
-    list.className = 'rm-explore-list';
-
-    var elems = items.map(function (item) {
-      var el = d.createElement('a');
-      el.className = 'rm-explore-link';
-      el.href = item.href;
-      /* Anchor-only links stay in-page; external open in new tab */
-      if (item.href && !item.href.startsWith('#') && !item.href.startsWith('/')) {
-        el.target = '_blank';
-        el.rel = 'noopener noreferrer';
-      }
-      el.innerHTML =
-        '<span class="rm-explore-label">' + esc(item.label) + '</span>' +
-        '<span class="rm-explore-note">' + esc(item.note || '') + '</span>' +
-        '<span class="rm-explore-arrow" aria-hidden="true">↗</span>';
-      el.addEventListener('click', function () {
-        /* Close panel on click so user lands on the page cleanly */
-        if (!item.href.startsWith('/#') && !item.href.startsWith('#')) close();
-      });
-      list.appendChild(el);
-      return el;
-    });
-    section.querySelector('.rm-section-body').appendChild(list);
     bodyEl.appendChild(section);
     return elems;
   }
@@ -474,20 +217,15 @@
   ════════════════════════════════════════════════ */
   function renderAllImmediate() {
     _lastRenderMs = Date.now(); // R9: mark cache valid
-    scanEl.innerHTML = '';
     bodyEl.innerHTML = '';
 
     buildAtAGlance();
-    buildFitSignals();
     buildHighlights();
-    buildProjects();
-    buildSkills();
-    buildAlsoExplore();
     buildAvailability();
 
     // Add summary at top of body
     var sentences = brief.executiveSummary || [];
-    var section = mkSection('executive-summary', 'Executive summary');
+    var section = mkSection('executive-summary', 'In short');
     var div = d.createElement('div');
     div.className = 'rm-summary';
     sentences.forEach(function (text) {
@@ -514,6 +252,8 @@
       var target = d.querySelector(anchor);
       if (!target) return;
       target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
       target.classList.add('recruiter-flash');
       setTimeout(function () { target.classList.remove('recruiter-flash'); }, 1400);
     }, 380);
@@ -574,7 +314,10 @@
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        showToast('✓ Brief copied');
+        showToast('Brief copied');
+        var lbl = copyBtn.textContent;
+        copyBtn.textContent = (window.AP_I18N && window.AP_I18N.t('recruiter.copied')) || 'Copied';
+        setTimeout(function () { copyBtn.textContent = lbl; }, 2000);
       }).catch(function () {
         fallbackCopy(text, showToast);
       });
@@ -670,18 +413,7 @@
   }
 
   function syncToggles(on) {
-    var toggles = [
-      d.getElementById('header-rm-toggle'),
-      d.getElementById('header-rm-toggle-mobile')
-    ].filter(Boolean);
-    toggles.forEach(function (toggle) {
-      toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-      toggle.setAttribute('aria-label', on
-        ? 'Close quick brief'
-        : 'Open quick brief');
-    });
-    var hdr = d.querySelector('.platform-header');
-    if (hdr) hdr.classList.toggle('recruiter-active', on);
+    d.querySelectorAll('[data-brief]').forEach(function (b) { b.setAttribute('aria-expanded', on ? 'true' : 'false'); });
   }
 
   /* ════════════════════════════════════════════════

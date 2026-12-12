@@ -1,16 +1,16 @@
 {
   "meta": {
     "title": "Animesh Pandey · Senior Frontend Engineer | React, TypeScript, Next.js",
-    "description": "Animesh Pandey is a Senior Frontend Engineer based in Bangalore with 7+ years building scalable SaaS platforms: MMM dashboards, microfrontends for 50k+ daily users, and agentic AI products. Open to connect and collaborate."
+    "description": "Animesh Pandey is a Senior Frontend Engineer in Bangalore with 7+ years of data-heavy product frontends: analytics SaaS at Lifesight, automotive retail at Tekion (50k+ daily users) and government water dashboards. Open to connect and collaborate."
   },
   "nav": {
-    "about": "about",
+    "about": "About",
     "experience": "experience",
     "skills": "skills",
     "projects": "projects",
-    "writing": "writing",
+    "writing": "Writing",
     "education": "education",
-    "contact": "contact",
+    "contact": "Contact",
     "resume": "Resume",
     "downloadResume": "Download Resume",
     "chooseTheme": "Choose theme",
@@ -20,22 +20,28 @@
     "language": "Language",
     "theme": "Theme",
     "recruiter": "Quick brief",
-    "recruiterShort": "Brief"
+    "recruiterShort": "Brief",
+    "work": "Work",
+    "casebook": "Casebook",
+    "brief": "Brief"
   },
   "a11y": {
     "skipToMain": "Skip to main content",
     "skipToArticle": "Skip to article",
-    "home": "AP: Animesh Pandey, home",
+    "home": "Animesh Pandey, home",
     "previewResume": "Preview or download resume",
     "previewResumeHero": "View resume: preview or download",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "openRecruiterBriefing": "Open quick brief",
     "exitRecruiterMode": "Exit quick brief",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "closeBrief": "Close brief",
+    "contact": "Contact",
+    "close": "Close"
   },
   "hero": {
-    "tagline": "Marketing-measurement dashboards, microfrontend platforms and agentic AI products, for 7+ years.",
+    "tagline": "Data-heavy product frontends for analytics SaaS, automotive retail and government, for 7+ years.",
     "ctaCasebook": "The Casebook",
     "ctaResume": "Resume",
     "downloadResume": "Download Resume",
@@ -46,11 +52,8 @@
     "ctaBrief": "Read the 60-second brief",
     "ctaEmail": "Email me",
     "cardLabel": "Selected work and this page, live",
-    "cardCommentCasebook": "// the frontend casebook",
     "cardCasebook": "interactive frontend cases",
-    "cardCommentBook": "// frontend-design-mastery",
     "cardBook": "An open book on frontend system design, 100+ chapters",
-    "cardCommentProd": "// in production",
     "cardProd": "A microfrontend platform for 50k+ daily users",
     "howBtn": "How?",
     "howLabel": "How these numbers are measured",
@@ -59,59 +62,60 @@
     "how1": "<b>LCP</b> is when the biggest thing on screen finished painting, usually the headline. Your browser measured it on this visit; it is not a lab average.",
     "how2": "<b>CLS</b> adds up how far things jumped while the page loaded. The fonts and this card have space reserved, so it should stay near 0.",
     "how3": "<b>INP</b> is the slowest response to your taps and key presses. Press Next: that tap is now in the number.",
-    "how4": "Green means under Google's \"good\" line: 2.5 s, 200 ms and 0.1. Keeping them there is what <a class=\"hc-link\" href=\"https://frontendcasebook.com/library/?category=performance\">The Frontend Casebook</a> is about."
+    "how4": "Green means under Google's \"good\" line: 2.5 s, 200 ms and 0.1. Keeping them there is what <a class=\"hc-link\" href=\"https://frontendcasebook.com/library/?category=performance\">The Frontend Casebook</a> is about.",
+    "shelfLabel": "Proof",
+    "srcStats": "Daily, from casebook-stats.json",
+    "shelfChapters": "chapters of runnable system design",
+    "srcBook": "Open book, on GitHub",
+    "shelfDaily": "daily users on a microfrontend platform I helped build",
+    "srcProd": "In production, 2021 to 2025"
   },
   "recruiter": {
     "eyebrow": "brief",
-    "title": "Quick brief",
+    "title": "60-second brief",
     "minimizeLabel": "Minimize the quick brief",
     "email": "Email",
     "copyBriefLabel": "Copy plain-text brief to clipboard",
     "copyBrief": "Copy brief",
-    "honesty": "Built from this portfolio's public content. No live AI model is involved."
+    "honesty": "Built from this portfolio's public content. No live AI model is involved.",
+    "copied": "Copied"
   },
   "sections": {
     "about": {
-      "label": "// about",
       "title": "I measure first,",
       "titleEm": "then I fix"
     },
     "experience": {
-      "label": "// experience",
       "title": "Where I've shipped"
     },
     "skills": {
-      "label": "// skills",
       "title": "Skills, with receipts",
       "intro": "Each one opens its proof: a case I wrote, a project further down, or code you can read."
     },
     "projects": {
-      "label": "// projects",
       "title": "Things I've built"
     },
     "writing": {
-      "label": "// writing",
       "title": "On the craft",
       "intro": "I write about the JavaScript patterns, system design decisions and frontend trade-offs I run into at work. Most of it never makes it into the docs.",
       "onThisSite": "On this site",
       "publishedElsewhere": "Published elsewhere",
-      "pipeline": "// in the pipeline",
+      "pipeline": "In the pipeline",
       "pipelineNote": "Essays in progress, on topics from production frontend engineering.",
       "pipelineFooter": "Want early access? <a href=\"#contact\">Say hi</a>. I'm happy to share drafts with engineers working on similar problems."
     },
     "contact": {
-      "label": "// contact",
       "title": "Let's build something"
     },
-    "education": {
-      "label": "// education"
+    "education": {},
+    "work": {
+      "title": "Work"
     }
   },
   "about": {
     "p1": "I'm a Senior Frontend Engineer in Bangalore, India. For 7+ years I've built SaaS frontends for marketing analytics, automotive retail and government water data.",
-    "p2": "At Lifesight I lead frontend for a marketing intelligence platform: the dashboards and AI features brands use to decide where their budget goes. Before that I spent 4+ years at Tekion scaling frontend systems for automotive retail.",
+    "p2": "At Lifesight I build the frontend of a data-heavy analytics product: jobs that run for minutes, data imports and reports, and the speed and reliability work that keeps a large React app quick. Before that I spent 4+ years at Tekion scaling frontend systems for automotive retail.",
     "p3": "How I work: find the slow or broken screen with real data, write the test that fails, then fix it. The live LCP, INP and CLS readout at the top of this page is that habit, applied to this site.",
-    "faqLabel": "// common questions",
     "careerNow": "2025–now"
   },
   "experience": {
@@ -124,12 +128,12 @@
     },
     "lifesight": {
       "role": "Senior Software Engineer",
-      "desc": "Lead frontend for Lifesight's Unified Measurement OS, a marketing intelligence SaaS combining MMM, incrementality testing and causal attribution. Built the multi-touch attribution and first-party Web SDK frontend, the Shopify integration UI, one pinning service for every module, and agentic AI features for Mia (Ask Lifesight).",
-      "outcome": "Cut CI validation from a 25-minute to a 7-minute median and removed layout shift from every module."
+      "desc": "Frontend for a data-heavy analytics product, on both its older React and Redux app and the Vite and TanStack rewrite. I build the screens where people set up jobs that run for minutes and read what comes back: multi-step setup, progress that tells the truth and recovers when a job fails, data imports and printable reports. I also look after the app's health: build budgets that stop a slow page from shipping, and an error framework that keeps people signed in when a server call fails.",
+      "outcome": "Made a large React app faster to ship and steadier to use: checks on every change come back in under 8 minutes instead of 26, and layout shift on its worst phone page fell from 0.136 to 0.004."
     },
     "tekion": {
       "role": "Software Engineer",
-      "desc": "Built Storybook-documented component libraries and a microfrontend architecture on Webpack Module Federation.",
+      "desc": "Designed microfrontend architecture on Webpack Module Federation and Storybook-documented component libraries. Lazy loading, code splitting and Lighthouse audits cut load times by up to 30%.",
       "outcome": "Owned 10+ mission-critical modules on an automotive retail platform used by 50k+ people a day."
     },
     "tekionAssociate": {
@@ -148,65 +152,51 @@
   },
   "projects": {
     "intro": "Two public projects you can open today, then selected work across SaaS analytics, automotive retail and GovTech.",
-    "showMore": "Show 3 more projects",
     "microfrontend": {
       "type": "Architecture · Tekion",
-      "title": "Microfrontend Architecture at Scale",
-      "desc": "Architected and shipped a production microfrontend system using Webpack Module Federation across 10+ mission-critical enterprise automotive retail modules, each owned by an independent squad. Code splitting and Lighthouse budgets in CI guarded load time across dealership and OEM workflows.",
-      "metric": "10+ independent teams · Module Federation · Lighthouse budgets in CI"
+      "title": "Microfrontends on Module Federation",
+      "desc": "Designed microfrontend architecture on Webpack Module Federation for an automotive retail platform used by 50k+ people a day, across the 10+ modules I owned. Lazy loading, code splitting and Lighthouse audits cut load times by up to 30%.",
+      "metric": "50k+ daily users · load times down up to 30%"
     },
     "wris": {
       "type": "GovTech · Vassar Labs",
       "title": "Kerala-WRIS Water Intelligence Platform",
-      "desc": "Led frontend development for the Government of Kerala's statewide water resource information system. Built real-time geospatial dashboards over Leaflet with district-level overlays, time-series hydrology charts in Highcharts, and D3.js data-layer visualisations, with frontend caching and request batching to keep API load down.",
-      "metric": "Statewide GovTech · millions of residents served"
-    },
-    "mia": {
-      "type": "AI Product · Lifesight",
-      "title": "Mia: Agentic AI Analytics Interface",
-      "desc": "Built the frontend for Lifesight's agentic AI assistant, which interprets complex marketing datasets and surfaces attribution insights through a streaming conversational interface. Implemented real-time LLM response streaming, tool-call visualisation panels, and deep integration with the Unified Measurement OS data layer.",
-      "metric": "Agentic AI · Streaming UI · Tool-call visualisation"
-    },
-    "anomaly": {
-      "type": "AI Feature · Lifesight",
-      "title": "Attribution Anomaly Intelligence",
-      "desc": "Embedded AI layer within the Lifesight attribution dashboard that continuously monitors media spend signals and proactively surfaces anomalies. Statistical changepoint detection runs on the data pipeline; results are handed to an LLM that generates plain-English explanations of what shifted and what action to consider.",
-      "metric": "AI anomaly detection · LLM narration · Proactive insights"
-    },
-    "marketingDash": {
-      "type": "Analytics Platform · Lifesight",
-      "title": "Marketing Intelligence Dashboard",
-      "desc": "Delivered enterprise-grade analytics dashboards powering Lifesight's Unified Measurement OS: MMM curves, incrementality test results, and causal attribution breakdowns for enterprise brands. Built with Next.js SSR for fast first-paint, enforced Core Web Vitals budgets in CI, and established platform-wide Playwright testing standards.",
-      "metric": "SSR · Core Web Vitals · Playwright coverage"
+      "desc": "Led frontend development of the Government of Kerala's water resource information system: real-time dashboards in Angular 8 with Highcharts charts and Leaflet maps, for government teams and millions of residents. Frontend and network optimisation cut API overhead by 30%.",
+      "metric": "Statewide · API overhead down 30%"
     },
     "componentLib": {
-      "type": "Design System · Tekion",
-      "title": "Enterprise Component Library",
-      "desc": "Designed and maintained a Storybook-documented shared component library used across 10+ product modules at Tekion. Built 20+ reusable, accessible UI components with full TypeScript typing, WCAG 2.1 compliance, and interactive documentation.",
-      "metric": "20+ components · Storybook · WCAG 2.1"
+      "type": "Design system · Tekion",
+      "title": "Shared component library",
+      "desc": "Built 20+ reusable UI components documented in Storybook and shared across product modules, with frontend standards that cut duplicate code by 25%.",
+      "metric": "20+ components · duplicate code down 25%"
     },
-    "aiTooling": {
-      "type": "AI Tooling · Tekion",
-      "title": "AI Dev Tooling Suite",
-      "desc": "Internal CLI and VS Code extension that automated the highest-toil parts of Tekion's frontend development cycle. The scaffolder generates a fully wired microfrontend module from a single command. An AI-assisted PR review workflow flags accessibility regressions and performance anti-patterns before human review.",
-      "metric": "React 18 migration automated · one-command MFE scaffolder"
+    "atWork": "At work",
+    "planner": {
+      "type": "Product · Lifesight",
+      "title": "Jobs that take minutes, shown honestly",
+      "desc": "My largest piece of work at Lifesight. People build a scenario in a multi-step wizard, then start a server job that runs for minutes. I built the wizard and the run screen: progress that reflects what the server is really doing and recovers when a run fails, saved scenarios that reopen with their own results, and a warning before unsaved edits are lost.",
+      "metric": "Honest progress · unsaved edits protected"
     },
-    "dealerApp": {
-      "type": "Mobile · Tekion",
-      "title": "Dealer Operations Mobile App",
-      "desc": "React Native companion to Tekion's web-based dealer management platform, designed for dealership staff on the shop floor. Covers real-time inventory lookup with VIN scanning, live service queue visibility, and customer CRM access. Built offline-first with SQLite-backed local state that syncs over a conflict-free delta protocol.",
-      "metric": "Offline-first · VIN scanning · Shared Redux state"
+    "speed": {
+      "type": "Platform · Lifesight",
+      "title": "Keeping a large React app fast",
+      "desc": "Measured before cutting. Checks on every pull request had a 26-minute median; moving layout tests to a nightly run, removing a duplicate typecheck and fixing the lint cache brought them under 8, so each change lands about 18 minutes sooner. The entry bundle went from 540 back to 287 kB, and budgets on it and 61 routes now fail the build before a slow page ships. Layout shift on the worst phone page went from 0.136, over Google's 0.1 \"good\" line, to 0.004.",
+      "metric": "Changes land ~18 min sooner · CLS 0.136 → 0.004"
     },
-    "perfGuard": {
-      "type": "Developer Tooling · Tekion",
-      "title": "Performance CI Guard",
-      "desc": "GitHub Actions pipeline that runs Lighthouse CI against a Playwright-rendered preview deployment on every pull request, automatically blocking merges when Core Web Vitals or bundle size regresses. Posts a generated PR comment with before/after metric tables, a bundle diff, and a 30-day trend sparkline.",
-      "metric": "12 regressions caught in month 1 · full CI coverage"
+    "errors": {
+      "type": "Platform · Lifesight",
+      "title": "One error framework, built twice",
+      "desc": "A server error used to sign people out. Now a failing essential API shows a recovery screen and keeps the session, bad data is caught where it enters (API responses, forms, routes, storage), and every error report carries the session, viewport and recent actions, so bugs arrive ready to reproduce. Built first in the older React and Redux app, then again in the TanStack rewrite.",
+      "metric": "Server errors no longer sign people out"
     },
-    "atWork": "At work"
+    "visits": {
+      "type": "Product · Lifesight",
+      "title": "A data-import and reporting module, end to end",
+      "desc": "Took one module from first screen to shareable result: people set up an analysis, bring their own data from CSV files or their Amazon S3 and Google Cloud Storage buckets, follow results day by day, and print a finished report.",
+      "metric": "Own data in · printable report out"
+    }
   },
   "writing": {
-    "casebookKicker": "// public work",
     "casebookTitle": "The Frontend Casebook",
     "casebookDesc": "Interactive frontend case studies, from tap-target sizing and layout shift to React key identity. Each has a demo you can play with and reading levels for junior, mid and staff engineers.",
     "casebookBtn": "Explore the Casebook",
@@ -248,7 +238,9 @@
         "excerpt": "Module Federation worked until it didn't: versioning, shared dependencies, and the debugging stories nobody puts in the sales deck."
       }
     },
-    "casebookNote": "New long-form writing goes to <a href=\"https://frontendcasebook.com/\">The Frontend Casebook</a>."
+    "casebookNote": "New long-form writing goes to <a href=\"https://frontendcasebook.com/\">The Frontend Casebook</a>.",
+    "fdmAbout": "An open book of runnable frontend system design, with demos, challenges and interview mocks.",
+    "fdmBtn": "Read the book"
   },
   "education": {
     "heading": "Where I <em>studied</em>",
@@ -267,7 +259,9 @@
     "nameError": "Please enter your name.",
     "emailError": "Please enter a valid email.",
     "messageError": "Please enter a message.",
-    "formPrivacy": "Your message is sent securely to my inbox via <a href=\"https://web3forms.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Web3Forms</a>. I don't sell your data."
+    "formPrivacy": "Your message is sent securely to my inbox via <a href=\"https://web3forms.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Web3Forms</a>. I don't sell your data.",
+    "availChip": "Usually replies within a day",
+    "sending": "Sending…"
   },
   "skills": {
     "constellationHint": "Press ? on desktop to explore the stack in 3D",
@@ -290,14 +284,27 @@
     "proof": {
       "case": "case",
       "project": "project",
-      "code": "code"
+      "code": "code",
+      "article": "article"
     }
   },
   "footer": {
     "location": "Animesh Pandey · Bangalore, India",
     "backHome": "← anmshpndy.com",
     "email": "Email",
-    "resume": "Resume"
+    "resume": "Resume",
+    "copyEmail": "Copy email",
+    "copied": "Copied",
+    "emailCopied": "Email copied",
+    "place": "Bangalore, India.",
+    "elsewhere": "Elsewhere",
+    "stack": "Static HTML, CSS and vanilla JS, no framework.",
+    "weight": "KB transferred on this visit.",
+    "build": "Build",
+    "deployed": "deployed",
+    "contrast": "Contrast audit",
+    "source": "Source",
+    "shortcuts": "for shortcuts"
   },
   "resume": {
     "modalTitle": "Animesh Pandey's resume",
@@ -308,7 +315,7 @@
     "iframeTitle": "Resume PDF preview"
   },
   "faq": {
-    "label": "// common questions",
+    "label": "Common questions",
     "items": [
       {
         "q": "How do I reach you?",
@@ -316,12 +323,55 @@
       },
       {
         "q": "What do you specialise in?",
-        "aHtml": "React, TypeScript and Next.js; microfrontends with Webpack Module Federation; design systems; performance and accessibility (WCAG 2.1); Playwright and Jest testing; and CI with GitHub Actions."
+        "aHtml": "React and TypeScript; TanStack Router and Query, Zustand and Redux; microfrontends with Webpack Module Federation; design systems; performance budgets and Core Web Vitals; accessibility (WCAG 2.1); testing with Vitest, Jest and Playwright; and CI with GitHub Actions."
       },
       {
         "q": "Where do you work now?",
-        "aHtml": "I'm a Senior Software Engineer at <a href=\"https://lifesight.io\" target=\"_blank\" rel=\"noopener noreferrer\">Lifesight</a>, a marketing intelligence SaaS in Bangalore, where I lead frontend for the Unified Measurement OS."
+        "aHtml": "I'm a Senior Software Engineer at <a href=\"https://lifesight.io\" target=\"_blank\" rel=\"noopener noreferrer\">Lifesight</a>, a marketing analytics company in Bangalore, where I build the frontend of its analytics product."
       }
     ]
+  },
+  "theme": {
+    "darkToggle": "Dark theme",
+    "light": "Light",
+    "dark": "Dark",
+    "auto": "Auto",
+    "hc": "High contrast"
+  },
+  "st": {
+    "title": "Customers, this week",
+    "src": "Sample data",
+    "ask": "Throw real data at it:",
+    "long": "Long names",
+    "missing": "Missing values",
+    "slow": "Slow network",
+    "rows": "10,000 rows",
+    "huge": "Huge numbers",
+    "rtl": "Arabic",
+    "empty": "Empty",
+    "caption": "Revenue and orders by customer, last 7 days",
+    "colTrend": "7 days",
+    "idle": "5 customers. Press a chip to break it.",
+    "srcMeter": "Live, your device",
+    "loading": "Loading on a slow connection…",
+    "rendered": "{n} rows rendered in {ms} ms",
+    "virtual": "({p} in the page at once)",
+    "missingNote": "Missing values show a dash.",
+    "notReported": "not reported",
+    "emptyMsg": "No orders this week yet.",
+    "lastWeek": "Show last week",
+    "emptyStatus": "Empty state shown instead of a blank table.",
+    "why": "How this holds:",
+    "colName": "Customer",
+    "colRevenue": "Revenue",
+    "colOrders": "Orders"
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "help": "Show this list",
+    "sections": "Previous or next section",
+    "perf": "Live page stats",
+    "hire": "Type it to jump to the contact form",
+    "constellation": "Open the skills constellation"
   }
 }

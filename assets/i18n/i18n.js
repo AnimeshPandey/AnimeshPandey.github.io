@@ -134,29 +134,41 @@
   }
 
   function syncPicker(locale) {
-    document.querySelectorAll('.lang-menu-item').forEach(function (item) {
-      item.setAttribute('aria-selected', item.dataset.l === locale ? 'true' : 'false');
-    });
-    document.querySelectorAll('.lang-pick-btn').forEach(function (btn) {
-      btn.setAttribute('aria-label', 'Language: ' + locale.toUpperCase() + '. Change');
-      var lbl = btn.querySelector('.lang-pick-label');
-      if (lbl) lbl.textContent = locale.toUpperCase().slice(0, 2);
-    });
+    document.querySelectorAll('[data-lang-control] input').forEach(function (r) { r.checked = r.value === locale; });
   }
 
   var currentLocale = DEFAULT_LOCALE;
   var dictCache = {};
 
-  function setLocale(locale, silent) {
+  function setLocale(locale, silent, anchor) {
     if (LOCALES.indexOf(locale) === -1) locale = DEFAULT_LOCALE;
 
     function finish(dict) {
       dictCache[locale] = dict;
-      currentLocale = locale;
-      applyTranslations(dict);
-      applyLangMeta(locale);
-      applyMeta(dict);
-      syncPicker(locale);
+      var pin = anchor && !anchor.closest('#mobile-nav') ? anchor.getBoundingClientRect().top : null;
+      function apply() {
+        currentLocale = locale;
+        applyTranslations(dict);
+        applyLangMeta(locale);
+        applyMeta(dict);
+        syncPicker(locale);
+        // Copy length differs per language; keep the pressed control where the finger is.
+        if (pin !== null) {
+          var root = document.documentElement, sb = root.style.scrollBehavior;
+          root.style.scrollBehavior = 'auto';
+          document.body.style.paddingBottom = '';
+          window.scrollBy(0, anchor.getBoundingClientRect().top - pin);
+          // At the page end a shorter page clamps the scroll; give the lost height back below.
+          var left = anchor.getBoundingClientRect().top - pin;
+          if (left > 1) { document.body.style.paddingBottom = Math.ceil(left) + 'px'; window.scrollBy(0, left); }
+          root.style.scrollBehavior = sb;
+        }
+      }
+      var root = document.documentElement;
+      if (!silent && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('vt-fade');
+        document.startViewTransition(apply).finished.finally(function () { root.classList.remove('vt-fade'); });
+      } else apply();
       try { localStorage.setItem('locale', locale); } catch (e) {}
       if (!silent) announce('Language changed to ' + locale);
     }
@@ -178,9 +190,10 @@
       });
   }
 
-  // Apply stored/detected locale on boot.
-  // Menu binding is handled by prefs-chrome.js autoBootMenus() which uses a
-  // lazy reference to window.AP_I18N.setLocale — no PrefsChrome dependency here.
+  document.addEventListener('change', function (e) {
+    if (e.target.matches && e.target.matches('[data-lang-control] input')) setLocale(e.target.value, false, e.target.closest('[data-lang-control]'));
+  });
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () { setLocale(detectLocale(), true); });
   } else {

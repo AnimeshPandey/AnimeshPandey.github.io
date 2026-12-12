@@ -51,31 +51,6 @@
   var origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
 
   /* ════════════════════════════════════════════
-     C16 — FLOATING LABELS
-  ════════════════════════════════════════════ */
-  function syncField(input) {
-    var field = input.closest('.field');
-    if (!field) return;
-    var focused = document.activeElement === input;
-    var filled  = input.value.trim().length > 0;
-    field.classList.toggle('field--active', focused || filled);
-    field.classList.toggle('field--filled', filled);
-  }
-
-  [nameEl, emailEl, msgEl].forEach(function (el) {
-    if (!el) return;
-    el.addEventListener('focus', function () { syncField(el); });
-    el.addEventListener('blur',  function () { syncField(el); });
-    el.addEventListener('input', function () { syncField(el); });
-    syncField(el); /* restore state on load (autosave) */
-  });
-
-  /* ════════════════════════════════════════════
-     C17 — CHARACTER COUNTER ARC (textarea only)
-  ════════════════════════════════════════════ */
-  /* C17: character counter arc is initialized by visuals.js (initContactCounter) */
-
-  /* ════════════════════════════════════════════
      C18 — FORM AUTOSAVE (sessionStorage)
   ════════════════════════════════════════════ */
   var saveTimer;
@@ -142,7 +117,7 @@
     submitBtn.disabled = on;
     submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
     submitBtn.innerHTML = on
-      ? '<span>Sending…</span>'    // "Sending…"
+      ? '<span>' + ((window.AP_I18N && window.AP_I18N.t('contact.sending')) || 'Sending…') + '</span>'
       : origBtnHtml;
   }
 
@@ -244,61 +219,5 @@
       );
     });
   });
-
-  /* ════════════════════════════════════════════
-     COPY EMAIL BUTTON
-  ════════════════════════════════════════════ */
-  var copyBtn = document.getElementById('copyEmailBtn');
-  var toast   = document.getElementById('copyToast');
-  if (copyBtn && navigator.clipboard) {
-    copyBtn.addEventListener('click', function () {
-      navigator.clipboard.writeText(FALLBACK_TO).then(function () {
-
-        /* A7 — Icon morph: copy → check → copy */
-        var svgEl = copyBtn.querySelector('svg');
-        var useEl = svgEl && svgEl.querySelector('use');
-        if (svgEl && useEl) {
-          /* Exit: shrink + fade out */
-          svgEl.style.transition = 'transform 0.16s ease, opacity 0.16s ease';
-          svgEl.style.transform  = 'scale(0.3)';
-          svgEl.style.opacity    = '0';
-          copyBtn.classList.add('copy-done');
-
-          setTimeout(function () {
-            /* Swap to check, then spring in */
-            useEl.setAttribute('href', '#i-check');
-            svgEl.style.transition = 'transform 0.22s cubic-bezier(.16,1,.3,1), opacity 0.18s ease';
-            svgEl.style.transform  = 'scale(1.25)';
-            svgEl.style.opacity    = '1';
-            setTimeout(function () {
-              svgEl.style.transform = 'scale(1)';
-              setTimeout(function () { svgEl.style.transition = ''; }, 200);
-            }, 110);
-          }, 165);
-
-          /* Revert after 2.5 s */
-          setTimeout(function () {
-            svgEl.style.transition = 'transform 0.16s ease, opacity 0.16s ease';
-            svgEl.style.transform  = 'scale(0.3)';
-            svgEl.style.opacity    = '0';
-            copyBtn.classList.remove('copy-done');
-            setTimeout(function () {
-              useEl.setAttribute('href', '#i-copy');
-              svgEl.style.transition = 'transform 0.22s cubic-bezier(.16,1,.3,1), opacity 0.18s ease';
-              svgEl.style.transform  = 'scale(1)';
-              svgEl.style.opacity    = '1';
-              setTimeout(function () { svgEl.style.transition = ''; }, 200);
-            }, 165);
-          }, 2500);
-        }
-
-        if (toast) {
-          toast.textContent = '✓ Email copied!';
-          toast.classList.add('show');
-          setTimeout(function () { toast.classList.remove('show'); }, 2200);
-        }
-      });
-    });
-  }
 
 })();

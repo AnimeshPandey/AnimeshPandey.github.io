@@ -1,16 +1,16 @@
 {
   "meta": {
     "title": "Animesh Pandey · Ingeniero Frontend Senior | React, TypeScript, Next.js",
-    "description": "Animesh Pandey es un Ingeniero Frontend Senior en Bangalore con 7+ años construyendo plataformas SaaS escalables: dashboards MMM, microfrontends para 50k+ usuarios diarios y productos de IA agéntica."
+    "description": "Animesh Pandey es Ingeniero Frontend Senior en Bangalore con más de 7 años de frontends de producto con muchos datos: SaaS de analítica en Lifesight, retail automotriz en Tekion (50k+ usuarios diarios) y paneles de agua para el gobierno."
   },
   "nav": {
-    "about": "sobre mí",
+    "about": "Sobre mí",
     "experience": "experiencia",
     "skills": "habilidades",
     "projects": "proyectos",
-    "writing": "escritura",
+    "writing": "Escritos",
     "education": "educación",
-    "contact": "contacto",
+    "contact": "Contacto",
     "resume": "Currículum",
     "downloadResume": "Descargar Currículum",
     "chooseTheme": "Elegir tema",
@@ -20,22 +20,28 @@
     "language": "Idioma",
     "theme": "Tema",
     "recruiter": "Resumen rápido",
-    "recruiterShort": "Resumen"
+    "recruiterShort": "Resumen",
+    "work": "Trabajo",
+    "casebook": "Casebook",
+    "brief": "Resumen"
   },
   "a11y": {
     "skipToMain": "Saltar al contenido principal",
     "skipToArticle": "Saltar al artículo",
-    "home": "AP: Animesh Pandey, inicio",
+    "home": "Animesh Pandey, inicio",
     "previewResume": "Ver o descargar currículum",
     "previewResumeHero": "Ver currículum: previsualizar o descargar",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
     "openRecruiterBriefing": "Abrir resumen rápido",
     "exitRecruiterMode": "Cerrar resumen rápido",
-    "backToTop": "Volver arriba"
+    "backToTop": "Volver arriba",
+    "closeBrief": "Cerrar resumen",
+    "contact": "Contacto",
+    "close": "Cerrar"
   },
   "hero": {
-    "tagline": "Paneles de medición de marketing, plataformas de microfrontends y productos de IA agéntica, desde hace más de 7 años.",
+    "tagline": "Frontends de producto con muchos datos para SaaS de analítica, retail automotriz y gobierno, desde hace más de 7 años.",
     "ctaCasebook": "El Casebook",
     "ctaResume": "Currículum",
     "downloadResume": "Descargar Currículum",
@@ -46,11 +52,8 @@
     "ctaBrief": "Lee el resumen de 60 segundos",
     "ctaEmail": "Escríbeme",
     "cardLabel": "Trabajo destacado y esta página, en vivo",
-    "cardCommentCasebook": "// the frontend casebook",
     "cardCasebook": "casos interactivos de frontend",
-    "cardCommentBook": "// frontend-design-mastery",
     "cardBook": "Un libro abierto sobre diseño de sistemas frontend, más de 100 capítulos",
-    "cardCommentProd": "// en producción",
     "cardProd": "Una plataforma de microfrontends para más de 50k usuarios diarios",
     "howBtn": "¿Cómo?",
     "howLabel": "Cómo se miden estas cifras",
@@ -59,57 +62,59 @@
     "how1": "<b>LCP</b> es cuando termina de pintarse lo más grande de la pantalla, normalmente el titular. Lo midió tu navegador en esta visita; no es un promedio de laboratorio.",
     "how2": "<b>CLS</b> suma cuánto se movió el contenido mientras cargaba la página. Las fuentes y esta tarjeta tienen su espacio reservado, así que debería quedarse cerca de 0.",
     "how3": "<b>INP</b> es la respuesta más lenta a tus toques y teclas. Pulsa Siguiente: ese toque ya cuenta en la cifra.",
-    "how4": "El verde está por debajo del umbral «bueno» de Google: 2,5 s, 200 ms y 0,1. Mantenerlas ahí es de lo que trata <a class=\"hc-link\" href=\"https://frontendcasebook.com/library/?category=performance\">The Frontend Casebook</a>."
+    "how4": "El verde está por debajo del umbral «bueno» de Google: 2,5 s, 200 ms y 0,1. Mantenerlas ahí es de lo que trata <a class=\"hc-link\" href=\"https://frontendcasebook.com/library/?category=performance\">The Frontend Casebook</a>.",
+    "shelfLabel": "Pruebas",
+    "srcStats": "A diario, desde casebook-stats.json",
+    "shelfChapters": "capítulos de diseño de sistemas ejecutable",
+    "srcBook": "Libro abierto, en GitHub",
+    "shelfDaily": "usuarios diarios en una plataforma de microfrontends que ayudé a construir",
+    "srcProd": "En producción, de 2021 a 2025"
   },
   "recruiter": {
     "eyebrow": "resumen",
-    "title": "Resumen rápido",
+    "title": "Resumen de 60 segundos",
     "minimizeLabel": "Minimizar el resumen rápido",
     "email": "Email",
     "copyBriefLabel": "Copiar resumen al portapapeles",
     "copyBrief": "Copiar resumen",
-    "honesty": "Creado a partir del contenido público de este portfolio. No interviene ningún modelo de IA en vivo."
+    "honesty": "Creado a partir del contenido público de este portfolio. No interviene ningún modelo de IA en vivo.",
+    "copied": "Copiado"
   },
   "sections": {
     "about": {
-      "label": "// sobre mí",
       "title": "Primero mido,",
       "titleEm": "luego arreglo"
     },
     "experience": {
-      "label": "// experiencia",
       "title": "Dónde he enviado código"
     },
     "skills": {
-      "label": "// habilidades",
       "title": "Habilidades, con pruebas",
       "intro": "Cada una abre su prueba: un caso que escribí, un proyecto más abajo o código que puedes leer."
     },
     "projects": {
-      "label": "// proyectos",
       "title": "Cosas que he construido"
     },
     "writing": {
-      "label": "// escritura",
       "title": "Sobre el oficio",
       "intro": "Escribo sobre patrones JavaScript, decisiones de diseño de sistemas y compromisos de ingeniería frontend que encuentro en el trabajo.",
       "onThisSite": "En este sitio",
       "publishedElsewhere": "Publicado en otros lugares",
-      "pipeline": "// en desarrollo",
+      "pipeline": "En preparación",
       "pipelineNote": "Ensayos en progreso, sobre temas de ingeniería frontend en producción.",
       "pipelineFooter": "¿Quieres acceso anticipado? <a href=\"#contact\">Escríbeme</a>. Comparto borradores con gusto con ingenieros que trabajan en problemas similares."
     },
     "contact": {
-      "label": "// contacto",
       "title": "Construyamos algo juntos"
     },
-    "education": {
-      "label": "// educación"
+    "education": {},
+    "work": {
+      "title": "Trabajo"
     }
   },
   "about": {
     "p1": "Soy ingeniero frontend senior en Bangalore, India. Llevo más de 7 años construyendo frontends SaaS para analítica de marketing, retail automotriz y datos hídricos del gobierno.",
-    "p2": "En Lifesight lidero el frontend de una plataforma de inteligencia de marketing: los dashboards y las funciones de IA con las que las marcas deciden dónde invertir su presupuesto. Antes pasé más de 4 años en Tekion escalando sistemas frontend para retail automotriz.",
+    "p2": "En Lifesight construyo el frontend de un producto de analítica con muchos datos: trabajos que duran minutos, importación de datos e informes, y el trabajo de velocidad y fiabilidad que mantiene rápida una app grande de React. Antes pasé más de 4 años en Tekion escalando sistemas frontend para retail automotriz.",
     "p3": "Cómo trabajo: encuentro la pantalla lenta o rota con datos reales, escribo la prueba que falla y luego la arreglo. La lectura en vivo de LCP, INP y CLS al principio de esta página es ese hábito aplicado a este sitio.",
     "careerNow": "2025–hoy"
   },
@@ -123,12 +128,12 @@
     },
     "lifesight": {
       "role": "Ingeniero de software senior",
-      "desc": "Lidero el frontend del Unified Measurement OS de Lifesight: SaaS de inteligencia de marketing con MMM, pruebas de incrementalidad y atribución causal. Construí el frontend de atribución multitouch y del Web SDK propio, la integración con Shopify, un servicio de fijado para todos los módulos y funciones de IA agéntica para Mia (Ask Lifesight).",
-      "outcome": "Reduje la validación de CI de una mediana de 25 minutos a 7 y eliminé los saltos de diseño en todos los módulos."
+      "desc": "Frontend de un producto de analítica con muchos datos, tanto en su app anterior con React y Redux como en la reescritura con Vite y TanStack. Construyo las pantallas donde la gente configura trabajos que duran minutos y lee lo que devuelven: configuración en varios pasos, un progreso que dice la verdad y se recupera cuando un trabajo falla, importación de datos e informes imprimibles. También cuido la salud de la app: presupuestos de build que impiden publicar una página lenta y un framework de errores que mantiene la sesión cuando falla una llamada al servidor.",
+      "outcome": "Hice que una app grande de React se publique más rápido y se use con más estabilidad: las comprobaciones de cada cambio vuelven en menos de 8 minutos en lugar de 26, y el layout shift de su peor página en móvil bajó de 0,136 a 0,004."
     },
     "tekion": {
       "role": "Ingeniero de software",
-      "desc": "Construí bibliotecas de componentes documentadas en Storybook y una arquitectura de microfrontends con Webpack Module Federation.",
+      "desc": "Diseñé arquitectura de microfrontends con Webpack Module Federation y bibliotecas de componentes documentadas en Storybook. Carga diferida, code splitting y auditorías de Lighthouse redujeron los tiempos de carga hasta un 30%.",
       "outcome": "Fui responsable de más de 10 módulos críticos en una plataforma de retail automotriz que usan más de 50 mil personas al día."
     },
     "tekionAssociate": {
@@ -147,65 +152,51 @@
   },
   "projects": {
     "intro": "Dos proyectos públicos que puedes abrir hoy y, después, trabajo seleccionado en analítica SaaS, retail automotriz y GovTech.",
-    "showMore": "Ver 3 proyectos más",
     "microfrontend": {
       "type": "Arquitectura · Tekion",
-      "title": "Arquitectura de Microfrontends a Escala",
-      "desc": "Arquitecté y entregué un sistema de microfrontends en producción con Webpack Module Federation en 10+ módulos críticos de retail automotriz empresarial, cada uno de un equipo independiente. Code splitting y presupuestos de Lighthouse en CI vigilaron el tiempo de carga.",
-      "metric": "10+ equipos independientes · Module Federation · presupuestos de Lighthouse en CI"
+      "title": "Microfrontends con Module Federation",
+      "desc": "Diseñé la arquitectura de microfrontends con Webpack Module Federation para una plataforma de retail automotriz que usan más de 50k personas al día, en los más de 10 módulos que tenía a cargo. Carga diferida, code splitting y auditorías de Lighthouse redujeron los tiempos de carga hasta un 30%.",
+      "metric": "50k+ usuarios diarios · carga hasta un 30% más rápida"
     },
     "wris": {
       "type": "GovTech · Vassar Labs",
       "title": "Plataforma de Inteligencia Hídrica Kerala-WRIS",
-      "desc": "Lideré el desarrollo frontend del sistema de información de recursos hídricos del estado de Kerala. Construí dashboards geoespaciales en tiempo real con Leaflet y gráficos de hidrología con Highcharts, con caché y agrupación de peticiones en el frontend.",
-      "metric": "GovTech estatal · millones de residentes atendidos"
-    },
-    "mia": {
-      "type": "Producto IA · Lifesight",
-      "title": "Mia: Interfaz de IA Agéntica para Analytics",
-      "desc": "Construí el frontend del asistente de IA agéntica de Lifesight, que interpreta datasets de marketing complejos a través de una interfaz conversacional de streaming. Implementé streaming LLM en tiempo real y paneles de visualización de llamadas a herramientas.",
-      "metric": "IA agéntica · UI de streaming · Visualización de tool-calls"
-    },
-    "anomaly": {
-      "type": "Funcionalidad IA · Lifesight",
-      "title": "Inteligencia de Anomalías de Atribución",
-      "desc": "Capa de IA embebida en el dashboard de atribución de Lifesight que monitorea continuamente las señales de gasto en medios. La detección estadística de puntos de cambio corre en el pipeline; un LLM genera explicaciones en lenguaje natural.",
-      "metric": "Detección de anomalías IA · Narración LLM · Insights proactivos"
-    },
-    "marketingDash": {
-      "type": "Plataforma Analytics · Lifesight",
-      "title": "Dashboard de Inteligencia de Marketing",
-      "desc": "Entregué dashboards de analytics de nivel empresarial para el Unified Measurement OS de Lifesight: curvas MMM, resultados de pruebas de incrementalidad y atribución causal. Next.js SSR para primer renderizado rápido, presupuestos Core Web Vitals en CI.",
-      "metric": "SSR · Core Web Vitals · Cobertura Playwright"
+      "desc": "Lideré el desarrollo frontend del sistema de información de recursos hídricos del Gobierno de Kerala: paneles en tiempo real con Angular 8, gráficos de Highcharts y mapas de Leaflet, para equipos de gobierno y millones de residentes. La optimización de frontend y red redujo la carga de la API un 30%.",
+      "metric": "A escala estatal · carga de la API un 30% menos"
     },
     "componentLib": {
-      "type": "Sistema de Diseño · Tekion",
-      "title": "Biblioteca de Componentes Empresariales",
-      "desc": "Diseñé y mantuve una biblioteca de componentes compartida documentada en Storybook, usada en 10+ módulos de Tekion. Construí 20+ componentes UI accesibles con TypeScript, WCAG 2.1 y documentación interactiva.",
-      "metric": "20+ componentes · Storybook · WCAG 2.1"
+      "type": "Sistema de diseño · Tekion",
+      "title": "Biblioteca de componentes compartida",
+      "desc": "Construí más de 20 componentes de UI reutilizables documentados en Storybook y compartidos entre módulos de producto, con estándares de frontend que redujeron el código duplicado un 25%.",
+      "metric": "20+ componentes · código duplicado un 25% menos"
     },
-    "aiTooling": {
-      "type": "Herramientas IA · Tekion",
-      "title": "Suite de Herramientas de Desarrollo con IA",
-      "desc": "CLI interno y extensión de VS Code que automatizó las partes más tediosas del ciclo de desarrollo frontend de Tekion. El scaffolder genera un módulo de microfrontend completo desde un único comando.",
-      "metric": "Migración React 18 automatizada · scaffolder de MFE en un comando"
+    "atWork": "En el trabajo",
+    "planner": {
+      "type": "Producto · Lifesight",
+      "title": "Trabajos que tardan minutos, mostrados con honestidad",
+      "desc": "Mi mayor trabajo en Lifesight. La gente arma un escenario en un asistente de varios pasos y lanza un trabajo en el servidor que tarda minutos. Construí el asistente y la pantalla de ejecución: un progreso que refleja lo que de verdad hace el servidor y se recupera cuando una ejecución falla, escenarios guardados que se abren con sus propios resultados y un aviso antes de perder cambios sin guardar.",
+      "metric": "Progreso honesto · cambios sin guardar protegidos"
     },
-    "dealerApp": {
-      "type": "Móvil · Tekion",
-      "title": "App Móvil de Operaciones de Concesionario",
-      "desc": "Compañero React Native de la plataforma web de gestión de concesionarios de Tekion, diseñado para el personal que trabaja en el taller. Cubre búsqueda de inventario con escaneo VIN, visibilidad de cola de servicio y acceso a CRM. Offline-first con SQLite.",
-      "metric": "Offline-first · Escaneo VIN · Estado Redux compartido"
+    "speed": {
+      "type": "Plataforma · Lifesight",
+      "title": "Mantener rápida una app grande de React",
+      "desc": "Medir antes de recortar. Las comprobaciones de cada pull request tenían una mediana de 26 minutos; pasar los tests de layout a una ejecución nocturna, quitar un typecheck duplicado y arreglar la caché del lint las dejó por debajo de 8, así que cada cambio llega unos 18 minutos antes. El bundle de entrada volvió de 540 a 287 kB, y los presupuestos sobre él y sobre 61 rutas ahora detienen el build antes de que salga una página lenta. El layout shift de la peor página en móvil pasó de 0,136, por encima del umbral \"bueno\" de 0,1 de Google, a 0,004.",
+      "metric": "Cambios ~18 min antes · CLS 0,136 → 0,004"
     },
-    "perfGuard": {
-      "type": "Herramientas para Desarrolladores · Tekion",
-      "title": "Guardián de Rendimiento en CI",
-      "desc": "Pipeline de GitHub Actions que ejecuta Lighthouse CI contra cada pull request, bloqueando merges automáticamente cuando Core Web Vitals o el tamaño del bundle regresa. Publica un comentario de PR con tablas de métricas antes/después.",
-      "metric": "12 regresiones detectadas en el primer mes · cobertura CI completa"
+    "errors": {
+      "type": "Plataforma · Lifesight",
+      "title": "Un framework de errores, construido dos veces",
+      "desc": "Antes, un error del servidor cerraba la sesión. Ahora, si falla una API esencial aparece una pantalla de recuperación y la sesión se mantiene, los datos incorrectos se detectan donde entran (respuestas de API, formularios, rutas, almacenamiento) y cada informe de error lleva la sesión, el viewport y las acciones recientes, para que los bugs lleguen listos para reproducir. Construido primero en la app anterior con React y Redux, y otra vez en la reescritura con TanStack.",
+      "metric": "Los errores del servidor ya no cierran la sesión"
     },
-    "atWork": "En el trabajo"
+    "visits": {
+      "type": "Producto · Lifesight",
+      "title": "Un módulo de importación de datos e informes, de principio a fin",
+      "desc": "Llevé un módulo de la primera pantalla a un resultado para compartir: la gente configura un análisis, trae sus propios datos desde archivos CSV o sus buckets de Amazon S3 y Google Cloud Storage, sigue los resultados día a día e imprime el informe final.",
+      "metric": "Tus datos dentro · informe imprimible fuera"
+    }
   },
   "writing": {
-    "casebookKicker": "// trabajo público",
     "casebookTitle": "El Casebook de Frontend",
     "casebookDesc": "Casos de estudio de frontend interactivos, desde el tamaño de los objetivos táctiles y los saltos de diseño hasta la identidad de las keys en React. Cada uno tiene una demo para probar y niveles de lectura para ingenieros junior, mid y staff.",
     "casebookBtn": "Explorar el Casebook",
@@ -247,7 +238,9 @@
         "excerpt": "Module Federation funcionó hasta que dejó de hacerlo: versionado, dependencias compartidas y las historias de depuración que nadie pone en el discurso de ventas."
       }
     },
-    "casebookNote": "Lo nuevo y extenso lo publico en <a href=\"https://frontendcasebook.com/\">The Frontend Casebook</a>."
+    "casebookNote": "Lo nuevo y extenso lo publico en <a href=\"https://frontendcasebook.com/\">The Frontend Casebook</a>.",
+    "fdmAbout": "Un libro abierto de diseño de sistemas frontend ejecutable, con demos, retos y simulacros de entrevista.",
+    "fdmBtn": "Leer el libro"
   },
   "education": {
     "heading": "Dónde <em>estudié</em>",
@@ -266,7 +259,9 @@
     "nameError": "Introduce tu nombre.",
     "emailError": "Introduce un email válido.",
     "messageError": "Introduce un mensaje.",
-    "formPrivacy": "Tu mensaje se envía de forma segura a mi bandeja de entrada a través de <a href=\"https://web3forms.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Web3Forms</a>. No vendo tus datos."
+    "formPrivacy": "Tu mensaje se envía de forma segura a mi bandeja de entrada a través de <a href=\"https://web3forms.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Web3Forms</a>. No vendo tus datos.",
+    "availChip": "Suele responder en un día",
+    "sending": "Enviando…"
   },
   "skills": {
     "constellationHint": "Pulsa ? en escritorio para explorar el stack en 3D",
@@ -289,14 +284,27 @@
     "proof": {
       "case": "caso",
       "project": "proyecto",
-      "code": "código"
+      "code": "código",
+      "article": "artículo"
     }
   },
   "footer": {
     "location": "Animesh Pandey · Bangalore, India",
     "backHome": "← anmshpndy.com",
     "email": "Email",
-    "resume": "Currículum"
+    "resume": "Currículum",
+    "copyEmail": "Copiar correo",
+    "copied": "Copiado",
+    "emailCopied": "Correo copiado",
+    "place": "Bangalore, India.",
+    "elsewhere": "En otros sitios",
+    "stack": "HTML estático, CSS y JS sin framework.",
+    "weight": "KB transferidos en esta visita.",
+    "build": "Compilación",
+    "deployed": "publicada",
+    "contrast": "Auditoría de contraste",
+    "source": "Código fuente",
+    "shortcuts": "para atajos"
   },
   "resume": {
     "modalTitle": "Currículum de Animesh Pandey",
@@ -307,7 +315,7 @@
     "iframeTitle": "Vista previa del currículum PDF"
   },
   "faq": {
-    "label": "// preguntas frecuentes",
+    "label": "Preguntas frecuentes",
     "items": [
       {
         "q": "¿Cómo te contacto?",
@@ -315,12 +323,55 @@
       },
       {
         "q": "¿En qué te especializas?",
-        "aHtml": "React, TypeScript y Next.js; microfrontends con Webpack Module Federation; sistemas de diseño; rendimiento y accesibilidad (WCAG 2.1); pruebas con Playwright y Jest; y CI con GitHub Actions."
+        "aHtml": "React y TypeScript; TanStack Router y Query, Zustand y Redux; microfrontends con Webpack Module Federation; sistemas de diseño; presupuestos de rendimiento y Core Web Vitals; accesibilidad (WCAG 2.1); pruebas con Vitest, Jest y Playwright; y CI con GitHub Actions."
       },
       {
         "q": "¿Dónde trabajas ahora?",
-        "aHtml": "Soy ingeniero de software senior en <a href=\"https://lifesight.io\" target=\"_blank\" rel=\"noopener noreferrer\">Lifesight</a>, un SaaS de inteligencia de marketing en Bangalore, donde lidero el frontend del Unified Measurement OS."
+        "aHtml": "Soy Senior Software Engineer en <a href=\"https://lifesight.io\" target=\"_blank\" rel=\"noopener noreferrer\">Lifesight</a>, una empresa de analítica de marketing en Bangalore, donde construyo el frontend de su producto de analítica."
       }
     ]
+  },
+  "theme": {
+    "darkToggle": "Tema oscuro",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "auto": "Automático",
+    "hc": "Alto contraste"
+  },
+  "st": {
+    "title": "Clientes, esta semana",
+    "src": "Datos de ejemplo",
+    "ask": "Ponlo a prueba con datos reales:",
+    "long": "Nombres largos",
+    "missing": "Valores faltantes",
+    "slow": "Red lenta",
+    "rows": "10.000 filas",
+    "huge": "Cifras enormes",
+    "rtl": "Árabe",
+    "empty": "Vacío",
+    "caption": "Ingresos y pedidos por cliente, últimos 7 días",
+    "colTrend": "7 días",
+    "idle": "5 clientes. Pulsa una opción para romperlo.",
+    "srcMeter": "En vivo, tu dispositivo",
+    "loading": "Cargando con una conexión lenta…",
+    "rendered": "{n} filas renderizadas en {ms} ms",
+    "virtual": "({p} en la página a la vez)",
+    "missingNote": "Los valores faltantes muestran un guion.",
+    "notReported": "sin datos",
+    "emptyMsg": "Todavía no hay pedidos esta semana.",
+    "lastWeek": "Ver la semana pasada",
+    "emptyStatus": "Se muestra un estado vacío en lugar de una tabla en blanco.",
+    "why": "Por qué aguanta:",
+    "colName": "Cliente",
+    "colRevenue": "Ingresos",
+    "colOrders": "Pedidos"
+  },
+  "shortcuts": {
+    "title": "Atajos de teclado",
+    "help": "Mostrar esta lista",
+    "sections": "Sección anterior o siguiente",
+    "perf": "Estadísticas de la página en vivo",
+    "hire": "Escríbelo para ir al formulario de contacto",
+    "constellation": "Abrir la constelación de habilidades"
   }
 }

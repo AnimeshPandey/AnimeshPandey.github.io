@@ -1,22 +1,22 @@
 # Animesh Pandey, Senior Frontend Engineer
 
-> Senior Frontend Engineer based in Bangalore, India. 7+ years building scalable SaaS platforms, microfrontends serving 50k+ daily users, and agentic AI product interfaces. Open to connect and collaborate.
+> Senior Frontend Engineer based in Bangalore, India. 7+ years of data-heavy product frontends: analytics SaaS at Lifesight, automotive retail at Tekion (50k+ daily users) and government water dashboards. Open to connect and collaborate.
 
 ## About
 
-Animesh Pandey is a Senior Frontend Engineer currently at Lifesight (Bangalore), leading frontend development for a unified marketing intelligence platform (media mix modeling, incrementality testing, causal attribution) and contributing to Mia, Lifesight's agentic AI analytics product. Portfolio: https://anmshpndy.com/. Resume (PDF, authoritative for employment dates): https://anmshpndy.com/resume.pdf
+Animesh Pandey is a Senior Frontend Engineer currently at Lifesight (Bangalore), building the frontend of a data-heavy analytics product. Portfolio: https://anmshpndy.com/. Resume (PDF, authoritative for employment dates): https://anmshpndy.com/resume.pdf
 
 ## Experience
 
-- Lifesight: Senior Software Engineer, Dec 2025 to present. Unified Measurement OS: multi-touch attribution and a first-party Web SDK, Shopify integration, one pinning service for every module, agentic AI features for Mia (Ask Lifesight), and platform health (CI validation cut from a 25-minute to a 7-minute median, layout shift fixed across every module).
-- Tekion: Software Engineer, Apr 2022–Sept 2025. Microfrontend platform (Module Federation) for 50k+ daily users.
+- Lifesight: Senior Software Engineer, Dec 2025 to present. Frontend for a data-heavy analytics product, on its older React and Redux-saga app and the Vite and TanStack rewrite. Screens for jobs that run for minutes (progress that tells the truth and recovers when a run fails, saved scenarios, a warning before unsaved edits are lost); a data-import and reporting module (CSV, Amazon S3, Google Cloud Storage, printable report); an error framework that keeps people signed in when an essential API fails. Platform health: checks on every change cut from a 26-minute median to under 8 (each change lands about 18 minutes sooner); the entry bundle back from 540 to 287 kB with budgets on 61 routes; layout shift on the worst phone page cut from 0.136 to 0.004.
+- Tekion: Software Engineer, Apr 2022–Sept 2025. Owned 10+ automotive retail modules used by 50k+ people a day; microfrontends on Webpack Module Federation; Storybook component library; load times down by up to 30%.
 - Tekion: Associate Software Engineer, Jan 2021–Apr 2022. 10+ enterprise automotive-retail modules.
-- Vassar Labs: Software Development Engineer, Jun 2019–Jan 2021. Kerala-WRIS GovTech water-intelligence platform (geospatial dashboards, D3.js).
+- Vassar Labs: Software Development Engineer, Jun 2019–Jan 2021. Led the Kerala-WRIS water resource dashboards (Angular 8, Highcharts, Leaflet); API overhead down 30%.
 
 ## Skills
 
-Core: React, TypeScript, Next.js, Microfrontends, Module Federation.
-Also: Node.js, Playwright, Design Systems, D3.js, GraphQL, Storybook, Agentic AI, LangChain, WCAG 2.1, AWS, Docker, RAG.
+Core: React, TypeScript, TanStack Router and Query, Zustand, Redux, Microfrontends (Webpack Module Federation).
+Also: Vite, Vitest, Jest, Playwright, Storybook, Design Systems, WCAG 2.1, Lighthouse, Next.js, Highcharts, Leaflet, D3.js, Angular, Node.js.
 
 ## Education
 
