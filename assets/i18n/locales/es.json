@@ -235,39 +235,12 @@
         "idea": "Idea"
       },
       "perfBudgets": {
-        "date": "En borrador",
         "title": "Construyendo Presupuestos de Rendimiento a Escala",
         "excerpt": "Cómo conectamos Lighthouse CI, presupuestos de bundle y comentarios de PR para que 10+ microfrontends no pudieran regresar Core Web Vitals silenciosamente."
       },
       "mfeProduction": {
-        "date": "En borrador",
         "title": "Microfrontends: Lecciones de Tres Años en Producción",
         "excerpt": "Module Federation funcionó hasta que dejó de hacerlo: versionado, dependencias compartidas y las historias de depuración que nadie pone en el discurso de ventas."
-      },
-      "dataDense": {
-        "date": "Investigando",
-        "title": "Dashboards Densos en Datos Sin Sobrecarga Cognitiva",
-        "excerpt": "Patrones de UIs MMM y de atribución: jerarquía, valores por defecto y cuándo no añadir otro gráfico."
-      },
-      "react18": {
-        "date": "En borrador",
-        "title": "De React 16 a 18 en un Monorepo en Días",
-        "excerpt": "El manual de migración que usamos en Tekion: codemods, feature flags y los tests que atraparon lo que los tipos no pudieron."
-      },
-      "portfolioUx": {
-        "date": "Explorando",
-        "title": "Diseñando UX de Portfolio Orientado al Reclutador",
-        "excerpt": "Por qué construí un modo de briefing, qué haría diferente y cómo los sitios estáticos pueden seguir sintiéndose de nivel producto."
-      },
-      "canvasVsDom": {
-        "date": "Pendiente",
-        "title": "Canvas vs DOM para Efectos Hero de Marketing",
-        "excerpt": "Cuándo las partículas merecen la pena, y cuándo debería ganar prefers-reduced-motion."
-      },
-      "staticSites": {
-        "date": "Pendiente",
-        "title": "Sitios Estáticos que se Sienten Premium Sin un Framework",
-        "excerpt": "Tokens, funcionalidades lazy y disciplina: cómo está estructurado este portfolio y por qué."
       }
     },
     "casebookNote": "Lo nuevo y extenso lo publico en <a href=\"https://frontendcasebook.com/\">The Frontend Casebook</a>."

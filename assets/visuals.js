@@ -47,7 +47,6 @@
     initArticleTap();
     initFaqSvgMorph();
     /* Content */
-    initPipelineProgress();
     initCareerBar();
     initCasebookCount();
     /* Contact */
@@ -891,34 +890,6 @@
         cta.appendChild(badge);
       })
       .catch(function () {});
-  }
-
-  /* ══════════════════════════════════════════════════
-     G40 — PIPELINE PROGRESS — status bars on wi items
-     ══════════════════════════════════════════════════ */
-  function initPipelineProgress() {
-    var MAP = { 'Draft': 75, 'Outline': 55, 'Research': 30, 'Idea': 10 };
-    document.querySelectorAll('.wi-badge').forEach(function (badge) {
-      var text = badge.textContent.trim();
-      var pct  = MAP[text];
-      if (!pct) return;
-      var wi = badge.closest('.wi');
-      if (!wi) return;
-      wi.setAttribute('data-status', text);
-      wi.setAttribute('data-progress', '1');
-      /* Animate width when element enters viewport */
-      if (caps.iob) {
-        var obs = new IntersectionObserver(function (entries) {
-          if (entries[0].isIntersecting) {
-            wi.style.setProperty('--wi-pct', pct + '%');
-            obs.unobserve(wi);
-          }
-        }, { threshold: 0.3 });
-        obs.observe(wi);
-      } else {
-        wi.style.setProperty('--wi-pct', pct + '%');
-      }
-    });
   }
 
   /* ══════════════════════════════════════════════════
