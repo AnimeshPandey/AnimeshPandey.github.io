@@ -145,8 +145,8 @@ test.describe('Hero instrument', () => {
   test('Escape closes the steps from the keyboard', async ({ page }) => {
     await page.goto('/');
     const how = page.locator('#hc-how-btn');
-    await how.focus();
-    await page.keyboard.press('Enter');
+    await page.waitForLoadState('networkidle');
+    await how.press('Enter');
     await expect(page.locator('#hc-how-panel')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('#hc-how-panel')).toBeHidden();
