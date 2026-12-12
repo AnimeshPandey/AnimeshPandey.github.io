@@ -388,7 +388,7 @@ h2 > button {
    diegetic to the card's own "console readout" styling (hc-comment/hc-val). */
 .hc-boot .hc-comment,
 .hc-boot .hc-val,
-.hc-boot .hc-vitals,
+.hc-boot .hc-vitals-row,
 .hc-boot .hc-dl {
   animation: hc-boot-line .4s ease both;
   animation-delay: calc(var(--boot-i, 0) * 45ms + .5s);
@@ -400,8 +400,9 @@ h2 > button {
 @media (prefers-reduced-motion: reduce) {
   .hc-boot .hc-comment,
   .hc-boot .hc-val,
-  .hc-boot .hc-vitals,
-  .hc-boot .hc-dl { animation: none; }
+  .hc-boot .hc-vitals-row,
+  .hc-boot .hc-dl,
+  .hc-how-beats li { animation: none; }
 }
 
 .hc-comment {
@@ -415,9 +416,24 @@ h2 > button {
 .hc-vitals {
   display: flex; gap: 14px; margin: 0;
 }
+.hc-vitals-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .hc-vital {
   display: flex; flex-direction: column; gap: 2px;
+  padding: 4px 6px; margin: -4px -6px; border-radius: 6px; transition: background-color .2s;
 }
+.hc-vital.is-lit { background: rgba(224,122,82,.18); }
+.hc-how {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px;
+  background: none; border: 0; cursor: pointer;
+  font-family: var(--mono); font-size: 12px; letter-spacing: .04em;
+  color: #E07A52; text-decoration: underline; text-underline-offset: 3px;
+}
+.hc-how-panel { margin-top: 6px; font-family: var(--mono); font-size: 12px; line-height: 1.6; color: rgba(250,248,244,.82); }
+.hc-how-beats { list-style: none; margin: 0; padding: 0; }
+.hc-how-beats li { animation: hc-boot-line .3s ease both; }
+.hc-how-beats b { color: #FAF8F4; font-weight: 500; }
+.hc-how-foot { display: flex; align-items: center; justify-content: space-between; }
+.hc-how-count { font-size: 11px; color: #978B83; font-variant-numeric: tabular-nums; }
 .hc-vital dt {
   font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
   text-transform: uppercase; color: #978B83;
@@ -442,7 +458,7 @@ h2 > button {
   min-height: 44px;
 }
 .hc-dl:hover { color: rgba(250,248,244,.9); border-color: rgba(191,90,50,.5); background: rgba(191,90,50,.15); }
-button.hc-dl { background: transparent; cursor: pointer; }
+button.hc-dl { width: 100%; background: transparent; cursor: pointer; }
 
 /* ── About ── */
 .about-body { font-size: 16px; color: var(--ink-2); line-height: 1.8; max-width: 640px; }

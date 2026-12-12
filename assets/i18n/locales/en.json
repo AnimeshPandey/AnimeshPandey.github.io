@@ -51,7 +51,15 @@
     "cardCommentBook": "// frontend-design-mastery",
     "cardBook": "An open book on frontend system design, 100+ chapters",
     "cardCommentProd": "// in production",
-    "cardProd": "A microfrontend platform for 50k+ daily users"
+    "cardProd": "A microfrontend platform for 50k+ daily users",
+    "howBtn": "How?",
+    "howLabel": "How these numbers are measured",
+    "howNext": "Next",
+    "howClose": "Close",
+    "how1": "<b>LCP</b> is when the biggest thing on screen finished painting, usually the headline. Your browser measured it on this visit; it is not a lab average.",
+    "how2": "<b>CLS</b> adds up how far things jumped while the page loaded. The fonts and this card have space reserved, so it should stay near 0.",
+    "how3": "<b>INP</b> is the slowest response to your taps and key presses. Press Next: that tap is now in the number.",
+    "how4": "Green means under Google's \"good\" line: 2.5 s, 200 ms and 0.1. Keeping them there is what <a class=\"hc-link\" href=\"https://frontendcasebook.com/library/?category=performance\">The Frontend Casebook</a> is about."
   },
   "recruiter": {
     "eyebrow": "brief",

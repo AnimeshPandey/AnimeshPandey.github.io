@@ -111,3 +111,45 @@ test.describe('Header', () => {
     await expect(page.locator('#hamburger')).toBeVisible();
   });
 });
+
+test.describe('Hero instrument', () => {
+  test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+
+  test('How? steps through the three vitals, fills INP from the reader\'s taps, and hands back focus', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#hc-vital-lcp')).toHaveText(/\d\.\d\ds/);
+    const how = page.locator('#hc-how-btn');
+    const panel = page.locator('#hc-how-panel');
+    const beat = panel.locator('li:not([hidden])');
+    const next = panel.locator('.hc-how-next');
+    await how.tap();
+    await expect(how).toHaveAttribute('aria-expanded', 'true');
+    await expect(beat).toContainText('LCP');
+    await expect(page.locator('.hc-vital.is-lit')).toHaveAttribute('data-vital', 'lcp');
+    await next.tap();
+    await expect(page.locator('.hc-vital.is-lit')).toHaveAttribute('data-vital', 'cls');
+    await next.tap();
+    await expect(page.locator('.hc-vital.is-lit')).toHaveAttribute('data-vital', 'inp');
+    await expect(page.locator('#hc-vital-inp')).toHaveText(/^\d+ms$/);
+    await next.tap();
+    await expect(page.locator('.hc-vital.is-lit')).toHaveCount(0);
+    await expect(beat.getByRole('link', { name: 'The Frontend Casebook' })).toHaveAttribute('href', /frontendcasebook\.com/);
+    await expect(next).toHaveAccessibleName('Close');
+    await next.tap();
+    await expect(panel).toBeHidden();
+    await expect(how).toBeFocused();
+    await expect(how).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('Escape closes the steps from the keyboard', async ({ page }) => {
+    await page.goto('/');
+    const how = page.locator('#hc-how-btn');
+    await how.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#hc-how-panel')).toBeVisible();
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#hc-how-panel')).toBeHidden();
+    await expect(how).toBeFocused();
+  });
+});

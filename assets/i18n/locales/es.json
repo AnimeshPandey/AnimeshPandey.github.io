@@ -51,7 +51,15 @@
     "cardCommentBook": "// frontend-design-mastery",
     "cardBook": "Un libro abierto sobre diseño de sistemas frontend, más de 100 capítulos",
     "cardCommentProd": "// en producción",
-    "cardProd": "Una plataforma de microfrontends para más de 50k usuarios diarios"
+    "cardProd": "Una plataforma de microfrontends para más de 50k usuarios diarios",
+    "howBtn": "¿Cómo?",
+    "howLabel": "Cómo se miden estas cifras",
+    "howNext": "Siguiente",
+    "howClose": "Cerrar",
+    "how1": "<b>LCP</b> es cuando termina de pintarse lo más grande de la pantalla, normalmente el titular. Lo midió tu navegador en esta visita; no es un promedio de laboratorio.",
+    "how2": "<b>CLS</b> suma cuánto se movió el contenido mientras cargaba la página. Las fuentes y esta tarjeta tienen su espacio reservado, así que debería quedarse cerca de 0.",
+    "how3": "<b>INP</b> es la respuesta más lenta a tus toques y teclas. Pulsa Siguiente: ese toque ya cuenta en la cifra.",
+    "how4": "El verde está por debajo del umbral «bueno» de Google: 2,5 s, 200 ms y 0,1. Mantenerlas ahí es de lo que trata <a class=\"hc-link\" href=\"https://frontendcasebook.com/library/?category=performance\">The Frontend Casebook</a>."
   },
   "recruiter": {
     "eyebrow": "resumen",
