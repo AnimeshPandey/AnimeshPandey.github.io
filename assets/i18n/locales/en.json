@@ -148,7 +148,8 @@
     "vassarIntern": {
       "role": "Software Development Intern",
       "desc": "Built a real-time SCADA monitoring system for Andhra Pradesh Water Resources in AngularJS and D3.js, with dashboards for field teams."
-    }
+    },
+    "more": "What I did"
   },
   "projects": {
     "intro": "Two public projects you can open today, then selected work across SaaS analytics, automotive retail and GovTech.",
@@ -251,7 +252,8 @@
       "prod": "Product",
       "earlier": "Earlier roles",
       "all": "All"
-    }
+    },
+    "how": "How I did it"
   },
   "writing": {
     "casebookTitle": "The Frontend Casebook",

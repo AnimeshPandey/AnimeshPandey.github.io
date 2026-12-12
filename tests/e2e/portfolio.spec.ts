@@ -121,3 +121,18 @@ test.describe('About and Contact', () => {
     expect(await page.locator('script[type="application/ld+json"]').allTextContents()).toContainEqual(expect.stringContaining('"FAQPage"'));
   });
 });
+
+test.describe('Folded detail', () => {
+  test('project and role write-ups open on demand and on a skill link', async ({ page }) => {
+    await page.goto('/');
+    const card = page.locator('#proj-ci');
+    await expect(card.locator('.pc-metric')).toBeVisible();
+    await expect(card.locator('.pc-desc')).toBeHidden();
+    await card.locator('summary').click();
+    await expect(card.locator('.pc-desc')).toBeVisible();
+    await expect(page.locator('#experience .t-outcome').first()).toBeVisible();
+    await expect(page.locator('#experience .t-desc').first()).toBeHidden();
+    await page.goto('/#proj-bundle');
+    await expect(page.locator('#proj-bundle details.fold')).toHaveAttribute('open', '');
+  });
+});
