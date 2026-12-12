@@ -284,3 +284,39 @@ test.describe('Chrome states', () => {
   });
 });
 
+test.describe('Assistive settings', () => {
+  test('WCAG 1.4.12 text spacing: nothing clipped, no sideways scroll at 320', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    for (const url of ['/', '/es/', '/404.html']) {
+      await page.goto(url);
+      await page.addStyleTag({ content: '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}' });
+      const r = await page.evaluate(() => {
+        const clipped = [...document.querySelectorAll('body *')].filter((e) => {
+          const cs = getComputedStyle(e), el = e as HTMLElement;
+          if (!el.offsetParent || el.clientWidth <= 1 || !/hidden|clip/.test(cs.overflow) || !e.textContent!.trim() || e.closest('.visually-hidden,.st-naive-wrap')) return false;
+          return el.scrollHeight > el.clientHeight + 2 || (el.scrollWidth > el.clientWidth + 2 && cs.textOverflow !== 'ellipsis');
+        }).map((e) => e.id || e.className);
+        return { sw: document.documentElement.scrollWidth, clipped };
+      });
+      expect(r.sw, url).toBeLessThanOrEqual(320);
+      expect(r.clipped, url).toEqual([]);
+    }
+  });
+
+  test('forced colours keep pressed chips, the chosen segment and the divider visible', async ({ browser }) => {
+    const ctx = await browser.newContext({ forcedColors: 'active', viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    const chip = page.locator('[data-break="long"]');
+    const bg = (sel: string, ps: string | null = null) => page.locator(sel).first().evaluate((el, ps) => getComputedStyle(el, ps).backgroundColor, ps);
+    const canvas = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    await chip.click();
+    expect(await bg('[data-break="long"]')).not.toBe(canvas);
+    expect(await bg('[data-break="long"]', '::before')).not.toBe(await bg('[data-break="long"]'));
+    expect(await bg('input[name="theme-foot"]:checked + span')).not.toBe(canvas);
+    expect(await bg('.st-split', '::before')).not.toBe(canvas);
+    expect(await bg('.nav', '::after')).not.toBe(canvas);
+    await ctx.close();
+  });
+});
+
