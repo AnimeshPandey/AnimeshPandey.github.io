@@ -310,18 +310,27 @@ home: true
           <button type="button" class="chip" aria-pressed="false" data-break="rtl"><span data-i18n="st.rtl">Arabic</span></button>
           <button type="button" class="chip" aria-pressed="false" data-break="empty"><span data-i18n="st.empty">Empty</span></button>
         </div>
-        <div class="st-frame" id="st-frame">
-          <table class="st-table">
-            <caption class="visually-hidden" data-i18n="st.caption">Revenue and orders by customer, last 7 days</caption>
-            <thead><tr><th scope="col"><span data-i18n="st.colName">Customer</span><span class="st-ar" lang="ar">العميل</span></th><th scope="col" class="num"><span data-i18n="st.colRevenue">Revenue</span><span class="st-ar" lang="ar">الإيرادات</span></th><th scope="col" class="num"><span data-i18n="st.colOrders">Orders</span><span class="st-ar" lang="ar">الطلبات</span></th><th scope="col" class="trend"><span data-i18n="st.colTrend">7 days</span><span class="st-ar" lang="ar">7 أيام</span></th></tr></thead>
-            <tbody id="st-body">
+        <div class="st-cmp" id="st-cmp">
+          <div class="st-frame" id="st-frame">
+            <table class="st-table">
+              <caption class="visually-hidden" data-i18n="st.caption">Revenue and orders by customer, last 7 days</caption>
+              <thead><tr><th scope="col"><span data-i18n="st.colName">Customer</span><span class="st-ar" lang="ar">العميل</span></th><th scope="col" class="num"><span data-i18n="st.colRevenue">Revenue</span><span class="st-ar" lang="ar">الإيرادات</span></th><th scope="col" class="num"><span data-i18n="st.colOrders">Orders</span><span class="st-ar" lang="ar">الطلبات</span></th><th scope="col" class="trend"><span data-i18n="st.colTrend">7 days</span><span class="st-ar" lang="ar">7 أيام</span></th></tr></thead>
+              <tbody id="st-body">
 <tr><th scope="row"><span class="st-name">Juniper &amp; Co</span></th><td class="num">$12,400</td><td class="num">182</td><td class="trend"><svg viewBox="0 0 56 16" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,14 9.3,9.2 18.7,11.6 28,6.8 37.3,2 46.7,9.2 56,4.4"/></svg></td></tr>
 <tr><th scope="row"><span class="st-name">Kestrel Labs</span></th><td class="num">$9,800</td><td class="num">96</td><td class="trend"><svg viewBox="0 0 56 16" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,14 9.3,8.9 18.7,3.7 28,7.1 37.3,10.6 46.7,2 56,5.4"/></svg></td></tr>
 <tr><th scope="row"><span class="st-name">Halcyon</span></th><td class="num">$5,600</td><td class="num">41</td><td class="trend"><svg viewBox="0 0 56 16" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,14 9.3,8.9 18.7,12.3 28,2 37.3,3.7 46.7,7.1 56,5.4"/></svg></td></tr>
 <tr><th scope="row"><span class="st-name">Brightwater</span></th><td class="num">$4,300</td><td class="num">233</td><td class="trend"><svg viewBox="0 0 56 16" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,2 9.3,4.4 18.7,6.8 28,11.6 37.3,9.2 46.7,14 56,9.2"/></svg></td></tr>
 <tr><th scope="row"><span class="st-name">Orchard Co-op</span></th><td class="num">$1,200</td><td class="num">18</td><td class="trend"><svg viewBox="0 0 56 16" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,14 9.3,10 18.7,3.3 28,8.7 37.3,4.7 46.7,2 56,6"/></svg></td></tr>
-            </tbody>
-          </table>
+              </tbody>
+            </table>
+            <div class="st-naive-wrap" aria-hidden="true">
+              <table class="st-naive" dir="ltr">
+                <thead><tr><th><span data-i18n="st.colName">Customer</span></th><th class="num"><span data-i18n="st.colRevenue">Revenue</span></th><th class="num"><span data-i18n="st.colOrders">Orders</span></th><th><span data-i18n="st.colTrend">7 days</span></th></tr></thead>
+                <tbody id="st-naive-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="st-split" id="st-split" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-i18n-attr="aria-label" data-i18n="st.cmpLabel" aria-label="Compare with a typical table"><span class="st-grip" aria-hidden="true"><span data-i18n="st.cmpTypical">Typical</span><span data-i18n="st.cmpMine">Mine</span></span></div>
         </div>
         <dl class="st-load" aria-label="What the table is handling now">
           <div><dt data-i18n="st.mRows">Rows</dt><dd id="st-m-rows">5</dd></div>

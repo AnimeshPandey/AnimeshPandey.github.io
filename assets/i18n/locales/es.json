@@ -443,7 +443,11 @@
     "noteRows": "Solo las filas cercanas a la pantalla están en la página.",
     "noteHuge": "Los números enormes pasan a una forma corta, como 1.2B.",
     "noteRtl": "En árabe la tabla se lee de derecha a izquierda, cabeceras incluidas.",
-    "unnamed": "Sin nombre"
+    "unnamed": "Sin nombre",
+    "cmpLabel": "Comparar con una tabla típica",
+    "cmpTypical": "Típica",
+    "cmpMine": "La mía",
+    "cmpValue": "{n}% tabla típica"
   },
   "shortcuts": {
     "title": "Atajos de teclado",

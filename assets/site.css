@@ -271,6 +271,25 @@ main > section > h2 em, .contact-intro > h2 em { font-style: italic; color: var(
   height: calc((var(--st-row) + 1px) * 6 + 2px); margin-top: var(--sp-4); overflow: auto; overscroll-behavior: contain;
   background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-sm); position: relative;
 }
+.st-cmp { position: relative; margin-top: var(--sp-4); --split: 50%; }
+.st-cmp > .st-frame { margin-top: 0; }
+.st-naive-wrap, .st-split { display: none; }
+.st-cmp.is-cmp .st-naive-wrap, .st-cmp.is-cmp .st-split { display: block; }
+.st-naive-wrap { position: absolute; z-index: 1; top: 0; left: 0; right: 0; min-height: 100%; overflow: clip; background: var(--bg); clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.st-naive { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: var(--fs-small); background: var(--bg); }
+.st-naive th, .st-naive td { height: var(--st-row); padding: 0 var(--sp-2); text-align: left; font-weight: 400; white-space: nowrap; border-bottom: 1px solid var(--border); }
+.st-naive thead th { position: sticky; top: 0; font-size: var(--fs-micro); font-weight: 600; color: var(--ink-2); background: var(--bg); box-shadow: inset 0 -1px 0 var(--border-2); }
+.st-frame .st-naive thead th [data-i18n] { display: inline; }
+.st-naive th:nth-child(2), .st-naive th:nth-child(3) { width: 22%; }
+.st-naive th:nth-child(4) { width: 72px; }
+.st-naive .num { text-align: right; }
+.st-naive svg { width: 40px; height: 16px; overflow: visible; }
+.st-naive polyline { fill: none; stroke: var(--line-strong); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.st-split { position: absolute; z-index: 1; top: 0; bottom: 0; left: var(--split); width: 24px; margin-left: -12px; cursor: ew-resize; touch-action: none; }
+.st-split::before { content: ''; position: absolute; top: 0; bottom: 0; left: 11px; width: 2px; background: var(--accent); }
+.st-split:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
+.st-grip { position: absolute; bottom: -11px; left: 50%; display: flex; gap: 14px; padding: 4px 8px; font: 500 var(--fs-micro)/1.2 var(--mono); color: var(--bg); white-space: nowrap; background: var(--ink); border-radius: var(--r-pill); transform: translateX(-50%); }
+@media (pointer: coarse) { .st-split { width: 32px; margin-left: -16px; } .st-split::before { left: 15px; } }
 .st-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
 .st-table th, .st-table td { height: var(--st-row); padding: 0 var(--sp-2); text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
 .st-table thead th { position: sticky; top: 0; z-index: 1; height: var(--st-row); background: var(--bg); font-size: var(--fs-micro); font-weight: 600; color: var(--ink-2); box-shadow: inset 0 -1px 0 var(--border-2); }

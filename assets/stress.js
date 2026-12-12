@@ -73,16 +73,51 @@
   function pad(h) { return h > 0 ? '<tr class="st-pad" aria-hidden="true"><td colspan="4" style="height:' + h + 'px"></td></tr>' : ''; }
 
   function count() { return on.rows ? BIG : 5; }
-  function paintRows() {
+  function win() {
     var n = count();
-    if (n <= 20) { body.innerHTML = Array.from({ length: n }, function (_, i) { return tr(i); }).join(''); return n; }
+    if (n <= 20) return [0, n, n];
     var first = Math.max(0, Math.floor(frame.scrollTop / ROW) - 2);
-    var last = Math.min(n, first + Math.ceil(frame.clientHeight / ROW) + 5);
-    var html = pad(first * ROW);
-    for (var i = first; i < last; i++) html += tr(i);
-    body.innerHTML = html + pad((n - last) * ROW);
-    return last - first;
+    return [first, Math.min(n, first + Math.ceil(frame.clientHeight / ROW) + 5), n];
   }
+  function rows(fn, w) {
+    var html = pad(w[0] * ROW);
+    for (var i = w[0]; i < w[1]; i++) html += fn(i);
+    return html + pad((w[2] - w[1]) * ROW);
+  }
+  function paintRows() { var w = win(); body.innerHTML = rows(tr, w); return w[1] - w[0]; }
+
+  var cmp = document.getElementById('st-cmp'), nbody = document.getElementById('st-naive-body'), split = document.getElementById('st-split');
+  function ntr(i) {
+    var r = row(i);
+    return '<tr><th>' + esc(r.name) + '</th><td class="num">$' + Number(r.revenue).toLocaleString('en-US') + '</td><td class="num">' + parseInt(r.orders, 10) +
+      '</td><td><svg viewBox="0 0 56 16" preserveAspectRatio="none"><polyline points="' + spark(r.trend) + '"/></svg></td></tr>';
+  }
+  function paintNaive() {
+    var c = active().length > 0;
+    cmp.classList.toggle('is-cmp', c);
+    if (c) nbody.innerHTML = on.empty ? '' : on.slow && loading ? '<tr><td colspan="4">Loading...</td></tr>' : rows(ntr, win());
+  }
+  function setSplit(v) {
+    v = Math.max(0, Math.min(100, Math.round(v)));
+    cmp.style.setProperty('--split', v + '%');
+    split.setAttribute('aria-valuenow', v);
+    split.setAttribute('aria-valuetext', t('cmpValue', '{n}% typical table').replace('{n}', v));
+  }
+  split.addEventListener('pointerdown', function (e) {
+    var r = cmp.getBoundingClientRect();
+    function move(ev) { setSplit((ev.clientX - r.left) / r.width * 100); }
+    split.setPointerCapture(e.pointerId);
+    move(e);
+    split.addEventListener('pointermove', move);
+    split.addEventListener('lostpointercapture', function () { split.removeEventListener('pointermove', move); }, { once: true });
+  });
+  split.addEventListener('keydown', function (e) {
+    var v = +split.getAttribute('aria-valuenow');
+    var k = { ArrowLeft: v - 5, ArrowDown: v - 5, ArrowRight: v + 5, ArrowUp: v + 5, PageDown: v - 20, PageUp: v + 20, Home: 0, End: 100 }[e.key];
+    if (k === undefined) return;
+    e.preventDefault();
+    setSplit(k);
+  });
 
   function active() { return Object.keys(on).filter(function (x) { return on[x]; }); }
   function say(sr) {
@@ -90,7 +125,8 @@
     status.innerHTML = esc(note) + (sr ? ' <span class="visually-hidden">' + esc(sr) + '</span>' : '');
     meter('cases', active().length + '/7');
   }
-  function render() {
+  function render() { draw(); paintNaive(); }
+  function draw() {
     var old = card.querySelector('.st-empty');
     if (old) old.remove();
     frame.dir = on.rtl ? 'rtl' : 'ltr';
@@ -153,6 +189,6 @@
   frame.addEventListener('scroll', function () {
     if (!on.rows || on.empty || loading || ticking) return;
     ticking = true;
-    requestAnimationFrame(function () { ticking = false; paintRows(); });
+    requestAnimationFrame(function () { ticking = false; paintRows(); paintNaive(); });
   }, { passive: true });
 })();

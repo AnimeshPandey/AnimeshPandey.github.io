@@ -443,7 +443,11 @@
     "noteRows": "Only the rows near the screen are in the page.",
     "noteHuge": "Huge numbers switch to a short form, like 1.2B.",
     "noteRtl": "Arabic flips the table to read right to left, headers too.",
-    "unnamed": "No name"
+    "unnamed": "No name",
+    "cmpLabel": "Compare with a typical table",
+    "cmpTypical": "Typical",
+    "cmpMine": "Mine",
+    "cmpValue": "{n}% typical table"
   },
   "shortcuts": {
     "title": "Keyboard shortcuts",
