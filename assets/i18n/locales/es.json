@@ -102,7 +102,7 @@
       "publishedElsewhere": "Publicado en otros lugares",
       "pipeline": "En preparación",
       "pipelineNote": "Ensayos en progreso, sobre temas de ingeniería frontend en producción.",
-      "pipelineFooter": "¿Quieres acceso anticipado? <a href=\"#contact\">Escríbeme</a>. Comparto borradores con gusto con ingenieros que trabajan en problemas similares."
+      "pipelineFooter": "Comparto borradores con ingenieros que trabajan en problemas parecidos. <a href=\"#contact\">Escríbeme</a> si quieres uno."
     },
     "contact": {
       "title": "Construyamos algo juntos"
@@ -134,11 +134,11 @@
     "tekion": {
       "role": "Ingeniero de software",
       "desc": "Diseñé arquitectura de microfrontends con Webpack Module Federation y bibliotecas de componentes documentadas en Storybook. Carga diferida, code splitting y auditorías de Lighthouse redujeron los tiempos de carga hasta un 30%.",
-      "outcome": "Fui responsable de más de 10 módulos críticos en una plataforma de retail automotriz que usan más de 50 mil personas al día."
+      "outcome": "Fui responsable de más de 10 módulos de una plataforma de retail automotriz que usan más de 50 mil personas al día."
     },
     "tekionAssociate": {
       "role": "Ingeniero de software asociado",
-      "desc": "Desarrollé aplicaciones de retail automotriz empresarial con ReactJS, Redux y React Native. Construí 20+ componentes UI reutilizables documentados en Storybook."
+      "desc": "Construí apps de retail automotriz con React, Redux y React Native, además de más de 20 componentes UI reutilizables y módulos de microfrontend, documentados en Storybook y usados por varios equipos de ingeniería."
     },
     "vassar": {
       "role": "Ingeniero de desarrollo de software",
@@ -147,7 +147,7 @@
     },
     "vassarIntern": {
       "role": "Becario de desarrollo de software",
-      "desc": "Desarrollé un sistema de monitoreo SCADA en tiempo real para los recursos hídricos de Andhra Pradesh usando AngularJS y D3.js, habilitando dashboards operacionales para equipos de campo."
+      "desc": "Construí un sistema de monitorización SCADA en tiempo real para los recursos hídricos de Andhra Pradesh con AngularJS y D3.js, con paneles para los equipos de campo."
     }
   },
   "projects": {
@@ -171,29 +171,86 @@
       "metric": "20+ componentes · código duplicado un 25% menos"
     },
     "atWork": "En el trabajo",
-    "planner": {
-      "type": "Producto · Lifesight",
-      "title": "Trabajos que tardan minutos, mostrados con honestidad",
-      "desc": "Mi mayor trabajo en Lifesight. La gente arma un escenario en un asistente de varios pasos y lanza un trabajo en el servidor que tarda minutos. Construí el asistente y la pantalla de ejecución: un progreso que refleja lo que de verdad hace el servidor y se recupera cuando una ejecución falla, escenarios guardados que se abren con sus propios resultados y un aviso antes de perder cambios sin guardar.",
-      "metric": "Progreso honesto · cambios sin guardar protegidos"
-    },
-    "speed": {
-      "type": "Plataforma · Lifesight",
-      "title": "Mantener rápida una app grande de React",
-      "desc": "Medir antes de recortar. Las comprobaciones de cada pull request tenían una mediana de 26 minutos; pasar los tests de layout a una ejecución nocturna, quitar un typecheck duplicado y arreglar la caché del lint las dejó por debajo de 8, así que cada cambio llega unos 18 minutos antes. El bundle de entrada volvió de 540 a 287 kB, y los presupuestos sobre él y sobre 61 rutas ahora detienen el build antes de que salga una página lenta. El layout shift de la peor página en móvil pasó de 0,136, por encima del umbral \"bueno\" de 0,1 de Google, a 0,004.",
-      "metric": "Cambios ~18 min antes · CLS 0,136 → 0,004"
-    },
     "errors": {
-      "type": "Plataforma · Lifesight",
-      "title": "Un framework de errores, construido dos veces",
-      "desc": "Antes, un error del servidor cerraba la sesión. Ahora, si falla una API esencial aparece una pantalla de recuperación y la sesión se mantiene, los datos incorrectos se detectan donde entran (respuestas de API, formularios, rutas, almacenamiento) y cada informe de error lleva la sesión, el viewport y las acciones recientes, para que los bugs lleguen listos para reproducir. Construido primero en la app anterior con React y Redux, y otra vez en la reescritura con TanStack.",
-      "metric": "Los errores del servidor ya no cierran la sesión"
+      "type": "Fiabilidad · Lifesight",
+      "title": "El mismo framework de errores, construido dos veces",
+      "desc": "En la app anterior con Redux-saga construí un framework de errores con cinco partes. El error boundary se usó en 141 sitios, mientras que los reintentos, la clasificación, los breadcrumbs y un mapa de API a componente nunca se llamaron. En la reescritura con TanStack mantuve el boundary y llevé el resto a donde nacen los errores: errores tipados desde un único cliente de API, reintentos en el query client y una sola vía de logging que usan 138 archivos.",
+      "metric": "Un tercio del código: 6.500 → 2.100 líneas"
     },
-    "visits": {
+    "ci": {
+      "type": "Velocidad · Lifesight",
+      "title": "Pull requests que se fusionan 18 minutos antes",
+      "desc": "Las comprobaciones de cada pull request tenían una mediana de 26 minutos, y nadie había medido por qué. Cronometré cada paso: los tests de layout en navegador ocupaban el 45% de la ejecución, el typecheck corría dos veces y la caché del lint nunca acertaba en un checkout nuevo. Los tests de layout pasaron a una ejecución nocturna, el segundo typecheck desapareció y la caché ahora reconoce los archivos por su contenido.",
+      "metric": "Mediana de CI: de 26 a menos de 8 min"
+    },
+    "bundle": {
+      "type": "Velocidad · Lifesight",
+      "title": "Un presupuesto de bundle que detecta regresiones antes de publicar",
+      "desc": "El bundle de entrada tiene un presupuesto de 400 kB. Se rompió tres veces en seis meses, y cada vez el analizador de bundles llevó a imports que pasaban por archivos barrel; una sola línea de import había añadido 135 kB. Un arreglo lo bajó de 540 a 287 kB. Ahora cada una de 61 rutas tiene su propio presupuesto, y el build falla si alguna lo supera.",
+      "metric": "Bundle de entrada 540 → 287 kB · 61 presupuestos por ruta"
+    },
+    "firstload": {
+      "type": "Velocidad · Lifesight",
+      "title": "Páginas con sesión iniciada que pintan un segundo antes",
+      "desc": "Cada página esperaba a un provider de 77 kB que la mayoría de pantallas no usaba, y cargaba unos cien archivos de script pequeños. Retrasé el provider hasta después del primer pintado, uní los chunks de menos de 10 kB a sus vecinos y lancé a la vez las peticiones que no dependían entre sí.",
+      "metric": "LCP de 1,1 a 1,6 s antes en 4 rutas · de 41 a 57 peticiones menos"
+    },
+    "cls": {
+      "type": "Velocidad · Lifesight",
+      "title": "Páginas que no se mueven mientras cargan",
+      "desc": "En un móvil con conexión lenta, la peor página marcaba 0,136 de layout shift, por encima del límite \"bueno\" de 0,1 de Google. Ahora los placeholders ocupan lo mismo que lo que los sustituye, las tarjetas esperan a sus datos antes de dibujarse (cinco segundos como máximo) y los encabezados que llegan tarde siguen ocultos hasta estar listos. Medí 16 páginas antes y después.",
+      "metric": "CLS de la peor página en móvil: 0,136 → 0,004"
+    },
+    "session": {
+      "type": "Fiabilidad · Lifesight",
+      "title": "Errores del servidor que no cierran la sesión",
+      "desc": "Antes, cualquier fallo al refrescar el token contaba como sesión caducada, así que un error breve del servidor cerraba la sesión de la gente. Ahora la app distingue un token inválido (401) de una llamada fallida (5XX, timeout, sin conexión), repite dos veces las peticiones de arranque ante errores del servidor y da a cada API esencial su propia pantalla de recuperación. Un enlace a un registro borrado hace una sola petición y abre la vista por defecto.",
+      "metric": "Sin cierre de sesión ante un 5XX · enlaces rotos 26 s → 6,6 s"
+    },
+    "honest": {
+      "type": "Fiabilidad · Lifesight",
+      "title": "Pantallas que dicen qué ha fallado",
+      "desc": "Hice fallar por turnos cada petición de una pantalla (error del servidor, no encontrado, sin acceso, sin conexión) y anoté lo que vería una persona. Algunos fallos parecían datos vacíos, un formulario mostraba éxito tras un temporizador sin servidor detrás y un diálogo bloqueado por el navegador dejaba un botón sin hacer nada. Ahora las pantallas comprueban carga, error, filtro vacío y vacío, en ese orden, y ofrecen reintentar.",
+      "metric": "Los errores ya no parecen datos vacíos"
+    },
+    "deploys": {
+      "type": "Fiabilidad · Lifesight",
+      "title": "Pestañas abiertas que detectan una nueva versión",
+      "desc": "Tras una publicación, las pestañas abiertas seguían ejecutando código antiguo y pedían archivos que ya no existían. Ahora la app busca una nueva build cada cinco minutos y cada vez que la ventana recupera el foco, ofrece recargar en un aviso y se recupera sola una vez si un chunk de código no carga.",
+      "metric": "Sin recarga forzada tras publicar"
+    },
+    "jobs": {
+      "type": "Producto · Lifesight",
+      "title": "Progreso honesto para trabajos que tardan minutos",
+      "desc": "Una ejecución de optimización tarda de segundos a minutos, y el servidor solo informa \"en curso\" o \"terminado\". Estimo la duración con una tabla de ejecuciones anteriores y dibujo una curva que se frena a medida que avanza y se detiene en el 92% hasta que el servidor confirma. Los valores que llegan tarde tienen sus propios indicadores de carga. Los escenarios guardados se abren con sus resultados, y la app pregunta antes de descartar cambios sin guardar.",
+      "metric": "Nunca marca 100% antes de tiempo · pregunta antes de descartar cambios"
+    },
+    "graph": {
+      "type": "Producto · Lifesight",
+      "title": "Un grafo de causa y efecto que se lee de izquierda a derecha",
+      "desc": "El primer layout ponía las tarjetas en tres columnas fijas, así que las cadenas largas se amontonaban en una columna y las flechas iban hacia atrás. Lo sustituí por un layering de camino más largo: entradas a la izquierda, resultados a la derecha y cada paso una columna después de su última causa. Catorce formas de grafo tienen fixtures de test, y la disposición de cada persona se guarda por grafo y se restablece con un botón.",
+      "metric": "Flechas en un solo sentido · disposición recordada"
+    },
+    "blocks": {
+      "type": "Plataforma · Lifesight",
+      "title": "Una tabla, un generador de formularios, un selector de fechas",
+      "desc": "Las tablas, los formularios y los campos de fecha se habían construido de varias maneras. Escribí una tabla configurable sobre TanStack Table y Virtual, un generador de formularios guiado por configuración y Zod, y uní cuatro selectores de fecha en uno, lo que además destapó un bug de locale en su etiqueta. Una tabla que había crecido hasta 900 filas y 44.000 píxeles ahora solo dibuja lo que está en pantalla.",
+      "metric": "4 selectores de fecha → 1 · tablas largas virtualizadas"
+    },
+    "report": {
       "type": "Producto · Lifesight",
       "title": "Un módulo de importación de datos e informes, de principio a fin",
-      "desc": "Llevé un módulo de la primera pantalla a un resultado para compartir: la gente configura un análisis, trae sus propios datos desde archivos CSV o sus buckets de Amazon S3 y Google Cloud Storage, sigue los resultados día a día e imprime el informe final.",
-      "metric": "Tus datos dentro · informe imprimible fuera"
+      "desc": "Construí un módulo desde su primera pantalla hasta un resultado imprimible. La gente configura un análisis, trae sus propios datos desde archivos CSV o sus buckets de Amazon S3 y Google Cloud Storage, sigue los resultados día a día e imprime el informe final. La vista de impresión es un chunk de 5 kB que se carga bajo demanda, sin un servicio de PDF detrás.",
+      "metric": "Tus datos dentro · vista de impresión en 5 kB"
+    },
+    "filter": {
+      "label": "Mostrar",
+      "top": "Destacados",
+      "speed": "Velocidad",
+      "rel": "Fiabilidad",
+      "prod": "Producto",
+      "earlier": "Puestos anteriores",
+      "all": "Todo"
     }
   },
   "writing": {
@@ -212,14 +269,14 @@
         "excerpt": "Qué es una función, por qué los procedimientos no son funciones, código declarativo frente a imperativo, y cómo las funciones reciben entradas y devuelven salidas."
       },
       "knowThis": {
-        "excerpt": "El this de JavaScript es un enlace en tiempo de ejecución determinado por el contexto del sitio de llamada. Este artículo recorre las cuatro reglas de enlace en orden de precedencia."
+        "excerpt": "El this de JavaScript se fija en tiempo de ejecución según el sitio de llamada, y lo deciden cuatro reglas: new, explícita, implícita y por defecto, en ese orden de precedencia."
       },
       "streamingAgent": {
         "title": "UI de Agente de Streaming Sin el Chatbot de Clip Art",
         "excerpt": "Cómo construir una UI de agente IA de streaming que se sienta nativa en tu producto. Ciclo de vida SSE, paneles de tool-calls, AbortController y estados UX para pensar/transmitir/error."
       },
       "hackerNoonThis": {
-        "excerpt": "Un análisis profundo de la palabra clave más incomprendida de JavaScript: reglas de enlace implícito, explícito y new desmitificadas con ejemplos reales."
+        "excerpt": "La palabra clave más incomprendida de JavaScript, con ejemplos reales de enlace implícito, explícito y new."
       }
     },
     "pipeline": {
@@ -298,7 +355,7 @@
     "emailCopied": "Correo copiado",
     "place": "Bangalore, India.",
     "elsewhere": "En otros sitios",
-    "stack": "HTML estático, CSS y JS sin framework.",
+    "stack": "Hecho con Eleventy: HTML estático, CSS y JavaScript simple.",
     "weight": "KB transferidos en esta visita.",
     "build": "Compilación",
     "deployed": "publicada",

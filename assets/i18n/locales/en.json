@@ -102,7 +102,7 @@
       "publishedElsewhere": "Published elsewhere",
       "pipeline": "In the pipeline",
       "pipelineNote": "Essays in progress, on topics from production frontend engineering.",
-      "pipelineFooter": "Want early access? <a href=\"#contact\">Say hi</a>. I'm happy to share drafts with engineers working on similar problems."
+      "pipelineFooter": "I share drafts with engineers working on similar problems. <a href=\"#contact\">Say hi</a> if you'd like one."
     },
     "contact": {
       "title": "Let's build something"
@@ -134,11 +134,11 @@
     "tekion": {
       "role": "Software Engineer",
       "desc": "Designed microfrontend architecture on Webpack Module Federation and Storybook-documented component libraries. Lazy loading, code splitting and Lighthouse audits cut load times by up to 30%.",
-      "outcome": "Owned 10+ mission-critical modules on an automotive retail platform used by 50k+ people a day."
+      "outcome": "Owned 10+ modules of an automotive retail platform that 50k+ people use every day."
     },
     "tekionAssociate": {
       "role": "Associate Software Engineer",
-      "desc": "Developed enterprise automotive retail applications using ReactJS, Redux, and React Native. Built 20+ reusable UI components and microfrontend modules documented in Storybook, accelerating feature delivery across engineering teams."
+      "desc": "Built automotive retail apps in React, Redux and React Native, plus 20+ reusable UI components and microfrontend modules, documented in Storybook and used across engineering teams."
     },
     "vassar": {
       "role": "Software Development Engineer",
@@ -147,7 +147,7 @@
     },
     "vassarIntern": {
       "role": "Software Development Intern",
-      "desc": "Developed a real-time SCADA monitoring system for Andhra Pradesh Water Resources using AngularJS and D3.js, enabling operational dashboards for field teams."
+      "desc": "Built a real-time SCADA monitoring system for Andhra Pradesh Water Resources in AngularJS and D3.js, with dashboards for field teams."
     }
   },
   "projects": {
@@ -155,45 +155,102 @@
     "microfrontend": {
       "type": "Architecture · Tekion",
       "title": "Microfrontends on Module Federation",
-      "desc": "Designed microfrontend architecture on Webpack Module Federation for an automotive retail platform used by 50k+ people a day, across the 10+ modules I owned. Lazy loading, code splitting and Lighthouse audits cut load times by up to 30%.",
+      "desc": "I designed the microfrontend setup on Webpack Module Federation for an automotive retail platform that 50k+ people use each day, and owned 10+ of its modules. Lazy loading, code splitting and Lighthouse audits cut load times by up to 30%.",
       "metric": "50k+ daily users · load times down up to 30%"
     },
     "wris": {
       "type": "GovTech · Vassar Labs",
       "title": "Kerala-WRIS Water Intelligence Platform",
-      "desc": "Led frontend development of the Government of Kerala's water resource information system: real-time dashboards in Angular 8 with Highcharts charts and Leaflet maps, for government teams and millions of residents. Frontend and network optimisation cut API overhead by 30%.",
+      "desc": "I led the frontend of the Government of Kerala's water resource information system: live dashboards in Angular 8 with Highcharts charts and Leaflet maps, for government teams and millions of residents. Frontend and network work cut API overhead by 30%.",
       "metric": "Statewide · API overhead down 30%"
     },
     "componentLib": {
       "type": "Design system · Tekion",
       "title": "Shared component library",
-      "desc": "Built 20+ reusable UI components documented in Storybook and shared across product modules, with frontend standards that cut duplicate code by 25%.",
+      "desc": "I built 20+ reusable components, documented them in Storybook and shared them across product modules. Shared frontend standards cut duplicate code by 25%.",
       "metric": "20+ components · duplicate code down 25%"
     },
     "atWork": "At work",
-    "planner": {
-      "type": "Product · Lifesight",
-      "title": "Jobs that take minutes, shown honestly",
-      "desc": "My largest piece of work at Lifesight. People build a scenario in a multi-step wizard, then start a server job that runs for minutes. I built the wizard and the run screen: progress that reflects what the server is really doing and recovers when a run fails, saved scenarios that reopen with their own results, and a warning before unsaved edits are lost.",
-      "metric": "Honest progress · unsaved edits protected"
-    },
-    "speed": {
-      "type": "Platform · Lifesight",
-      "title": "Keeping a large React app fast",
-      "desc": "Measured before cutting. Checks on every pull request had a 26-minute median; moving layout tests to a nightly run, removing a duplicate typecheck and fixing the lint cache brought them under 8, so each change lands about 18 minutes sooner. The entry bundle went from 540 back to 287 kB, and budgets on it and 61 routes now fail the build before a slow page ships. Layout shift on the worst phone page went from 0.136, over Google's 0.1 \"good\" line, to 0.004.",
-      "metric": "Changes land ~18 min sooner · CLS 0.136 → 0.004"
-    },
     "errors": {
-      "type": "Platform · Lifesight",
-      "title": "One error framework, built twice",
-      "desc": "A server error used to sign people out. Now a failing essential API shows a recovery screen and keeps the session, bad data is caught where it enters (API responses, forms, routes, storage), and every error report carries the session, viewport and recent actions, so bugs arrive ready to reproduce. Built first in the older React and Redux app, then again in the TanStack rewrite.",
-      "metric": "Server errors no longer sign people out"
+      "type": "Reliability · Lifesight",
+      "title": "The same error framework, built twice",
+      "desc": "In the older Redux-saga app I built an error framework with five parts. The error boundary went into 141 places, while retries, classification, breadcrumbs and an API-to-component map were never called. In the TanStack rewrite I kept the boundary and moved the rest to where errors happen: typed errors from one API client, retries in the query client, and one logging path that 138 files use.",
+      "metric": "About a third of the code: 6,500 → 2,100 lines"
     },
-    "visits": {
+    "ci": {
+      "type": "Speed · Lifesight",
+      "title": "Pull requests that merge 18 minutes sooner",
+      "desc": "Checks on every pull request had a 26-minute median, and nobody had measured why. I timed each step: browser layout tests took 45% of the run, the typecheck ran twice, and the lint cache never hit on a fresh checkout. Layout tests moved to a nightly run, the second typecheck went, and the cache now matches files by content.",
+      "metric": "CI median 26 → under 8 min"
+    },
+    "bundle": {
+      "type": "Speed · Lifesight",
+      "title": "A bundle budget that catches regressions before release",
+      "desc": "The entry bundle has a 400 kB budget. It broke three times in six months, and each time the bundle analyzer led back to imports routed through barrel files; one import line had added 135 kB. One fix took the bundle from 540 to 287 kB. Each of 61 routes now has its own budget, and the build fails when one is crossed.",
+      "metric": "Entry bundle 540 → 287 kB · 61 route budgets"
+    },
+    "firstload": {
+      "type": "Speed · Lifesight",
+      "title": "Signed-in pages that paint a second sooner",
+      "desc": "Every page waited for a 77 kB provider that most screens never used, and pulled in about a hundred small script files. I deferred the provider until after first paint, folded chunks under 10 kB into their neighbours, and started requests that did not depend on each other at the same time.",
+      "metric": "LCP 1.1 to 1.6 s sooner on 4 routes · 41 to 57 fewer requests"
+    },
+    "cls": {
+      "type": "Speed · Lifesight",
+      "title": "Pages that hold still while they load",
+      "desc": "On a phone with a slow connection, the worst page scored 0.136 for layout shift, past Google's 0.1 limit for \"good\". Placeholders now take the size of what replaces them, cards wait for their data before drawing (for five seconds at most), and headers that arrive late stay hidden until they are ready. I measured 16 pages before and after.",
+      "metric": "Worst phone page CLS 0.136 → 0.004"
+    },
+    "session": {
+      "type": "Reliability · Lifesight",
+      "title": "Server errors that keep people signed in",
+      "desc": "Any failed token refresh used to count as an expired session, so a brief server error signed people out. The app now tells an invalid token (401) apart from a failed call (5XX, timeout, offline), retries its start-up requests twice on server errors, and gives each essential API a recovery screen. A link to a deleted record makes one request and opens the default view.",
+      "metric": "No sign-out on a 5XX · dead links 26 s → 6.6 s"
+    },
+    "honest": {
+      "type": "Reliability · Lifesight",
+      "title": "Screens that say what went wrong",
+      "desc": "I made each request on a screen fail in turn (server error, not found, no access, offline) and wrote down what a person would see. Some failures looked like empty data, a form reported success after a timer with no server behind it, and a blocked browser dialog left a button doing nothing. Screens now check for loading, error, filtered and empty states in that order, and offer a retry.",
+      "metric": "Errors no longer pass as empty data"
+    },
+    "deploys": {
+      "type": "Reliability · Lifesight",
+      "title": "Open tabs that notice a new release",
+      "desc": "After a release, tabs left open kept running old code and asked for files that no longer existed. The app now checks for a new build every five minutes and whenever the window regains focus, offers a reload in a toast, and recovers once by itself if a code chunk fails to load.",
+      "metric": "No hard refresh after a release"
+    },
+    "jobs": {
+      "type": "Product · Lifesight",
+      "title": "Honest progress for jobs that take minutes",
+      "desc": "An optimisation run takes seconds to minutes, and the server only reports \"running\" or \"done\". I estimate the duration from a table of past runs and draw a curve that slows as it goes, stopping at 92% until the server confirms. Values that arrive late get their own small loaders. Saved scenarios reopen with their results, and the app asks before it drops unsaved edits.",
+      "metric": "Never shows 100% early · asks before dropping edits"
+    },
+    "graph": {
+      "type": "Product · Lifesight",
+      "title": "A cause-and-effect graph that reads left to right",
+      "desc": "The first layout put cards in three fixed columns, so long chains piled into one column and arrows ran backwards. I replaced it with longest-path layering: inputs on the left, outcomes on the right, and each step one column after its latest cause. Fourteen graph shapes have test fixtures, and a person's own arrangement is saved per graph and reset with one button.",
+      "metric": "Arrows run one way · arrangements remembered"
+    },
+    "blocks": {
+      "type": "Platform · Lifesight",
+      "title": "One table, one form builder, one date picker",
+      "desc": "Tables, forms and date inputs had each been built several ways. I wrote one config-driven table on TanStack Table and Virtual, a form builder driven by config and Zod, and merged four date pickers into one, which also exposed a locale bug in its label. One table that had grown to 900 rows and 44,000 pixels now renders only what is on screen.",
+      "metric": "4 date pickers → 1 · long tables virtualised"
+    },
+    "report": {
       "type": "Product · Lifesight",
       "title": "A data-import and reporting module, end to end",
-      "desc": "Took one module from first screen to shareable result: people set up an analysis, bring their own data from CSV files or their Amazon S3 and Google Cloud Storage buckets, follow results day by day, and print a finished report.",
-      "metric": "Own data in · printable report out"
+      "desc": "I built one module from its first screen to a printable result. People set up an analysis, bring their own data from CSV files or their Amazon S3 and Google Cloud Storage buckets, follow results day by day, and print the finished report. The print view is a 5 kB chunk loaded on demand, with no PDF service behind it.",
+      "metric": "Own data in · print view in 5 kB"
+    },
+    "filter": {
+      "label": "Show",
+      "top": "Highlights",
+      "speed": "Speed",
+      "rel": "Reliability",
+      "prod": "Product",
+      "earlier": "Earlier roles",
+      "all": "All"
     }
   },
   "writing": {
@@ -209,17 +266,17 @@
     "article": {
       "functionalJs": {
         "title": "Fundamentals of Functional JavaScript",
-        "excerpt": "What a function is, why procedures aren't functions, declarative versus imperative code, and how functions take inputs and return outputs. A primer on functional JavaScript."
+        "excerpt": "What a function is, why a procedure isn't one, declarative versus imperative code, and how functions take inputs and return outputs."
       },
       "knowThis": {
-        "excerpt": "JavaScript's this is a runtime binding determined by call-site context. This piece works through all four binding rules (new, explicit, implicit, default) in order of precedence."
+        "excerpt": "JavaScript's this is a runtime binding set by the call site, and four rules decide it: new, explicit, implicit and default, in that order of precedence."
       },
       "streamingAgent": {
         "title": "Streaming Agent UI Without the Chatbot Clipart",
         "excerpt": "How to build a streaming AI agent UI that feels native to your product. SSE lifecycle, tool-call panels, AbortController, UX states for thinking, streaming and error, and why skipping the chat bubble is the right call."
       },
       "hackerNoonThis": {
-        "excerpt": "An in-depth look at JavaScript's most misunderstood keyword: implicit, explicit, and new binding rules demystified with real examples."
+        "excerpt": "JavaScript's most misunderstood keyword, with real examples of implicit, explicit and new binding."
       }
     },
     "pipeline": {
@@ -298,7 +355,7 @@
     "emailCopied": "Email copied",
     "place": "Bangalore, India.",
     "elsewhere": "Elsewhere",
-    "stack": "Static HTML, CSS and vanilla JS, no framework.",
+    "stack": "Built with Eleventy into static HTML, CSS and plain JavaScript.",
     "weight": "KB transferred on this visit.",
     "build": "Build",
     "deployed": "deployed",

@@ -96,13 +96,21 @@
 
     /* Matches .pc-name values in index.html */
     projects: [
-      { name: 'Jobs that take minutes, shown honestly', metric: 'Honest progress · unsaved edits protected', anchor: '#projects', tags: ['React', 'TanStack Query', 'Zustand'] },
-      { name: 'Keeping a large React app fast',          metric: 'Changes land ~18 min sooner · CLS 0.136 → 0.004', anchor: '#projects', tags: ['Vite', 'GitHub Actions', 'Playwright'] },
-      { name: 'One error framework, built twice',        metric: 'Server errors no longer sign people out', anchor: '#projects', tags: ['React', 'Redux-saga', 'Zod'] },
-      { name: 'A data-import and reporting module, end to end', metric: 'Own data in · printable report out', anchor: '#projects', tags: ['React', 'TypeScript'] },
-      { name: 'Microfrontends on Module Federation',     metric: '50k+ daily users · load times down up to 30%', anchor: '#projects', tags: ['Module Federation', 'React', 'TypeScript'] },
-      { name: 'Shared component library',                metric: '20+ components · duplicate code down 25%', anchor: '#projects', tags: ['Storybook', 'React'] },
-      { name: 'Kerala-WRIS Water Intelligence Platform', metric: 'Statewide · API overhead down 30%',      anchor: '#projects', tags: ['Angular 8', 'Highcharts', 'Leaflet'] }
+      { name: "Pull requests that merge 18 minutes sooner", metric: "CI median 26 → under 8 min", anchor: '#proj-ci', tags: ["GitHub Actions", "ESLint", "Vitest"] },
+      { name: "A bundle budget that catches regressions before release", metric: "Entry bundle 540 → 287 kB · 61 route budgets", anchor: '#proj-bundle', tags: ["Vite", "Rollup", "GitHub Actions"] },
+      { name: "Signed-in pages that paint a second sooner", metric: "LCP 1.1 to 1.6 s sooner on 4 routes · 41 to 57 fewer requests", anchor: '#proj-firstload', tags: ["Vite", "Lighthouse", "TanStack Query"] },
+      { name: "Pages that hold still while they load", metric: "Worst phone page CLS 0.136 → 0.004", anchor: '#proj-cls', tags: ["React", "Playwright", "Web Vitals"] },
+      { name: "Server errors that keep people signed in", metric: "No sign-out on a 5XX · dead links 26 s → 6.6 s", anchor: '#proj-session', tags: ["TanStack Query", "TanStack Router", "React"] },
+      { name: "The same error framework, built twice", metric: "About a third of the code: 6,500 → 2,100 lines", anchor: '#proj-errors', tags: ["React", "Redux-saga", "TanStack Query"] },
+      { name: "Screens that say what went wrong", metric: "Errors no longer pass as empty data", anchor: '#proj-honest', tags: ["React", "TypeScript", "Playwright"] },
+      { name: "Open tabs that notice a new release", metric: "No hard refresh after a release", anchor: '#proj-deploys', tags: ["Vite", "React"] },
+      { name: "Honest progress for jobs that take minutes", metric: "Never shows 100% early · asks before dropping edits", anchor: '#proj-jobs', tags: ["React", "TanStack Query", "Zustand"] },
+      { name: "A cause-and-effect graph that reads left to right", metric: "Arrows run one way · arrangements remembered", anchor: '#proj-graph', tags: ["React", "TypeScript", "Vitest"] },
+      { name: "One table, one form builder, one date picker", metric: "4 date pickers → 1 · long tables virtualised", anchor: '#proj-blocks', tags: ["TanStack Table", "Zod", "React"] },
+      { name: "A data-import and reporting module, end to end", metric: "Own data in · print view in 5 kB", anchor: '#proj-report', tags: ["React", "TypeScript", "Zod"] },
+      { name: "Microfrontends on Module Federation", metric: "50k+ daily users · load times down up to 30%", anchor: '#proj-microfrontend', tags: ["Webpack Module Federation", "React", "TypeScript"] },
+      { name: "Shared component library", metric: "20+ components · duplicate code down 25%", anchor: '#proj-components', tags: ["React", "TypeScript", "Storybook"] },
+      { name: "Kerala-WRIS Water Intelligence Platform", metric: "Statewide · API overhead down 30%", anchor: '#proj-wris', tags: ["Angular 8", "Highcharts", "Leaflet"] }
     ],
 
     skills: {
