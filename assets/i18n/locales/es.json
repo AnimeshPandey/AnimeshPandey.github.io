@@ -73,8 +73,8 @@
   "sections": {
     "about": {
       "label": "// sobre mí",
-      "title": "Ingeniero reflexivo,",
-      "titleEm": "pensador de producto"
+      "title": "Primero mido,",
+      "titleEm": "luego arreglo"
     },
     "experience": {
       "label": "// experiencia",
@@ -108,9 +108,10 @@
     }
   },
   "about": {
-    "p1": "Soy ingeniero frontend senior en Bangalore, India, con más de 7 años construyendo plataformas SaaS escalables en analítica, retail automotriz y dominios geoespaciales.",
-    "p2": "En Lifesight lidero el desarrollo frontend de una plataforma unificada de inteligencia de marketing. Antes pasé más de 4 años en Tekion escalando sistemas frontend para retail automotriz.",
-    "p3": "Creo que la gran ingeniería frontend vive en la intersección del rigor técnico y la empatía por el producto."
+    "p1": "Soy ingeniero frontend senior en Bangalore, India. Llevo más de 7 años construyendo frontends SaaS para analítica de marketing, retail automotriz y datos hídricos del gobierno.",
+    "p2": "En Lifesight lidero el frontend de una plataforma de inteligencia de marketing: los dashboards y las funciones de IA con las que las marcas deciden dónde invertir su presupuesto. Antes pasé más de 4 años en Tekion escalando sistemas frontend para retail automotriz.",
+    "p3": "Cómo trabajo: encuentro la pantalla lenta o rota con datos reales, escribo la prueba que falla y luego la arreglo. La lectura en vivo de LCP, INP y CLS al principio de esta página es ese hábito aplicado a este sitio.",
+    "careerNow": "2025–hoy"
   },
   "experience": {
     "to": "a",
@@ -122,11 +123,13 @@
     },
     "lifesight": {
       "role": "Ingeniero de software senior",
-      "desc": "Lidero el frontend del Unified Measurement OS de Lifesight: SaaS de inteligencia de marketing con MMM, pruebas de incrementalidad y atribución causal. Construí el frontend de atribución multitouch y del Web SDK propio, la integración con Shopify, un servicio de fijado para todos los módulos y funciones de IA agéntica para Mia (Ask Lifesight). Reduje la validación de CI de 25 a 7 minutos (mediana) y eliminé los saltos de diseño en todos los módulos."
+      "desc": "Lidero el frontend del Unified Measurement OS de Lifesight: SaaS de inteligencia de marketing con MMM, pruebas de incrementalidad y atribución causal. Construí el frontend de atribución multitouch y del Web SDK propio, la integración con Shopify, un servicio de fijado para todos los módulos y funciones de IA agéntica para Mia (Ask Lifesight).",
+      "outcome": "Reduje la validación de CI de una mediana de 25 minutos a 7 y eliminé los saltos de diseño en todos los módulos."
     },
     "tekion": {
       "role": "Ingeniero de software",
-      "desc": "Más de 10 módulos frontend críticos en retail automotriz empresarial. Microfrontends con Webpack Module Federation para una plataforma con 50k+ usuarios diarios."
+      "desc": "Construí bibliotecas de componentes documentadas en Storybook y una arquitectura de microfrontends con Webpack Module Federation.",
+      "outcome": "Fui responsable de más de 10 módulos críticos en una plataforma de retail automotriz que usan más de 50 mil personas al día."
     },
     "tekionAssociate": {
       "role": "Ingeniero de software asociado",
@@ -134,7 +137,8 @@
     },
     "vassar": {
       "role": "Ingeniero de desarrollo de software",
-      "desc": "Lideré el desarrollo frontend de los dashboards Kerala-WRIS, proporcionando visibilidad de recursos hídricos en tiempo real a millones de residentes."
+      "desc": "Construí sistemas de visualización geoespacial para clientes del gobierno.",
+      "outcome": "Lideré el frontend de Kerala-WRIS, que ofrece datos de recursos hídricos en tiempo real a millones de residentes."
     },
     "vassarIntern": {
       "role": "Becario de desarrollo de software",
@@ -306,16 +310,16 @@
     "label": "// preguntas frecuentes",
     "items": [
       {
-        "q": "¿Cómo puedo contactar a Animesh?",
-        "aHtml": "Encantado de conectar con ingenieros y equipos que trabajan en frontend, sistemas de diseño y UI agéntica, y abierto a colaborar en escritura u open source. Escribe a <a href=\"mailto:animeshpandey1909@gmail.com\">animeshpandey1909@gmail.com</a> o por <a href=\"https://linkedin.com/in/pandeyanimesh\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn</a>."
+        "q": "¿Cómo te contacto?",
+        "aHtml": "Escríbeme a <a href=\"mailto:animeshpandey1909@gmail.com\">animeshpandey1909@gmail.com</a> o por <a href=\"https://linkedin.com/in/pandeyanimesh\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn</a>. Me encanta hablar con ingenieros y equipos que trabajan en frontend, sistemas de diseño y UI agéntica, y estoy abierto a colaborar en escritura u open source."
       },
       {
-        "q": "¿En qué tecnologías se especializa Animesh?",
-        "aHtml": "React, TypeScript, Next.js, Webpack Module Federation (microfrontends), design systems, SSR, optimización de rendimiento, accesibilidad (WCAG 2.1), pruebas Playwright/Jest y CI/CD con GitHub Actions."
+        "q": "¿En qué te especializas?",
+        "aHtml": "React, TypeScript y Next.js; microfrontends con Webpack Module Federation; sistemas de diseño; rendimiento y accesibilidad (WCAG 2.1); pruebas con Playwright y Jest; y CI con GitHub Actions."
       },
       {
-        "q": "¿Dónde trabaja Animesh actualmente?",
-        "aHtml": "Ingeniero de software senior en <a href=\"https://lifesight.io\" target=\"_blank\" rel=\"noopener noreferrer\">Lifesight</a>, SaaS de inteligencia de marketing en Bangalore, liderando frontend del Unified Measurement OS."
+        "q": "¿Dónde trabajas ahora?",
+        "aHtml": "Soy ingeniero de software senior en <a href=\"https://lifesight.io\" target=\"_blank\" rel=\"noopener noreferrer\">Lifesight</a>, un SaaS de inteligencia de marketing en Bangalore, donde lidero el frontend del Unified Measurement OS."
       }
     ]
   }

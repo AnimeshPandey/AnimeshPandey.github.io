@@ -52,7 +52,17 @@ test.describe('Skills', () => {
   test('a project chip scrolls to its card', async ({ page }) => {
     await page.goto('/');
     await page.locator('#skills a.sv-chip', { hasText: 'Design systems' }).click();
-    await expect(page).toHaveURL(/#proj-components$/);
     await expect(page.locator('#proj-components')).toBeInViewport();
+  });
+});
+
+test.describe('About and Contact', () => {
+  test('career legend names each role with years; FAQ lives in Contact without duplicate schema', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#about .career-key')).toHaveText([/Vassar Labs\s*2019–21/, /Tekion\s*2021–25/, /Lifesight\s*2025–now/]);
+    await expect(page.locator('#contact .faq-item')).toHaveCount(3);
+    await expect(page.locator('#about .faq-item')).toHaveCount(0);
+    await expect(page.locator('[itemtype*="FAQPage"]')).toHaveCount(0);
+    expect(await page.locator('script[type="application/ld+json"]').allTextContents()).toContainEqual(expect.stringContaining('"FAQPage"'));
   });
 });

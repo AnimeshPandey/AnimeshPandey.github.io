@@ -700,42 +700,28 @@
   <!-- ABOUT -->
   <section id="about" aria-labelledby="about-heading">
     <p class="section-label" data-i18n="sections.about.label">// about</p>
-    <h2 id="about-heading"><span data-i18n="sections.about.title">Thoughtful engineer,</span><br><em data-i18n="sections.about.titleEm">product thinker</em></h2>
+    <h2 id="about-heading"><span data-i18n="sections.about.title">I measure first,</span><br><em data-i18n="sections.about.titleEm">then I fix</em></h2>
     <div class="about-cols">
       <div class="about-body fade-up">
-        <p data-i18n="about.p1">I'm a Senior Frontend Engineer based in <strong>Bangalore, India</strong>, with 7+ years of experience building scalable SaaS platforms across analytics, automotive retail, and geospatial domains.</p>
-        <p data-i18n="about.p2">At <strong>Lifesight</strong>, I lead frontend development for a unified marketing intelligence platform, building the dashboards and AI-powered interfaces that help enterprise brands make smarter decisions. Before that, I spent 4+ years at <strong>Tekion</strong> scaling frontend systems for enterprise automotive retail.</p>
-        <p data-i18n="about.p3">I believe great frontend engineering lives at the intersection of <strong>technical rigour</strong> and <strong>product empathy</strong>. I care about the milliseconds, the accessibility and the test coverage as much as the code that ships.</p>
+        <p data-i18n="about.p1">I'm a Senior Frontend Engineer in <strong>Bangalore, India</strong>. For 7+ years I've built SaaS frontends for marketing analytics, automotive retail and government water data.</p>
+        <p data-i18n="about.p2">At <strong>Lifesight</strong> I lead frontend for a marketing intelligence platform: the dashboards and AI features brands use to decide where their budget goes. Before that I spent 4+ years at Tekion scaling frontend systems for automotive retail.</p>
+        <p data-i18n="about.p3">How I work: find the slow or broken screen with real data, write the test that fails, then fix it. The live LCP, INP and CLS readout at the top of this page is that habit, applied to this site.</p>
       </div>
 
-      <!-- FAQ accordion — supports FAQPage schema; moves beside text on desktop -->
-      <div class="faq-section fade-up">
-      <p class="section-label" style="margin-bottom:20px" data-i18n="faq.label">// common questions</p>
-      <div class="faq-list" data-i18n-faq itemscope itemtype="https://schema.org/FAQPage">
-
-        <details class="faq-item" data-i18n-faq-item itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-          <summary class="faq-q" itemprop="name" data-i18n-field="q">How can I reach Animesh?</summary>
-          <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <p itemprop="text" data-i18n-field="aHtml">Happy to connect with engineers and teams working on frontend, design systems and agentic UI, and open to collaborating on writing or open source. Email <a href="mailto:animeshpandey1909@gmail.com">animeshpandey1909@gmail.com</a> or message on <a href="https://linkedin.com/in/pandeyanimesh" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
-          </div>
-        </details>
-
-      </div>
-    </div><!-- /faq-section -->
     </div><!-- /about-cols -->
 
-    <!-- G41: Career mini-bar — JS fills segment widths based on actual tenure -->
-    <div class="career-bar fade-up" role="img" aria-label="Career progression timeline" id="careerBar">
-      <div class="career-seg career-seg--vassar" data-company="Vassar Labs" data-from="2019-06" data-to="2021-01">
-        <span class="career-seg-label">Vassar Labs</span>
+    <figure class="career fade-up">
+      <div class="career-bar" id="careerBar" aria-hidden="true">
+        <div class="career-seg career-seg--vassar" data-company="Vassar Labs" data-from="2019-06" data-to="2021-01"></div>
+        <div class="career-seg career-seg--tekion" data-company="Tekion" data-from="2021-01" data-to="2025-09"></div>
+        <div class="career-seg career-seg--lifesight" data-company="Lifesight" data-from="2025-12" data-to="present"></div>
       </div>
-      <div class="career-seg career-seg--tekion" data-company="Tekion" data-from="2022-04" data-to="2025-09">
-        <span class="career-seg-label">Tekion</span>
-      </div>
-      <div class="career-seg career-seg--lifesight" data-company="Lifesight" data-from="2025-12" data-to="present">
-        <span class="career-seg-label">Lifesight</span>
-      </div>
-    </div>
+      <figcaption class="career-legend">
+        <span class="career-key career-key--vassar">Vassar Labs <span class="career-years">2019–21</span></span>
+        <span class="career-key career-key--tekion">Tekion <span class="career-years">2021–25</span></span>
+        <span class="career-key career-key--lifesight">Lifesight <span class="career-years" data-i18n="about.careerNow">2025–now</span></span>
+      </figcaption>
+    </figure>
   </section>
 
   <div class="divider" aria-hidden="true"><hr /></div>
@@ -757,9 +743,10 @@
           <span class="t-industry" data-i18n="experience.industries.saasAnalytics">SaaS Analytics</span>
         </div>
         <h3 class="t-role" data-i18n="experience.lifesight.role">Senior Software Engineer</h3>
-        <p class="t-desc" data-i18n="experience.lifesight.desc">Leading frontend for Lifesight's Unified Measurement OS, a marketing intelligence SaaS combining MMM, incrementality testing, and causal attribution. Built the multi-touch attribution and first-party Web SDK frontend, the Shopify integration UI, one pinning service for every module, and agentic AI features for Mia (Ask Lifesight). Led platform health: CI validation cut from a 25-minute to a 7-minute median, and layout shift fixed across every module.</p>
+        <p class="t-outcome" data-i18n="experience.lifesight.outcome">Cut CI validation from a 25-minute to a 7-minute median and removed layout shift from every module.</p>
+        <p class="t-desc" data-i18n="experience.lifesight.desc">Lead frontend for Lifesight's Unified Measurement OS, a marketing intelligence SaaS combining MMM, incrementality testing and causal attribution. Built the multi-touch attribution and first-party Web SDK frontend, the Shopify integration UI, one pinning service for every module, and agentic AI features for Mia (Ask Lifesight).</p>
         <div class="tags" aria-label="Technologies used">
-          <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">TanStack Query</span><span class="tag">Zustand</span><span class="tag">Next.js</span><span class="tag">Vitest</span><span class="tag">Playwright</span><span class="tag">Agentic AI</span>
+          <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">TanStack Query</span><span class="tag">Playwright</span><span class="tag">Agentic AI</span>
         </div>
       </article>
 
@@ -773,9 +760,10 @@
           <span class="t-industry" data-i18n="experience.industries.automotiveRetail">Automotive Retail</span>
         </div>
         <h3 class="t-role" data-i18n="experience.tekion.role">Software Engineer</h3>
-        <p class="t-desc" data-i18n="experience.tekion.desc">Owned 10+ mission-critical frontend modules across enterprise automotive retail. Built Storybook-documented component libraries and microfrontend architectures with Webpack Module Federation, for a platform with 50k+ daily users.</p>
+        <p class="t-outcome" data-i18n="experience.tekion.outcome">Owned 10+ mission-critical modules on an automotive retail platform used by 50k+ people a day.</p>
+        <p class="t-desc" data-i18n="experience.tekion.desc">Built Storybook-documented component libraries and a microfrontend architecture on Webpack Module Federation.</p>
         <div class="tags" aria-label="Technologies used">
-          <span class="tag">ReactJS</span><span class="tag">TypeScript</span><span class="tag">Redux</span><span class="tag">Next.js</span><span class="tag">GraphQL</span><span class="tag">Microfrontends</span><span class="tag">Webpack</span><span class="tag">GitHub Actions</span>
+          <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Redux</span><span class="tag">Module Federation</span><span class="tag">GitHub Actions</span>
         </div>
         <div class="t-sub">
           <div class="t-meta">
@@ -784,7 +772,7 @@
           <h3 class="t-role" data-i18n="experience.tekionAssociate.role">Associate Software Engineer</h3>
           <p class="t-desc" data-i18n="experience.tekionAssociate.desc">Developed enterprise automotive retail applications using ReactJS, Redux, and React Native. Built <strong>20+ reusable UI components</strong> and microfrontend modules documented in Storybook, accelerating feature delivery across engineering teams.</p>
           <div class="tags" aria-label="Technologies used">
-            <span class="tag">ReactJS</span><span class="tag">Redux</span><span class="tag">React Native</span><span class="tag">Storybook</span>
+            <span class="tag">React</span><span class="tag">Redux</span><span class="tag">React Native</span><span class="tag">Storybook</span>
           </div>
         </div>
       </article>
@@ -799,9 +787,10 @@
           <span class="t-industry" data-i18n="experience.industries.govtech">GovTech</span>
         </div>
         <h3 class="t-role" data-i18n="experience.vassar.role">Software Development Engineer</h3>
-        <p class="t-desc" data-i18n="experience.vassar.desc">Led frontend development of Kerala-WRIS dashboards providing real-time water resource visibility to millions of residents. Built geospatial visualisation systems for government clients.</p>
+        <p class="t-outcome" data-i18n="experience.vassar.outcome">Led the frontend of Kerala-WRIS, which gives millions of residents real-time water resource data.</p>
+        <p class="t-desc" data-i18n="experience.vassar.desc">Built geospatial visualisation systems for government clients.</p>
         <div class="tags" aria-label="Technologies used">
-          <span class="tag">Angular 8</span><span class="tag">Highcharts</span><span class="tag">Leaflet</span><span class="tag">D3.js</span><span class="tag">AngularJS</span>
+          <span class="tag">Angular</span><span class="tag">Highcharts</span><span class="tag">Leaflet</span><span class="tag">D3.js</span>
         </div>
         <div class="t-sub">
           <div class="t-meta">
@@ -1267,6 +1256,20 @@
       <p class="form-privacy" data-i18n-html="contact.formPrivacy">Your message is sent securely to my inbox via <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms</a>. I don't sell your data.</p>
       <div class="form-success" id="formSuccess" role="status" aria-live="polite" tabindex="-1"></div>
     </form>
+
+    <div class="faq-section">
+    <p class="section-label faq-label" data-i18n="faq.label">// common questions</p>
+    <div class="faq-list" data-i18n-faq>
+
+      <details class="faq-item" data-i18n-faq-item>
+        <summary class="faq-q" data-i18n-field="q">How do I reach you?</summary>
+        <div class="faq-a">
+          <p data-i18n-field="aHtml">Happy to connect with engineers and teams working on frontend, design systems and agentic UI, and open to collaborating on writing or open source. Email <a href="mailto:animeshpandey1909@gmail.com">animeshpandey1909@gmail.com</a> or message on <a href="https://linkedin.com/in/pandeyanimesh" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+        </div>
+      </details>
+
+    </div>
+    </div><!-- /faq-section -->
   </section>
 
   <!-- Global keyboard-shortcut live-region announcer (invisible; screen-reader only) -->

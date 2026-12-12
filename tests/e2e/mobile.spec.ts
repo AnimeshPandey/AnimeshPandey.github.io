@@ -50,6 +50,7 @@ test.describe('Phone keyboard', () => {
 
   test('closed career snapshot is out of the tab order; tapping the badge opens it', async ({ page }) => {
     await page.goto('/');
+    await page.waitForLoadState('networkidle');
     const card = page.locator('[aria-label="Career snapshot"]');
     await expect(card.getByRole('button', { name: 'Close career snapshot' })).toBeHidden();
     await page.locator('[aria-label$="tap for career snapshot"]').tap();
@@ -61,6 +62,7 @@ test.describe('Phone keyboard', () => {
   test('career snapshot stays open while it is being read', async ({ page }) => {
     await page.clock.install();
     await page.goto('/');
+    await page.waitForLoadState('networkidle');
     await page.locator('[aria-label$="tap for career snapshot"]').tap();
     const close = page.locator('[aria-label="Career snapshot"]').getByRole('button', { name: 'Close career snapshot' });
     await expect(close).toBeFocused();
