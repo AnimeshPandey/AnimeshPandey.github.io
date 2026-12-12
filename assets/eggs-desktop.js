@@ -85,7 +85,7 @@
       var cs = getComputedStyle(document.documentElement);
       return {
         bg: (cs.getPropertyValue('--surface-0') || cs.getPropertyValue('--bg') || '#0e0c0b').trim(),
-        accent: (cs.getPropertyValue('--accent') || '#bf5a32').trim(),
+        accent: (cs.getPropertyValue('--accent') || '#d9481f').trim(),
         ink: (cs.getPropertyValue('--ink') || '#f0e6da').trim()
       };
     }
@@ -99,7 +99,7 @@
 
     function rgba(hex, a) {
       var rgb = hexToRgb(hex);
-      if (!rgb) return 'rgba(191,90,50,' + a + ')';
+      if (!rgb) return 'rgba(217,72,31,' + a + ')';
       return 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',' + a + ')';
     }
 
