@@ -295,15 +295,15 @@ home: true
           <h2 class="st-title" id="st-title" data-i18n="st.title">Customers, this week</h2>
           <span class="src" data-i18n="st.src">Sample data</span>
         </div>
-        <p class="st-ask" id="st-ask" data-i18n="st.ask">Throw real data at it:</p>
+        <div class="st-askrow"><p class="st-ask" id="st-ask" data-i18n="st.ask">Throw real data at it:</p><button type="button" class="link-btn st-reset" id="st-reset" hidden data-i18n="st.reset">Reset</button></div>
         <div class="st-chips" role="group" aria-labelledby="st-ask">
-          <button type="button" class="chip" aria-pressed="false" data-break="long"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span data-i18n="st.long">Long names</span></button>
-          <button type="button" class="chip" aria-pressed="false" data-break="missing"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span data-i18n="st.missing">Missing values</span></button>
-          <button type="button" class="chip" aria-pressed="false" data-break="slow"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span data-i18n="st.slow">Slow network</span></button>
-          <button type="button" class="chip" aria-pressed="false" data-break="rows"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span data-i18n="st.rows">10,000 rows</span></button>
-          <button type="button" class="chip" aria-pressed="false" data-break="huge"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span data-i18n="st.huge">Huge numbers</span></button>
-          <button type="button" class="chip" aria-pressed="false" data-break="rtl"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span data-i18n="st.rtl">Arabic</span></button>
-          <button type="button" class="chip" aria-pressed="false" data-break="empty"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span data-i18n="st.empty">Empty</span></button>
+          <button type="button" class="chip" aria-pressed="false" data-break="long"><span data-i18n="st.long">Long names</span></button>
+          <button type="button" class="chip" aria-pressed="false" data-break="missing"><span data-i18n="st.missing">Missing values</span></button>
+          <button type="button" class="chip" aria-pressed="false" data-break="slow"><span data-i18n="st.slow">Slow network</span></button>
+          <button type="button" class="chip" aria-pressed="false" data-break="rows"><span data-i18n="st.rows">10,000 rows</span></button>
+          <button type="button" class="chip" aria-pressed="false" data-break="huge"><span data-i18n="st.huge">Huge numbers</span></button>
+          <button type="button" class="chip" aria-pressed="false" data-break="rtl"><span data-i18n="st.rtl">Arabic</span></button>
+          <button type="button" class="chip" aria-pressed="false" data-break="empty"><span data-i18n="st.empty">Empty</span></button>
         </div>
         <div class="st-frame" id="st-frame">
           <table class="st-table">
@@ -318,6 +318,12 @@ home: true
             </tbody>
           </table>
         </div>
+        <dl class="st-load" aria-label="What the table is handling now">
+          <div><dt data-i18n="st.mRows">Rows</dt><dd id="st-m-rows">5</dd></div>
+          <div><dt data-i18n="st.mDom">In page</dt><dd id="st-m-dom">5</dd></div>
+          <div><dt data-i18n="st.mRender">Render</dt><dd id="st-m-ms">—</dd></div>
+          <div><dt data-i18n="st.mCases">Edge cases</dt><dd id="st-m-cases">0/7</dd></div>
+        </dl>
         <div class="st-out">
           <p class="st-status" id="st-status" role="status" aria-live="polite" data-i18n="st.idle">5 customers. Press a chip to break it.</p>
           <p class="st-case" id="st-case"></p>
