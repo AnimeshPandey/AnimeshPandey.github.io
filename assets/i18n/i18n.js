@@ -19,6 +19,8 @@
   }
 
   function detectLocale() {
+    var m = location.pathname.match(/^\/(es|hi)\//);
+    if (m) return m[1];
     try {
       var stored = localStorage.getItem('locale');
       if (stored && LOCALES.indexOf(stored) !== -1) return stored;
@@ -45,8 +47,9 @@
     return (typeof val === 'string') ? val : null;
   }
 
-  function applyTranslations(dict) {
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+  function applyTranslations(dict, doc) {
+    doc = doc || document;
+    doc.querySelectorAll('[data-i18n]').forEach(function (el) {
       var key = el.getAttribute('data-i18n');
       var val = t(dict, key);
       if (val == null) return;
@@ -55,20 +58,20 @@
       else el.textContent = val;
     });
 
-    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+    doc.querySelectorAll('[data-i18n-html]').forEach(function (el) {
       var key = el.getAttribute('data-i18n-html');
       var val = t(dict, key);
       if (val != null) el.innerHTML = val;
     });
 
-    applyListTemplates(dict);
-    applyFaqList(dict);
+    applyListTemplates(dict, doc);
+    applyFaqList(dict, doc);
   }
 
-  function applyFaqList(dict) {
+  function applyFaqList(dict, doc) {
     var items = dict && dict.faq && dict.faq.items;
     if (!Array.isArray(items)) return;
-    var list = document.querySelector('.faq-list[data-i18n-faq]');
+    var list = doc.querySelector('.faq-list[data-i18n-faq]');
     if (!list) return;
     var tpl = list.querySelector('[data-i18n-faq-item]');
     if (!tpl) return;
@@ -87,8 +90,8 @@
     });
   }
 
-  function applyListTemplates(dict) {
-    document.querySelectorAll('[data-i18n-list]').forEach(function (container) {
+  function applyListTemplates(dict, doc) {
+    doc.querySelectorAll('[data-i18n-list]').forEach(function (container) {
       var path = container.getAttribute('data-i18n-list');
       var parts = path.split('.');
       var arr = dict;
@@ -121,20 +124,27 @@
     });
   }
 
-  function applyLangMeta(locale) {
-    document.documentElement.lang = locale === 'hi' ? 'hi' : (locale === 'es' ? 'es' : 'en');
-    document.documentElement.dir = RTL_LOCALES.indexOf(locale) !== -1 ? 'rtl' : 'ltr';
+  function applyLangMeta(locale, doc) {
+    doc = doc || document;
+    doc.documentElement.lang = locale === 'hi' ? 'hi' : (locale === 'es' ? 'es' : 'en');
+    doc.documentElement.dir = RTL_LOCALES.indexOf(locale) !== -1 ? 'rtl' : 'ltr';
   }
 
-  function applyMeta(dict) {
+  function applyMeta(dict, doc) {
+    doc = doc || document;
     if (!dict || !dict.meta) return;
-    if (dict.meta.title) document.title = dict.meta.title;
-    var desc = document.querySelector('meta[name="description"]');
+    if (dict.meta.title) doc.title = dict.meta.title;
+    var desc = doc.querySelector('meta[name="description"]');
     if (desc && dict.meta.description) desc.setAttribute('content', dict.meta.description);
   }
 
-  function syncPicker(locale) {
-    document.querySelectorAll('[data-lang-control] input').forEach(function (r) { r.checked = r.value === locale; });
+  function syncPicker(locale, doc) {
+    (doc || document).querySelectorAll('[data-lang-control] input').forEach(function (r) { r.checked = r.value === locale; });
+  }
+
+  if (typeof window === 'undefined') {
+    module.exports = { applyTranslations: applyTranslations, applyLangMeta: applyLangMeta, applyMeta: applyMeta, syncPicker: syncPicker };
+    return;
   }
 
   var currentLocale = DEFAULT_LOCALE;
@@ -152,6 +162,9 @@
         applyLangMeta(locale);
         applyMeta(dict);
         syncPicker(locale);
+        if (!silent && /^\/(?:(?:es|hi)\/)?$/.test(location.pathname)) {
+          history.replaceState(history.state, '', (locale === 'en' ? '/' : '/' + locale + '/') + location.search + location.hash);
+        }
         // Copy length differs per language; keep the pressed control where the finger is.
         if (pin !== null) {
           var root = document.documentElement, sb = root.style.scrollBehavior;

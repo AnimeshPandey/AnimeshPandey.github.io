@@ -4,7 +4,7 @@
 
 ## About
 
-Animesh Pandey is a Senior Frontend Engineer currently at Lifesight (Bangalore), building the frontend of a data-heavy analytics product. Portfolio: https://anmshpndy.com/. Resume (PDF, authoritative for employment dates): https://anmshpndy.com/resume.pdf
+Animesh Pandey is a Senior Frontend Engineer currently at Lifesight (Bangalore), building the frontend of a data-heavy analytics product. Portfolio: https://anmshpndy.com/ (also in Spanish at https://anmshpndy.com/es/ and Hindi at https://anmshpndy.com/hi/). Resume (PDF, authoritative for employment dates): https://anmshpndy.com/resume.pdf
 
 ## Experience
 

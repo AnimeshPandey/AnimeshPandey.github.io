@@ -3,7 +3,7 @@ import { readFileSync } from 'fs';
 
 const axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const THEMES = ['light', 'dark', 'sage', 'slate', 'dusk', 'high-contrast'];
-const PAGES = ['/', '/how-well-do-you-know-this/', '/streaming-agent-ui-without-chatbot-clipart/', '/fundamentals-of-functional-javascript/', '/contrast-audit/', '/404.html'];
+const PAGES = ['/', '/es/', '/hi/', '/how-well-do-you-know-this/', '/streaming-agent-ui-without-chatbot-clipart/', '/fundamentals-of-functional-javascript/', '/contrast-audit/', '/404.html'];
 
 test.describe('Accessibility', () => {
   test.skip(({ isMobile }) => isMobile, 'desktop project covers this');

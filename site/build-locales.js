@@ -1,0 +1,27 @@
+const fs = require('fs');
+const path = require('path');
+const { parseHTML } = require('linkedom');
+const i18n = require('../assets/i18n/i18n.js');
+
+const ORIGIN = 'https://anmshpndy.com';
+const OG_LOCALE = { es: 'es_ES', hi: 'hi_IN' };
+
+module.exports = function buildLocales(outDir) {
+  const html = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  for (const loc of Object.keys(OG_LOCALE)) {
+    const dict = JSON.parse(fs.readFileSync(path.join(__dirname, '../assets/i18n/locales', loc + '.json'), 'utf8'));
+    const { document } = parseHTML(html);
+    i18n.applyTranslations(dict, document);
+    i18n.applyLangMeta(loc, document);
+    i18n.applyMeta(dict, document);
+    document.querySelectorAll('[data-lang-control] input').forEach((r) => (r.value === loc ? r.setAttribute('checked', '') : r.removeAttribute('checked')));
+    const set = (sel, attr, val) => { const el = document.querySelector(sel); if (el && val) el.setAttribute(attr, val); };
+    set('link[rel="canonical"]', 'href', ORIGIN + '/' + loc + '/');
+    set('meta[property="og:url"]', 'content', ORIGIN + '/' + loc + '/');
+    set('meta[property="og:locale"]', 'content', OG_LOCALE[loc]);
+    for (const k of ['og:title', 'twitter:title']) set(`meta[property="${k}"], meta[name="${k}"]`, 'content', dict.meta && dict.meta.title);
+    for (const k of ['og:description', 'twitter:description']) set(`meta[property="${k}"], meta[name="${k}"]`, 'content', dict.meta && dict.meta.description);
+    fs.mkdirSync(path.join(outDir, loc), { recursive: true });
+    fs.writeFileSync(path.join(outDir, loc, 'index.html'), document.toString());
+  }
+};
