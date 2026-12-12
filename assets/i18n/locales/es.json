@@ -72,7 +72,13 @@
     "spinesHint": "Cada barra es un caso.",
     "bookHead": "Contenido",
     "bookAll": "Contenido completo",
-    "bookContents": "Contenido"
+    "bookContents": "Contenido",
+    "xpLead": "Cómo aguanta la tabla, capa por capa:",
+    "xp5": "Pruebas a 320 px y axe",
+    "xp4": "Una tabla real y etiquetada",
+    "xp3": "Esqueletos que guardan la altura",
+    "xp2": "Solo se pintan las filas visibles",
+    "xp1": "Intl da formato a los datos"
   },
   "recruiter": {
     "eyebrow": "resumen",

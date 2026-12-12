@@ -346,6 +346,16 @@ main > section > h2 em, .contact-intro > h2 em { font-style: italic; color: var(
 .hc-how-beats b { color: var(--ink); font-family: var(--mono); }
 .hc-how-foot { display: flex; align-items: center; justify-content: space-between; margin-top: var(--sp-3); }
 .hc-how-count { font-size: var(--fs-micro); color: var(--ink-3); }
+.xp-fig { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-3); margin-top: var(--sp-2); }
+.xp-stack { position: relative; height: 160px; }
+.xp-stack i { position: absolute; bottom: 8px; left: 16px; width: 64px; height: 64px; background: var(--surface); border: 1.5px solid var(--line-strong);
+  transform: rotateX(60deg) rotateZ(-45deg) translateZ(calc(var(--i) * 30px)); transition: transform var(--dur-slow) var(--ease-out) calc((4 - var(--i)) * 40ms); }
+.xp-stack i:first-child { border-color: var(--accent); }
+@starting-style { .xp-stack i { transform: rotateX(60deg) rotateZ(-45deg) translateZ(0); } }
+.xp-labels { padding-top: 3px; list-style: none; }
+.xp-labels li { display: flex; align-items: center; height: 26px; line-height: 1.1; color: var(--ink); }
+@container (max-width: 360px) { .xp-labels li { font-size: var(--fs-micro); } }
+@media (prefers-reduced-motion: reduce) { .xp-stack i { transition: none; } }
 
 /* Proof shelf */
 .shelf { list-style: none; display: grid; gap: var(--sp-3); margin-top: var(--sp-7); }
