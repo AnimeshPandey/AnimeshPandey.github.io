@@ -90,3 +90,24 @@ test.describe('Hero', () => {
     });
   }
 });
+
+test.describe('Header', () => {
+  test('one bar on desktop: section links sit in the header and mark the current section', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    const rail = page.locator('.platform-header nav[aria-label="Page sections"]');
+    await expect(rail).toBeVisible();
+    await expect(rail.getByRole('link')).toHaveCount(6);
+    await rail.getByRole('link', { name: 'projects' }).click();
+    await expect(rail.getByRole('link', { name: 'projects' })).toHaveAttribute('aria-current', 'true');
+    const top = await page.locator('#projects').evaluate((el) => el.getBoundingClientRect().top);
+    expect(top).toBeGreaterThanOrEqual(56);
+  });
+
+  test('phone keeps the menu button and hides the inline links', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/');
+    await expect(page.locator('.platform-header nav[aria-label="Page sections"]')).toBeHidden();
+    await expect(page.locator('#hamburger')).toBeVisible();
+  });
+});
