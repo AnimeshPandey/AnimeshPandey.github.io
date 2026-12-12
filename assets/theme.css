@@ -1,9 +1,23 @@
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('/assets/fonts/newsreader-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('/assets/fonts/newsreader-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 200 800; font-display: swap; src: url('/assets/fonts/newsreader-italic-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 200 800; font-display: swap; src: url('/assets/fonts/newsreader-italic-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('/assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('/assets/fonts/plus-jakarta-sans-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: italic; font-weight: 200 800; font-display: swap; src: url('/assets/fonts/plus-jakarta-sans-italic-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: italic; font-weight: 200 800; font-display: swap; src: url('/assets/fonts/plus-jakarta-sans-italic-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url('/assets/fonts/jetbrains-mono-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url('/assets/fonts/jetbrains-mono-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* metric-matched fallbacks keep the font swap free of layout shift */
+@font-face { font-family: 'Newsreader Fallback'; src: local('Georgia'); size-adjust: 99%; ascent-override: 74.7%; descent-override: 26.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Plus Jakarta Sans Fallback'; src: local('Arial'), local('Helvetica'); size-adjust: 104.6%; ascent-override: 99.4%; descent-override: 21%; line-gap-override: 0%; }
+
 /* ── Design tokens — light / warm paper (default) ── */
 :root {
   color-scheme: light;
   --bg:             #FAF8F4;
-  --error:          #c0392b;
-  --error-bg:       rgba(192,57,43,.08);
+  --error:          #B0352A;
+  --error-bg:       rgba(176,53,42,.08);
   --surface:        #F2EDE4;
   --surface-2:      #E9E2D5;
   --ink:            #1C1714;
@@ -19,13 +33,18 @@
   --sage-ink:       #375549; /* text-on-sage-bg; raw #4E7A68 is 3.80:1 vs --sage-bg (fails). Flat sRGB math for the prior #456d5d (11% darker) came out to 4.55:1, but a real rendered-pixel audit (small 11.5px mono text, anti-aliased) measured only 3.92:1 — flat-color contrast math understates real text rendering at small sizes, so don't tune to the bare 4.5:1 minimum. Darkened 30% toward black for 6.40:1 headroom, verified 4.5:1+ via live audit. */
   --border:         #DDD6C9;
   --border-2:       #CAC2B4;
+  --line-strong:    #8A7E74;
+  --ok:             #2E6B4B;
+  --warn:           #8A5300;
+  --grid:           rgba(28,23,20,.05);
+  --focus:          var(--accent-ink);
   --hero-card-bg:   #1C1714;
   --hero-glow-a:    rgba(191,90,50,.11);
   --hero-glow-b:    rgba(78,122,104,.04);
   --header-bg:      rgba(250,248,244,.92);
-  --serif:          'DM Serif Display', Georgia, serif;
-  --sans:           'Plus Jakarta Sans', system-ui, sans-serif;
-  --mono:           'JetBrains Mono', 'Courier New', monospace;
+  --serif:          'Newsreader', 'Newsreader Fallback', Georgia, serif;
+  --sans:           'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, sans-serif;
+  --mono:           'JetBrains Mono', Menlo, 'Courier New', monospace;
   --max:            820px;
   --nav-h:          56px;
   --strip-h:        0px;
@@ -56,7 +75,7 @@
 /* ── Dark / Charcoal ── */
 [data-theme="dark"] {
   color-scheme: dark;
-  --error:          #e05c4b;
+  --error:          #F2806E;
   --error-bg:       rgba(224,92,75,.12);
   --bg:             #141210;
   --surface:        #1C1916;
@@ -74,6 +93,11 @@
   --sage-ink:       #7BAF98; /* already passes as text-on-sage-bg: 5.59:1 */
   --border:         #2E2926;
   --border-2:       #3D3632;
+  --line-strong:    #7A6F68;
+  --ok:             #6FC28F;
+  --warn:           #E2AE4A;
+  --grid:           rgba(245,240,232,.05);
+  --focus:          var(--accent-ink);
   --hero-card-bg:   #0E0B09;
   --hero-glow-a:    rgba(224,122,82,.10);
   --hero-glow-b:    rgba(123,175,152,.04);
@@ -115,6 +139,11 @@
   --sage-ink:       #2a734a; /* text-on-sage-bg; raw #2D7A4F is 4.16:1 vs composite --sage-bg (fails), darkened 6% toward black passes 4.57:1 */
   --border:         #C8D9C4;
   --border-2:       #B5C9B0;
+  --line-strong:    #71806D;
+  --ok:             #2E6B4B;
+  --warn:           #8A5300;
+  --grid:           rgba(28,23,20,.05);
+  --focus:          var(--accent-ink);
   --hero-card-bg:   #1A2218;
   --hero-glow-a:    rgba(45,122,79,.12);
   --hero-glow-b:    rgba(45,122,79,.05);
@@ -140,7 +169,7 @@
 /* ── Slate studio — cool dark, cyan-teal accent ── */
 [data-theme="slate"] {
   color-scheme: dark;
-  --error:          #e8705f;
+  --error:          #F2806E;
   --error-bg:       rgba(224,92,75,.12);
   --bg:             #141B22;
   --surface:        #1C2630;
@@ -158,6 +187,11 @@
   --sage-ink:       #5BBFAA; /* already passes as text-on-sage-bg: 6.06:1 */
   --border:         #23323E;
   --border-2:       #2E4050;
+  --line-strong:    #707F8B;
+  --ok:             #6FC28F;
+  --warn:           #E2AE4A;
+  --grid:           rgba(245,240,232,.05);
+  --focus:          var(--accent-ink);
   --hero-card-bg:   #0C1318;
   --hero-glow-a:    rgba(59,191,191,.10);
   --hero-glow-b:    rgba(91,191,170,.04);
@@ -183,7 +217,7 @@
 /* ── Dusk editorial — deep plum, gold accent ── */
 [data-theme="dusk"] {
   color-scheme: dark;
-  --error:          #e05c4b;
+  --error:          #F2806E;
   --error-bg:       rgba(224,92,75,.12);
   --bg:             #18131E;
   --surface:        #211929;
@@ -201,6 +235,11 @@
   --sage-ink:       #a97bc1; /* raw #A87AC0 is 4.51:1 vs composite --sage-bg (borderline), lightened 1% toward white passes 4.57:1 with margin */
   --border:         #2E2438;
   --border-2:       #3C3050;
+  --line-strong:    #796F89;
+  --ok:             #6FC28F;
+  --warn:           #E2AE4A;
+  --grid:           rgba(245,240,232,.05);
+  --focus:          var(--accent-ink);
   --hero-card-bg:   #100C16;
   --hero-glow-a:    rgba(212,168,64,.10);
   --hero-glow-b:    rgba(168,122,192,.05);
@@ -244,6 +283,11 @@
   --sage-ink:       #44DD88; /* already passes as text-on-sage-bg: 9.63:1 */
   --border:         #333333;
   --border-2:       #555555;
+  --line-strong:    #999999;
+  --ok:             #44DD88;
+  --warn:           #FFC857;
+  --grid:           rgba(255,255,255,.08);
+  --focus:          var(--accent-ink);
   --hero-card-bg:   #111111;
   --hero-glow-a:    rgba(255,215,0,.08);
   --hero-glow-b:    rgba(68,221,136,.04);
@@ -286,6 +330,11 @@
     --sage-ink:       #7BAF98; /* mirrors [data-theme="dark"]; already passes as text-on-sage-bg: 5.59:1 */
     --border:         #2E2926;
     --border-2:       #3D3632;
+    --line-strong:    #7A6F68;
+    --ok:             #6FC28F;
+    --warn:           #E2AE4A;
+    --grid:           rgba(245,240,232,.05);
+    --focus:          var(--accent-ink);
     --hero-card-bg:   #0E0B09;
     --hero-glow-a:    rgba(224,122,82,.10);
     --hero-glow-b:    rgba(123,175,152,.04);

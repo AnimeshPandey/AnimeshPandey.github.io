@@ -145,6 +145,13 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
 
+    // Themes inherit any token they don't set from :root, as the cascade does.
+    THEME_ORDER.forEach(function (themeKey) {
+      Object.keys(themes.light).forEach(function (k) {
+        if (themes[themeKey][k] === undefined) themes[themeKey][k] = themes.light[k];
+      });
+    });
+
     // Resolve `var(--x)` references within the same theme's own map
     // (theme.css only ever nests one level deep, e.g.
     // `--skill-cat-frontend-ink: var(--accent-ink);`) — a few passes
@@ -183,6 +190,10 @@ document.addEventListener('DOMContentLoaded', function () {
       ratioRow('Accent used as body text', v['--accent-ink'], v['--surface-2'], v['--surface-2'], false),
       ratioRow('Button text on accent fill', v['--accent-contrast'], v['--accent'], v['--accent'], false),
       ratioRow('Sage tint text', v['--sage-ink'], v['--sage-bg'], v['--bg'], false),
+      ratioRow('Error text (worst-case surface)', v['--error'], v['--surface-2'], v['--surface-2'], false),
+      ratioRow('Good reading (worst-case surface)', v['--ok'], v['--surface-2'], v['--surface-2'], false),
+      ratioRow('Needs-work reading (worst-case surface)', v['--warn'], v['--surface-2'], v['--surface-2'], false),
+      ratioRow('Control border, 3:1 (worst-case surface)', v['--line-strong'], v['--surface-2'], v['--surface-2'], true),
     ];
     ['frontend', 'architecture', 'ai', 'testing', 'tooling', 'data', 'backend'].forEach(function (cat) {
       var fg = v['--skill-cat-' + cat + '-ink'];
