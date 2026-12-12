@@ -26,6 +26,10 @@ B.Tech in Computer Science and Engineering, IIITDM Jabalpur (2015–2019).
 
 Animesh's frontend engineering publication, now on its own domain: interactive case studies on JavaScript, CSS, performance, accessibility, React, browser APIs and agentic UI, each with before/after code demos, at https://frontendcasebook.com/. It also has a filterable reading library of 779 external engineering articles. Full structured index: https://frontendcasebook.com/llms.txt (anmshpndy.com/cases/ URLs redirect there).
 
+## Frontend Design Mastery
+
+Animesh's open book of runnable frontend system design: TypeScript demos, challenges and interview mocks for web performance, virtualization and browser fundamentals, with a quiz and flashcards in the browser. Read it at https://anmshpndy.com/frontend-design-mastery/ (source: https://github.com/AnimeshPandey/frontend-design-mastery).
+
 ## Writing
 
 - [Streaming Agent UI Without the Chatbot Clipart](https://anmshpndy.com/streaming-agent-ui-without-chatbot-clipart/) (2026): SSE lifecycle, tool-call panels, cancellation and UX states for agent UIs

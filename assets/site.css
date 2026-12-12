@@ -2294,6 +2294,8 @@ code.article-title-code {
   max-width: 56ch; margin-bottom: 20px;
 }
 .casebook-cta__btn { display: inline-flex; align-items: center; gap: 6px; }
+.casebook-cta__also { margin-top: 16px; font-size: 0.875rem; line-height: 1.6; color: var(--ink-2); max-width: 56ch; }
+.casebook-cta__also a { color: var(--accent-ink, var(--accent)); text-underline-offset: 3px; }
 .casebook-cta { animation: none; }
 .casebook-cta__inner { background: none; padding: 0; border-radius: 0; }
 @media (max-width: 519px) {
