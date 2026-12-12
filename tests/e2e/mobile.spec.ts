@@ -58,3 +58,21 @@ test.describe('Phone keyboard', () => {
     await expect(card.getByRole('button', { name: 'Close career snapshot' })).toBeHidden();
   });
 });
+
+test.describe('Hero', () => {
+  for (const vp of [{ width: 375, height: 812 }, { width: 1440, height: 900 }]) {
+    test(`brief CTA opens the brief from the keyboard and gets focus back at ${vp.width}px`, async ({ page }) => {
+      await page.setViewportSize(vp);
+      await page.goto('/');
+      await expect(page.locator('.hero-title')).toHaveText('I ship interfaces that survive real data.');
+      await expect(page.locator('.hero-card')).toBeVisible();
+      const cta = page.locator('#hero-brief-btn');
+      await cta.focus();
+      await page.keyboard.press('Enter');
+      await expect(page.locator('#rm-panel')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#rm-panel')).toBeHidden();
+      await expect(cta).toBeFocused();
+    });
+  }
+});

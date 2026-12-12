@@ -29,7 +29,6 @@
     if (window.__VISUALS_DISABLED) return;
     /* Core reveal & entrance */
     initScrollReveal();
-    initHeroNameReveal();
     initSectionLabelTypewriter();
     /* Visual identity */
     initSectionRailSync();
@@ -70,7 +69,6 @@
     /* Mobile */
     initMobileFab();
     initHapticFeedback();
-    initFactsDots();
     initMobileNavSwipe();
     /* System */
     if (!caps.reducedMotion) initThemeCrossfade();
@@ -624,7 +622,7 @@
   function initRecruiterMode() {
     var headerToggle = document.getElementById('header-rm-toggle');
     var headerToggleMobile = document.getElementById('header-rm-toggle-mobile');
-    var allToggles = [headerToggle, headerToggleMobile].filter(Boolean);
+    var allToggles = [headerToggle, headerToggleMobile, document.getElementById('hero-brief-btn')].filter(Boolean);
 
     if (!allToggles.length) return;
 
@@ -936,35 +934,6 @@
   }
 
   /* ══════════════════════════════════════════════════
-     E31 — FACTS STRIP DOTS — scroll position indicator
-     ══════════════════════════════════════════════════ */
-  function initFactsDots() {
-    var strip = document.querySelector('.hero-facts');
-    if (!strip || !caps.coarsePointer) return;
-    var facts = strip.querySelectorAll('.hero-fact');
-    if (facts.length < 3) return;
-
-    var dotsEl = document.createElement('div');
-    dotsEl.className = 'facts-dots';
-    dotsEl.setAttribute('aria-hidden', 'true');
-    var N = Math.min(facts.length, 6);
-    for (var i = 0; i < N; i++) {
-      var d = document.createElement('span');
-      d.className = 'facts-dot' + (i === 0 ? ' facts-dot--active' : '');
-      dotsEl.appendChild(d);
-    }
-    strip.parentNode.insertBefore(dotsEl, strip.nextSibling);
-
-    strip.addEventListener('scroll', function () {
-      var pct = strip.scrollLeft / (strip.scrollWidth - strip.clientWidth);
-      var idx = Math.round(pct * (N - 1));
-      Array.from(dotsEl.children).forEach(function (d, i) {
-        d.classList.toggle('facts-dot--active', i === idx);
-      });
-    }, { passive: true });
-  }
-
-  /* ══════════════════════════════════════════════════
      E32 — MOBILE NAV SWIPE — swipe left to close drawer
      ══════════════════════════════════════════════════ */
   function initMobileNavSwipe() {
@@ -1005,7 +974,6 @@
      ══════════════════════════════════════════════════ */
   function initDynamicTenure() {
     var CAREER_START = new Date('2019-06-01'); /* first professional role: Vassar Labs */
-    var ROLE_START   = new Date('2025-09-01'); /* Lifesight */
     var now = new Date();
 
     function diffMonths(a, b) {
@@ -1013,54 +981,26 @@
     }
 
     var totalYrs = Math.floor(diffMonths(CAREER_START, now) / 12);
-    var roleM    = diffMonths(ROLE_START, now);
-    var rolePart = roleM >= 12
-      ? Math.floor(roleM / 12) + 'y ' + (roleM % 12 > 0 ? roleM % 12 + 'm' : '')
-      : roleM + ' month' + (roleM !== 1 ? 's' : '');
 
-    /* Update stat-n "7+" and hero fact strip */
+    /* Update stat-n "7+" */
     document.querySelectorAll('.stat-n').forEach(function (el) {
       if (el.textContent.trim() === '7+') el.textContent = totalYrs + '+';
     });
-    document.querySelectorAll('.hero-fact').forEach(function (el) {
-      if (el.textContent.includes('7+')) {
-        var dot = el.querySelector('.fact-dot');
-        el.textContent = totalYrs + '+ years';
-        if (dot) el.insertBefore(dot, el.firstChild);
-      }
-    });
-
-    /* Hero card experience line */
-    document.querySelectorAll('.hc-val').forEach(function (v) {
-      if (v.textContent.includes('years · SaaS')) {
-        v.textContent = totalYrs + '+ years · SaaS & GovTech';
-      }
-    });
-
-    /* Add role tenure note to hero card "currently" section */
-    var hcCurrently = document.querySelector('.hc-status');
-    if (hcCurrently && !hcCurrently.querySelector('.hc-tenure')) {
-      var t = document.createElement('span');
-      t.className = 'hc-tenure';
-      t.textContent = ' · ' + rolePart;
-      t.style.cssText = 'font-size:11px;opacity:.55;font-family:var(--mono);';
-      hcCurrently.appendChild(t);
-    }
   }
 
   /* ══════════════════════════════════════════════════
      G39 — CASEBOOK COUNT — fetch live case count
      ══════════════════════════════════════════════════ */
   function initCasebookCount() {
-    var cta = document.querySelector('.casebook-cta__title');
-    if (!cta) return;
-    fetch('https://frontendcasebook.com/')
-      .then(function (r) { return r.text(); })
-      .then(function (html) {
-        /* Count <article> or .case-card occurrences */
-        var n = (html.match(/class="[^"]*case-card[^"]*"/g) || []).length
-              || (html.match(/<article\b/g) || []).length;
-        if (!n || n > 200) return;
+    fetch('https://frontendcasebook.com/casebook-stats.json')
+      .then(function (r) { return r.json(); })
+      .then(function (stats) {
+        var n = stats && stats.liveCases;
+        if (!n) return;
+        var hc = document.getElementById('hc-case-count');
+        if (hc) hc.textContent = n;
+        var cta = document.querySelector('.casebook-cta__title');
+        if (!cta) return;
         var badge = document.createElement('span');
         badge.className = 'casebook-count-badge';
         badge.textContent = n + ' cases';
@@ -1206,48 +1146,6 @@
       document.body.appendChild(panel);
       panel.querySelector('.perf-panel-inner').addEventListener('click', function (ev) { ev.stopPropagation(); });
       panel.addEventListener('click', function () { panel.remove(); panel = null; });
-    });
-  }
-
-  /* ══════════════════════════════════════════════════
-     A2 — HERO NAME REVEAL — character-by-character entrance
-     Runs every page load; gracefully skips if reducedMotion.
-     ══════════════════════════════════════════════════ */
-  function initHeroNameReveal() {
-    var nameEl = document.querySelector('.hero-name');
-    if (!nameEl || caps.reducedMotion) return;
-
-    var charDelay = 22;  // ms per character
-    var baseDelay = 120; // ms before first character (aligns with hero-in stagger)
-
-    var nodes = Array.from(nameEl.childNodes);
-    nameEl.innerHTML = '';
-    nameEl.classList.add('hero-name--split');
-    nameEl.setAttribute('aria-label', 'Animesh Pandey');
-
-    var idx = 0;
-    nodes.forEach(function (node) {
-      if (node.nodeType === Node.TEXT_NODE) {
-        node.textContent.split('').forEach(function (ch) {
-          var span = document.createElement('span');
-          span.className = 'hero-char';
-          span.textContent = ch === ' ' ? ' ' : ch;
-          span.style.animationDelay = (baseDelay + idx * charDelay) + 'ms';
-          nameEl.appendChild(span);
-          idx++;
-        });
-      } else if (node.nodeName === 'BR') {
-        nameEl.appendChild(document.createElement('br'));
-      } else if (node.nodeType === Node.ELEMENT_NODE) {
-        /* .dot span and any other inline elements — animate as a block */
-        var cloned = node.cloneNode(true);
-        cloned.style.display         = 'inline-block';
-        cloned.style.opacity         = '0';
-        cloned.style.animationDelay  = (baseDelay + idx * charDelay + 60) + 'ms';
-        cloned.style.animation       = 'char-in 0.42s cubic-bezier(.16,1,.3,1) both';
-        cloned.style.willChange      = 'opacity, transform';
-        nameEl.appendChild(cloned);
-      }
     });
   }
 
