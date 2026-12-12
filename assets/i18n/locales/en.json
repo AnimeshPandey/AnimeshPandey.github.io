@@ -41,13 +41,13 @@
     "close": "Close"
   },
   "hero": {
-    "tagline": "Data-heavy product frontends for analytics SaaS, automotive retail and government, for 7+ years.",
+    "tagline": "Data-heavy products for analytics SaaS, automotive retail and government, for 7+ years.",
     "ctaCasebook": "The Casebook",
     "ctaResume": "Resume",
     "downloadResume": "Download Resume",
     "viewResume": "View resume",
     "scrollCue": "scroll",
-    "title": "I ship interfaces <br>that survive <br>real data",
+    "title": "I build frontends for <em>the&nbsp;data nobody planned&nbsp;for</em>",
     "byline": "Animesh Pandey, Senior Frontend Engineer in Bangalore",
     "ctaBrief": "Read the 60-second brief",
     "ctaEmail": "Email me",

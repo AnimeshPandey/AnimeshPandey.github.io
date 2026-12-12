@@ -80,7 +80,7 @@ test.describe('Hero', () => {
     test(`brief CTA opens the brief from the keyboard and gets focus back at ${vp.width}px`, async ({ page }) => {
       await page.setViewportSize(vp);
       await page.goto('/');
-      await expect(page.locator('.hero-title')).toHaveText('I ship interfaces that survive real data.');
+      await expect(page.locator('.hero-title')).toHaveText('I build frontends for the data nobody planned for.');
       await expect(page.locator('.hero-card')).toBeVisible();
       const cta = page.locator('#hero-brief-btn');
       await cta.focus();
