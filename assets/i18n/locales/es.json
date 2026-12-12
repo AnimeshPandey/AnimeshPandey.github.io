@@ -82,8 +82,8 @@
     },
     "skills": {
       "label": "// habilidades",
-      "title": "Stack y oficio",
-      "intro": "Las herramientas con las que he entregado en plataformas recientes."
+      "title": "Habilidades, con pruebas",
+      "intro": "Cada una abre su prueba: un caso que escribí, un proyecto más abajo o código que puedes leer."
     },
     "projects": {
       "label": "// proyectos",
@@ -265,7 +265,28 @@
     "formPrivacy": "Tu mensaje se envía de forma segura a mi bandeja de entrada a través de <a href=\"https://web3forms.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Web3Forms</a>. No vendo tus datos."
   },
   "skills": {
-    "constellationHint": "Pulsa ? en escritorio para explorar el stack en 3D"
+    "constellationHint": "Pulsa ? en escritorio para explorar el stack en 3D",
+    "groups": {
+      "build": "Construir",
+      "scale": "Escalar",
+      "ship": "Probar y publicar",
+      "ai": "Interfaces de IA"
+    },
+    "items": {
+      "designSystems": "Sistemas de diseño",
+      "a11y": "Accesibilidad",
+      "dataviz": "Visualización de datos",
+      "stateArch": "Arquitectura de estado",
+      "ci": "Pipelines de CI",
+      "security": "Seguridad frontend",
+      "streaming": "UI de LLM en streaming",
+      "agents": "Interfaces de agentes"
+    },
+    "proof": {
+      "case": "caso",
+      "project": "proyecto",
+      "code": "código"
+    }
   },
   "footer": {
     "location": "Animesh Pandey · Bangalore, India",

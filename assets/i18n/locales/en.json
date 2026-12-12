@@ -82,8 +82,8 @@
     },
     "skills": {
       "label": "// skills",
-      "title": "Stack & craft",
-      "intro": "The tools I've shipped with on recent platforms."
+      "title": "Skills, with receipts",
+      "intro": "Each one opens its proof: a case I wrote, a project further down, or code you can read."
     },
     "projects": {
       "label": "// projects",
@@ -266,7 +266,28 @@
     "formPrivacy": "Your message is sent securely to my inbox via <a href=\"https://web3forms.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Web3Forms</a>. I don't sell your data."
   },
   "skills": {
-    "constellationHint": "Press ? on desktop to explore the stack in 3D"
+    "constellationHint": "Press ? on desktop to explore the stack in 3D",
+    "groups": {
+      "build": "Build",
+      "scale": "Scale",
+      "ship": "Test & ship",
+      "ai": "AI interfaces"
+    },
+    "items": {
+      "designSystems": "Design systems",
+      "a11y": "Accessibility",
+      "dataviz": "Data visualisation",
+      "stateArch": "State architecture",
+      "ci": "CI pipelines",
+      "security": "Frontend security",
+      "streaming": "Streaming LLM UI",
+      "agents": "Agent interfaces"
+    },
+    "proof": {
+      "case": "case",
+      "project": "project",
+      "code": "code"
+    }
   },
   "footer": {
     "location": "Animesh Pandey · Bangalore, India",
