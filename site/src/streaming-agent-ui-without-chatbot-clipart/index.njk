@@ -54,7 +54,7 @@ Browser (React)          Node BFF Proxy           Model API
 
       <p>The event schema I've converged on after multiple iterations looks like this:</p>
 
-      <pre><code>type StreamEvent =
+      <pre tabindex="0"><code>type StreamEvent =
   | { type: 'status';    phase: 'thinking' | 'tool' | 'typing' }
   | { type: 'delta';     text: string }
   | { type: 'tool_call'; name: string; input?: Record&lt;string, unknown&gt; }
@@ -69,7 +69,7 @@ Browser (React)          Node BFF Proxy           Model API
 
       <p>The hook's job is to manage the fetch lifecycle, parse the SSE byte stream, dispatch typed events to React state, and expose an <code>AbortController</code> signal the UI can use to cancel mid-stream.</p>
 
-      <pre><code>async function consumeSSE(
+      <pre tabindex="0"><code>async function consumeSSE(
   response: Response,
   onEvent: (e: StreamEvent) =&gt; void,
   signal: AbortSignal
@@ -101,7 +101,7 @@ Browser (React)          Node BFF Proxy           Model API
 
       <p>The hook in React wraps <code>consumeSSE</code> with state management:</p>
 
-      <pre><code>type Phase = 'idle' | 'thinking' | 'tool' | 'typing' | 'done' | 'error';
+      <pre tabindex="0"><code>type Phase = 'idle' | 'thinking' | 'tool' | 'typing' | 'done' | 'error';
 
 function useAgentStream() {
   const [phase, setPhase] = useState&lt;Phase&gt;('idle');
@@ -223,7 +223,7 @@ function useAgentStream() {
 
       <p>The hardest part of testing streaming UI is producing deterministic SSE fixtures. The approach I use: mock <code>fetch</code> to return a <code>Response</code> with a <code>ReadableStream</code> whose underlying source emits pre-scripted events with controllable timing.</p>
 
-      <pre><code>function mockStream(events: StreamEvent[], delayMs = 0): Response {
+      <pre tabindex="0"><code>function mockStream(events: StreamEvent[], delayMs = 0): Response {
   const encoder = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {

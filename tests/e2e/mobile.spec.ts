@@ -185,4 +185,18 @@ test.describe('Menu drawer swipe', () => {
     await expect(nav).not.toHaveClass(/open/);
     await expect(page.locator('#hamburger')).toHaveAttribute('aria-expanded', 'false');
   });
+
+  test('the closed drawer is out of the tab order; a brief opened from it returns focus to the menu button', async ({ page }) => {
+    await page.goto('/');
+    const nav = page.locator('#mobile-nav');
+    await expect.poll(() => nav.evaluate((el) => (el as HTMLElement).inert)).toBe(true);
+    await page.tap('#hamburger');
+    await expect(nav).toHaveClass(/open/);
+    expect(await nav.evaluate((el) => (el as HTMLElement).inert)).toBe(false);
+    await page.tap('#header-rm-toggle-mobile');
+    await expect(page.locator('#rm-panel')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#rm-panel')).toBeHidden();
+    await expect(page.locator('#hamburger')).toBeFocused();
+  });
 });

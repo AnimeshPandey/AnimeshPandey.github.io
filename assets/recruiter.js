@@ -117,19 +117,22 @@
       history.replaceState(null, '', url.toString());
     }
 
+    var back = _lastToggle && _lastToggle.closest('[inert]') ? d.getElementById('hamburger') : _lastToggle;
+
     // Wait for slide animation, then hide
     setTimeout(function () {
       if (!_isOpen) {
         panel.setAttribute('hidden', '');
         panel.setAttribute('aria-hidden', 'true');
+        // macOS WebKit drops focus to body as the slide-out ends
+        if (back && d.activeElement === d.body) back.focus();
       }
     }, 380);
 
     releaseFocus();
 
-    // Restore focus to trigger element
-    if (_lastToggle && _lastToggle.focus) {
-      setTimeout(function () { _lastToggle.focus(); }, 50);
+    if (back && back.focus) {
+      setTimeout(function () { back.focus(); }, 50);
     }
   }
 

@@ -140,7 +140,7 @@
 /* ── Slate studio — cool dark, cyan-teal accent ── */
 [data-theme="slate"] {
   color-scheme: dark;
-  --error:          #e05c4b;
+  --error:          #e8705f;
   --error-bg:       rgba(224,92,75,.12);
   --bg:             #141B22;
   --surface:        #1C2630;
