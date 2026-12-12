@@ -174,3 +174,35 @@ test.describe('Typical vs mine', () => {
     await expect(split).toBeHidden();
   });
 });
+
+test.describe('Contact form feedback', () => {
+  test('an empty submit shakes the first field; a sent message draws a check', async ({ page }) => {
+    await page.route('https://api.web3forms.com/submit', (r) => r.fulfill({ json: { success: true }, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' } }));
+    await page.goto('/');
+    await page.evaluate(() => document.querySelector('meta[name="web3forms-access-key"]').setAttribute('content', 'test-key'));
+    const name = page.locator('#contactForm [name="name"]');
+    await page.locator('#contactForm [type="submit"]').click();
+    await expect(name).toHaveAttribute('aria-invalid', 'true');
+    await expect(name).toBeFocused();
+    await name.fill('Jo');
+    await page.locator('#contactForm [name="email"]').fill('jo@example.com');
+    await page.locator('#contactForm [name="message"]').fill('Hello');
+    await page.locator('#contactForm [type="submit"]').click();
+    const done = page.locator('#formSuccess');
+    await expect(done).toHaveClass(/is-success/);
+    await expect(done.locator('.drawn-check')).toHaveCount(1);
+    await expect(done).toContainText('Message sent');
+  });
+
+  test('a draft restores all three fields after a reload', async ({ page }) => {
+    await page.goto('/');
+    await page.fill('#fname', 'Jo');
+    await page.fill('#femail', 'jo@example.com');
+    await page.fill('#fmsg', 'Hello');
+    await page.waitForTimeout(600);
+    await page.reload();
+    await expect(page.locator('#fname')).toHaveValue('Jo');
+    await expect(page.locator('#femail')).toHaveValue('jo@example.com');
+    await expect(page.locator('#fmsg')).toHaveValue('Hello');
+  });
+});
