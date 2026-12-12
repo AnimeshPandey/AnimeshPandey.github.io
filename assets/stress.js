@@ -18,7 +18,10 @@
   var CASES = {
     long: ['horizontal-scroll-one-pixel', 'The One Pixel That Broke the Layout'],
     slow: ['skeleton-screens-perceived-speed', 'Why Skeleton Screens Beat Spinners'],
-    rows: ['event-delegation-one-listener', 'One Listener, Thousand Rows']
+    missing: ['optional-chaining-null-ui', 'Optional Chaining in UI Trees'],
+    rows: ['event-delegation-one-listener', 'One Listener, Thousand Rows'],
+    rtl: ['i18n-rtl-regression', 'RTL Layout Regressions Nobody Caught in CI'],
+    empty: ['empty-state-action', 'Empty States With One Clear Action']
   };
   var on = {}, slowTimer = null, loading = false, lastCase = null, lastNote = null;
   var NOTES = { long: 'noteLong', missing: 'missingNote', slow: 'noteSlow', rows: 'noteRows', huge: 'noteHuge', rtl: 'noteRtl', empty: 'emptyStatus' };
@@ -191,7 +194,7 @@
     reset.hidden = !active().length;
     if (next && CASES[k]) lastCase = k;
     if (!next && lastCase === k) lastCase = Object.keys(CASES).filter(function (c) { return on[c]; })[0] || null;
-    caseEl.innerHTML = lastCase ? t('why', 'How this holds:') + ' <a href="https://frontendcasebook.com/' + CASES[lastCase][0] + '/">' + CASES[lastCase][1] + '</a>' : '';
+    caseEl.innerHTML = lastCase ? t('why', 'How this holds:') + ' <a href="https://frontendcasebook.com/' + CASES[lastCase][0] + '/" title="' + CASES[lastCase][1] + '">' + CASES[lastCase][1] + '</a>' : '';
     render();
   }
 
