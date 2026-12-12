@@ -84,6 +84,14 @@ body {
 }
 .nav-logo span { color: var(--accent-ink); }
 .nav-right { display: flex; align-items: center; gap: 12px; }
+.platform-header .section-rail {
+  display: none; position: static; flex: 1; min-width: 0; margin: 0 16px; padding: 0;
+  background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.platform-header .section-rail__inner { max-width: none; justify-content: center; padding: 0; }
+.platform-header .section-rail a:hover,
+.platform-header .section-rail a[aria-current="true"] { border-color: transparent; background: none; }
+@media (min-width: 820px) { .platform-header .section-rail { display: block; } }
 
 /* Desktop nav — hidden until ≥820px */
 .nav-links { display: none; gap: 20px; list-style: none; }
@@ -215,7 +223,6 @@ section {
   padding: var(--space-section-y) var(--page-pad); /* scale defined in foundation.css */
 }
 section[id] { scroll-margin-top: calc(var(--nav-h) + 56px); }
-body:has(.section-rail) section[id] { scroll-margin-top: calc(var(--nav-h) + 52px); }
 .divider { max-width: var(--max); margin: 0 auto; padding: 0 var(--page-pad); }
 .divider hr { border: none; border-top: 1px solid var(--border); }
 .section-label {
