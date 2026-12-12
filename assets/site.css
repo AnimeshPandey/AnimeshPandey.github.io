@@ -403,7 +403,13 @@ a.sv-chip:hover { border-color: var(--ink); text-decoration: none; }
 .writing-pipeline-footer { margin-top: var(--sp-4); font-size: var(--fs-small); color: var(--ink-2); }
 
 /* About */
-.about-body { display: grid; gap: var(--sp-4); max-width: var(--measure); margin-top: var(--sp-5); font-size: var(--fs-lead); color: var(--ink-2); }
+.about-intro { display: grid; gap: var(--sp-5); margin-top: var(--sp-5); }
+.about-photo { width: 120px; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); }
+@media (min-width: 768px) {
+  .about-intro { grid-template-columns: minmax(0, var(--measure)) 200px; column-gap: var(--sp-8); align-items: start; }
+  .about-photo { grid-column: 2; grid-row: 1; width: 200px; }
+}
+.about-body { display: grid; gap: var(--sp-4); max-width: var(--measure); font-size: var(--fs-lead); color: var(--ink-2); }
 .about-body strong { color: var(--ink); }
 .career { margin-top: var(--sp-7); }
 .career-bar { display: flex; height: 10px; gap: 3px; }
