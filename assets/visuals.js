@@ -49,6 +49,16 @@
     });
   }
 
+  function initFoldTarget() {
+    function open() {
+      var t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      var d = t && t.querySelector('details.fold');
+      if (d) d.open = true;
+    }
+    window.addEventListener('hashchange', open);
+    open();
+  }
+
   function initCaseCount() {
     fetch('https://frontendcasebook.com/casebook-stats.json')
       .then(function (r) { return r.json(); })
@@ -167,6 +177,7 @@
     if (window.__VISUALS_DISABLED) return;
     initShowMore();
     initCaseCount();
+    initFoldTarget();
     initCareerBar();
     initKeys();
     initEggs();

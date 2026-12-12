@@ -148,7 +148,8 @@
     "vassarIntern": {
       "role": "Becario de desarrollo de software",
       "desc": "Construí un sistema de monitorización SCADA en tiempo real para los recursos hídricos de Andhra Pradesh con AngularJS y D3.js, con paneles para los equipos de campo."
-    }
+    },
+    "more": "Qué hice"
   },
   "projects": {
     "intro": "Dos proyectos públicos que puedes abrir hoy y, después, trabajo seleccionado en analítica SaaS, retail automotriz y GovTech.",
@@ -251,7 +252,8 @@
       "prod": "Producto",
       "earlier": "Puestos anteriores",
       "all": "Todo"
-    }
+    },
+    "how": "Cómo lo hice"
   },
   "writing": {
     "casebookTitle": "El Casebook de Frontend",
