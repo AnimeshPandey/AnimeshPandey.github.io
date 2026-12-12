@@ -134,14 +134,7 @@
   }
 
   function syncPicker(locale) {
-    document.querySelectorAll('.lang-menu-item').forEach(function (item) {
-      item.setAttribute('aria-selected', item.dataset.l === locale ? 'true' : 'false');
-    });
-    document.querySelectorAll('.lang-pick-btn').forEach(function (btn) {
-      btn.setAttribute('aria-label', 'Language: ' + locale.toUpperCase() + '. Change');
-      var lbl = btn.querySelector('.lang-pick-label');
-      if (lbl) lbl.textContent = locale.toUpperCase().slice(0, 2);
-    });
+    document.querySelectorAll('[data-lang-control] input').forEach(function (r) { r.checked = r.value === locale; });
   }
 
   var currentLocale = DEFAULT_LOCALE;
@@ -178,9 +171,10 @@
       });
   }
 
-  // Apply stored/detected locale on boot.
-  // Menu binding is handled by prefs-chrome.js autoBootMenus() which uses a
-  // lazy reference to window.AP_I18N.setLocale — no PrefsChrome dependency here.
+  document.addEventListener('change', function (e) {
+    if (e.target.matches && e.target.matches('[data-lang-control] input')) setLocale(e.target.value);
+  });
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () { setLocale(detectLocale(), true); });
   } else {

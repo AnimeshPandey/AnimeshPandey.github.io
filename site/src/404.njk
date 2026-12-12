@@ -1,0 +1,48 @@
+---
+permalink: /404.html
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  {% include "partials/head.njk" %}
+  <title>Page not found · Animesh Pandey</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#FAF8F4" />
+</head>
+<body id="top">
+{% include "partials/chrome.njk" %}
+<main id="main-content" class="page notfound">
+  <p class="nf-line mono" aria-hidden="true"><span class="nf-prompt">$</span> fetch('<span id="nf-path">/this-page</span>') <span class="nf-err">404 Not Found</span></p>
+  <p class="nf-code" aria-hidden="true">4<span>0</span>4</p>
+  <div class="nf-casey">
+    <img src="https://frontendcasebook.com/assets/casey/brand/status/404.png" width="120" height="84" alt="" />
+    <p>Casey couldn't find that page, but the Casebook hub and search still work.</p>
+  </div>
+  <h1 class="nf-heading">Page not found</h1>
+  <p class="nf-sub">You followed a stale link, or this page moved. Here's where you probably want to go:</p>
+  <p id="redirect-msg" role="status" aria-live="polite"></p>
+  <ul class="nf-links">
+    <li><a href="https://frontendcasebook.com/" class="plate nf-link">The Frontend Casebook <span class="src">frontendcasebook.com</span></a></li>
+    <li><a href="https://frontendcasebook.com/search/" class="plate nf-link">Search cases and the library <span class="src">search</span></a></li>
+    <li><a href="/" class="plate nf-link">Portfolio home <span class="src">anmshpndy.com</span></a></li>
+    <li><a href="/#writing" class="plate nf-link">Writing <span class="src">#writing</span></a></li>
+    <li><a href="/#contact" class="plate nf-link">Contact <span class="src">#contact</span></a></li>
+  </ul>
+</main>
+{% include "partials/footer.njk" %}
+<script>
+(function () {
+  var el = document.getElementById('nf-path');
+  if (el) el.textContent = location.pathname || '/unknown';
+  var map = { '/fundamentals-of-functional-javascript': '/fundamentals-of-functional-javascript/', '/how-well-do-you-know-this': '/how-well-do-you-know-this/' };
+  var target = map[location.pathname.replace(/\/$/, '')];
+  if (!target) return;
+  document.getElementById('redirect-msg').textContent = 'Redirecting to the article...';
+  setTimeout(function () { location.replace(target + location.search); }, 600);
+})();
+</script>
+</body>
+</html>

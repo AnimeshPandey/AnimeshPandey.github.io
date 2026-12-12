@@ -3,19 +3,23 @@
 **Repo:** `AnimeshPandey/AnimeshPandey.github.io`  
 **Live:** https://anmshpndy.com  
 **Stack:** Static HTML · CSS custom properties · vanilla JS · GitHub Pages  
-**Build step:** Eleventy (`site/`, `cases/`) merged at deploy — see [PLATFORM-SHELL.md](./PLATFORM-SHELL.md)  
-**Last verified:** June 2026 · `sw.js` is pass-through (no asset caching)
+**Build step:** Eleventy (`site/`) builds every page; `assets/` is passthrough  
+**Last verified:** December 2026 · `sw.js` is pass-through (no asset caching)
 
 ---
 
-## Platform shell (portfolio + Casebook)
+## Page shell
 
-Shared chrome lives under `assets/platform/` and `site/src/_includes/partials/`. Casebook must **not** fork `platform-header.njk`; Eleventy resolves includes from `site/src/_includes` (see `cases/.eleventy.js`).
+Every page is a template in `site/src/` (home `index.njk`, `404.njk`, `<slug>/index.njk` articles via `layouts/article.njk`) and shares four partials in `site/src/_includes/partials/`:
 
-| Doc / tool | Purpose |
-|------------|---------|
-| [PLATFORM-SHELL.md](./PLATFORM-SHELL.md) | Stylesheet order, theme contract, excluded features |
-| `scripts/verify-platform-shell.sh` | CI-local guard: no forked header, builds pass |
+| Partial | Holds |
+|---------|-------|
+| `head.njk` | Theme FOUC guard, fonts, stylesheets (`foundation.css` → `theme.css` → `site.css`), icons, manifest, RSS |
+| `icons.njk` | Inline SVG sprite |
+| `chrome.njk` | Skip link, sticky header (brand, section links, theme toggle, Resume, Brief), phone drawer |
+| `footer.njk` | Footer (contact, links, theme and language radios, colophon), floating buttons, shortcut and resume dialogs, scripts |
+
+`chrome.njk` and `footer.njk` read `home` (true on the home page) and `skipTarget`. Sections below the repository tree predate the December 2026 redesign in places: LOC counts are historical and the homepage source is now `site/src/index.njk`.
 
 ---
 
@@ -132,7 +136,7 @@ Base tokens and resets in `theme.css`; components in `site.css`. Desktop nav act
 `assets/profile-facts.js` is canonical. `recruiter-data.js` reads `window.__PROFILE_FACTS` at runtime to build dates, roles, and education score — never hand-edited in isolation.
 
 ```
-index.html  ←→  profile-facts.js  →  recruiter-data.js  →  recruiter.js
+index.njk  ←→  profile-facts.js  →  recruiter-data.js  →  recruiter.js
 ```
 
 ### 8 · Homepage-only features
@@ -190,14 +194,16 @@ index.html  ←→  profile-facts.js  →  recruiter-data.js  →  recruiter.js
 ```
 AnimeshPandey.github.io/
 │
-├── index.html                          # Homepage (1 236 LOC)
-├── 404.html                            # Custom 404 + client redirect map
-├── fundamentals-of-functional-javascript/
-│   └── index.html                      # Published article
-├── how-well-do-you-know-this/
-│   └── index.html                      # Published article
+├── site/src/
+│   ├── index.njk                       # Home page
+│   ├── 404.njk                         # 404 + client redirect map
+│   ├── <slug>/index.njk                # Articles
+│   └── _includes/partials/             # head, icons, chrome, footer
 │
 ├── assets/
+│   ├── styles/foundation.css           # Type, space, radius tokens
+│   ├── stress.js                       # Hero stress-test table
+│   ├── vitals-readout.js               # Live LCP / INP / CLS
 │   ├── theme.css                       # L1 — design tokens (69 LOC)
 │   ├── site.css                        # L2 — full site presentation (1 600 LOC)
 │   ├── theme.js                        # L3 — theme toggle + FOUC guard (33 LOC)
@@ -286,7 +292,7 @@ AnimeshPandey.github.io/
 | File | Purpose |
 |------|---------|
 | `resume.pdf` | Downloadable; linked in header nav, hero, recruiter panel |
-| `animesh_pandey_resume.tex` | LaTeX source — must align with `index.html` and `profile-facts.js` |
+| `animesh_pandey_resume.tex` | LaTeX source — must align with `site/src/index.njk` and `profile-facts.js` |
 | `og-image.png` | OG meta image (86 KB raster); SW-precached |
 | `favicon.svg` | SVG favicon |
 | `site.webmanifest` | PWA manifest |
@@ -301,7 +307,7 @@ AnimeshPandey.github.io/
 
 | Page | CSS | Deferred JS | Recruiter shell | Contact form | SW register | CF Beacon |
 |------|-----|-------------|-----------------|--------------|-------------|-----------|
-| `index.html` | theme + site | theme, nav, visuals, contact | ✅ `#rm-panel` | ✅ `#contactForm` | ✅ | ✅ |
+| `site/src/index.njk` | theme + site | theme, nav, visuals, contact | ✅ `#rm-panel` | ✅ `#contactForm` | ✅ | ✅ |
 | Articles | theme + site | theme, nav | ✗ | ✗ | ✗ | ✅ |
 | `404.html` | theme + site (+ inline 404 styles) | theme, nav | ✗ | ✗ | ✗ | ✅ |
 
@@ -352,14 +358,14 @@ User clicks header recruiter toggle (or ?recruiter=1)
 ### Authority chain
 
 ```
-1. index.html         visible copy   — ground truth for content
-2. profile-facts.js   structured     — must mirror index.html
+1. index.njk         visible copy   — ground truth for content
+2. profile-facts.js   structured     — must mirror index.njk
 3. recruiter-data.js  derived        — reads __PROFILE_FACTS at load time
 4. eggs-data.js       decorative     — must not contradict headline stats
 5. JSON-LD / FAQ      secondary      — update when (1) changes
 ```
 
-Never hand-edit dates or the education score in `recruiter-data.js` — change `index.html` and `profile-facts.js` together, then verify the brief inherits correctly.
+Never hand-edit dates or the education score in `recruiter-data.js` — change `site/src/index.njk` and `profile-facts.js` together, then verify the brief inherits correctly.
 
 ### `profile-facts.js` shape
 
@@ -469,7 +475,7 @@ Only **one** `eggs-{tier}.js` loads per session. Subsequent opens reuse the alre
 
 ### D · Recruiter briefing
 
-**Shell (in `index.html`):** `#rm-panel`, `#rm-scan`, `#rm-body`, `#rm-panel-minimize`, `#rm-copy-brief`, panel footer Resume + Email CTAs.
+**Shell (in `site/src/index.njk`):** `#rm-panel`, `#rm-panel-close`, `#rm-body`, `#rm-copy-brief`, panel footer Resume + Email CTAs. The brief renders four sections: In short, At a glance, Experience highlights, Contact.
 
 **Lazy load chain:**
 
@@ -561,7 +567,7 @@ See [Service worker](#service-worker) section below.
 
 ### H · Writing section
 
-**Structure (in `index.html` `#writing`):**
+**Structure (in `site/src/index.njk` `#writing`):**
 
 ```
 #writing
@@ -656,7 +662,7 @@ See [Service worker](#service-worker) section below.
 | `copyToast` | `<div>` | Shared toast for copy + resume feedback |
 | `shortcut-announce` | `<div aria-live>` | Screen-reader announcement for `hire` shortcut |
 
-**SVG sprite symbols** (inline in `index.html`): `#i-cpu`, `#i-close`, `#i-download`, `#i-menu`, `#i-sun`, `#i-moon`, `#i-mail`, `#i-linkedin`, `#i-github`, `#i-x`, `#i-pin`, `#i-clock`, `#i-users`, `#i-bolt`, `#i-heart`, `#i-code`, `#i-layers`, `#i-sparkle`, `#i-beaker`, `#i-tool`, `#i-chart`, `#i-cloud`, `#i-chevron-down`, `#i-star`.
+**SVG sprite symbols** (inline in `site/src/index.njk`): `#i-cpu`, `#i-close`, `#i-download`, `#i-menu`, `#i-sun`, `#i-moon`, `#i-mail`, `#i-linkedin`, `#i-github`, `#i-x`, `#i-pin`, `#i-clock`, `#i-users`, `#i-bolt`, `#i-heart`, `#i-code`, `#i-layers`, `#i-sparkle`, `#i-beaker`, `#i-tool`, `#i-chart`, `#i-cloud`, `#i-chevron-down`, `#i-star`.
 
 ---
 
@@ -730,10 +736,10 @@ Missing secrets: deploy still succeeds; contact form shows a config-error messag
 
 | Schema | Where |
 |--------|-------|
-| `Person` | `index.html` JSON-LD |
-| `WebSite` + `SearchAction` | `index.html` JSON-LD |
-| `ProfilePage` | `index.html` JSON-LD |
-| `FAQPage` | `index.html` JSON-LD — education answer uses **CPI 7.9**, employment dates match timeline |
+| `Person` | `site/src/index.njk` JSON-LD |
+| `WebSite` + `SearchAction` | `site/src/index.njk` JSON-LD |
+| `ProfilePage` | `site/src/index.njk` JSON-LD |
+| `FAQPage` | `site/src/index.njk` JSON-LD — education answer uses **CPI 7.9**, employment dates match timeline |
 | `Article` + `BreadcrumbList` | Each article `index.html` |
 
 - Canonical URL: `https://anmshpndy.com/`
@@ -776,7 +782,7 @@ SW registers on homepage load only; articles and 404 do not register.
 When sources conflict, this is the resolution order:
 
 ```
-1. index.html visible copy     ← primary truth; edit this first
+1. index.njk visible copy     ← primary truth; edit this first
 2. animesh_pandey_resume.tex   ← must align; owner approval before resume-only changes
 3. profile-facts.js            ← structured mirror of (1); must stay in sync
 4. recruiter-data.js           ← derived from (3) at runtime; never source of truth
@@ -794,13 +800,13 @@ The **documented** layer model is the target state. All known alignment gaps are
 |----|--------|-------|-------|
 | A1 | **fixed** | Hero rotate, spotlight, hero-card tilt, float parallax, stat count-up live in `nav.js` | Moved to `visuals.js` (`initHeroChrome`, `initStatCountUp`) — May 2026 |
 | A2 | **fixed** | Duplicate `#hero` mouse handlers (`nav.js` + canvas in `visuals.js`) | Single hero subsystem in `visuals.js`; `nav.js` no longer touches hero — May 2026 |
-| A3 | **fixed** | Scroll-reveal `IntersectionObserver` inline in `index.html` | Moved to `visuals.js` `initScrollReveal()` — May 2026 |
-| A4 | **fixed** | FAQ accordion CSS injected via JS in `index.html` | Now in `site.css` FAQ section — May 2026 |
+| A3 | **fixed** | Scroll-reveal `IntersectionObserver` inline in `site/src/index.njk` | Moved to `visuals.js` `initScrollReveal()` — May 2026 |
+| A4 | **fixed** | FAQ accordion CSS injected via JS in `site/src/index.njk` | Now in `site.css` FAQ section — May 2026 |
 | A5 | **open** | `site.css` section blocks not strictly ordered | Low-priority; see section map for current approximate order |
 | A6 | **fixed** | Duplicate `syncToggles` between `visuals.js` and `recruiter.js` | `syncToggles` now single-source in `recruiter.js`; `visuals.js` delegates — May 2026 |
 | A7 | ok | Lazy loaders only in `visuals.js` | — |
 | A8 | **fixed** | Inconsistent `assets/*.js` file headers | Standard `// === filename.js ===` header on every module — May 2026 |
-| A9 | **fixed** | `#yr` year script inline in `index.html` | Moved to `nav.js` (all pages) — May 2026 |
+| A9 | **fixed** | `#yr` year script inline in `site/src/index.njk` | Moved to `nav.js` (all pages) — May 2026 |
 | A10 | ok | Progress bar in `nav.js` with DOM guard | Homepage-only element |
 | A11 | ok | `initTagStagger()` in `visuals.js` sets `--tag-i` on project tags | — |
 | A12 | **fixed** | LOC table vs `wc -l` after refactors | LOC counts recounted and updated in this doc — May 2026 |
@@ -826,14 +832,14 @@ When a new drift is found, add a row and set status to **open**. Close it with a
 
 | Change type | Files to touch |
 |-------------|----------------|
-| New homepage section | `index.html`, `site.css`, nav links, `sitemap.xml`, optional JSON-LD |
+| New homepage section | `site/src/index.njk`, `site.css`, nav links, `sitemap.xml`, optional JSON-LD |
 | New design token | `theme.css` only |
 | New always-on behaviour (all pages) | `nav.js` or `theme.js` |
 | New homepage-only interaction | `visuals.js` + `site.css`; gate with `caps` |
 | New easter egg | `eggs-data.js`, one `eggs-{tier}.js`, `eggs.css`, `sw.js` ASSETS list |
 | Recruiter content update | `profile-facts.js` → `recruiter-data.js` (verify derivation) |
-| New project | `index.html` `.pc` block + `profile-facts.js` `projects[]` |
-| Employment change | `index.html` timeline `<time datetime>` + `profile-facts.js` employment; verify recruiter brief inherits; update resume |
+| New project | `site/src/index.njk` `.pc` block + `profile-facts.js` `projects[]` |
+| Employment change | `site/src/index.njk` timeline `<time datetime>` + `profile-facts.js` employment; verify recruiter brief inherits; update resume |
 | Contact change | `contact.js` only |
 | New secret | Placeholder in repo + GitHub Secret + `sed` step in workflow |
 | New precached asset | Add to `sw.js` ASSETS + bump `CACHE` version |
@@ -844,7 +850,7 @@ When a new drift is found, add a row and set status to **open**. Close it with a
 - Loading recruiter or egg code on article pages
 - Programmatic `mailto:` open on successful form submit
 - Inventing metrics, dates, or education scores
-- Hand-editing dates in `recruiter-data.js` without updating `index.html` and `profile-facts.js`
+- Hand-editing dates in `recruiter-data.js` without updating `site/src/index.njk` and `profile-facts.js`
 - Re-adding `#rm-strip`, hero/footer/mobile recruiter toggles, or section blocking (`pointer-events: none`) in recruiter mode
 - Duplicating CSS tokens as hard-coded values in JS
 
@@ -854,16 +860,16 @@ When a new drift is found, add a row and set status to **open**. Close it with a
 
 ### Update employment or education
 
-1. Edit `index.html` timeline (`<time datetime>`, `.t-role`, `.t-desc`) and/or `.edu-cpi`.
+1. Edit `site/src/index.njk` timeline (`<time datetime>`, `.t-role`, `.t-desc`) and/or `.edu-cpi`.
 2. Mirror in `assets/profile-facts.js` (same ISO dates, same score).
 3. Open `assets/recruiter-data.js`; verify the derivation produces correct `display` strings and education line.
 4. Update `animesh_pandey_resume.tex` if dates have changed (owner approval first).
-5. Update FAQ JSON-LD in `index.html` if the education or employment answer changes.
+5. Update FAQ JSON-LD in `site/src/index.njk` if the education or employment answer changes.
 6. Bump `sw.js` `CACHE` if any JS file changed.
 
 ### Add a project
 
-1. New `.pc` block in `index.html` `#projects`.
+1. New `.pc` block in `site/src/index.njk` `#projects`.
 2. Entry in `profile-facts.js` `projects[]` (name must match `.pc-name` exactly).
 3. If it belongs in top-3 brief, update `recruiter-data.js` `topProjects`.
 

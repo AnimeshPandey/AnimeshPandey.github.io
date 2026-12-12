@@ -20,9 +20,35 @@ test.describe('Portfolio home', () => {
     await expect(page).toHaveURL('https://frontendcasebook.com/key-prop-identity/?track=react#takeaway');
   });
 
-  test('theme control exists in header', async ({ page }) => {
+  test('header toggle flips light and dark; footer radios pick any theme and persist', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
     await page.goto('/');
-    await expect(page.locator('#theme-pick-btn-header, .theme-pick-btn').first()).toBeVisible();
+    const html = page.locator('html');
+    await expect(html).toHaveAttribute('data-theme', 'light');
+    await page.locator('#theme-toggle').click();
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('#theme-toggle')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('.site-footer [data-theme-control] label', { hasText: 'High contrast' }).click();
+    await expect(html).toHaveAttribute('data-theme', 'high-contrast');
+    await page.reload();
+    await expect(html).toHaveAttribute('data-theme', 'high-contrast');
+    await page.locator('.site-footer [data-theme-control] label', { hasText: 'Auto' }).click();
+    await expect(html).toHaveAttribute('data-theme', 'light');
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull();
+  });
+
+  test('stress chips break the table and say what happened', async ({ page }) => {
+    await page.goto('/');
+    const status = page.locator('#st-status');
+    await page.locator('[data-break=rows]').click();
+    await expect(page.locator('[data-break=rows]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(status).toContainText('10,000 rows');
+    expect(await page.locator('#st-body tr').count()).toBeLessThan(40);
+    await page.locator('[data-break=missing]').click();
+    await expect(status).toContainText('dash');
+    await page.locator('[data-break=empty]').click();
+    await expect(page.locator('.st-empty')).toBeVisible();
+    await expect(page.locator('#st-case a')).toHaveAttribute('href', /frontendcasebook\.com/);
   });
 
   test('sw-migrate script is present', async ({ page }) => {

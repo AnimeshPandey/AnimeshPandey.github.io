@@ -25,8 +25,7 @@ Personal portfolio and technical writing — static site deployed via GitHub Pag
 ```mermaid
 flowchart TB
   subgraph sources [Source]
-    Index[index.html passthrough]
-    SiteEleventy[site/ Eleventy]
+    SiteEleventy[site/ Eleventy: home, 404, articles]
     Assets[assets/ shared static]
   end
   subgraph ci [GitHub Actions]
@@ -40,7 +39,7 @@ flowchart TB
   Merge --> Inject --> Pages
 ```
 
-**Deploy artifact:** `site/_site/` at repo root paths. `site/src/cases-redirect.njk` writes one redirect page per old `/cases/` URL (list in `site/src/_data/casesRedirects.json`). Root `index.html` is copied into `site/_site` before upload (homepage passthrough). Duplicate root article HTML is **not** deployed — articles come from `site/src/*/index.njk` only.
+**Deploy artifact:** `site/_site/` at repo root paths. Every page is an Eleventy template: the home page is `site/src/index.njk`, the 404 is `site/src/404.njk`, articles are `site/src/<slug>/index.njk`. All of them share `site/src/_includes/partials/` (`head`, `icons`, `chrome` for the header and drawer, `footer` for the footer, dialogs and scripts). `site/src/cases-redirect.njk` writes one redirect page per old `/cases/` URL (list in `site/src/_data/casesRedirects.json`).
 
 ---
 
@@ -48,9 +47,11 @@ flowchart TB
 
 | Layer | Tech |
 |-------|------|
-| **Homepage** | Root `index.html` + shared `assets/` |
-| **Articles** | Eleventy [`site/`](site/) |
-| **Chrome** | `assets/platform/*`, i18n `en` / `hi` / `es`, 6 portfolio themes |
+| **Pages** | Eleventy [`site/`](site/): home, 404 and articles |
+| **Styles** | `assets/styles/foundation.css` (type, space, radius tokens) → `assets/theme.css` (colour per theme) → `assets/site.css` (everything else) |
+| **Scripts** | `theme.js`, `i18n/i18n.js`, `nav.js` on every page; `stress.js`, `vitals-readout.js`, `visuals.js`, `contact.js` on the home page only |
+| **Themes** | Light, Dark, Auto (system), High contrast; Sage, Slate and Dusk are an easter egg. Theme changes ripple out from the pressed control (View Transitions, skipped under reduced motion) |
+| **i18n** | `en` / `hi` / `es` (`assets/i18n/locales/*.json`; `en.json` must match the template text) |
 | **SW** | `sw.js` — pass-through (no fetch handler); CI replaces `__AP_BUILD_ID__`; `sw-migrate.js` clears old caches |
 | **CI** | [`.github/workflows/static-pages.yml`](.github/workflows/static-pages.yml) |
 
@@ -60,14 +61,16 @@ flowchart TB
 
 | Feature | Entry / notes |
 |---------|----------------|
-| Section rail + hash nav | `history.pushState` / `replaceState` for `#section` URLs |
+| Header + drawer | Section links with scroll-spy (`nav.js`); phone drawer with theme and language radios, swipe right to close |
+| Stress-test card | Hero table you can break with seven chips (long names, missing values, slow network, 10,000 virtualised rows, huge numbers, Arabic RTL, empty); `assets/stress.js` |
 | Quick brief | `?brief=1` (or the old `?recruiter=1`), header toggle; `profile-facts.js` + lazy panel JS |
-| Resume modal | PDF iframe preview from `resume.pdf` |
-| Theme picker | 6 themes + FOUC guard (`theme.js`, `prefs-chrome.js`) |
-| Language picker | `en` / `hi` / `es` (`i18n.js`, partial homepage strings) |
+| Resume preview | `dialog#resume-preview` with the PDF on desktop; a plain download on touch |
+| Theme | Header toggle (light/dark) + footer and drawer radios; FOUC guard in `head.njk` |
+| Language | Footer and drawer radios (`i18n.js`) |
+| Keyboard | `?` shortcuts sheet, ←/→ section jump, Shift+P perf panel |
 | Device-tier easter eggs | Mobile / tablet / desktop lazy bundles |
 | Contact | Web3Forms POST; key injected at deploy |
-| Skill chips | `skills-casebook-links.js` — links skills to Casebook library categories, counts from `frontendcasebook.com/casebook-stats.json` |
+| Skills | Each skill chip links to its proof (a Casebook case, a project, or code); the case count comes from `frontendcasebook.com/casebook-stats.json` |
 | Service worker | Pass-through (no caching); clears stale `ap-v*` caches via `sw-migrate.js` on deploy |
 
 For file-level detail, LOC notes, and subsystem diagrams see **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
@@ -76,26 +79,17 @@ For file-level detail, LOC notes, and subsystem diagrams see **[docs/ARCHITECTUR
 
 ## Local development
 
-**Full preview (homepage + articles):**
+**Full preview** (what CI deploys, served on 127.0.0.1:8765):
 
 ```bash
-cd site && npm i && npm run build
-python3 -m http.server 8200 -d _site
+cd tests && npm run build:deploy && node scripts/serve-deploy.mjs
 ```
 
-**Platform shell check** (header SSOT, stylesheet stack, Eleventy builds):
+**Checks** (run before every PR):
 
 ```bash
-./scripts/verify-platform-shell.sh
+cd tests && npm run test:static && npx playwright test
 ```
-
-**Homepage-only quick edit** (passthrough root `index.html` + `assets/`):
-
-```bash
-npx serve -l 8181 .
-```
-
-After changing shared platform assets, bump `CACHE` in `sw.js` to invalidate caches.
 
 ---
 
@@ -114,10 +108,9 @@ Repo identity and commit author: **[`.github/REPO_IDENTITY.md`](.github/REPO_IDE
 
 | Change | Where |
 |--------|--------|
-| Facts, hero copy, brief dates | `index.html` + `assets/profile-facts.js` |
-| Platform chrome / themes / i18n | `assets/platform/`, `prefs-chrome.js`, `theme.js`, `i18n.js` |
+| Facts, hero copy, brief dates | `site/src/index.njk` + `assets/profile-facts.js` (+ `assets/i18n/locales/en.json` for any `data-i18n` text) |
+| Header, footer, themes, i18n | `site/src/_includes/partials/`, `theme.js`, `nav.js`, `i18n.js` |
 | Service worker | SW is pass-through — no cache to bump. CI auto-stamps `__AP_BUILD_ID__` on deploy. |
-| Platform shell | [docs/PLATFORM-SHELL.md](docs/PLATFORM-SHELL.md) · `./scripts/verify-platform-shell.sh` |
 | New article | `site/src/<slug>/index.njk` — rebuild `site/` |
 
 ---
@@ -127,7 +120,6 @@ Repo identity and commit author: **[`.github/REPO_IDENTITY.md`](.github/REPO_IDE
 | Path | Purpose |
 |------|---------|
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Exhaustive technical reference |
-| [docs/PLATFORM-SHELL.md](docs/PLATFORM-SHELL.md) | Shared portfolio + Casebook chrome contract |
 | [docs/README.md](docs/README.md) | Documentation index |
 | [.github/REPO_IDENTITY.md](.github/REPO_IDENTITY.md) | Git author + deploy identity |
 

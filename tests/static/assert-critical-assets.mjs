@@ -7,7 +7,9 @@ const DEPLOY = deployRoot();
 const PORTFOLIO = [
   'assets/theme.js',
   'assets/nav.js',
-  'assets/platform/chrome.js',
+  'assets/site.css',
+  'assets/stress.js',
+  'assets/i18n/i18n.js',
 ];
 
 const missing = [];

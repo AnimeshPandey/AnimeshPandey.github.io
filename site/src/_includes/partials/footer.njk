@@ -1,0 +1,88 @@
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="signoff">
+      <p class="signoff-name">Animesh Pandey<a href="https://anmshpndy.com/happy-anniversary/" class="foot-secret" aria-hidden="true" tabindex="-1">❤</a></p>
+      <p class="signoff-line"><span data-i18n="footer.place">Bangalore, India.</span> <span data-i18n="contact.availChip">Usually replies within a day</span></p>
+      <p class="signoff-email">
+        <a href="mailto:animeshpandey1909@gmail.com">animeshpandey1909@gmail.com</a>
+        <button type="button" class="btn btn-secondary btn-sm" data-copy-email>
+          <svg class="icon-sm" aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="footer.copyEmail">Copy email</span>
+        </button>
+      </p>
+    </div>
+    <nav class="foot-links" aria-label="Elsewhere" data-i18n-attr="aria-label" data-i18n="footer.elsewhere">
+      <ul>
+        <li><a href="https://frontendcasebook.com/">The Frontend Casebook</a></li>
+        <li><a href="https://anmshpndy.com/frontend-design-mastery/">Frontend Design Mastery</a></li>
+        <li><a href="https://github.com/AnimeshPandey" rel="me">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/pandeyanimesh" rel="me">LinkedIn</a></li>
+        <li><a href="https://x.com/anmshpndy" rel="me">X</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/resume.pdf" id="resume-preview-footer" data-resume data-i18n="footer.resume">Resume</a></li>
+      </ul>
+    </nav>
+    <div class="foot-prefs">
+      <fieldset class="seg" data-theme-control>
+        <legend data-i18n="nav.theme">Theme</legend>
+        <label><input type="radio" name="theme-foot" value="light" /><span data-i18n="theme.light">Light</span></label>
+        <label><input type="radio" name="theme-foot" value="dark" /><span data-i18n="theme.dark">Dark</span></label>
+        <label><input type="radio" name="theme-foot" value="auto" /><span data-i18n="theme.auto">Auto</span></label>
+        <label><input type="radio" name="theme-foot" value="high-contrast" /><span data-i18n="theme.hc">High contrast</span></label>
+      </fieldset>
+      <fieldset class="seg" data-lang-control>
+        <legend data-i18n="nav.language">Language</legend>
+        <label><input type="radio" name="lang-foot" value="en" /><span lang="en">English</span></label>
+        <label><input type="radio" name="lang-foot" value="hi" /><span lang="hi">हिन्दी</span></label>
+        <label><input type="radio" name="lang-foot" value="es" /><span lang="es">Español</span></label>
+      </fieldset>
+    </div>
+    <p class="colophon">
+      <span data-i18n="footer.stack">Static HTML, CSS and vanilla JS, no framework.</span>
+      <span class="colophon-weight" hidden><span data-page-weight></span> <span data-i18n="footer.weight">KB transferred on this visit.</span></span>
+      <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/commit/__AP_BUILD_ID__"><span data-i18n="footer.build">Build</span> <span class="mono">__AP_BUILD_ID__</span></a>,
+      <span data-i18n="footer.deployed">deployed</span> <time class="mono" datetime="__AP_BUILD_TIME__">__AP_BUILD_TIME__</time>, v2026.12.
+      <a href="/contrast-audit/" data-i18n="footer.contrast">Contrast audit</a> ·
+      <a href="/llms.txt">llms.txt</a> ·
+      <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io" data-i18n="footer.source">Source</a>
+      <span class="colophon-keys"> · <button type="button" class="link-btn" data-shortcuts aria-haspopup="dialog"><kbd>?</kbd> <span data-i18n="footer.shortcuts">for shortcuts</span></button></span>
+    </p>
+    <p class="foot-copy">© <span id="yr">2026</span> Animesh Pandey</p>
+  </div>
+</footer>
+{% if home %}
+<div class="float-pair" data-float>
+  <a href="#contact" class="icon-btn float-btn" id="contactFab" data-i18n-attr="aria-label" data-i18n="a11y.contact" aria-label="Contact"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+  <a href="#top" class="icon-btn float-btn" id="back-top" data-i18n-attr="aria-label" data-i18n="a11y.backToTop" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+</div>
+{% endif %}
+<dialog id="shortcuts" class="sheet" aria-labelledby="shortcuts-title">
+  <div class="sheet-head">
+    <h2 id="shortcuts-title" data-i18n="shortcuts.title">Keyboard shortcuts</h2>
+    <button type="button" class="icon-btn" data-close data-i18n-attr="aria-label" data-i18n="a11y.close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <dl class="keys">
+    <div><dt><kbd>?</kbd></dt><dd data-i18n="shortcuts.help">Show this list</dd></div>
+    <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd data-i18n="shortcuts.sections">Previous or next section</dd></div>
+    <div><dt><kbd>Shift</kbd> <kbd>P</kbd></dt><dd data-i18n="shortcuts.perf">Live page stats</dd></div>
+    <div><dt><kbd>h</kbd> <kbd>i</kbd> <kbd>r</kbd> <kbd>e</kbd></dt><dd data-i18n="shortcuts.hire">Type it to jump to the contact form</dd></div>
+  </dl>
+  <button type="button" class="btn btn-secondary" id="constellation-btn" hidden data-i18n="shortcuts.constellation">Open the skills constellation</button>
+</dialog>
+<dialog id="resume-preview" class="sheet sheet-wide" aria-labelledby="resume-modal-title">
+  <div class="sheet-head">
+    <h2 id="resume-modal-title" data-i18n="resume.modalTitle">Animesh Pandey's resume</h2>
+    <a href="/resume.pdf" download="Animesh_Pandey_Resume.pdf" class="btn btn-secondary btn-sm"><svg class="icon-sm" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="resume.downloadPdf">Download PDF</span></a>
+    <button type="button" class="icon-btn" data-close data-i18n-attr="aria-label" data-i18n="resume.closePreview" aria-label="Close resume preview"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <iframe data-src="/resume.pdf#view=FitH&amp;toolbar=0&amp;navpanes=0" class="resume-embed" title="Resume PDF preview" data-i18n-attr="title" data-i18n="resume.iframeTitle"></iframe>
+</dialog>
+<div id="shortcut-announce" role="status" aria-live="polite" class="visually-hidden"></div>
+<script src="/assets/theme.js?v=__AP_BUILD_ID__" defer></script>
+<script src="/assets/i18n/i18n.js?v=__AP_BUILD_ID__" defer></script>
+<script src="/assets/nav.js?v=__AP_BUILD_ID__" defer></script>
+{% if home %}
+<script src="/assets/vitals-readout.js?v=__AP_BUILD_ID__" defer></script>
+<script src="/assets/stress.js?v=__AP_BUILD_ID__" defer></script>
+<script src="/assets/visuals.js?v=__AP_BUILD_ID__" defer></script>
+<script src="/assets/contact.js?v=__AP_BUILD_ID__" defer></script>
+{% endif %}

@@ -4,13 +4,13 @@
     "description": "Animesh Pandey is a Senior Frontend Engineer based in Bangalore with 7+ years building scalable SaaS platforms: MMM dashboards, microfrontends for 50k+ daily users, and agentic AI products. Open to connect and collaborate."
   },
   "nav": {
-    "about": "about",
+    "about": "About",
     "experience": "experience",
     "skills": "skills",
     "projects": "projects",
-    "writing": "writing",
+    "writing": "Writing",
     "education": "education",
-    "contact": "contact",
+    "contact": "Contact",
     "resume": "Resume",
     "downloadResume": "Download Resume",
     "chooseTheme": "Choose theme",
@@ -20,19 +20,25 @@
     "language": "Language",
     "theme": "Theme",
     "recruiter": "Quick brief",
-    "recruiterShort": "Brief"
+    "recruiterShort": "Brief",
+    "work": "Work",
+    "casebook": "Casebook",
+    "brief": "Brief"
   },
   "a11y": {
     "skipToMain": "Skip to main content",
     "skipToArticle": "Skip to article",
-    "home": "AP: Animesh Pandey, home",
+    "home": "Animesh Pandey, home",
     "previewResume": "Preview or download resume",
     "previewResumeHero": "View resume: preview or download",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "openRecruiterBriefing": "Open quick brief",
     "exitRecruiterMode": "Exit quick brief",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "closeBrief": "Close brief",
+    "contact": "Contact",
+    "close": "Close"
   },
   "hero": {
     "tagline": "Marketing-measurement dashboards, microfrontend platforms and agentic AI products, for 7+ years.",
@@ -46,11 +52,8 @@
     "ctaBrief": "Read the 60-second brief",
     "ctaEmail": "Email me",
     "cardLabel": "Selected work and this page, live",
-    "cardCommentCasebook": "// the frontend casebook",
     "cardCasebook": "interactive frontend cases",
-    "cardCommentBook": "// frontend-design-mastery",
     "cardBook": "An open book on frontend system design, 100+ chapters",
-    "cardCommentProd": "// in production",
     "cardProd": "A microfrontend platform for 50k+ daily users",
     "howBtn": "How?",
     "howLabel": "How these numbers are measured",
@@ -59,59 +62,60 @@
     "how1": "<b>LCP</b> is when the biggest thing on screen finished painting, usually the headline. Your browser measured it on this visit; it is not a lab average.",
     "how2": "<b>CLS</b> adds up how far things jumped while the page loaded. The fonts and this card have space reserved, so it should stay near 0.",
     "how3": "<b>INP</b> is the slowest response to your taps and key presses. Press Next: that tap is now in the number.",
-    "how4": "Green means under Google's \"good\" line: 2.5 s, 200 ms and 0.1. Keeping them there is what <a class=\"hc-link\" href=\"https://frontendcasebook.com/library/?category=performance\">The Frontend Casebook</a> is about."
+    "how4": "Green means under Google's \"good\" line: 2.5 s, 200 ms and 0.1. Keeping them there is what <a class=\"hc-link\" href=\"https://frontendcasebook.com/library/?category=performance\">The Frontend Casebook</a> is about.",
+    "shelfLabel": "Proof",
+    "srcStats": "Daily, from casebook-stats.json",
+    "shelfChapters": "chapters of runnable system design",
+    "srcBook": "Open book, on GitHub",
+    "shelfDaily": "daily users on a microfrontend platform I built",
+    "srcProd": "In production, 2021 to 2025"
   },
   "recruiter": {
     "eyebrow": "brief",
-    "title": "Quick brief",
+    "title": "60-second brief",
     "minimizeLabel": "Minimize the quick brief",
     "email": "Email",
     "copyBriefLabel": "Copy plain-text brief to clipboard",
     "copyBrief": "Copy brief",
-    "honesty": "Built from this portfolio's public content. No live AI model is involved."
+    "honesty": "Built from this portfolio's public content. No live AI model is involved.",
+    "copied": "Copied"
   },
   "sections": {
     "about": {
-      "label": "// about",
       "title": "I measure first,",
       "titleEm": "then I fix"
     },
     "experience": {
-      "label": "// experience",
       "title": "Where I've shipped"
     },
     "skills": {
-      "label": "// skills",
       "title": "Skills, with receipts",
       "intro": "Each one opens its proof: a case I wrote, a project further down, or code you can read."
     },
     "projects": {
-      "label": "// projects",
       "title": "Things I've built"
     },
     "writing": {
-      "label": "// writing",
       "title": "On the craft",
       "intro": "I write about the JavaScript patterns, system design decisions and frontend trade-offs I run into at work. Most of it never makes it into the docs.",
       "onThisSite": "On this site",
       "publishedElsewhere": "Published elsewhere",
-      "pipeline": "// in the pipeline",
+      "pipeline": "In the pipeline",
       "pipelineNote": "Essays in progress, on topics from production frontend engineering.",
       "pipelineFooter": "Want early access? <a href=\"#contact\">Say hi</a>. I'm happy to share drafts with engineers working on similar problems."
     },
     "contact": {
-      "label": "// contact",
       "title": "Let's build something"
     },
-    "education": {
-      "label": "// education"
+    "education": {},
+    "work": {
+      "title": "Work"
     }
   },
   "about": {
     "p1": "I'm a Senior Frontend Engineer in Bangalore, India. For 7+ years I've built SaaS frontends for marketing analytics, automotive retail and government water data.",
     "p2": "At Lifesight I lead frontend for a marketing intelligence platform: the dashboards and AI features brands use to decide where their budget goes. Before that I spent 4+ years at Tekion scaling frontend systems for automotive retail.",
     "p3": "How I work: find the slow or broken screen with real data, write the test that fails, then fix it. The live LCP, INP and CLS readout at the top of this page is that habit, applied to this site.",
-    "faqLabel": "// common questions",
     "careerNow": "2025–now"
   },
   "experience": {
@@ -206,7 +210,6 @@
     "atWork": "At work"
   },
   "writing": {
-    "casebookKicker": "// public work",
     "casebookTitle": "The Frontend Casebook",
     "casebookDesc": "Interactive frontend case studies, from tap-target sizing and layout shift to React key identity. Each has a demo you can play with and reading levels for junior, mid and staff engineers.",
     "casebookBtn": "Explore the Casebook",
@@ -248,7 +251,9 @@
         "excerpt": "Module Federation worked until it didn't: versioning, shared dependencies, and the debugging stories nobody puts in the sales deck."
       }
     },
-    "casebookNote": "New long-form writing goes to <a href=\"https://frontendcasebook.com/\">The Frontend Casebook</a>."
+    "casebookNote": "New long-form writing goes to <a href=\"https://frontendcasebook.com/\">The Frontend Casebook</a>.",
+    "fdmAbout": "An open book of runnable frontend system design, with demos, challenges and interview mocks.",
+    "fdmBtn": "Read the book"
   },
   "education": {
     "heading": "Where I <em>studied</em>",
@@ -267,7 +272,9 @@
     "nameError": "Please enter your name.",
     "emailError": "Please enter a valid email.",
     "messageError": "Please enter a message.",
-    "formPrivacy": "Your message is sent securely to my inbox via <a href=\"https://web3forms.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Web3Forms</a>. I don't sell your data."
+    "formPrivacy": "Your message is sent securely to my inbox via <a href=\"https://web3forms.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Web3Forms</a>. I don't sell your data.",
+    "availChip": "Usually replies within a day",
+    "sending": "Sending…"
   },
   "skills": {
     "constellationHint": "Press ? on desktop to explore the stack in 3D",
@@ -297,7 +304,19 @@
     "location": "Animesh Pandey · Bangalore, India",
     "backHome": "← anmshpndy.com",
     "email": "Email",
-    "resume": "Resume"
+    "resume": "Resume",
+    "copyEmail": "Copy email",
+    "copied": "Copied",
+    "emailCopied": "Email copied",
+    "place": "Bangalore, India.",
+    "elsewhere": "Elsewhere",
+    "stack": "Static HTML, CSS and vanilla JS, no framework.",
+    "weight": "KB transferred on this visit.",
+    "build": "Build",
+    "deployed": "deployed",
+    "contrast": "Contrast audit",
+    "source": "Source",
+    "shortcuts": "for shortcuts"
   },
   "resume": {
     "modalTitle": "Animesh Pandey's resume",
@@ -308,7 +327,7 @@
     "iframeTitle": "Resume PDF preview"
   },
   "faq": {
-    "label": "// common questions",
+    "label": "Common questions",
     "items": [
       {
         "q": "How do I reach you?",
@@ -323,5 +342,47 @@
         "aHtml": "I'm a Senior Software Engineer at <a href=\"https://lifesight.io\" target=\"_blank\" rel=\"noopener noreferrer\">Lifesight</a>, a marketing intelligence SaaS in Bangalore, where I lead frontend for the Unified Measurement OS."
       }
     ]
+  },
+  "theme": {
+    "darkToggle": "Dark theme",
+    "light": "Light",
+    "dark": "Dark",
+    "auto": "Auto",
+    "hc": "High contrast"
+  },
+  "st": {
+    "title": "Channel ROAS, this week",
+    "src": "Sample data",
+    "ask": "Throw real data at it:",
+    "long": "Long names",
+    "missing": "Missing values",
+    "slow": "Slow network",
+    "rows": "10,000 rows",
+    "huge": "Huge numbers",
+    "rtl": "Arabic",
+    "empty": "Empty",
+    "caption": "Ad spend and return on ad spend by channel, last 7 days",
+    "colChannel": "Channel",
+    "colSpend": "Spend",
+    "colTrend": "7 days",
+    "idle": "5 channels. Press a chip to break it.",
+    "srcMeter": "Live, your device",
+    "loading": "Loading on a slow connection…",
+    "rendered": "{n} rows rendered in {ms} ms",
+    "virtual": "({p} in the page at once)",
+    "missingNote": "Missing values show a dash.",
+    "notReported": "not reported",
+    "emptyMsg": "No spend recorded for this week yet.",
+    "lastWeek": "Show last week",
+    "emptyStatus": "Empty state shown instead of a blank table.",
+    "why": "How this holds:"
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "help": "Show this list",
+    "sections": "Previous or next section",
+    "perf": "Live page stats",
+    "hire": "Type it to jump to the contact form",
+    "constellation": "Open the skills constellation"
   }
 }

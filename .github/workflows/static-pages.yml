@@ -85,22 +85,25 @@ jobs:
             assets/site.css
             assets/theme.css
             assets/styles/foundation.css
-            assets/platform/chrome.css
-            assets/platform/prefs-chrome.css
-            assets/platform/shell.css
-            assets/styles/components/button.css
+            assets/recruiter.css
+            assets/eggs.css
           )
           for f in "${CSS_FILES[@]}"; do
-            [ -f "$f" ] && npx --yes clean-css-cli -o "$f" "$f" && echo "minified $f"
+            npx --yes clean-css-cli -o "$f" "$f" && echo "minified $f"
           done
 
           JS_FILES=(
             assets/visuals.js
             assets/nav.js
             assets/sw-migrate.js
+            assets/theme.js
+            assets/i18n/i18n.js
+            assets/stress.js
+            assets/vitals-readout.js
+            assets/recruiter.js
           )
           for f in "${JS_FILES[@]}"; do
-            [ -f "$f" ] && npx --yes terser "$f" -o "$f" --compress --mangle && echo "minified $f"
+            npx --yes terser "$f" -o "$f" --compress --mangle && echo "minified $f"
           done
 
           echo "✓ CSS/JS minification complete"

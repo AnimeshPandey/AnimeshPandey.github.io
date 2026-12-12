@@ -98,19 +98,19 @@ test.describe('Header', () => {
     test.skip(!!isMobile, 'desktop layout; the phone projects cover the menu');
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    const rail = page.locator('.platform-header nav[aria-label="Page sections"]');
+    const rail = page.locator('.site-header nav[aria-label="Page sections"]');
     await expect(rail).toBeVisible();
-    await expect(rail.getByRole('link')).toHaveCount(6);
-    await rail.getByRole('link', { name: 'projects' }).click();
-    await expect(rail.getByRole('link', { name: 'projects' })).toHaveAttribute('aria-current', 'true');
-    const top = await page.locator('#projects').evaluate((el) => el.getBoundingClientRect().top);
+    await expect(rail.getByRole('link')).toHaveCount(5);
+    await rail.getByRole('link', { name: 'About', exact: true }).click();
+    await expect(rail.getByRole('link', { name: 'About', exact: true })).toHaveAttribute('aria-current', 'true');
+    const top = await page.locator('#about').evaluate((el) => el.getBoundingClientRect().top);
     expect(top).toBeGreaterThanOrEqual(56);
   });
 
   test('phone keeps the menu button and hides the inline links', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/');
-    await expect(page.locator('.platform-header nav[aria-label="Page sections"]')).toBeHidden();
+    await expect(page.locator('.site-header nav[aria-label="Page sections"]')).toBeHidden();
     await expect(page.locator('#hamburger')).toBeVisible();
   });
 });

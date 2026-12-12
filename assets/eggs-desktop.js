@@ -179,6 +179,7 @@
     }
 
     registerClose(closeD1);
+    window.__openConstellation = openD1;
 
     /* Mouse drag */
     canvas.addEventListener('mousedown', function (e) {
@@ -201,7 +202,6 @@
     document.addEventListener('keydown', function (e) {
       var inInput = e.target && e.target.matches && e.target.matches('input,textarea,select,[contenteditable]');
       if (inInput) return;
-      if (e.key === '?' && !open) { e.preventDefault(); openD1(); }
       if (e.key === 'Escape' && open) closeD1();
     });
 

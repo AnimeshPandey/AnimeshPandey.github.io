@@ -26,8 +26,6 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ '../robots.txt': 'robots.txt' });
   eleventyConfig.addPassthroughCopy({ '../llms.txt': 'llms.txt' });
   eleventyConfig.addPassthroughCopy({ '../1f59019b8442a437558b7b02ec8632c6.txt': '1f59019b8442a437558b7b02ec8632c6.txt' });
-  eleventyConfig.addPassthroughCopy({ '../index.html': 'index.html' });
-  eleventyConfig.addPassthroughCopy({ '../404.html': '404.html' });
 
   return {
     dir: {

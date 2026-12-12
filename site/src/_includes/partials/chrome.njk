@@ -1,0 +1,63 @@
+{% set p = '' if home else '/' %}
+{% include "partials/icons.njk" %}
+<a class="skip-link" href="#{{ skipTarget or 'main-content' }}" data-i18n="{{ 'a11y.skipToMain' if home else 'a11y.skipToArticle' }}">{{ 'Skip to main content' if home else 'Skip to article' }}</a>
+<div class="progress-bar" aria-hidden="true"></div>
+<div class="toast" id="copyToast" role="status" aria-live="polite"></div>
+<header class="site-header platform-header{% if home %} is-home{% endif %}">
+  <div class="bar">
+    <a href="{{ p }}#top" class="brand">
+      <span class="brand-mark" aria-hidden="true">AP</span><span class="brand-name">Animesh Pandey</span>
+    </a>
+    <nav class="nav" aria-label="{{ 'Page sections' if home else 'Site' }}">
+      <a href="{{ p }}#work" data-i18n="nav.work">Work</a>
+      <a href="{{ p }}#writing" data-i18n="nav.writing">Writing</a>
+      <a href="{{ p }}#about" data-i18n="nav.about">About</a>
+      <a href="{{ p }}#contact" data-i18n="nav.contact">Contact</a>
+      <a href="https://frontendcasebook.com/" class="nav-ext"><span data-i18n="nav.casebook">Casebook</span><svg class="icon-sm" aria-hidden="true"><use href="#i-external"/></svg></a>
+    </nav>
+    <div class="bar-actions">
+      <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-pressed="false" data-i18n-attr="aria-label" data-i18n="theme.darkToggle" aria-label="Dark theme" data-tip>
+        <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <a href="/resume.pdf" class="btn btn-secondary bar-resume" id="nav-resume-preview" data-resume data-i18n="nav.resume">Resume</a>
+      {% if home %}<button type="button" class="btn btn-primary bar-brief" id="header-rm-toggle" data-brief aria-haspopup="dialog" data-i18n="nav.brief">Brief</button>{% else %}<a href="/?brief=1" class="btn btn-primary bar-brief" data-i18n="nav.brief">Brief</a>{% endif %}
+      <button type="button" class="icon-btn menu-btn" id="hamburger" aria-expanded="false" aria-controls="mobile-nav" data-i18n-attr="aria-label" data-i18n="a11y.openMenu" aria-label="Open menu">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="nav-overlay" aria-hidden="true"></div>
+<nav id="mobile-nav" class="drawer" aria-label="Menu" inert>
+  <div class="drawer-head">
+    <span class="brand-mark" aria-hidden="true">AP</span>
+    <button type="button" class="icon-btn" id="mobile-nav-close" data-i18n-attr="aria-label" data-i18n="a11y.closeMenu" aria-label="Close menu">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  <ul class="drawer-links">
+    <li><a href="{{ p }}#work" data-i18n="nav.work">Work</a></li>
+    <li><a href="{{ p }}#writing" data-i18n="nav.writing">Writing</a></li>
+    <li><a href="{{ p }}#about" data-i18n="nav.about">About</a></li>
+    <li><a href="{{ p }}#contact" data-i18n="nav.contact">Contact</a></li>
+    <li><a href="https://frontendcasebook.com/" class="nav-ext"><span data-i18n="nav.casebook">Casebook</span><svg class="icon-sm" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+  </ul>
+  <div class="drawer-actions">
+    {% if home %}<button type="button" class="btn btn-primary" id="header-rm-toggle-mobile" data-brief aria-haspopup="dialog" data-i18n="nav.brief">Brief</button>{% else %}<a href="/?brief=1" class="btn btn-primary" data-i18n="nav.brief">Brief</a>{% endif %}
+    <a href="/resume.pdf" class="btn btn-secondary" id="nav-resume-preview-mobile" data-resume data-i18n="nav.resume">Resume</a>
+    <a href="mailto:animeshpandey1909@gmail.com" class="btn btn-secondary" data-i18n="footer.email">Email</a>
+  </div>
+  <fieldset class="seg" data-theme-control>
+    <legend data-i18n="nav.theme">Theme</legend>
+    <label><input type="radio" name="theme-drawer" value="light" /><span data-i18n="theme.light">Light</span></label>
+    <label><input type="radio" name="theme-drawer" value="dark" /><span data-i18n="theme.dark">Dark</span></label>
+    <label><input type="radio" name="theme-drawer" value="auto" /><span data-i18n="theme.auto">Auto</span></label>
+  </fieldset>
+  <fieldset class="seg" data-lang-control>
+    <legend data-i18n="nav.language">Language</legend>
+    <label><input type="radio" name="lang-drawer" value="en" /><span lang="en">English</span></label>
+    <label><input type="radio" name="lang-drawer" value="hi" /><span lang="hi">हिन्दी</span></label>
+    <label><input type="radio" name="lang-drawer" value="es" /><span lang="es">Español</span></label>
+  </fieldset>
+</nav>
