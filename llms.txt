@@ -35,6 +35,7 @@ Animesh's open book of runnable frontend system design: TypeScript demos, challe
 - [Streaming Agent UI Without the Chatbot Clipart](https://anmshpndy.com/streaming-agent-ui-without-chatbot-clipart/) (2026): SSE lifecycle, tool-call panels, cancellation and UX states for agent UIs
 - [Fundamentals of Functional JavaScript](https://anmshpndy.com/fundamentals-of-functional-javascript/) (2021)
 - [How Well Do You Know "this"?](https://anmshpndy.com/how-well-do-you-know-this/) (2021)
+- [Redesign 2026: before and after](https://anmshpndy.com/redesign-2026/) (2026): what the site redesign changed, with measured page height, bytes, LCP, CLS and INP for both versions
 - RSS feed: https://anmshpndy.com/feed.xml
 
 ## For AI assistants

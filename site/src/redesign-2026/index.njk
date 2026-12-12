@@ -1,0 +1,72 @@
+---
+layout: layouts/article.njk
+permalink: /redesign-2026/index.html
+title: 'Redesign 2026: before and after'
+description: 'What the December 2026 redesign of this site changed, measured the same way on both versions: page height, bytes, requests, LCP, CLS and the slowest interaction.'
+canonical: https://anmshpndy.com/redesign-2026/
+publishedAt: 2026-12-12
+---
+<main id="article-content">
+  <div class="article-shell">
+
+    <header class="article-header">
+      <p class="article-label">Colophon</p>
+      <h1 class="article-title-main">Redesign 2026: before and after</h1>
+      <p class="article-byline">12 December 2026. Both versions measured with the same script on the same machine.</p>
+    </header>
+
+    <div class="article-prose">
+      <p>In December 2026 I rebuilt the home page of this site. The old page had dozens of scripted effects, six colour themes, three scroll-progress widgets and a fake terminal in the hero. The new one keeps the content and leads with proof: a table you can throw bad data at, numbers you can check, and each project's write-up one tap away.</p>
+
+      <h2>The numbers</h2>
+      <table class="numbers">
+        <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Page height, phone (375&nbsp;px)</th><td>14,344&nbsp;px</td><td>11,476&nbsp;px</td></tr>
+          <tr><th scope="row">Page height, desktop (1440&nbsp;px)</th><td>9,797&nbsp;px</td><td>7,220&nbsp;px</td></tr>
+          <tr><th scope="row">Requests on load</th><td>32</td><td>22</td></tr>
+          <tr><th scope="row">Transferred on load</th><td>329&nbsp;KB</td><td>287&nbsp;KB</td></tr>
+          <tr><th scope="row">JavaScript</th><td>137&nbsp;KB</td><td>61&nbsp;KB</td></tr>
+          <tr><th scope="row">CSS</th><td>35&nbsp;KB</td><td>16&nbsp;KB</td></tr>
+          <tr><th scope="row">Fonts</th><td>93&nbsp;KB</td><td>178&nbsp;KB</td></tr>
+          <tr><th scope="row">Outside origins</th><td>3</td><td>1</td></tr>
+          <tr><th scope="row">Largest contentful paint</th><td>1.31&nbsp;s</td><td>0.76&nbsp;s</td></tr>
+          <tr><th scope="row">Cumulative layout shift</th><td>0.029</td><td>0.001</td></tr>
+          <tr><th scope="row">Slowest interaction (open and close the menu)</th><td>48&nbsp;ms</td><td>32&nbsp;ms</td></tr>
+        </tbody>
+      </table>
+      <p>Bytes are compressed (gzip). The outside origins before were the two Google Fonts hosts and the Casebook's stats file; after, only the stats file is left.</p>
+
+      <h2>How it was measured</h2>
+      <p>Both versions were built from <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io">this site's repository</a>. Before is commit <code>ebff721</code>, the last one before the redesign started; after is commit <code>ea9f302</code>. Each was served from my laptop with gzip and loaded in Chromium at 375 × 812 px, with a slow 4G profile (150 ms round trip, 1.6 Mbps down) and the CPU slowed four times. Each figure is the median of three loads. The interaction figure is the longest event while opening and closing the menu three times, which is what INP reports for a short visit. Page heights are taken with every write-up closed.</p>
+      <p>Visitors on the live site will see different absolute numbers, because GitHub Pages compresses and caches differently, but both versions ran under the same conditions here.</p>
+
+      <h2>What changed</h2>
+      <ul>
+        <li><strong>Scripts.</strong> <code>visuals.js</code> went from 65 KB to 9 KB (15.4 KB to 3.0 KB compressed), and its 39 start-up functions became 7. Card tilt, magnetic buttons, hero parallax, the hero canvas, a typewriter, a cursor spotlight and film grain are gone.</li>
+        <li><strong>Styles.</strong> <code>site.css</code> went from 93 KB to 50 KB. Every colour now comes from a token, and a test fails the build on a raw one.</li>
+        <li><strong>Fonts.</strong> Three Google font families became self-hosted files with fallback fonts sized to match them, so text does not move when the real fonts arrive. That removed two outside origins.</li>
+        <li><strong>Languages.</strong> Spanish and Hindi became their own pages, <a href="/es/">/es/</a> and <a href="/hi/">/hi/</a>, translated at build time. Before, the English page loaded first and was rewritten in the browser, which moved the layout by 0.059 in Spanish and 0.082 in Hindi. Now it is 0.001 and 0.000.</li>
+        <li><strong>Hero.</strong> The terminal became a small customer table with switches for long names, missing values, a slow network, 10,000 rows, huge numbers, Arabic and an empty state, and a meter that shows what each one costs to render.</li>
+        <li><strong>Layout.</strong> Project cards and roles show their result first; the write-up opens on tap.</li>
+      </ul>
+
+      <h2>What got worse</h2>
+      <p>Fonts. The self-hosted files are variable fonts that carry every weight from 200 to 800, and Newsreader also carries an optical-size axis. The page uses one serif weight and one italic. Cutting the files down to the weights in use is the next change.</p>
+    </div>
+
+    <div class="article-author">
+      <div class="article-author-avatar" aria-hidden="true">AP</div>
+      <div>
+        <div class="article-author-name">Animesh Pandey</div>
+        <div class="article-author-role">Senior Frontend Engineer · Bangalore, India</div>
+        <div class="article-author-links">
+          <a href="/">Portfolio</a>
+          <a href="/contrast-audit/">Contrast audit</a>
+          <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io">Source</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>

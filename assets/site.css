@@ -634,6 +634,7 @@ dialog.sheet-wide[open] { display: flex; }
 .article-prose pre code { padding: 0; background: none; border: 0; font-size: inherit; }
 .article-prose img { height: auto; border-radius: var(--r-md); border: 1px solid var(--border); }
 .article-prose table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); display: block; overflow-x: auto; }
+.article-prose .numbers td, .article-prose .numbers thead th + th { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .article-prose th, .article-prose td { padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--border); text-align: left; }
 .article-figure figcaption { margin-top: var(--sp-2); font-size: var(--fs-small); color: var(--ink-3); text-align: center; }
 .article-diagram-ascii { font-size: .8125rem; line-height: 1.45; }
