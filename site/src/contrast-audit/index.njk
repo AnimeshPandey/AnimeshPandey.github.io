@@ -88,7 +88,7 @@ noindex: true
     font-family: var(--mono); font-size: 11px; font-weight: 600;
     padding: 2px 8px; border-radius: 999px; white-space: nowrap;
   }
-  .contrast-audit__badge--pass { color: var(--ink); background: var(--sage-bg); }
+  .contrast-audit__badge--pass { color: var(--ink); background: color-mix(in srgb, var(--ok) 16%, var(--bg)); }
   .contrast-audit__badge--fail { color: var(--ink); background: var(--error-bg); }
   .contrast-audit__loading { color: var(--ink-3); font-size: 13px; }
 </style>
@@ -153,9 +153,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // Resolve `var(--x)` references within the same theme's own map
-    // (theme.css only ever nests one level deep, e.g.
-    // `--skill-cat-frontend-ink: var(--accent-ink);`) — a few passes
-    // covers any deeper chaining safely.
+    // (a few passes cover any chaining).
     THEME_ORDER.forEach(function (themeKey) {
       var vars = themes[themeKey];
       for (var pass = 0; pass < 3; pass++) {
@@ -189,17 +187,11 @@ document.addEventListener('DOMContentLoaded', function () {
       ratioRow('Muted text (worst-case surface)', v['--ink-3'], v['--surface-2'], v['--surface-2'], false),
       ratioRow('Accent used as body text', v['--accent-ink'], v['--surface-2'], v['--surface-2'], false),
       ratioRow('Button text on accent fill', v['--accent-contrast'], v['--accent'], v['--accent'], false),
-      ratioRow('Sage tint text', v['--sage-ink'], v['--sage-bg'], v['--bg'], false),
       ratioRow('Error text (worst-case surface)', v['--error'], v['--surface-2'], v['--surface-2'], false),
       ratioRow('Good reading (worst-case surface)', v['--ok'], v['--surface-2'], v['--surface-2'], false),
       ratioRow('Needs-work reading (worst-case surface)', v['--warn'], v['--surface-2'], v['--surface-2'], false),
       ratioRow('Control border, 3:1 (worst-case surface)', v['--line-strong'], v['--surface-2'], v['--surface-2'], true),
     ];
-    ['frontend', 'architecture', 'ai', 'testing', 'tooling', 'data', 'backend'].forEach(function (cat) {
-      var fg = v['--skill-cat-' + cat + '-ink'];
-      if (!fg) return;
-      rows.push(ratioRow('Skill tag: ' + cat, fg, v['--surface'], v['--surface'], false));
-    });
 
     var passCount = rows.filter(function (r) { return r.pass; }).length;
     var isCurrent = themeKey === currentTheme;

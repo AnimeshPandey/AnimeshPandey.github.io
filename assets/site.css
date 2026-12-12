@@ -543,13 +543,13 @@ a.sv-chip:hover { border-color: var(--ink); text-decoration: none; }
 .career { margin-top: var(--sp-7); }
 .career-bar { display: flex; height: 10px; gap: 3px; }
 .career-seg { flex: 1 1 0; border-radius: 2px; }
-.career-seg--vassar { background: var(--sage-ink); }
+.career-seg--vassar { background: var(--ok); }
 .career-seg--tekion { background: var(--ink); }
 .career-seg--lifesight { background: var(--accent-ink); }
 .career-legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin-top: var(--sp-3); font-size: var(--fs-small); font-weight: 600; }
 .career-key { display: inline-flex; align-items: center; gap: 6px; }
 .career-key::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: currentColor; }
-.career-key--vassar::before { background: var(--sage-ink); }
+.career-key--vassar::before { background: var(--ok); }
 .career-key--tekion::before { background: var(--ink); }
 .career-key--lifesight::before { background: var(--accent-ink); }
 .career-years { font: 500 var(--fs-micro)/1 var(--mono); color: var(--ink-3); }

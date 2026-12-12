@@ -66,7 +66,7 @@
 
   /** Flattens a translucent foreground over an opaque backdrop using the
    * standard "over" alpha-compositing formula, so a color like theme.css's
-   * `--sage-bg: rgba(45,122,79,.12)` gets a real, comparable solid value
+   * `--grid: rgba(20,20,20,.05)` gets a real, comparable solid value
    * instead of being treated as opaque at face value. */
   function compositeOver(fg, backdrop) {
     if (!fg) return backdrop;
