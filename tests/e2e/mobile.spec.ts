@@ -57,6 +57,20 @@ test.describe('Phone keyboard', () => {
     await page.keyboard.press('Escape');
     await expect(card.getByRole('button', { name: 'Close career snapshot' })).toBeHidden();
   });
+
+  test('career snapshot stays open while it is being read', async ({ page }) => {
+    await page.clock.install();
+    await page.goto('/');
+    await page.locator('[aria-label$="tap for career snapshot"]').tap();
+    const close = page.locator('[aria-label="Career snapshot"]').getByRole('button', { name: 'Close career snapshot' });
+    await expect(close).toBeFocused();
+    await page.clock.runFor(20_000);
+    await expect(close).toBeVisible();
+    await expect(close).toBeFocused();
+    await close.tap();
+    await expect(close).toBeHidden();
+    await expect(page.locator('[aria-label$="tap for career snapshot"]')).toBeFocused();
+  });
 });
 
 test.describe('Hero', () => {
