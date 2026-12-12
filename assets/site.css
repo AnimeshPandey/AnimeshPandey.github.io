@@ -624,7 +624,7 @@ a.sv-chip:hover { border-color: var(--ink); text-decoration: none; }
 /* Floating pair */
 .float-pair {
   position: fixed; right: calc(var(--sp-4) + env(safe-area-inset-right)); bottom: calc(var(--sp-4) + env(safe-area-inset-bottom)); z-index: var(--z-float);
-  display: grid; gap: var(--sp-2);
+  display: flex; gap: var(--sp-2);
 }
 .float-btn {
   width: 48px; height: 48px; color: var(--ink); background: var(--bg); border: 1px solid var(--border-2); border-radius: 50%; box-shadow: var(--shadow-overlay);

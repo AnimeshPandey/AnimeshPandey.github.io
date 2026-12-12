@@ -138,19 +138,23 @@
   function initFloat() {
     var fab = $('contactFab'), top = $('back-top');
     if (!fab && !top) return;
-    var state = { contact: false, hero: true, typing: false, down: false }, lastY = scrollY;
+    var state = { contact: false, hero: true, typing: false, down: false, foot: false }, lastY = scrollY, stopT;
     function sync() {
-      if (fab) fab.classList.toggle('is-off', state.hero || state.contact || state.typing || state.down);
-      if (top) top.classList.toggle('is-off', state.hero || state.typing || state.down);
+      if (fab) fab.classList.toggle('is-off', state.hero || state.contact || state.typing || state.down || state.foot);
+      if (top) top.classList.toggle('is-off', state.hero || state.typing || state.down || state.foot);
     }
     addEventListener('scroll', function () {
       var y = scrollY, down = y > lastY + 4 ? true : y < lastY - 4 ? false : state.down;
       lastY = y;
       if (down !== state.down) { state.down = down; sync(); }
+      clearTimeout(stopT);
+      stopT = setTimeout(function () { if (state.down) { state.down = false; sync(); } }, 600);
     }, { passive: true });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en) { state.hero = en[0].isIntersecting; sync(); }).observe($('hero'));
       new IntersectionObserver(function (en) { state.contact = en[0].isIntersecting; sync(); }, { rootMargin: '0px 0px -30% 0px' }).observe($('contact'));
+      var foot = document.querySelector('.site-footer');
+      if (foot) new IntersectionObserver(function (en) { state.foot = en[0].isIntersecting; sync(); }).observe(foot);
     }
     document.addEventListener('focusin', function (e) { state.typing = typing(e.target) && e.target.type !== 'radio'; sync(); });
     document.addEventListener('focusout', function () { state.typing = false; sync(); });

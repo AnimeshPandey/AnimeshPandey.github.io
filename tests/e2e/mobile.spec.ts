@@ -272,3 +272,23 @@ test.describe('Phone bar', () => {
     await expect(bar).not.toHaveClass(/is-tucked/);
   });
 });
+
+test.describe('Floating pair', () => {
+  test('side by side, back 600 ms after scrolling stops, gone at the footer', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const top = page.locator('#back-top'), fab = page.locator('#contactFab');
+    await page.evaluate(() => window.scrollTo({ top: 2400, behavior: 'instant' }));
+    await expect(top).toHaveClass(/is-off/);
+    await expect(top).not.toHaveClass(/is-off/, { timeout: 2000 });
+    await expect(fab).not.toHaveClass(/is-off/);
+    await page.waitForTimeout(400);
+    const [a, b] = [await fab.boundingBox(), await top.boundingBox()];
+    expect(Math.abs(a!.y - b!.y)).toBeLessThan(1);
+    expect(b!.x).toBeGreaterThan(a!.x);
+    await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+    await page.waitForTimeout(800);
+    await expect(top).toHaveClass(/is-off/);
+  });
+});
+
