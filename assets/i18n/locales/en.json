@@ -72,7 +72,13 @@
     "spinesHint": "Each bar is one case.",
     "bookHead": "Contents",
     "bookAll": "Full contents",
-    "bookContents": "Contents"
+    "bookContents": "Contents",
+    "xpLead": "How the table holds, layer by layer:",
+    "xp5": "Tests at 320 px and axe",
+    "xp4": "A real, labelled table",
+    "xp3": "Skeletons keep the height",
+    "xp2": "Only visible rows render",
+    "xp1": "Intl formats the data"
   },
   "recruiter": {
     "eyebrow": "brief",

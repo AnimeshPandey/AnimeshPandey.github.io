@@ -353,13 +353,26 @@ home: true
         </div>
         <div class="hc-how-panel" id="hc-how-panel" hidden>
           <ol class="hc-how-beats" aria-live="polite">
-            <li data-vital="lcp" data-i18n-html="hero.how1"><b>LCP</b> is when the biggest thing on screen finished painting, usually the headline. Your browser measured it on this visit; it is not a lab average.</li>
+            <li class="xp">
+              <p data-i18n="hero.xpLead">How the table holds, layer by layer:</p>
+              <div class="xp-fig">
+                <div class="xp-stack" aria-hidden="true"><i style="--i:4"></i><i style="--i:3"></i><i style="--i:2"></i><i style="--i:1"></i><i style="--i:0"></i></div>
+                <ol class="xp-labels">
+                  <li data-i18n="hero.xp5">Tests at 320 px and axe</li>
+                  <li data-i18n="hero.xp4">A real, labelled table</li>
+                  <li data-i18n="hero.xp3">Skeletons keep the height</li>
+                  <li data-i18n="hero.xp2">Only visible rows render</li>
+                  <li data-i18n="hero.xp1">Intl formats the data</li>
+                </ol>
+              </div>
+            </li>
+            <li data-vital="lcp" hidden data-i18n-html="hero.how1"><b>LCP</b> is when the biggest thing on screen finished painting, usually the headline. Your browser measured it on this visit; it is not a lab average.</li>
             <li data-vital="cls" data-i18n-html="hero.how2" hidden><b>CLS</b> adds up how far things jumped while the page loaded. The fonts and this card have space reserved, so it should stay near 0.</li>
             <li data-vital="inp" data-i18n-html="hero.how3" hidden><b>INP</b> is the slowest response to your taps and key presses. Press Next: that tap is now in the number.</li>
             <li data-i18n-html="hero.how4" hidden>Green means under Google's "good" line: 2.5 s, 200 ms and 0.1. Keeping them there is what <a href="https://frontendcasebook.com/library/?category=performance">The Frontend Casebook</a> is about.</li>
           </ol>
           <div class="hc-how-foot">
-            <span class="hc-how-count mono" aria-hidden="true">1 / 4</span>
+            <span class="hc-how-count mono" aria-hidden="true">1 / 5</span>
             <button type="button" class="btn btn-secondary btn-sm hc-how-next"><span data-i18n="hero.howNext">Next</span><span data-i18n="hero.howClose" hidden>Close</span></button>
           </div>
         </div>

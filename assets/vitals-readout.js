@@ -83,7 +83,7 @@
   var btn = document.getElementById('hc-how-btn');
   var panel = document.getElementById('hc-how-panel');
   if (!btn || !panel) return;
-  var beats = panel.querySelectorAll('.hc-how-beats li');
+  var beats = panel.querySelectorAll('.hc-how-beats > li');
   var next = panel.querySelector('.hc-how-next');
   var count = panel.querySelector('.hc-how-count');
   var vitals = document.querySelectorAll('.hc-vital');
