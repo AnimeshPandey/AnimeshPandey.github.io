@@ -421,7 +421,17 @@
     "why": "How this holds:",
     "colName": "Customer",
     "colRevenue": "Revenue",
-    "colOrders": "Orders"
+    "colOrders": "Orders",
+    "reset": "Reset",
+    "mRows": "Rows",
+    "mDom": "In page",
+    "mRender": "Render",
+    "mCases": "Edge cases",
+    "noteLong": "Long names cut off with an ellipsis. Hover one for the full name.",
+    "noteSlow": "Skeleton rows hold the space until the data arrives.",
+    "noteRows": "Only the rows near the screen are in the page.",
+    "noteHuge": "Huge numbers switch to a short form, like 1.2B.",
+    "noteRtl": "Arabic flips the table to read right to left."
   },
   "shortcuts": {
     "title": "Keyboard shortcuts",

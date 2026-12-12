@@ -20,7 +20,19 @@
     slow: ['skeleton-screens-perceived-speed', 'Why Skeleton Screens Beat Spinners'],
     rows: ['event-delegation-one-listener', 'One Listener, Thousand Rows']
   };
-  var on = {}, slowTimer = null, loading = false, lastCase = null;
+  var on = {}, slowTimer = null, loading = false, lastCase = null, lastNote = null;
+  var NOTES = { long: 'noteLong', missing: 'missingNote', slow: 'noteSlow', rows: 'noteRows', huge: 'noteHuge', rtl: 'noteRtl', empty: 'emptyStatus' };
+  var reset = document.getElementById('st-reset');
+  var M = { rows: 'st-m-rows', dom: 'st-m-dom', ms: 'st-m-ms', cases: 'st-m-cases' };
+  Object.keys(M).forEach(function (k) { M[k] = document.getElementById(M[k]); });
+  function meter(k, v) {
+    var el = M[k];
+    if (!el || el.textContent === v) return;
+    el.textContent = v;
+    el.parentNode.classList.remove('bump');
+    void el.offsetWidth;
+    el.parentNode.classList.add('bump');
+  }
 
   function rnd(i, k) { var x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }
 
@@ -70,7 +82,12 @@
     return last - first;
   }
 
-  function say(msg) { status.textContent = msg; }
+  function active() { return Object.keys(on).filter(function (x) { return on[x]; }); }
+  function say(sr) {
+    var note = lastNote ? t(NOTES[lastNote], '') : t('idle', '5 customers. Press a chip to break it.');
+    status.innerHTML = esc(note) + (sr ? ' <span class="visually-hidden">' + esc(sr) + '</span>' : '');
+    meter('cases', active().length + '/7');
+  }
   function render() {
     var old = card.querySelector('.st-empty');
     if (old) old.remove();
@@ -83,19 +100,23 @@
       e.innerHTML = '<p>' + t('emptyMsg', 'No orders this week yet.') + '</p><button type="button" class="btn btn-secondary btn-sm">' + t('lastWeek', 'Show last week') + '</button>';
       e.querySelector('button').addEventListener('click', function () { toggle(card.querySelector('[data-break="empty"]')); });
       frame.appendChild(e);
-      return say(t('emptyStatus', 'Empty state shown instead of a blank table.'));
+      meter('rows', '0'); meter('dom', '0'); meter('ms', '—');
+      return say();
     }
     if (on.slow && loading) {
       body.innerHTML = Array.from({ length: 5 }, function () { return '<tr aria-hidden="true">' + '<td><span class="st-skel"></span></td>'.repeat(4) + '</tr>'; }).join('');
+      meter('rows', '…'); meter('dom', '5'); meter('ms', '—');
       return say(t('loading', 'Loading on a slow connection…'));
     }
     var t0 = performance.now();
     var painted = paintRows();
-    var ms = Math.max(1, Math.round(performance.now() - t0));
+    void frame.offsetHeight;
+    var ms = Math.max(0.1, performance.now() - t0);
+    ms = ms < 10 ? ms.toFixed(1) : String(Math.round(ms));
+    meter('rows', count().toLocaleString('en-US')); meter('dom', String(painted)); meter('ms', ms + ' ms');
     var msg = t('rendered', '{n} rows rendered in {ms} ms').replace('{n}', count().toLocaleString('en-US')).replace('{ms}', ms);
     if (count() > painted) msg += ' ' + t('virtual', '({p} in the page at once)').replace('{p}', painted);
-    if (on.missing) msg += ' ' + t('missingNote', 'Missing values show a dash.');
-    say(msg);
+    say(msg + '.');
   }
 
   function toggle(btn) {
@@ -108,13 +129,20 @@
       loading = next;
       if (next) slowTimer = setTimeout(function () { loading = false; render(); }, 1200);
     }
+    if (next) lastNote = k;
+    else if (lastNote === k) lastNote = active()[0] || null;
+    reset.hidden = !active().length;
     if (next && CASES[k]) lastCase = k;
     if (!next && lastCase === k) lastCase = Object.keys(CASES).filter(function (c) { return on[c]; })[0] || null;
     caseEl.innerHTML = lastCase ? t('why', 'How this holds:') + ' <a href="https://frontendcasebook.com/' + CASES[lastCase][0] + '/">' + CASES[lastCase][1] + '</a>' : '';
-    if (!Object.keys(on).some(function (x) { return on[x]; })) { render(); return say(t('idle', '5 customers. Press a chip to break it.')); }
     render();
   }
 
+  reset.addEventListener('click', function () {
+    active().forEach(function (k) { toggle(card.querySelector('[data-break="' + k + '"]')); });
+    card.querySelector('.chip').focus();
+  });
+  (window.requestIdleCallback || setTimeout)(render);
   card.addEventListener('click', function (e) {
     var b = e.target.closest('.chip[data-break]');
     if (b) toggle(b);

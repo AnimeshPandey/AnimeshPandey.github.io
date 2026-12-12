@@ -421,7 +421,17 @@
     "why": "Por qué aguanta:",
     "colName": "Cliente",
     "colRevenue": "Ingresos",
-    "colOrders": "Pedidos"
+    "colOrders": "Pedidos",
+    "reset": "Restablecer",
+    "mRows": "Filas",
+    "mDom": "En página",
+    "mRender": "Render",
+    "mCases": "Casos límite",
+    "noteLong": "Los nombres largos se cortan con puntos suspensivos. Pasa el cursor para verlos completos.",
+    "noteSlow": "Las filas esqueleto reservan el espacio hasta que llegan los datos.",
+    "noteRows": "Solo las filas cercanas a la pantalla están en la página.",
+    "noteHuge": "Los números enormes pasan a una forma corta, como 1.2B.",
+    "noteRtl": "En árabe la tabla se lee de derecha a izquierda."
   },
   "shortcuts": {
     "title": "Atajos de teclado",
