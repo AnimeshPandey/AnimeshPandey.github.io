@@ -73,8 +73,8 @@
   "sections": {
     "about": {
       "label": "// about",
-      "title": "Thoughtful engineer,",
-      "titleEm": "product thinker"
+      "title": "I measure first,",
+      "titleEm": "then I fix"
     },
     "experience": {
       "label": "// experience",
@@ -108,10 +108,11 @@
     }
   },
   "about": {
-    "p1": "I'm a Senior Frontend Engineer based in Bangalore, India, with 7+ years of experience building scalable SaaS platforms across analytics, automotive retail, and geospatial domains.",
-    "p2": "At Lifesight, I lead frontend development for a unified marketing intelligence platform, building the dashboards and AI-powered interfaces that help enterprise brands make smarter decisions. Before that, I spent 4+ years at Tekion scaling frontend systems for enterprise automotive retail.",
-    "p3": "I believe great frontend engineering lives at the intersection of technical rigour and product empathy. I care about the milliseconds, the accessibility and the test coverage as much as the code that ships.",
-    "faqLabel": "// common questions"
+    "p1": "I'm a Senior Frontend Engineer in Bangalore, India. For 7+ years I've built SaaS frontends for marketing analytics, automotive retail and government water data.",
+    "p2": "At Lifesight I lead frontend for a marketing intelligence platform: the dashboards and AI features brands use to decide where their budget goes. Before that I spent 4+ years at Tekion scaling frontend systems for automotive retail.",
+    "p3": "How I work: find the slow or broken screen with real data, write the test that fails, then fix it. The live LCP, INP and CLS readout at the top of this page is that habit, applied to this site.",
+    "faqLabel": "// common questions",
+    "careerNow": "2025–now"
   },
   "experience": {
     "to": "to",
@@ -123,11 +124,13 @@
     },
     "lifesight": {
       "role": "Senior Software Engineer",
-      "desc": "Leading frontend for Lifesight's Unified Measurement OS, a marketing intelligence SaaS combining MMM, incrementality testing, and causal attribution. Built the multi-touch attribution and first-party Web SDK frontend, the Shopify integration UI, one pinning service for every module, and agentic AI features for Mia (Ask Lifesight). Led platform health: CI validation cut from a 25-minute to a 7-minute median, and layout shift fixed across every module."
+      "desc": "Lead frontend for Lifesight's Unified Measurement OS, a marketing intelligence SaaS combining MMM, incrementality testing and causal attribution. Built the multi-touch attribution and first-party Web SDK frontend, the Shopify integration UI, one pinning service for every module, and agentic AI features for Mia (Ask Lifesight).",
+      "outcome": "Cut CI validation from a 25-minute to a 7-minute median and removed layout shift from every module."
     },
     "tekion": {
       "role": "Software Engineer",
-      "desc": "Owned 10+ mission-critical frontend modules across enterprise automotive retail. Built Storybook-documented component libraries and microfrontend architectures with Webpack Module Federation, for a platform with 50k+ daily users."
+      "desc": "Built Storybook-documented component libraries and a microfrontend architecture on Webpack Module Federation.",
+      "outcome": "Owned 10+ mission-critical modules on an automotive retail platform used by 50k+ people a day."
     },
     "tekionAssociate": {
       "role": "Associate Software Engineer",
@@ -135,7 +138,8 @@
     },
     "vassar": {
       "role": "Software Development Engineer",
-      "desc": "Led frontend development of Kerala-WRIS dashboards providing real-time water resource visibility to millions of residents. Built geospatial visualisation systems for government clients."
+      "desc": "Built geospatial visualisation systems for government clients.",
+      "outcome": "Led the frontend of Kerala-WRIS, which gives millions of residents real-time water resource data."
     },
     "vassarIntern": {
       "role": "Software Development Intern",
@@ -307,16 +311,16 @@
     "label": "// common questions",
     "items": [
       {
-        "q": "How can I reach Animesh?",
-        "aHtml": "Happy to connect with engineers and teams working on frontend, design systems and agentic UI, and open to collaborating on writing or open source. Email <a href=\"mailto:animeshpandey1909@gmail.com\">animeshpandey1909@gmail.com</a> or message on <a href=\"https://linkedin.com/in/pandeyanimesh\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn</a>."
+        "q": "How do I reach you?",
+        "aHtml": "Email <a href=\"mailto:animeshpandey1909@gmail.com\">animeshpandey1909@gmail.com</a> or message me on <a href=\"https://linkedin.com/in/pandeyanimesh\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn</a>. I'm glad to talk with engineers and teams working on frontend, design systems and agentic UI, and open to collaborating on writing or open source."
       },
       {
-        "q": "What technologies does Animesh specialise in?",
-        "aHtml": "React, TypeScript, Next.js, Webpack Module Federation (microfrontends), design systems, SSR, performance optimisation, accessibility (WCAG 2.1), Playwright/Jest testing, and CI/CD with GitHub Actions."
+        "q": "What do you specialise in?",
+        "aHtml": "React, TypeScript and Next.js; microfrontends with Webpack Module Federation; design systems; performance and accessibility (WCAG 2.1); Playwright and Jest testing; and CI with GitHub Actions."
       },
       {
-        "q": "Where does Animesh currently work?",
-        "aHtml": "Senior Software Engineer at <a href=\"https://lifesight.io\" target=\"_blank\" rel=\"noopener noreferrer\">Lifesight</a>, a marketing intelligence SaaS in Bangalore, where he leads frontend for the Unified Measurement OS platform."
+        "q": "Where do you work now?",
+        "aHtml": "I'm a Senior Software Engineer at <a href=\"https://lifesight.io\" target=\"_blank\" rel=\"noopener noreferrer\">Lifesight</a>, a marketing intelligence SaaS in Bangalore, where I lead frontend for the Unified Measurement OS."
       }
     ]
   }

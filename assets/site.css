@@ -466,7 +466,8 @@ button.hc-dl { width: 100%; background: transparent; cursor: pointer; }
 .about-body strong { color: var(--ink); font-weight: 600; }
 
 /* ── FAQ ── */
-.faq-label { margin-bottom: 20px; } /* section-label override for FAQ positioning */
+.faq-section { margin-top: 56px; }
+.faq-label { margin-bottom: 20px; }
 .faq-list { display: flex; flex-direction: column; gap: 8px; }
 .faq-item { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
 .faq-item[open] { border-color: var(--border-2); }
@@ -535,6 +536,7 @@ a.t-co:hover { color: var(--accent-ink, var(--accent)); }
   padding: 2px 9px; border-radius: 100px; text-transform: uppercase;
 }
 h3.t-role { font-family: var(--serif); font-style: italic; font-size: 18px; font-weight: 400; color: var(--ink); margin-bottom: 10px; }
+.t-outcome { color: var(--ink); font-size: 15px; line-height: 1.6; margin-bottom: 8px; }
 .t-desc { font-size: 14px; color: var(--ink-2); line-height: 1.72; }
 .t-desc strong { color: var(--accent-ink, var(--accent)); font-weight: 600; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
@@ -1425,14 +1427,7 @@ html.theme-transitioning footer {
   .hero-title { font-size: clamp(48px, 4.8vw, 68px); }
   .hero-tag  { font-size: 16.5px; max-width: 600px; }
 
-  /* ── About — 2-col: text left, FAQ right ── */
-  .about-cols {
-    display: grid;
-    grid-template-columns: 1fr 380px;
-    gap: 56px;
-    align-items: start;
-    margin-bottom: 44px;
-  }
+  .about-cols { max-width: 720px; }
   .about-body { max-width: none; }
   /* stats stays full-width 4-col row below about-cols */
 
@@ -1449,6 +1444,7 @@ html.theme-transitioning footer {
   .contact-info .contact-intro { max-width: none; }
   .contact-info .contact-quick { flex-direction: column; }
   #contact > .form { grid-column: 2; max-width: none; }
+  #contact > .faq-section { grid-column: 1 / -1; max-width: 720px; }
   #contact > .form .form-btn { align-self: stretch; width: 100%; }
 
   /* ── Footer ── */
@@ -1468,8 +1464,6 @@ html.theme-transitioning footer {
   }
   .hero-title { font-size: clamp(60px, 4.9vw, 78px); }
 
-  /* ── About cols wider ── */
-  .about-cols { grid-template-columns: 1fr 420px; gap: 64px; }
 
   /* ── Projects — 3-col ── */
   .projects-grid { grid-template-columns: repeat(3, 1fr); }
@@ -1843,31 +1837,16 @@ html.theme-transitioning footer {
    CATEGORY G — CONTENT & INFORMATION
    ══════════════════════════════════════════════════ */
 
-/* G41 — Career timeline mini-bar */
-.career-bar {
-  display: flex; gap: 3px; margin-top: 28px;
-  height: 36px; border-radius: 8px; overflow: hidden;
-  font-family: var(--mono); font-size: 11px; letter-spacing: .06em;
-  text-transform: uppercase;
-}
-.career-seg {
-  display: flex; align-items: center; justify-content: flex-start;
-  padding: 0 10px; border-radius: 6px; overflow: hidden;
-  white-space: nowrap; min-width: 0;
-  flex: 1; /* JS overrides with computed flex-grow values */
-  transition: flex-grow 0.8s var(--ease-out);
-  position: relative;
-}
-.career-seg-label {
-  font-size: 11px; letter-spacing: .06em; overflow: hidden;
-  text-overflow: ellipsis; white-space: nowrap;
-}
-.career-seg--vassar   { background: rgba(78,122,104,.15); color: var(--sage-ink, var(--sage)); }
-.career-seg--tekion   { background: rgba(59,100,180,.12); color: #6080D0; }
-.career-seg--lifesight { background: rgba(191,90,50,.14); color: var(--accent-ink, var(--accent)); }
-[data-theme="high-contrast"] .career-seg--vassar   { background: rgba(68,221,136,.1); }
-[data-theme="high-contrast"] .career-seg--tekion   { background: rgba(136,204,255,.1); }
-[data-theme="high-contrast"] .career-seg--lifesight { background: rgba(255,215,0,.1); }
+.career { margin: 28px 0 0; }
+.career-bar { display: flex; gap: 3px; height: 8px; }
+.career-seg { flex: 1; min-width: 6px; border-radius: 4px; background: var(--c); transition: flex-grow .8s var(--ease-out); }
+.career-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: 14px; color: var(--ink); }
+.career-key { display: inline-flex; align-items: center; gap: 8px; }
+.career-key::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.career-years { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+.career-seg--vassar, .career-key--vassar { --c: var(--sage); }
+.career-seg--tekion, .career-key--tekion { --c: #6080D0; }
+.career-seg--lifesight, .career-key--lifesight { --c: var(--accent); }
 
 /* ══════════════════════════════════════════════════
    CATEGORY H — PERFORMANCE & PWA
