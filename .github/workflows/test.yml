@@ -40,7 +40,7 @@ jobs:
 
       - name: Install Playwright browsers
         working-directory: tests
-        run: npx playwright install chromium --with-deps
+        run: npx playwright install chromium webkit --with-deps
 
       - name: E2E tests
         working-directory: tests

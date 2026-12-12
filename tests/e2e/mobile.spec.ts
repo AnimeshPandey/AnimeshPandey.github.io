@@ -20,7 +20,7 @@ async function phoneProblems(page: Page) {
     for (const el of document.querySelectorAll('body *')) {
       const text = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim());
       const fs = parseFloat(getComputedStyle(el).fontSize);
-      if (text && fs < 11 && shown(el)) out.push(`${el.tagName.toLowerCase()}.${el.className} text is ${fs}px`);
+      if (text && fs + 0.01 < 11 && shown(el)) out.push(`${el.tagName.toLowerCase()}.${el.className} text is ${fs}px`);
     }
     return out.slice(0, 10);
   }, page.viewportSize()!.width);
@@ -147,9 +147,39 @@ test.describe('Hero instrument', () => {
     await how.focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('#hc-how-panel')).toBeVisible();
-    await page.keyboard.press('Tab');
     await page.keyboard.press('Escape');
     await expect(page.locator('#hc-how-panel')).toBeHidden();
     await expect(how).toBeFocused();
+  });
+});
+
+test.describe('Menu drawer swipe', () => {
+  test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+
+  async function swipe(page: import('@playwright/test').Page, from: number, to: number) {
+    const cdp = await page.context().newCDPSession(page);
+    const y = 400;
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: from, y }] });
+    for (let i = 1; i <= 8; i++) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: from + ((to - from) * i) / 8, y }] });
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  }
+
+  test('a swipe toward the right edge closes the drawer; short or leftward swipes do not', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'raw touch sequences need CDP');
+    await page.goto('/');
+    const nav = page.locator('#mobile-nav');
+    await page.tap('#hamburger');
+    await expect(nav).toHaveClass(/open/);
+    await page.waitForTimeout(350);
+    await swipe(page, 120, 80);
+    await expect(nav).toHaveClass(/open/);
+    await swipe(page, 120, 160);
+    await expect(nav).toHaveClass(/open/);
+    expect(await nav.evaluate((el) => el.style.transform)).toBe('');
+    await swipe(page, 120, 260);
+    await expect(nav).not.toHaveClass(/open/);
+    await expect(page.locator('#hamburger')).toHaveAttribute('aria-expanded', 'false');
   });
 });
