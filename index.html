@@ -653,11 +653,27 @@
       <hr class="hc-divider" />
 
       <span class="hc-comment" style="--boot-i:6">// this page, live</span>
-      <dl class="hc-vitals" style="--boot-i:7" aria-label="Real-time performance of this page" title="Measured from this single page load, not averaged across visitors">
-        <div class="hc-vital"><dt>LCP</dt><dd id="hc-vital-lcp">—</dd></div>
-        <div class="hc-vital"><dt>CLS</dt><dd id="hc-vital-cls">—</dd></div>
-        <div class="hc-vital"><dt>TTFB</dt><dd id="hc-vital-ttfb">—</dd></div>
-      </dl>
+      <div class="hc-vitals-row" style="--boot-i:7">
+        <dl class="hc-vitals" aria-label="Real-time performance of this page" title="Measured from this single page load, not averaged across visitors">
+          <div class="hc-vital" data-vital="lcp"><dt>LCP</dt><dd id="hc-vital-lcp">—</dd></div>
+          <div class="hc-vital" data-vital="inp"><dt>INP</dt><dd id="hc-vital-inp">—</dd></div>
+          <div class="hc-vital" data-vital="cls"><dt>CLS</dt><dd id="hc-vital-cls">—</dd></div>
+        </dl>
+        <button type="button" class="hc-how" id="hc-how-btn" aria-expanded="false" aria-controls="hc-how-panel"
+                aria-label="How these numbers are measured" data-i18n-attr="aria-label" data-i18n="hero.howLabel"><span data-i18n="hero.howBtn">How?</span></button>
+      </div>
+      <div class="hc-how-panel" id="hc-how-panel" hidden>
+        <ol class="hc-how-beats" aria-live="polite">
+          <li data-vital="lcp" data-i18n-html="hero.how1"><b>LCP</b> is when the biggest thing on screen finished painting, usually the headline. Your browser measured it on this visit; it is not a lab average.</li>
+          <li data-vital="cls" data-i18n-html="hero.how2" hidden><b>CLS</b> adds up how far things jumped while the page loaded. The fonts and this card have space reserved, so it should stay near 0.</li>
+          <li data-vital="inp" data-i18n-html="hero.how3" hidden><b>INP</b> is the slowest response to your taps and key presses. Press Next: that tap is now in the number.</li>
+          <li data-i18n-html="hero.how4" hidden>Green means under Google's "good" line: 2.5 s, 200 ms and 0.1. Keeping them there is what <a class="hc-link" href="https://frontendcasebook.com/library/?category=performance">The Frontend Casebook</a> is about.</li>
+        </ol>
+        <div class="hc-how-foot">
+          <span class="hc-how-count" aria-hidden="true">1 / 4</span>
+          <button type="button" class="hc-how hc-how-next"><span data-i18n="hero.howNext">Next</span><span data-i18n="hero.howClose" hidden>Close</span></button>
+        </div>
+      </div>
 
       <button type="button" class="hc-dl" id="resume-preview-hc" style="--boot-i:8" aria-haspopup="dialog"
               data-i18n-attr="aria-label" data-i18n="a11y.previewResumeHero">

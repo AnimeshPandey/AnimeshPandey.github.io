@@ -1,6 +1,6 @@
 /* vitals-readout.js — Layer L4: hero-card "// this page" readout
    Loads on: index.html only
-   Exports: fills #hc-vital-lcp / #hc-vital-cls / #hc-vital-ttfb text content
+   Exports: fills #hc-vital-lcp / #hc-vital-inp / #hc-vital-cls; runs the How? stepper
    Must not: fabricate numbers — every value shown is a real, live measurement
    of THIS page load via the standard Performance APIs. If an API is
    unsupported, the row is left as "—" rather than filled with a guess.
@@ -13,9 +13,9 @@
   var els = {
     lcp: document.getElementById('hc-vital-lcp'),
     cls: document.getElementById('hc-vital-cls'),
-    ttfb: document.getElementById('hc-vital-ttfb')
+    inp: document.getElementById('hc-vital-inp')
   };
-  if (!els.lcp && !els.cls && !els.ttfb) return;
+  if (!els.lcp && !els.cls && !els.inp) return;
 
   function setThreshold(el, value, good, needsImprovement) {
     if (!el) return;
@@ -25,15 +25,22 @@
     else el.classList.add('hc-vital--poor');
   }
 
-  /* ── TTFB — Navigation Timing, available almost immediately ── */
-  try {
-    var nav = performance.getEntriesByType('navigation')[0];
-    if (nav && els.ttfb) {
-      var ttfb = Math.max(0, Math.round(nav.responseStart - nav.requestStart));
-      els.ttfb.textContent = ttfb + 'ms';
-      setThreshold(els.ttfb, ttfb, 800, 1800);
-    }
-  } catch (e) { /* leave as "—" */ }
+  /* ── INP — slowest interaction so far; first-input catches taps under the 16 ms event threshold ── */
+  if (els.inp) {
+    try {
+      var inpValue = -1;
+      var onEvents = function (list) {
+        list.getEntries().forEach(function (e) {
+          if (!e.interactionId || e.duration <= inpValue) return;
+          inpValue = e.duration;
+          els.inp.textContent = Math.round(inpValue) + 'ms';
+          setThreshold(els.inp, inpValue, 200, 500);
+        });
+      };
+      new PerformanceObserver(onEvents).observe({ type: 'event', buffered: true, durationThreshold: 16 });
+      new PerformanceObserver(onEvents).observe({ type: 'first-input', buffered: true });
+    } catch (e) { /* leave as "—" */ }
+  }
 
   /* ── LCP — updates until the user's first interaction/tab hide, per spec ── */
   if (els.lcp) {
@@ -68,4 +75,37 @@
       clsObserver.observe({ type: 'layout-shift', buffered: true });
     } catch (e) { /* leave as "—" */ }
   }
+}());
+
+(function () {
+  'use strict';
+  var btn = document.getElementById('hc-how-btn');
+  var panel = document.getElementById('hc-how-panel');
+  if (!btn || !panel) return;
+  var beats = panel.querySelectorAll('.hc-how-beats li');
+  var next = panel.querySelector('.hc-how-next');
+  var count = panel.querySelector('.hc-how-count');
+  var vitals = document.querySelectorAll('.hc-vital');
+  var at = 0;
+
+  function show(n) {
+    at = n;
+    beats.forEach(function (li, k) { li.hidden = k !== n; });
+    vitals.forEach(function (v) { v.classList.toggle('is-lit', !!beats[n].dataset.vital && v.dataset.vital === beats[n].dataset.vital); });
+    count.textContent = (n + 1) + ' / ' + beats.length;
+    var last = n === beats.length - 1;
+    next.children[0].hidden = last;
+    next.children[1].hidden = !last;
+  }
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    if (open) show(0);
+    else vitals.forEach(function (v) { v.classList.remove('is-lit'); });
+  }
+  function close() { setOpen(false); btn.focus(); }
+
+  btn.addEventListener('click', function () { setOpen(panel.hidden); });
+  next.addEventListener('click', function () { if (at < beats.length - 1) show(at + 1); else close(); });
+  panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
 }());
