@@ -59,7 +59,7 @@ test.describe('Skill chip Casebook cross-links', () => {
     await expect(reactLink).toHaveAttribute('href', 'https://frontendcasebook.com/library/?category=react');
     await expect(reactLink).toHaveAttribute('data-skill-casebook-link', 'react');
     await expect(reactLink.locator('.sv-chip-text')).toHaveText('React');
-    await expect(reactLink.locator('.sv-chip-count')).toHaveText(String(reactCount));
+    await expect(reactLink.locator('.sv-chip-count')).toHaveText(`${reactCount} articles`);
   });
 
   test('unmapped skill chip is left as plain text, not a link', async ({ page }) => {

@@ -38,9 +38,7 @@
     initHeroChrome();
     initHeroParallax();
     /* Stats & counters */
-    initStatCountUp();
     initProjectsShowMore();
-    initDynamicTenure();
     /* Cards & interactions */
     initCardExpand();
     initCardTilt();
@@ -62,7 +60,6 @@
     initEggs();
     initThemeWink();
     if (caps.iob) initTimelineHighlight();
-    initImpactLens();
     initRecruiterMode();
     initRecruiterPrefill();
     initResumeToast();
@@ -148,38 +145,6 @@
       pendingMx = 5; pendingMy = 60;
       if (!rafPending) { rafPending = true; requestAnimationFrame(applySpotlight); }
     });
-  }
-
-  /* ══════════════════════════════════════════════════
-     STAT COUNT-UP — .stat-n on scroll into view
-     ══════════════════════════════════════════════════ */
-  function initStatCountUp() {
-    if (caps.reducedMotion || !caps.iob) return;
-    var statEls = document.querySelectorAll('.stat-n');
-    if (!statEls.length) return;
-    var statObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var el = entry.target;
-        statObs.unobserve(el);
-        var original = el.textContent.trim();
-        var match = original.match(/^(\d+)(.*)/);
-        if (!match) return;
-        var endNum = parseInt(match[1], 10);
-        var suffix = match[2];
-        var dur = 900, startTs = null;
-        function tick(ts) {
-          if (!startTs) startTs = ts;
-          var elapsed = Math.min(ts - startTs, dur);
-          var ease = 1 - Math.pow(1 - elapsed / dur, 3);
-          el.textContent = Math.round(ease * endNum) + suffix;
-          if (elapsed < dur) requestAnimationFrame(tick);
-          else el.textContent = original;
-        }
-        requestAnimationFrame(tick);
-      });
-    }, { threshold: 0.6, rootMargin: '0px 0px -40px 0px' });
-    statEls.forEach(function (el) { statObs.observe(el); });
   }
 
   /* Service worker: registered from /assets/sw-migrate.js in <head> (portfolio + Casebook). */
@@ -540,68 +505,6 @@
     }, { threshold: 0.35, rootMargin: '0px 0px -30% 0px' });
 
     items.forEach(function(item) { io.observe(item); });
-  }
-
-  /* ══════════════════════════════════════════════════
-     PROJECT IMPACT LENS — bar chart reveal on hover/tap
-     ══════════════════════════════════════════════════ */
-  function initImpactLens() {
-    document.querySelectorAll('.pc[data-impact]').forEach(function(card) {
-      var raw = card.getAttribute('data-impact');
-      var metrics;
-      try { metrics = JSON.parse(raw); } catch(e) { return; }
-      if (!metrics || !metrics.length) return;
-
-      var lens = document.createElement('div');
-      lens.className = 'pc-lens';
-      lens.setAttribute('aria-hidden', 'true');
-      lens.innerHTML = metrics.map(function(m) {
-        return '<div class="pcl-row">' +
-          '<span class="pcl-label">' + m.l + '</span>' +
-          '<div class="pcl-bar-wrap"><div class="pcl-bar" data-v="' + m.v + '"></div></div>' +
-          '<span class="pcl-val">' + m.d + '</span>' +
-        '</div>';
-      }).join('');
-      card.appendChild(lens);
-
-      var hideTimer;
-      function show() {
-        clearTimeout(hideTimer);
-        if (!lens.classList.contains('open')) {
-          lens.classList.add('open');
-          setTimeout(function() {
-            lens.querySelectorAll('.pcl-bar').forEach(function(bar) {
-              bar.style.width = (bar.getAttribute('data-v') || '0') + '%';
-            });
-          }, 30);
-        }
-      }
-      function hide(immediate) {
-        if (immediate) {
-          clearTimeout(hideTimer);
-          lens.classList.remove('open');
-          lens.querySelectorAll('.pcl-bar').forEach(function(bar) { bar.style.width = '0%'; });
-        } else {
-          hideTimer = setTimeout(function() {
-            lens.classList.remove('open');
-            lens.querySelectorAll('.pcl-bar').forEach(function(bar) { bar.style.width = '0%'; });
-          }, 180);
-        }
-      }
-
-      if (caps.finePointer) {
-        card.addEventListener('mouseenter', show);
-        card.addEventListener('mouseleave', function() { hide(false); });
-      } else {
-        /* Mobile: tap anywhere on the card (not read-more) to toggle */
-        card.addEventListener('click', function(e) {
-          if (e.target && e.target.closest && e.target.closest('.pc-read-more')) return;
-          lens.classList.contains('open') ? hide(true) : show();
-        });
-      }
-      card.addEventListener('focusin', show);
-      card.addEventListener('focusout', function() { hide(false); });
-    });
   }
 
   /* ══════════════════════════════════════════════════
@@ -967,25 +870,6 @@
       nav.style.transform = '';
       setTimeout(function () { nav.style.transition = ''; }, 320);
     }, { passive: true });
-  }
-
-  /* ══════════════════════════════════════════════════
-     G38 — DYNAMIC TENURE — live years/months counters
-     ══════════════════════════════════════════════════ */
-  function initDynamicTenure() {
-    var CAREER_START = new Date('2019-06-01'); /* first professional role: Vassar Labs */
-    var now = new Date();
-
-    function diffMonths(a, b) {
-      return (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth());
-    }
-
-    var totalYrs = Math.floor(diffMonths(CAREER_START, now) / 12);
-
-    /* Update stat-n "7+" */
-    document.querySelectorAll('.stat-n').forEach(function (el) {
-      if (el.textContent.trim() === '7+') el.textContent = totalYrs + '+';
-    });
   }
 
   /* ══════════════════════════════════════════════════

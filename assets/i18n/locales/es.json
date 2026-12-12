@@ -101,14 +101,8 @@
   },
   "about": {
     "p1": "Soy ingeniero frontend senior en Bangalore, India, con más de 7 años construyendo plataformas SaaS escalables en analítica, retail automotriz y dominios geoespaciales.",
-    "p2": "En Lifesight lidero el desarrollo frontend de una plataforma unificada de inteligencia de marketing. Antes pasé más de 4 años en Tekion escalando sistemas usados por más de 50.000 usuarios diarios.",
+    "p2": "En Lifesight lidero el desarrollo frontend de una plataforma unificada de inteligencia de marketing. Antes pasé más de 4 años en Tekion escalando sistemas frontend para retail automotriz.",
     "p3": "Creo que la gran ingeniería frontend vive en la intersección del rigor técnico y la empatía por el producto."
-  },
-  "stats": {
-    "years": "Años de experiencia",
-    "users": "Usuarios diarios",
-    "load": "Reducción de tiempo de carga",
-    "mentored": "Ingenieros mentorizados"
   },
   "experience": {
     "to": "a",
@@ -124,7 +118,7 @@
     },
     "tekion": {
       "role": "Ingeniero de software",
-      "desc": "Más de 10 módulos frontend críticos en retail automotriz empresarial. Microfrontends con Webpack Module Federation. Reducción del 30% en tiempos de carga para 50k+ usuarios diarios."
+      "desc": "Más de 10 módulos frontend críticos en retail automotriz empresarial. Microfrontends con Webpack Module Federation para una plataforma con 50k+ usuarios diarios."
     },
     "tekionAssociate": {
       "role": "Ingeniero de software asociado",
@@ -132,7 +126,7 @@
     },
     "vassar": {
       "role": "Ingeniero de desarrollo de software",
-      "desc": "Lideré el desarrollo frontend de los dashboards Kerala-WRIS, proporcionando visibilidad de recursos hídricos en tiempo real a millones de residentes. Reduje la sobrecarga de API un 30%."
+      "desc": "Lideré el desarrollo frontend de los dashboards Kerala-WRIS, proporcionando visibilidad de recursos hídricos en tiempo real a millones de residentes."
     },
     "vassarIntern": {
       "role": "Becario de desarrollo de software",
@@ -145,14 +139,14 @@
     "microfrontend": {
       "type": "Arquitectura · Tekion",
       "title": "Arquitectura de Microfrontends a Escala",
-      "desc": "Arquitecté y entregué un sistema de microfrontends en producción con Webpack Module Federation en 10+ módulos críticos de retail automotriz empresarial. Logré una reducción del 30% en tiempos de carga. La plataforma atiende a 50.000+ usuarios diarios.",
-      "metric": "50k+ usuarios diarios · 30% cargas más rápidas · 10+ equipos independientes"
+      "desc": "Arquitecté y entregué un sistema de microfrontends en producción con Webpack Module Federation en 10+ módulos críticos de retail automotriz empresarial, cada uno de un equipo independiente. Code splitting y presupuestos de Lighthouse en CI vigilaron el tiempo de carga.",
+      "metric": "10+ equipos independientes · Module Federation · presupuestos de Lighthouse en CI"
     },
     "wris": {
       "type": "GovTech · Vassar Labs",
       "title": "Plataforma de Inteligencia Hídrica Kerala-WRIS",
-      "desc": "Lideré el desarrollo frontend del sistema de información de recursos hídricos del estado de Kerala. Construí dashboards geoespaciales en tiempo real con Leaflet, gráficos de hidrología con Highcharts. Reduje la sobrecarga de API un 30%.",
-      "metric": "30% reducción de API · millones de residentes atendidos"
+      "desc": "Lideré el desarrollo frontend del sistema de información de recursos hídricos del estado de Kerala. Construí dashboards geoespaciales en tiempo real con Leaflet y gráficos de hidrología con Highcharts, con caché y agrupación de peticiones en el frontend.",
+      "metric": "GovTech estatal · millones de residentes atendidos"
     },
     "mia": {
       "type": "Producto IA · Lifesight",
@@ -175,14 +169,14 @@
     "componentLib": {
       "type": "Sistema de Diseño · Tekion",
       "title": "Biblioteca de Componentes Empresariales",
-      "desc": "Diseñé y mantuve una biblioteca de componentes compartida documentada en Storybook, usada en 10+ módulos de Tekion. Construí 20+ componentes UI accesibles con TypeScript, WCAG 2.1 y documentación interactiva. Reduje código duplicado un 25%.",
-      "metric": "20+ componentes · 25% menos duplicación · WCAG 2.1"
+      "desc": "Diseñé y mantuve una biblioteca de componentes compartida documentada en Storybook, usada en 10+ módulos de Tekion. Construí 20+ componentes UI accesibles con TypeScript, WCAG 2.1 y documentación interactiva.",
+      "metric": "20+ componentes · Storybook · WCAG 2.1"
     },
     "aiTooling": {
       "type": "Herramientas IA · Tekion",
       "title": "Suite de Herramientas de Desarrollo con IA",
-      "desc": "CLI interno y extensión de VS Code que automatizó las partes más tediosas del ciclo de desarrollo frontend de Tekion, reduciendo la carga del equipo un 30%. El scaffolder genera un módulo de microfrontend completo desde un único comando.",
-      "metric": "30% reducción de trabajo tedioso · Migración React 18 automatizada"
+      "desc": "CLI interno y extensión de VS Code que automatizó las partes más tediosas del ciclo de desarrollo frontend de Tekion. El scaffolder genera un módulo de microfrontend completo desde un único comando.",
+      "metric": "Migración React 18 automatizada · scaffolder de MFE en un comando"
     },
     "dealerApp": {
       "type": "Móvil · Tekion",
@@ -232,12 +226,12 @@
         "idea": "Idea"
       },
       "perfBudgets": {
-        "date": "Próximamente Q3 2026",
+        "date": "En borrador",
         "title": "Construyendo Presupuestos de Rendimiento a Escala",
         "excerpt": "Cómo conectamos Lighthouse CI, presupuestos de bundle y comentarios de PR para que 10+ microfrontends no pudieran regresar Core Web Vitals silenciosamente."
       },
       "mfeProduction": {
-        "date": "Próximamente Q4 2026",
+        "date": "En borrador",
         "title": "Microfrontends: Lecciones de Tres Años en Producción",
         "excerpt": "Module Federation funcionó hasta que dejó de hacerlo: versionado, dependencias compartidas y las historias de depuración que nadie pone en el discurso de ventas."
       },
@@ -247,7 +241,7 @@
         "excerpt": "Patrones de UIs MMM y de atribución: jerarquía, valores por defecto y cuándo no añadir otro gráfico."
       },
       "react18": {
-        "date": "Próximamente 2026",
+        "date": "En borrador",
         "title": "De React 16 a 18 en un Monorepo en Días",
         "excerpt": "El manual de migración que usamos en Tekion: codemods, feature flags y los tests que atraparon lo que los tipos no pudieron."
       },
@@ -270,8 +264,7 @@
   },
   "education": {
     "heading": "Dónde <em>estudié</em>",
-    "degree": "Ingeniería en Ciencias de la Computación (B.Tech)",
-    "cpiLabel": "CPI / 10"
+    "degree": "Ingeniería en Ciencias de la Computación (B.Tech)"
   },
   "contact": {
     "intro": "Siempre dispuesto a conversar sobre frontend, sistemas de diseño o UI agéntica. Si estás construyendo algo interesante, escríbeme.",
