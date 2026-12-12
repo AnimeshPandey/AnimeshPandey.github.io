@@ -823,40 +823,46 @@
   <!-- SKILLS -->
   <section id="skills" aria-labelledby="skills-heading">
     <p class="section-label" data-i18n="sections.skills.label">// skills</p>
-    <h2 id="skills-heading"><button type="button" class="skills-heading-trigger" data-i18n="sections.skills.title">Stack &amp; craft</button></h2>
-    <p class="section-intro" data-i18n="sections.skills.intro">The tools I've shipped with on recent platforms.</p>
+    <h2 id="skills-heading"><button type="button" class="skills-heading-trigger" data-i18n="sections.skills.title">Skills, with receipts</button></h2>
+    <p class="section-intro" data-i18n="sections.skills.intro">Each one opens its proof: a case I wrote, a project further down, or code you can read.</p>
 
     <div class="sv-grid">
-
-        <div class="sv-card sv-card--frontend">
-          <div class="sv-head"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Frontend &amp; Architecture</span></div>
-          <div class="sv-chips">
-            <span class="sv-chip sv-feat">React</span><span class="sv-chip sv-feat">TypeScript</span><span class="sv-chip sv-feat">Next.js</span><span class="sv-chip sv-feat">Microfrontends</span><span class="sv-chip">JavaScript</span><span class="sv-chip">React Native</span><span class="sv-chip">Redux</span><span class="sv-chip">Zustand</span><span class="sv-chip">React Query</span><span class="sv-chip">Tailwind</span><span class="sv-chip">CSS3</span><span class="sv-chip">Angular</span><span class="sv-chip">Module Federation</span><span class="sv-chip">Design Systems</span><span class="sv-chip">Monorepo</span><span class="sv-chip">SSR / SSG</span><span class="sv-chip">WCAG 2.1</span><span class="sv-chip">Storybook</span><span class="sv-chip">Perf Budgets</span>
-          </div>
-        </div>
-
-        <div class="sv-card sv-card--ai">
-          <div class="sv-head"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg><span>AI &amp; Agents</span></div>
-          <div class="sv-chips">
-            <span class="sv-chip sv-feat">Agentic AI</span><span class="sv-chip">LLM Streaming</span><span class="sv-chip">Tool Calling</span><span class="sv-chip">RAG</span><span class="sv-chip">OpenAI API</span><span class="sv-chip">LangChain</span><span class="sv-chip">Prompt Engineering</span>
-          </div>
-        </div>
-
-        <div class="sv-card sv-card--testing">
-          <div class="sv-head"><svg class="icon" aria-hidden="true"><use href="#i-beaker"/></svg><span>Testing &amp; Tooling</span></div>
-          <div class="sv-chips">
-            <span class="sv-chip">Playwright</span><span class="sv-chip">Jest</span><span class="sv-chip">React Testing Library</span><span class="sv-chip">Cypress</span><span class="sv-chip">E2E / Unit / Integration</span><span class="sv-chip">Webpack</span><span class="sv-chip">Vite</span><span class="sv-chip">Turborepo</span><span class="sv-chip">Nx</span><span class="sv-chip">GitHub Actions</span><span class="sv-chip">Docker</span><span class="sv-chip">CI/CD</span>
-          </div>
-        </div>
-
-        <div class="sv-card sv-card--data">
-          <div class="sv-head"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span>Data &amp; Backend</span></div>
-          <div class="sv-chips">
-            <span class="sv-chip">D3.js</span><span class="sv-chip">Highcharts</span><span class="sv-chip">Recharts</span><span class="sv-chip">Leaflet</span><span class="sv-chip">GraphQL</span><span class="sv-chip">REST / OpenAPI</span><span class="sv-chip">A/B Testing</span><span class="sv-chip">Node.js</span><span class="sv-chip">Express</span><span class="sv-chip">PostgreSQL</span><span class="sv-chip">AWS</span><span class="sv-chip">Azure</span><span class="sv-chip">Microservices</span>
-          </div>
-        </div>
-
+      <div class="sv-card sv-card--frontend">
+        <h3 class="sv-head"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="skills.groups.build">Build</span></h3>
+        <ul class="sv-chips">
+          <li><a class="sv-chip sv-feat" href="https://frontendcasebook.com/key-prop-identity/"><span>React</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
+          <li><a class="sv-chip" href="https://frontendcasebook.com/closure-stale-state/"><span>JavaScript &amp; TypeScript</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
+          <li><a class="sv-chip" href="#proj-components"><span data-i18n="skills.items.designSystems">Design systems</span><span class="sv-proof" data-i18n="skills.proof.project">project</span></a></li>
+          <li><a class="sv-chip" href="https://frontendcasebook.com/focus-visible-not-outline-none/"><span data-i18n="skills.items.a11y">Accessibility</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
+          <li><a class="sv-chip" href="#proj-wris"><span data-i18n="skills.items.dataviz">Data visualisation</span><span class="sv-proof" data-i18n="skills.proof.project">project</span></a></li>
+        </ul>
       </div>
+      <div class="sv-card sv-card--architecture">
+        <h3 class="sv-head"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="skills.groups.scale">Scale</span></h3>
+        <ul class="sv-chips">
+          <li><a class="sv-chip sv-feat" href="#proj-microfrontend"><span>Microfrontends</span><span class="sv-proof" data-i18n="skills.proof.project">project</span></a></li>
+          <li><a class="sv-chip" href="https://frontendcasebook.com/hydration-two-trees/"><span>Next.js &amp; SSR</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
+          <li><a class="sv-chip" href="https://frontendcasebook.com/lcp-not-hero-image/"><span>Core Web Vitals</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
+          <li><a class="sv-chip" href="https://frontendcasebook.com/url-as-source-of-truth/"><span data-i18n="skills.items.stateArch">State architecture</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
+        </ul>
+      </div>
+      <div class="sv-card sv-card--testing">
+        <h3 class="sv-head"><svg class="icon" aria-hidden="true"><use href="#i-beaker"/></svg><span data-i18n="skills.groups.ship">Test &amp; ship</span></h3>
+        <ul class="sv-chips">
+          <li><a class="sv-chip sv-feat" href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/tree/main/tests/e2e"><span>Playwright</span><span class="sv-proof" data-i18n="skills.proof.code">code</span></a></li>
+          <li><a class="sv-chip" href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/tree/main/.github/workflows"><span data-i18n="skills.items.ci">CI pipelines</span><span class="sv-proof" data-i18n="skills.proof.code">code</span></a></li>
+          <li><a class="sv-chip" href="https://frontendcasebook.com/secrets-in-client-bundle/"><span data-i18n="skills.items.security">Frontend security</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
+        </ul>
+      </div>
+      <div class="sv-card sv-card--ai">
+        <h3 class="sv-head"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg><span data-i18n="skills.groups.ai">AI interfaces</span></h3>
+        <ul class="sv-chips">
+          <li><a class="sv-chip sv-feat" href="https://frontendcasebook.com/streaming-tokens-ui-buffer/"><span data-i18n="skills.items.streaming">Streaming LLM UI</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
+          <li><a class="sv-chip" href="#proj-mia"><span data-i18n="skills.items.agents">Agent interfaces</span><span class="sv-proof" data-i18n="skills.proof.project">project</span></a></li>
+          <li><a class="sv-chip" href="https://frontendcasebook.com/mcp-host-client-server/"><span>MCP</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <div class="divider" aria-hidden="true"><hr /></div>
@@ -888,7 +894,7 @@
     <h3 class="writing-subhead" data-i18n="projects.atWork">At work</h3>
     <div class="projects-grid">
 
-      <article class="pc wide fade-up">
+      <article class="pc wide fade-up" id="proj-microfrontend">
         <p class="pc-type" data-i18n="projects.microfrontend.type">Architecture · Tekion</p>
         <h3 class="pc-name" data-i18n="projects.microfrontend.title">Microfrontend Architecture at Scale</h3>
         <p class="pc-desc" data-i18n="projects.microfrontend.desc">Architected and shipped a production microfrontend system using Webpack Module Federation across 10+ mission-critical enterprise automotive retail modules, each owned by an independent squad. Code splitting and Lighthouse budgets in CI guarded load time across dealership and OEM workflows.</p>
@@ -901,7 +907,7 @@
         </div>
       </article>
 
-      <article class="pc fade-up">
+      <article class="pc fade-up" id="proj-wris">
         <p class="pc-type" data-i18n="projects.wris.type">GovTech · Vassar Labs</p>
         <h3 class="pc-name" data-i18n="projects.wris.title">Kerala-WRIS Water Intelligence Platform</h3>
         <p class="pc-desc" data-i18n="projects.wris.desc">Led frontend development for the Government of Kerala's statewide water resource information system. Built real-time geospatial dashboards over Leaflet with district-level overlays, time-series hydrology charts in Highcharts, and D3.js data-layer visualisations, with frontend caching and request batching to keep API load down.</p>
@@ -914,7 +920,7 @@
         </div>
       </article>
 
-      <article class="pc fade-up">
+      <article class="pc fade-up" id="proj-mia">
         <p class="pc-type" data-i18n="projects.mia.type">AI Product · Lifesight</p>
         <h3 class="pc-name" data-i18n="projects.mia.title">Mia: Agentic AI Analytics Interface</h3>
         <p class="pc-desc" data-i18n="projects.mia.desc">Built the frontend for Lifesight's agentic AI assistant, which interprets complex marketing datasets and surfaces attribution insights through a streaming conversational interface. Implemented real-time LLM response streaming, tool-call visualisation panels that expose reasoning steps, and deep integration with the Unified Measurement OS data layer. Designed to handle ambiguous multi-step queries from non-technical marketing stakeholders with progressive disclosure of confidence and caveats.</p>
@@ -953,7 +959,7 @@
         </div>
       </article>
 
-      <article class="pc fade-up">
+      <article class="pc fade-up" id="proj-components">
         <p class="pc-type" data-i18n="projects.componentLib.type">Design System · Tekion</p>
         <h3 class="pc-name" data-i18n="projects.componentLib.title">Enterprise Component Library</h3>
         <p class="pc-desc" data-i18n="projects.componentLib.desc">Designed and maintained a Storybook-documented shared component library used across 10+ product modules at Tekion. Built 20+ reusable, accessible UI components with full TypeScript typing, WCAG 2.1 compliance, and interactive documentation.</p>
@@ -1354,7 +1360,6 @@
 <script src="/assets/nav.js" defer></script>
 <script src="/assets/visuals.js" defer></script>
 <script src="/assets/vitals-readout.js" defer></script>
-<script src="/assets/js/skills-casebook-links.js" defer></script>
 <script src="/assets/contact.js?v=__AP_BUILD_ID__" defer></script>
 <!-- ── Cloudflare Web Analytics ──────────────────────────────────
      SETUP: Create a site at https://dash.cloudflare.com → Web Analytics
