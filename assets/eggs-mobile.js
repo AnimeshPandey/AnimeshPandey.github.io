@@ -63,20 +63,18 @@
       '</div>';
     document.body.appendChild(card);
 
-    var open = false, timer;
+    var open = false;
 
     function openCard() {
       if (open) return;
       open = true;
       card.classList.add('open');
       card.querySelector('.egg-close').focus();
-      timer = setTimeout(closeCard, 6000);
     }
 
     function closeCard() {
       if (!open) return;
       open = false;
-      clearTimeout(timer);
       card.classList.remove('open');
       badge.focus();
     }
