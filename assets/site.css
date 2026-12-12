@@ -330,8 +330,8 @@ main > section > h2 em, .contact-intro > h2 em { font-style: italic; color: var(
 .st-status { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; height: 2lh; font: 500 var(--fs-micro)/1.4 var(--mono); color: var(--ink-2); }
 .st-case { height: 1lh; margin-top: 2px; overflow: hidden; font-size: var(--fs-small); white-space: nowrap; text-overflow: ellipsis; }
 @container (max-width: 300px) {
-  .st-table .trend { display: none; }
-  .st-table th, .st-table td { padding: 0 6px; }
+  .st-table .trend, .st-naive tr > :nth-child(4) { display: none; }
+  .st-table th, .st-table td, .st-naive th, .st-naive td { padding: 0 6px; }
   .st-load { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .st-load > div:nth-child(3) { border-inline-start: 0; }
   .st-load > div:nth-child(n+3) { border-top: 1px solid var(--border); }
@@ -750,3 +750,17 @@ a:focus-visible svg:has(> use[href="#i-external"]) { transform: translate(2px, -
   #projects.is-folded:has([value="prod"]:checked) .pc:nth-child(n+4 of [data-g~="prod"]):not(:target),
   #projects.is-folded:has([value="all"]:checked) .pc:nth-child(n+4 of .pc):not(:target) { display: none; }
 }
+
+.settle, .swap { animation: swap var(--dur-base) var(--ease-out); }
+@keyframes swap { from { opacity: 0; transform: translateY(.3em); filter: blur(2px); } }
+svg.swap { animation-name: icon-swap; animation-duration: var(--dur-quick); }
+@keyframes icon-swap { from { opacity: 0; transform: scale(.8); filter: blur(2px); } }
+.st-reveal tr { animation: swap var(--dur-base) var(--ease-out); }
+.st-status.is-loading { background: linear-gradient(90deg, var(--ink-2) 35%, var(--ink) 50%, var(--ink-2) 65%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 1.4s linear infinite; }
+.chip[aria-pressed="true"]::before {
+  width: 11px; height: 11px; border: 0; border-radius: 0; box-shadow: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.6 2.6L10 3.4' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: wipe var(--dur-base) var(--ease-out);
+}
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } }
+@media (prefers-reduced-motion: reduce) { .st-status.is-loading { animation: none; background: none; color: var(--ink-2); } }

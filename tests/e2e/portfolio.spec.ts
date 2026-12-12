@@ -217,3 +217,42 @@ test.describe('200% text', () => {
     });
   }
 });
+
+test.describe('Motion kit', () => {
+  test('pressed chips draw a check, slow network shimmers then reveals, readings settle', async ({ page }) => {
+    await page.goto('/');
+    const slow = page.locator('[data-break="slow"]');
+    const before = (sel: string) => page.locator(sel).evaluate((el) => getComputedStyle(el, '::before').maskImage);
+    expect(await before('[data-break="slow"]')).toBe('none');
+    await slow.click();
+    expect(await before('[data-break="slow"]')).toContain('svg');
+    await expect(page.locator('#st-status')).toHaveClass(/is-loading/);
+    await expect(page.locator('#st-m-ms')).toHaveClass(/settle/);
+    await expect(page.locator('#st-status')).not.toHaveClass(/is-loading/, { timeout: 3000 });
+    await expect(page.locator('#st-status')).toHaveClass(/swap/);
+  });
+
+  test('Copy email swaps the icon and label, then swaps back', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/');
+    const btn = page.locator('#copyEmailBtn');
+    await btn.click();
+    await expect(btn.locator('span')).toHaveText(/Copied/);
+    await expect(btn.locator('svg')).toHaveClass(/swap/);
+    await expect(btn.locator('use')).toHaveAttribute('href', '#i-check');
+    await expect(btn.locator('use')).toHaveAttribute('href', '#i-copy', { timeout: 3500 });
+  });
+
+  test('reduced motion keeps the state changes and drops the movement', async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    await page.locator('[data-break="slow"]').click();
+    const st = page.locator('#st-status');
+    await expect(st).toHaveClass(/is-loading/);
+    expect(await st.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+    expect(await page.locator('#st-m-ms').evaluate((el) => getComputedStyle(el).animationDuration)).toBe('0s');
+    await ctx.close();
+  });
+});
+

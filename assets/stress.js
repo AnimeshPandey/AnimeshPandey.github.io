@@ -30,8 +30,10 @@
     if (!el || el.textContent === v) return;
     el.textContent = v;
     el.parentNode.classList.remove('bump');
+    el.classList.remove('settle');
     void el.offsetWidth;
     el.parentNode.classList.add('bump');
+    el.classList.add('settle');
   }
 
   function rnd(i, k) { var x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }
@@ -122,10 +124,21 @@
   function active() { return Object.keys(on).filter(function (x) { return on[x]; }); }
   function say(sr) {
     var note = lastNote ? t(NOTES[lastNote], '') : t('idle', '5 customers. Press a chip to break it.');
-    status.innerHTML = esc(note) + (sr ? ' <span class="visually-hidden">' + esc(sr) + '</span>' : '');
+    var html = esc(note) + (sr ? ' <span class="visually-hidden">' + esc(sr) + '</span>' : '');
+    status.classList.toggle('is-loading', !!(on.slow && loading && !on.empty));
+    if (status.innerHTML === html) return meter('cases', active().length + '/7');
+    status.innerHTML = html;
+    status.classList.remove('swap');
+    void status.offsetWidth;
+    status.classList.add('swap');
     meter('cases', active().length + '/7');
   }
-  function render() { draw(); paintNaive(); }
+  function syncCols() {
+    var a = table.tHead && table.tHead.rows[0], b = cmp && cmp.querySelector('.st-naive thead tr');
+    if (!a || !b || !cmp.classList.contains('is-cmp')) return;
+    for (var i = 1; i < b.cells.length; i++) b.cells[i].style.width = a.cells[i].offsetWidth + 'px';
+  }
+  function render() { draw(); paintNaive(); syncCols(); }
   function draw() {
     var old = card.querySelector('.st-empty');
     if (old) old.remove();
@@ -142,12 +155,18 @@
       return say();
     }
     if (on.slow && loading) {
+      body.dataset.skel = '1';
       body.innerHTML = Array.from({ length: 5 }, function () { return '<tr aria-hidden="true">' + '<td><span class="st-skel"></span></td>'.repeat(4) + '</tr>'; }).join('');
       meter('rows', '…'); meter('dom', '5'); meter('ms', '—');
       return say(t('loading', 'Loading on a slow connection…'));
     }
     var t0 = performance.now();
     var painted = paintRows();
+    if (body.dataset.skel) {
+      delete body.dataset.skel;
+      body.classList.add('st-reveal');
+      setTimeout(function () { body.classList.remove('st-reveal'); }, 400);
+    }
     void frame.offsetHeight;
     var ms = Math.max(0.1, performance.now() - t0);
     ms = ms < 10 ? ms.toFixed(1) : String(Math.round(ms));

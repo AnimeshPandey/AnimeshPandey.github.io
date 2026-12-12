@@ -19,7 +19,9 @@
 
   function setThreshold(el, value, good, needsImprovement) {
     if (!el) return;
-    el.classList.remove('hc-vital--good', 'hc-vital--ok', 'hc-vital--poor');
+    el.classList.remove('hc-vital--good', 'hc-vital--ok', 'hc-vital--poor', 'settle');
+    void el.offsetWidth;
+    el.classList.add('settle');
     if (value <= good) el.classList.add('hc-vital--good');
     else if (value <= needsImprovement) el.classList.add('hc-vital--ok');
     else el.classList.add('hc-vital--poor');

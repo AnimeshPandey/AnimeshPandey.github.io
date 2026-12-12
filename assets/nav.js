@@ -123,13 +123,17 @@
     document.querySelectorAll('[data-copy-email]').forEach(function (btn) {
       if (!navigator.clipboard) { btn.hidden = true; return; }
       var use = btn.querySelector('use'), label = btn.querySelector('span');
+      function swap(icon, text) {
+        if (use) use.setAttribute('href', icon);
+        label.textContent = text;
+        [use && use.parentNode, label].forEach(function (el) { if (!el) return; el.classList.remove('swap'); void el.getBoundingClientRect(); el.classList.add('swap'); });
+      }
       btn.addEventListener('click', function () {
         navigator.clipboard.writeText(email).then(function () {
           var was = label.textContent;
-          if (use) use.setAttribute('href', '#i-check');
-          label.textContent = t('footer.copied', 'Copied');
+          swap('#i-check', t('footer.copied', 'Copied'));
           toast(t('footer.emailCopied', 'Email copied'));
-          setTimeout(function () { if (use) use.setAttribute('href', '#i-copy'); label.textContent = was; }, 2000);
+          setTimeout(function () { swap('#i-copy', was); }, 2000);
         }).catch(function () { location.href = 'mailto:' + email; });
       });
     });
