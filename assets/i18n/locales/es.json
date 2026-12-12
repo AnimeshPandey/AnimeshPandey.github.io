@@ -142,7 +142,7 @@
     }
   },
   "projects": {
-    "intro": "Trabajo seleccionado en analítica SaaS, retail automotriz y GovTech.",
+    "intro": "Dos proyectos públicos que puedes abrir hoy y, después, trabajo seleccionado en analítica SaaS, retail automotriz y GovTech.",
     "showMore": "Ver 3 proyectos más",
     "microfrontend": {
       "type": "Arquitectura · Tekion",
@@ -197,12 +197,13 @@
       "title": "Guardián de Rendimiento en CI",
       "desc": "Pipeline de GitHub Actions que ejecuta Lighthouse CI contra cada pull request, bloqueando merges automáticamente cuando Core Web Vitals o el tamaño del bundle regresa. Publica un comentario de PR con tablas de métricas antes/después.",
       "metric": "12 regresiones detectadas en el primer mes · cobertura CI completa"
-    }
+    },
+    "atWork": "En el trabajo"
   },
   "writing": {
-    "casebookKicker": "// casos de estudio",
+    "casebookKicker": "// trabajo público",
     "casebookTitle": "El Casebook de Frontend",
-    "casebookDesc": "31 casos de estudio de frontend en vivo y desplazables sobre skeleton screens, rendimiento percibido y UIs de streaming. Cada uno tiene una demo interactiva y niveles de lectura para ingenieros junior, mid y staff.",
+    "casebookDesc": "Casos de estudio de frontend interactivos, desde el tamaño de los objetivos táctiles y los saltos de diseño hasta la identidad de las keys en React. Cada uno tiene una demo para probar y niveles de lectura para ingenieros junior, mid y staff.",
     "casebookBtn": "Explorar el Casebook",
     "fdmLead": "También escribí:",
     "fdmDesc": ", un libro abierto de diseño de sistemas frontend ejecutable, con demos, retos y simulacros de entrevista.",
@@ -268,7 +269,8 @@
         "title": "Sitios Estáticos que se Sienten Premium Sin un Framework",
         "excerpt": "Tokens, funcionalidades lazy y disciplina: cómo está estructurado este portfolio y por qué."
       }
-    }
+    },
+    "casebookNote": "Lo nuevo y extenso lo publico en <a href=\"https://frontendcasebook.com/\">The Frontend Casebook</a>."
   },
   "education": {
     "heading": "Dónde <em>estudié</em>",

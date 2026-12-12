@@ -143,7 +143,7 @@
     }
   },
   "projects": {
-    "intro": "Selected work across SaaS analytics, automotive retail, and GovTech.",
+    "intro": "Two public projects you can open today, then selected work across SaaS analytics, automotive retail and GovTech.",
     "showMore": "Show 3 more projects",
     "microfrontend": {
       "type": "Architecture · Tekion",
@@ -198,12 +198,13 @@
       "title": "Performance CI Guard",
       "desc": "GitHub Actions pipeline that runs Lighthouse CI against a Playwright-rendered preview deployment on every pull request, automatically blocking merges when Core Web Vitals or bundle size regresses. Posts a generated PR comment with before/after metric tables, a bundle diff, and a 30-day trend sparkline.",
       "metric": "12 regressions caught in month 1 · full CI coverage"
-    }
+    },
+    "atWork": "At work"
   },
   "writing": {
-    "casebookKicker": "// case studies",
+    "casebookKicker": "// public work",
     "casebookTitle": "The Frontend Casebook",
-    "casebookDesc": "31 live, scrollable frontend case studies on skeleton screens, perceived performance and streaming UIs. Each has an interactive demo and reading levels for junior, mid and staff engineers.",
+    "casebookDesc": "Interactive frontend case studies, from tap-target sizing and layout shift to React key identity. Each has a demo you can play with and reading levels for junior, mid and staff engineers.",
     "casebookBtn": "Explore the Casebook",
     "fdmLead": "Also by me:",
     "fdmDesc": ", an open book of runnable frontend system design with demos, challenges and interview mocks.",
@@ -269,7 +270,8 @@
         "title": "Static Sites That Feel Premium Without a Framework",
         "excerpt": "Tokens, lazy features and discipline: how this portfolio is structured and why."
       }
-    }
+    },
+    "casebookNote": "New long-form writing goes to <a href=\"https://frontendcasebook.com/\">The Frontend Casebook</a>."
   },
   "education": {
     "heading": "Where I <em>studied</em>",
