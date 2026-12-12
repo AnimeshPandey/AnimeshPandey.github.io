@@ -137,7 +137,7 @@
 /* Trigger hint injected by JS */
 .egg-orbit-cue {
   display: block; font-family: var(--mono); font-size: 11px;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--sage, #4E7A68);
+  letter-spacing: .1em; text-transform: uppercase; color: var(--ok);
   margin-top: 6px; opacity: 0; transition: opacity .4s ease;
   pointer-events: none; user-select: none;
 }

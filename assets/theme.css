@@ -29,9 +29,6 @@
   --accent-dim:     rgba(217,72,31,.12);
   --accent-contrast: #000000;
   --accent-ink:     #A93716;
-  --sage:           #4E7A68;
-  --sage-bg:        #D3E8DF;
-  --sage-ink:       #1F6A48;
   --border:         #E0E0DB;
   --border-2:       #CACAC4;
   --line-strong:    #7A7A75;
@@ -62,9 +59,6 @@
   --accent-dim:     rgba(240,100,58,.10);
   --accent-contrast: #000000;
   --accent-ink:     #F0643A;
-  --sage:           #7BAF98;
-  --sage-bg:        rgba(78,122,104,.18);
-  --sage-ink:       #6CC490;
   --border:         #2A2A29;
   --border-2:       #383836;
   --line-strong:    #737370;
@@ -90,9 +84,6 @@
   --accent-dim:     rgba(45,122,79,.12);
   --accent-contrast: #FFFFFF; /* #2D7A4F is 5.24:1 vs white (passes WCAG AA), 4.01:1 vs black (fails) */
   --accent-ink:     #296E47; /* text-on-page-bg; raw #2D7A4F is 4.37:1 vs --surface-2 (fails), darkened 10% toward black passes 4.73:1 */
-  --sage:           #2D7A4F;
-  --sage-bg:        rgba(45,122,79,.12);
-  --sage-ink:       #2a734a; /* text-on-sage-bg; raw #2D7A4F is 4.16:1 vs composite --sage-bg (fails), darkened 6% toward black passes 4.57:1 */
   --border:         #C8D9C4;
   --border-2:       #B5C9B0;
   --line-strong:    #71806D;
@@ -120,9 +111,6 @@
   --accent-dim:     rgba(59,191,191,.10);
   --accent-contrast: #000000; /* #3BBFBF is 2.24:1 vs white (fails WCAG AA), 9.39:1 vs black */
   --accent-ink:     #3BBFBF; /* already passes as body text: 7.76:1 vs --bg */
-  --sage:           #5BBFAA;
-  --sage-bg:        rgba(91,191,170,.14);
-  --sage-ink:       #5BBFAA; /* already passes as text-on-sage-bg: 6.06:1 */
   --border:         #23323E;
   --border-2:       #2E4050;
   --line-strong:    #707F8B;
@@ -151,9 +139,6 @@
   --accent-dim:     rgba(212,168,64,.10);
   --accent-contrast: #000000; /* #D4A840 is 2.22:1 vs white (fails WCAG AA), 9.47:1 vs black */
   --accent-ink:     #D4A840; /* already passes as body text: 8.23:1 vs --bg */
-  --sage:           #A87AC0;
-  --sage-bg:        rgba(168,122,192,.14);
-  --sage-ink:       #a97bc1; /* raw #A87AC0 is 4.51:1 vs composite --sage-bg (borderline), lightened 1% toward white passes 4.57:1 with margin */
   --border:         #2E2438;
   --border-2:       #3C3050;
   --line-strong:    #796F89;
@@ -181,9 +166,6 @@
   --accent-dim:     rgba(255,215,0,.10);
   --accent-contrast: #000000; /* #FFD700 is 1.4:1 vs white (fails WCAG AA), 14.97:1 vs black */
   --accent-ink:     #FFD700; /* already passes as body text: 14.97:1 vs --bg */
-  --sage:           #44DD88;
-  --sage-bg:        rgba(68,221,136,.15);
-  --sage-ink:       #44DD88; /* already passes as text-on-sage-bg: 9.63:1 */
   --border:         #333333;
   --border-2:       #555555;
   --line-strong:    #999999;
@@ -212,9 +194,6 @@
     --accent-dim:     rgba(240,100,58,.10);
     --accent-contrast: #000000;
     --accent-ink:     #F0643A;
-    --sage:           #7BAF98;
-    --sage-bg:        rgba(78,122,104,.18);
-    --sage-ink:       #6CC490;
     --border:         #2A2A29;
     --border-2:       #383836;
     --line-strong:    #737370;
