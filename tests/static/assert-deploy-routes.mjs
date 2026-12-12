@@ -4,7 +4,7 @@ import path from 'path';
 import { deployRoot } from './deploy-root.mjs';
 
 const DEPLOY = deployRoot();
-const REQUIRED = ['index.html', 'es/index.html', 'hi/index.html', '404.html', 'assets/sw-migrate.js', 'sw.js', 'contrast-audit/index.html', 'cases/index.html'];
+const REQUIRED = ['index.html', 'es/index.html', 'hi/index.html', '404.html', 'assets/sw-migrate.js', 'sw.js', 'contrast-audit/index.html', 'redesign-2026/index.html', 'cases/index.html'];
 const errors = REQUIRED.filter((rel) => !fs.existsSync(path.join(DEPLOY, rel))).map((rel) => `missing ${rel}`);
 
 const redirects = JSON.parse(fs.readFileSync(new URL('../../site/src/_data/casesRedirects.json', import.meta.url), 'utf8'));
