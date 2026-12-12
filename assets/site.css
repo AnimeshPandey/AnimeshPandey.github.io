@@ -151,7 +151,7 @@ a.plate:hover { border-color: var(--line-strong); background: var(--surface-2); 
 
 /* Drawer */
 #nav-overlay {
-  position: fixed; inset: 0; z-index: var(--z-overlay); background: rgba(0, 0, 0, .4);
+  position: fixed; inset: 0; z-index: var(--z-overlay); background: var(--scrim);
   opacity: 0; visibility: hidden; transition: opacity var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
 }
 #nav-overlay.open { opacity: 1; visibility: visible; transition-delay: 0s; }
@@ -257,7 +257,7 @@ main > section > h2 em, .contact-intro > h2 em { font-style: italic; color: var(
 @media (pointer: coarse) { .chip { min-height: 40px; } }
 @media (max-width: 639px) {
   .st-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--sp-4)); padding: 4px var(--sp-4); scroll-padding-inline: var(--sp-4); scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--sp-4), #000 calc(100% - var(--sp-6)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--sp-4), #000 calc(100% - var(--sp-6)), transparent); }
+    -webkit-mask-image: linear-gradient(90deg, transparent, var(--black) var(--sp-4), var(--black) calc(100% - var(--sp-6)), transparent); mask-image: linear-gradient(90deg, transparent, var(--black) var(--sp-4), var(--black) calc(100% - var(--sp-6)), transparent); }
   .st-chips::-webkit-scrollbar { display: none; }
 }
 .st-load { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--sp-3); overflow: hidden; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-sm); }
@@ -352,7 +352,7 @@ a.shelf-item:hover .shelf-name { color: var(--accent-ink); text-decoration: unde
 .t-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); font-size: var(--fs-small); color: var(--ink-2); }
 .t-date { font: 500 var(--fs-micro)/1.4 var(--mono); color: var(--ink-3); width: 100%; }
 .t-logo { flex: none; width: 28px; height: 28px; border-radius: var(--r-sm); box-shadow: 0 0 0 1px var(--border); object-fit: contain; }
-.t-logo--vassar { padding: 3px; background: #fff; }
+.t-logo--vassar { padding: 3px; background: var(--white); }
 .t-co { font-weight: 650; color: var(--ink); text-decoration: none; }
 .t-co:hover { text-decoration: underline; }
 .t-loc { display: inline-flex; align-items: center; gap: 4px; }
@@ -563,7 +563,7 @@ dialog.sheet {
   width: min(560px, calc(100vw - 2 * var(--page-pad))); max-height: calc(100dvh - 2 * var(--sp-5)); padding: var(--sp-5);
   color: var(--ink); background: var(--bg); border: 1px solid var(--border-2); border-radius: var(--r-md); box-shadow: var(--shadow-overlay);
 }
-dialog.sheet::backdrop { background: rgba(0, 0, 0, .45); }
+dialog.sheet::backdrop { background: var(--scrim); }
 dialog.sheet[open] { animation: sheet-in var(--dur-base) var(--ease-out); }
 @keyframes sheet-in { from { opacity: 0; transform: translateY(12px); } }
 .sheet-head { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); }
@@ -573,9 +573,9 @@ dialog.sheet[open] { animation: sheet-in var(--dur-base) var(--ease-out); }
 .keys dd { color: var(--ink-2); font-size: var(--fs-small); }
 dialog.sheet-wide { width: min(960px, calc(100vw - 2 * var(--page-pad))); height: calc(100dvh - 2 * var(--sp-5)); display: none; flex-direction: column; }
 dialog.sheet-wide[open] { display: flex; }
-.resume-embed { flex: 1; width: 100%; border: 1px solid var(--border); border-radius: var(--r-sm); background: #fff; }
+.resume-embed { flex: 1; width: 100%; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--white); }
 
-.perf-panel { position: fixed; inset: 0; z-index: var(--z-egg); display: grid; place-items: center; background: rgba(0, 0, 0, .4); }
+.perf-panel { position: fixed; inset: 0; z-index: var(--z-egg); display: grid; place-items: center; background: var(--scrim); }
 .perf-panel-inner { min-width: 240px; padding: var(--sp-4); font: 500 var(--fs-small)/1.6 var(--mono); color: var(--ink); background: var(--bg); border: 1px solid var(--border-2); border-radius: var(--r-md); box-shadow: var(--shadow-overlay); }
 .perf-panel-label { color: var(--ink-3); margin-bottom: var(--sp-2); }
 .perf-row { display: flex; justify-content: space-between; gap: var(--sp-5); }
@@ -648,5 +648,5 @@ dialog.sheet-wide[open] { display: flex; }
 
 @media print {
   .site-header, .drawer, #nav-overlay, .site-footer, .float-pair, .progress-bar, .toast, .skip-link { display: none !important; }
-  body { background: #fff; color: #000; }
+  body { background: var(--white); color: var(--black); }
 }

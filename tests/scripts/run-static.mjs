@@ -22,6 +22,7 @@ const scripts = [
   'assert-portfolio-reading-time-honesty.mjs',
   'assert-no-hardcoded-metrics.mjs',
   'assert-no-em-dashes.mjs',
+  'assert-no-raw-colours.mjs',
 ];
 
 let failed = 0;

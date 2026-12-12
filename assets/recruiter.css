@@ -1,5 +1,5 @@
 .rm-panel { position: fixed; inset: 0; z-index: var(--z-overlay); display: flex; justify-content: flex-end; }
-.rm-panel-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .45); opacity: 0; transition: opacity var(--dur-slow) var(--ease-out); }
+.rm-panel-backdrop { position: absolute; inset: 0; background: var(--scrim); opacity: 0; transition: opacity var(--dur-slow) var(--ease-out); }
 .rm-panel-sheet {
   position: relative; display: flex; flex-direction: column; width: 100%; max-height: 92dvh; margin-top: auto;
   background: var(--bg); border-top: 1px solid var(--border-2); border-radius: var(--r-md) var(--r-md) 0 0; box-shadow: var(--shadow-overlay);

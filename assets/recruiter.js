@@ -28,7 +28,6 @@
   var sheet    = panel && panel.querySelector('.rm-panel-sheet');
   var bodyEl   = d.getElementById('rm-body');
   var closeBtn = d.getElementById('rm-panel-close');
-  var minBtn   = d.getElementById('rm-panel-minimize');
   var copyBtn  = d.getElementById('rm-copy-brief');
 
   if (!panel || !bodyEl) return;
@@ -422,7 +421,6 @@
 
   // Close / minimize buttons
   if (closeBtn) closeBtn.addEventListener('click', function () { close(); });
-  if (minBtn)   minBtn.addEventListener('click',   function () { close(); }); // v1: minimize = close
 
   // Tap backdrop to close
   if (backdrop) {
