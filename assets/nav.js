@@ -161,6 +161,20 @@
     sync();
   }
 
+  function initFolds() {
+    document.querySelectorAll('[data-fold]').forEach(function (btn) {
+      var box = $(btn.dataset.fold);
+      if (!box) return;
+      box.classList.add('is-folded');
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        var open = !box.classList.toggle('is-folded');
+        btn.setAttribute('aria-expanded', String(open));
+        if (!open) btn.scrollIntoView({ block: 'nearest' });
+      });
+    });
+  }
+
   function initBar() {
     var h = document.querySelector('.site-header'), lastY = scrollY;
     if (!h) return;
@@ -195,6 +209,7 @@
     initDialogs();
     initCopy();
     initFloat();
+    initFolds();
     initBar();
     initColophon();
   }

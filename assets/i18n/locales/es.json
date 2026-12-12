@@ -466,5 +466,11 @@
     "perf": "Estadísticas de la página en vivo",
     "hire": "Escríbelo para ir al formulario de contacto",
     "constellation": "Abrir la constelación de habilidades"
+  },
+  "fold": {
+    "showSkills": "Mostrar habilidades",
+    "hideSkills": "Ocultar habilidades",
+    "moreProjects": "Ver más proyectos",
+    "fewerProjects": "Ver menos proyectos"
   }
 }

@@ -737,3 +737,16 @@ a:focus-visible svg:has(> use[href="#i-external"]) { transform: translate(2px, -
   .site-header.is-tucked { transform: translateY(-100%); }
   .site-header.is-scrolled .brand-name { display: none; }
 }
+
+.fold-btn { margin-top: var(--sp-4); }
+.fold-btn[aria-expanded="false"] > :last-child, .fold-btn[aria-expanded="true"] > :first-child { display: none; }
+#projects:has([value="earlier"]:checked) .fold-btn { display: none; }
+@media (min-width: 640px) { .fold-btn { display: none; } }
+@media (max-width: 639px) {
+  #skills.is-folded .sv-grid,
+  #projects.is-folded:has([value="top"]:checked) .pc:nth-child(n+4 of [data-g~="top"]):not(:target),
+  #projects.is-folded:has([value="speed"]:checked) .pc:nth-child(n+4 of [data-g~="speed"]):not(:target),
+  #projects.is-folded:has([value="rel"]:checked) .pc:nth-child(n+4 of [data-g~="rel"]):not(:target),
+  #projects.is-folded:has([value="prod"]:checked) .pc:nth-child(n+4 of [data-g~="prod"]):not(:target),
+  #projects.is-folded:has([value="all"]:checked) .pc:nth-child(n+4 of .pc):not(:target) { display: none; }
+}

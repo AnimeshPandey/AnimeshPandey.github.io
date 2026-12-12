@@ -292,3 +292,33 @@ test.describe('Floating pair', () => {
   });
 });
 
+test.describe('Phone folds', () => {
+  test('Skills and projects past the third fold on phones, open on tap, and a linked card still shows', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const cards = page.locator('#projects .pc:visible');
+    await expect(cards).toHaveCount(3);
+    const more = page.locator('[data-fold="projects"]');
+    await more.click();
+    await expect(more).toHaveAttribute('aria-expanded', 'true');
+    await expect(cards).toHaveCount(6);
+    await page.locator('#projects label:has([value="all"])').click();
+    await expect(cards).toHaveCount(15);
+    await more.click();
+    await expect(cards).toHaveCount(3);
+    await expect(page.locator('#skills .sv-grid')).toBeHidden();
+    await page.locator('[data-fold="skills"]').click();
+    await expect(page.locator('#skills .sv-grid')).toBeVisible();
+    await page.goto('/#proj-microfrontend');
+    await expect(page.locator('#proj-microfrontend')).toBeVisible();
+  });
+
+  test('desktop shows everything with no fold buttons', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 800 });
+    await page.goto('/');
+    await expect(page.locator('#projects .pc:visible')).toHaveCount(6);
+    await expect(page.locator('#skills .sv-grid')).toBeVisible();
+    await expect(page.locator('.fold-btn:visible')).toHaveCount(0);
+  });
+});
+

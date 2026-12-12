@@ -466,5 +466,11 @@
     "perf": "Live page stats",
     "hire": "Type it to jump to the contact form",
     "constellation": "Open the skills constellation"
+  },
+  "fold": {
+    "showSkills": "Show skills",
+    "hideSkills": "Hide skills",
+    "moreProjects": "Show more projects",
+    "fewerProjects": "Show fewer projects"
   }
 }
