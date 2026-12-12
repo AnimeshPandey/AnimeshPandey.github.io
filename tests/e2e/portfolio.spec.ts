@@ -153,3 +153,24 @@ test.describe('Proof shelf', () => {
     await expect(page.locator('.flip-all')).toBeVisible();
   });
 });
+
+test.describe('Typical vs mine', () => {
+  test('a chip reveals the split; the typical half shows the bugs and the slider moves by key', async ({ page }) => {
+    await page.goto('/');
+    const split = page.locator('#st-split');
+    await expect(split).toBeHidden();
+    await page.click('.chip[data-break="missing"]');
+    await expect(split).toBeVisible();
+    const naive = page.locator('#st-naive-body');
+    await expect(naive).toContainText('NaN');
+    await expect(naive).toContainText('$0');
+    await expect(page.locator('#st-body')).not.toContainText('NaN');
+    await split.focus();
+    await page.keyboard.press('Home');
+    await expect(split).toHaveAttribute('aria-valuenow', '0');
+    await page.keyboard.press('ArrowRight');
+    await expect(split).toHaveAttribute('aria-valuenow', '5');
+    await page.click('.chip[data-break="missing"]');
+    await expect(split).toBeHidden();
+  });
+});
