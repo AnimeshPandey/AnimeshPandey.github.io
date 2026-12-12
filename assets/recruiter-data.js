@@ -44,8 +44,8 @@
     },
 
     executiveSummary: [
-      'Senior frontend engineer with 7+ years of product frontends: marketing measurement at Lifesight, automotive retail at Tekion (50k+ daily users), and government water dashboards at Vassar Labs.',
-      'At Lifesight, works on the frontend of the Unified Measurement OS: 405 merged pull requests in six months on the new Vite and TanStack app (mostly the budget planner, then store-visit measurement, creatives and attribution), and the checks on every merge cut from a 26-minute median to under 8.',
+      'Senior frontend engineer with 7+ years of data-heavy product frontends: analytics SaaS at Lifesight, automotive retail at Tekion (50k+ daily users), and government water dashboards at Vassar Labs.',
+      'At Lifesight, builds the screens for jobs that run for minutes, data imports and reports, and owns platform health: checks on every change down from a 26-minute median to under 8, layout shift on the worst phone page from 0.136 to 0.004, and server errors that no longer sign people out.',
       'At Tekion, owned 10+ automotive retail modules, designed microfrontends on Webpack Module Federation, and built a Storybook component library; load times dropped by up to 30%.'
     ],
 
@@ -53,7 +53,7 @@
       { label: 'Experience',  value: '7+ years' },
       { label: 'Scale',       value: '50k+ daily users' },
       { label: 'Core stack',  value: 'React · TS · TanStack' },
-      { label: 'Domains',     value: 'SaaS · MMM · Automotive · GovTech' },
+      { label: 'Domains',     value: 'Analytics SaaS · Automotive · GovTech' },
       {
         label: 'Education',
         value: 'B.Tech CSE · IIITDM Jabalpur · ' + (edu.end || 2019)
@@ -62,7 +62,7 @@
 
     fitSignals: [
       'Platform health: CI time, bundle and route budgets, layout shift, measured before and after',
-      'Data-dense product screens: a budget planner, attribution tables, geospatial dashboards',
+      'Data-dense product screens: long-running jobs, large tables, geospatial dashboards',
       'Failure handling: one error framework, built in two stacks'
     ],
 
@@ -72,7 +72,7 @@
         label:  (lifesightJobs[0] && lifesightJobs[0].company) || 'Lifesight',
         role:   (lifesightJobs[0] && lifesightJobs[0].role)    || 'Senior Software Engineer',
         period: period(lifesightJobs[0]),
-        detail: (lifesightJobs[0] && lifesightJobs[0].detail)  || 'Unified Measurement OS · budget planner · CI 26 → 8 min',
+        detail: (lifesightJobs[0] && lifesightJobs[0].detail)  || 'Analytics SaaS · long-running jobs · CI 26 → 8 min',
         anchor: '#experience'
       },
       {
@@ -99,8 +99,8 @@
     ],
 
     topProjects: [
-      { name: 'A budget planner for optimizer runs that take minutes', metric: '110 merged PRs · long runs shown honestly', anchor: '#proj-planner', tags: ['React', 'TanStack Query', 'Zustand'] },
-      { name: 'Keeping a large React app fast', metric: 'CI 26 → 8 min median · layout shift 0.136 → 0.004', anchor: '#proj-speed', tags: ['Vite', 'GitHub Actions', 'Playwright'] },
+      { name: 'Jobs that take minutes, shown honestly', metric: 'Honest progress · unsaved edits protected', anchor: '#proj-planner', tags: ['React', 'TanStack Query', 'Zustand'] },
+      { name: 'Keeping a large React app fast', metric: 'Changes land ~18 min sooner · CLS 0.136 → 0.004', anchor: '#proj-speed', tags: ['Vite', 'GitHub Actions', 'Playwright'] },
       { name: 'Microfrontends on Module Federation', metric: '50k+ daily users · load times down up to 30%', anchor: '#proj-microfrontend', tags: ['Module Federation', 'React', 'TypeScript'] }
     ],
 

@@ -1,14 +1,14 @@
 # Animesh Pandey, Senior Frontend Engineer
 
-> Senior Frontend Engineer based in Bangalore, India. 7+ years of product frontends: marketing measurement at Lifesight, automotive retail at Tekion (50k+ daily users) and government water dashboards. Open to connect and collaborate.
+> Senior Frontend Engineer based in Bangalore, India. 7+ years of data-heavy product frontends: analytics SaaS at Lifesight, automotive retail at Tekion (50k+ daily users) and government water dashboards. Open to connect and collaborate.
 
 ## About
 
-Animesh Pandey is a Senior Frontend Engineer currently at Lifesight (Bangalore), working on the frontend of Lifesight's Unified Measurement OS (marketing mix modeling, incrementality testing, causal attribution). Portfolio: https://anmshpndy.com/. Resume (PDF, authoritative for employment dates): https://anmshpndy.com/resume.pdf
+Animesh Pandey is a Senior Frontend Engineer currently at Lifesight (Bangalore), building the frontend of a data-heavy analytics product. Portfolio: https://anmshpndy.com/. Resume (PDF, authoritative for employment dates): https://anmshpndy.com/resume.pdf
 
 ## Experience
 
-- Lifesight: Senior Software Engineer, Dec 2025 to present. Frontend for the Unified Measurement OS. On the new Vite and TanStack app since June 2026: 405 merged pull requests, most of them on the budget planner, then store-visit measurement, creatives, attribution and the causal graph view; the checks on every merge cut from a 26-minute median to under 8; layout shift on the worst phone page cut from 0.136 to 0.004. Before that, about 185 merged pull requests on the older React and Redux-saga app (error framework, route guards, workspace switching).
+- Lifesight: Senior Software Engineer, Dec 2025 to present. Frontend for a data-heavy analytics product, on its older React and Redux-saga app and the Vite and TanStack rewrite. Screens for jobs that run for minutes (progress that tells the truth and recovers when a run fails, saved scenarios, a warning before unsaved edits are lost); a data-import and reporting module (CSV, Amazon S3, Google Cloud Storage, printable report); an error framework that keeps people signed in when an essential API fails. Platform health: checks on every change cut from a 26-minute median to under 8 (each change lands about 18 minutes sooner); the entry bundle back from 540 to 287 kB with budgets on 61 routes; layout shift on the worst phone page cut from 0.136 to 0.004.
 - Tekion: Software Engineer, Apr 2022–Sept 2025. Owned 10+ automotive retail modules used by 50k+ people a day; microfrontends on Webpack Module Federation; Storybook component library; load times down by up to 30%.
 - Tekion: Associate Software Engineer, Jan 2021–Apr 2022. 10+ enterprise automotive-retail modules.
 - Vassar Labs: Software Development Engineer, Jun 2019–Jan 2021. Led the Kerala-WRIS water resource dashboards (Angular 8, Highcharts, Leaflet); API overhead down 30%.

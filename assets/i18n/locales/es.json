@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Animesh Pandey · Ingeniero Frontend Senior | React, TypeScript, Next.js",
-    "description": "Animesh Pandey es Ingeniero Frontend Senior en Bangalore con más de 7 años de frontends de producto: medición de marketing en Lifesight, retail automotriz en Tekion (50k+ usuarios diarios) y paneles de agua para el gobierno."
+    "description": "Animesh Pandey es Ingeniero Frontend Senior en Bangalore con más de 7 años de frontends de producto con muchos datos: SaaS de analítica en Lifesight, retail automotriz en Tekion (50k+ usuarios diarios) y paneles de agua para el gobierno."
   },
   "nav": {
     "about": "Sobre mí",
@@ -41,7 +41,7 @@
     "close": "Cerrar"
   },
   "hero": {
-    "tagline": "Frontends de producto para medición de marketing, retail automotriz y datos de gobierno, desde hace más de 7 años.",
+    "tagline": "Frontends de producto con muchos datos para SaaS de analítica, retail automotriz y gobierno, desde hace más de 7 años.",
     "ctaCasebook": "El Casebook",
     "ctaResume": "Currículum",
     "downloadResume": "Descargar Currículum",
@@ -114,7 +114,7 @@
   },
   "about": {
     "p1": "Soy ingeniero frontend senior en Bangalore, India. Llevo más de 7 años construyendo frontends SaaS para analítica de marketing, retail automotriz y datos hídricos del gobierno.",
-    "p2": "En Lifesight construyo el frontend de una plataforma de medición de marketing: el planificador de presupuesto, la medición de visitas a tienda y las pantallas de atribución, y el trabajo de CI y velocidad que mantiene rápida una app grande de React. Antes pasé más de 4 años en Tekion escalando sistemas frontend para retail automotriz.",
+    "p2": "En Lifesight construyo el frontend de un producto de analítica con muchos datos: trabajos que duran minutos, importación de datos e informes, y el trabajo de velocidad y fiabilidad que mantiene rápida una app grande de React. Antes pasé más de 4 años en Tekion escalando sistemas frontend para retail automotriz.",
     "p3": "Cómo trabajo: encuentro la pantalla lenta o rota con datos reales, escribo la prueba que falla y luego la arreglo. La lectura en vivo de LCP, INP y CLS al principio de esta página es ese hábito aplicado a este sitio.",
     "careerNow": "2025–hoy"
   },
@@ -128,8 +128,8 @@
     },
     "lifesight": {
       "role": "Ingeniero de software senior",
-      "desc": "Frontend del Unified Measurement OS de Lifesight: marketing mix modeling, pruebas de incrementalidad y atribución causal. Desde junio, en la nueva app con Vite y TanStack: el planificador de presupuesto, la medición de visitas a tienda, creatividades, atribución y la vista del grafo causal, además de CI, presupuestos de bundle y layout shift. Antes, unas 185 pull requests fusionadas en la app anterior con React y Redux-saga: un framework de errores, guardas de rutas, cambio de workspace y las pantallas de planificación y modelos.",
-      "outcome": "Fusioné 405 pull requests en seis meses en el nuevo frontend y bajé la mediana de las comprobaciones de cada merge de 26 minutos a menos de 8."
+      "desc": "Frontend de un producto de analítica con muchos datos, tanto en su app anterior con React y Redux como en la reescritura con Vite y TanStack. Construyo las pantallas donde la gente configura trabajos que duran minutos y lee lo que devuelven: configuración en varios pasos, un progreso que dice la verdad y se recupera cuando un trabajo falla, importación de datos e informes imprimibles. También cuido la salud de la app: presupuestos de build que impiden publicar una página lenta y un framework de errores que mantiene la sesión cuando falla una llamada al servidor.",
+      "outcome": "Hice que una app grande de React se publique más rápido y se use con más estabilidad: las comprobaciones de cada cambio vuelven en menos de 8 minutos en lugar de 26, y el layout shift de su peor página en móvil bajó de 0,136 a 0,004."
     },
     "tekion": {
       "role": "Ingeniero de software",
@@ -173,27 +173,27 @@
     "atWork": "En el trabajo",
     "planner": {
       "type": "Producto · Lifesight",
-      "title": "Un planificador de presupuesto para optimizaciones que tardan minutos",
-      "desc": "El planificador de presupuesto se llevó la mayor parte de mi trabajo en el nuevo frontend de Lifesight. El equipo de marketing arma un escenario en un asistente, fija límites por canal y el ritmo mes a mes, y lanza un optimizador que tarda minutos. Construí el asistente, una pantalla de ejecución con una barra de progreso honesta que se recupera si la ejecución falla, planes guardados que conservan sus propios resultados y controles, y un aviso antes de descartar cambios sin guardar.",
-      "metric": "110 pull requests fusionadas · ejecuciones largas mostradas con honestidad"
+      "title": "Trabajos que tardan minutos, mostrados con honestidad",
+      "desc": "Mi mayor trabajo en Lifesight. La gente arma un escenario en un asistente de varios pasos y lanza un trabajo en el servidor que tarda minutos. Construí el asistente y la pantalla de ejecución: un progreso que refleja lo que de verdad hace el servidor y se recupera cuando una ejecución falla, escenarios guardados que se abren con sus propios resultados y un aviso antes de perder cambios sin guardar.",
+      "metric": "Progreso honesto · cambios sin guardar protegidos"
     },
     "speed": {
       "type": "Plataforma · Lifesight",
       "title": "Mantener rápida una app grande de React",
-      "desc": "Medir antes de recortar. Las comprobaciones de cada merge tenían una mediana de 26 minutos; mover los tests de layout a una ejecución nocturna, quitar un typecheck duplicado y arreglar la caché de ESLint la bajaron a menos de 8. Mantuve el bundle de entrada por debajo de su presupuesto de 400 kB (una regresión pasó de 540 a 287 kB), añadí presupuestos para 61 rutas y reduje el layout shift de la peor página en móvil de 0,136 a 0,004.",
-      "metric": "CI de 26 → 8 min de mediana · layout shift 0,136 → 0,004"
+      "desc": "Medir antes de recortar. Las comprobaciones de cada pull request tenían una mediana de 26 minutos; pasar los tests de layout a una ejecución nocturna, quitar un typecheck duplicado y arreglar la caché del lint las dejó por debajo de 8, así que cada cambio llega unos 18 minutos antes. El bundle de entrada volvió de 540 a 287 kB, y los presupuestos sobre él y sobre 61 rutas ahora detienen el build antes de que salga una página lenta. El layout shift de la peor página en móvil pasó de 0,136, por encima del umbral \"bueno\" de 0,1 de Google, a 0,004.",
+      "metric": "Cambios ~18 min antes · CLS 0,136 → 0,004"
     },
     "errors": {
       "type": "Plataforma · Lifesight",
       "title": "Un framework de errores, construido dos veces",
-      "desc": "Errores que dicen qué pasó y qué hacer después, construidos primero en la app anterior con React y Redux-saga y luego en la nueva con TanStack. Los fallos de validación se tratan donde ocurren (API, formularios, rutas, almacenamiento), un 5XX de una API esencial muestra una pantalla de recuperación en vez de cerrar la sesión, y cada informe lleva la sesión, el viewport y las acciones recientes.",
-      "metric": "Dos stacks · un modelo de fallo"
+      "desc": "Antes, un error del servidor cerraba la sesión. Ahora, si falla una API esencial aparece una pantalla de recuperación y la sesión se mantiene, los datos incorrectos se detectan donde entran (respuestas de API, formularios, rutas, almacenamiento) y cada informe de error lleva la sesión, el viewport y las acciones recientes, para que los bugs lleguen listos para reproducir. Construido primero en la app anterior con React y Redux, y otra vez en la reescritura con TanStack.",
+      "metric": "Los errores del servidor ya no cierran la sesión"
     },
     "visits": {
       "type": "Producto · Lifesight",
-      "title": "Medición de visitas a tienda, de principio a fin",
-      "desc": "Construí el módulo que mide las visitas a tienda de una campaña: configurar un estudio, importar datos desde CSV, Amazon S3 o Google Cloud Storage, el análisis diario de visitas y un informe imprimible de un estudio terminado.",
-      "metric": "41 pull requests fusionadas · un módulo de principio a fin"
+      "title": "Un módulo de importación de datos e informes, de principio a fin",
+      "desc": "Llevé un módulo de la primera pantalla a un resultado para compartir: la gente configura un análisis, trae sus propios datos desde archivos CSV o sus buckets de Amazon S3 y Google Cloud Storage, sigue los resultados día a día e imprime el informe final.",
+      "metric": "Tus datos dentro · informe imprimible fuera"
     }
   },
   "writing": {
@@ -327,7 +327,7 @@
       },
       {
         "q": "¿Dónde trabajas ahora?",
-        "aHtml": "Soy Senior Software Engineer en <a href=\"https://lifesight.io\" target=\"_blank\" rel=\"noopener noreferrer\">Lifesight</a>, una empresa de medición de marketing en Bangalore, donde trabajo en el frontend de su Unified Measurement OS."
+        "aHtml": "Soy Senior Software Engineer en <a href=\"https://lifesight.io\" target=\"_blank\" rel=\"noopener noreferrer\">Lifesight</a>, una empresa de analítica de marketing en Bangalore, donde construyo el frontend de su producto de analítica."
       }
     ]
   },

@@ -37,7 +37,7 @@
         start:     '2025-12',           // Dec 2025
         end:       null,                // Present
         display:   'Dec 2025 – Present',
-        detail:    'Unified Measurement OS · budget planner · store-visit measurement · CI 26 → 8 min',
+        detail:    'Analytics SaaS · long-running jobs · data imports · CI 26 → 8 min',
         anchor:    '#experience'
       },
       {
@@ -96,10 +96,10 @@
 
     /* Matches .pc-name values in index.html */
     projects: [
-      { name: 'A budget planner for optimizer runs that take minutes', metric: '110 merged PRs · long runs shown honestly', anchor: '#projects', tags: ['React', 'TanStack Query', 'Zustand'] },
-      { name: 'Keeping a large React app fast',          metric: 'CI 26 → 8 min median · CLS 0.136 → 0.004', anchor: '#projects', tags: ['Vite', 'GitHub Actions', 'Playwright'] },
-      { name: 'One error framework, built twice',        metric: 'Redux-saga app, then TanStack app',      anchor: '#projects', tags: ['React', 'Redux-saga', 'Zod'] },
-      { name: 'Store-visit measurement, end to end',     metric: '41 merged PRs',                          anchor: '#projects', tags: ['React', 'TypeScript'] },
+      { name: 'Jobs that take minutes, shown honestly', metric: 'Honest progress · unsaved edits protected', anchor: '#projects', tags: ['React', 'TanStack Query', 'Zustand'] },
+      { name: 'Keeping a large React app fast',          metric: 'Changes land ~18 min sooner · CLS 0.136 → 0.004', anchor: '#projects', tags: ['Vite', 'GitHub Actions', 'Playwright'] },
+      { name: 'One error framework, built twice',        metric: 'Server errors no longer sign people out', anchor: '#projects', tags: ['React', 'Redux-saga', 'Zod'] },
+      { name: 'A data-import and reporting module, end to end', metric: 'Own data in · printable report out', anchor: '#projects', tags: ['React', 'TypeScript'] },
       { name: 'Microfrontends on Module Federation',     metric: '50k+ daily users · load times down up to 30%', anchor: '#projects', tags: ['Module Federation', 'React', 'TypeScript'] },
       { name: 'Shared component library',                metric: '20+ components · duplicate code down 25%', anchor: '#projects', tags: ['Storybook', 'React'] },
       { name: 'Kerala-WRIS Water Intelligence Platform', metric: 'Statewide · API overhead down 30%',      anchor: '#projects', tags: ['Angular 8', 'Highcharts', 'Leaflet'] }

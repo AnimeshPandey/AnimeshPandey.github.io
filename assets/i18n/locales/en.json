@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Animesh Pandey · Senior Frontend Engineer | React, TypeScript, Next.js",
-    "description": "Animesh Pandey is a Senior Frontend Engineer in Bangalore with 7+ years of product frontends: marketing measurement at Lifesight, automotive retail at Tekion (50k+ daily users) and government water dashboards. Open to connect and collaborate."
+    "description": "Animesh Pandey is a Senior Frontend Engineer in Bangalore with 7+ years of data-heavy product frontends: analytics SaaS at Lifesight, automotive retail at Tekion (50k+ daily users) and government water dashboards. Open to connect and collaborate."
   },
   "nav": {
     "about": "About",
@@ -41,7 +41,7 @@
     "close": "Close"
   },
   "hero": {
-    "tagline": "Product frontends for marketing measurement, automotive retail and government data, for 7+ years.",
+    "tagline": "Data-heavy product frontends for analytics SaaS, automotive retail and government, for 7+ years.",
     "ctaCasebook": "The Casebook",
     "ctaResume": "Resume",
     "downloadResume": "Download Resume",
@@ -114,7 +114,7 @@
   },
   "about": {
     "p1": "I'm a Senior Frontend Engineer in Bangalore, India. For 7+ years I've built SaaS frontends for marketing analytics, automotive retail and government water data.",
-    "p2": "At Lifesight I build the frontend of a marketing measurement platform: the budget planner, store-visit measurement and attribution screens, and the CI and speed work that keeps a large React app quick. Before that I spent 4+ years at Tekion scaling frontend systems for automotive retail.",
+    "p2": "At Lifesight I build the frontend of a data-heavy analytics product: jobs that run for minutes, data imports and reports, and the speed and reliability work that keeps a large React app quick. Before that I spent 4+ years at Tekion scaling frontend systems for automotive retail.",
     "p3": "How I work: find the slow or broken screen with real data, write the test that fails, then fix it. The live LCP, INP and CLS readout at the top of this page is that habit, applied to this site.",
     "careerNow": "2025–now"
   },
@@ -128,8 +128,8 @@
     },
     "lifesight": {
       "role": "Senior Software Engineer",
-      "desc": "Frontend for Lifesight's Unified Measurement OS: marketing mix modeling, incrementality testing and causal attribution. Since June, on the new Vite and TanStack app: the budget planner, store-visit measurement, creatives, attribution and the causal graph view, plus CI, bundle budgets and layout shift. Before that, about 185 merged pull requests on the older React and Redux-saga app: an error framework, route guards, workspace switching, and the planner and model screens.",
-      "outcome": "Merged 405 pull requests in six months on the new frontend, and cut the checks on every merge from a 26-minute median to under 8."
+      "desc": "Frontend for a data-heavy analytics product, on both its older React and Redux app and the Vite and TanStack rewrite. I build the screens where people set up jobs that run for minutes and read what comes back: multi-step setup, progress that tells the truth and recovers when a job fails, data imports and printable reports. I also look after the app's health: build budgets that stop a slow page from shipping, and an error framework that keeps people signed in when a server call fails.",
+      "outcome": "Made a large React app faster to ship and steadier to use: checks on every change come back in under 8 minutes instead of 26, and layout shift on its worst phone page fell from 0.136 to 0.004."
     },
     "tekion": {
       "role": "Software Engineer",
@@ -173,27 +173,27 @@
     "atWork": "At work",
     "planner": {
       "type": "Product · Lifesight",
-      "title": "A budget planner for optimizer runs that take minutes",
-      "desc": "The budget planner took the largest share of my work on Lifesight's new frontend. Marketers build a scenario in a wizard, set channel bounds and month-by-month pacing, then run an optimizer that takes minutes. I built the wizard, a run screen with an honest progress bar that recovers when a run fails, saved plans that keep their own results and controls, and a prompt before unsaved edits are dropped.",
-      "metric": "110 merged pull requests · long runs shown honestly"
+      "title": "Jobs that take minutes, shown honestly",
+      "desc": "My largest piece of work at Lifesight. People build a scenario in a multi-step wizard, then start a server job that runs for minutes. I built the wizard and the run screen: progress that reflects what the server is really doing and recovers when a run fails, saved scenarios that reopen with their own results, and a warning before unsaved edits are lost.",
+      "metric": "Honest progress · unsaved edits protected"
     },
     "speed": {
       "type": "Platform · Lifesight",
       "title": "Keeping a large React app fast",
-      "desc": "Measured before cutting. The checks on every merge took a 26-minute median; moving the layout tests to a nightly run, dropping a duplicate typecheck and fixing ESLint's cache brought it under 8. Held the entry bundle under its 400 kB budget (one regression went from 540 back to 287 kB), added budgets for 61 routes, and cut layout shift on the worst phone page from 0.136 to 0.004.",
-      "metric": "CI 26 → 8 min median · layout shift 0.136 → 0.004"
+      "desc": "Measured before cutting. Checks on every pull request had a 26-minute median; moving layout tests to a nightly run, removing a duplicate typecheck and fixing the lint cache brought them under 8, so each change lands about 18 minutes sooner. The entry bundle went from 540 back to 287 kB, and budgets on it and 61 routes now fail the build before a slow page ships. Layout shift on the worst phone page went from 0.136, over Google's 0.1 \"good\" line, to 0.004.",
+      "metric": "Changes land ~18 min sooner · CLS 0.136 → 0.004"
     },
     "errors": {
       "type": "Platform · Lifesight",
       "title": "One error framework, built twice",
-      "desc": "Errors that say what happened and what to do next, built first in the older React and Redux-saga app, then again in the new TanStack one. Validation failures are handled where they happen (API, forms, routes, storage), a 5XX from an essential API shows a recovery screen instead of signing people out, and every report carries the session, viewport and recent actions.",
-      "metric": "Two stacks · one model for failure"
+      "desc": "A server error used to sign people out. Now a failing essential API shows a recovery screen and keeps the session, bad data is caught where it enters (API responses, forms, routes, storage), and every error report carries the session, viewport and recent actions, so bugs arrive ready to reproduce. Built first in the older React and Redux app, then again in the TanStack rewrite.",
+      "metric": "Server errors no longer sign people out"
     },
     "visits": {
       "type": "Product · Lifesight",
-      "title": "Store-visit measurement, end to end",
-      "desc": "Built the module that measures store visits for a campaign: setting up a study, importing data from CSV, Amazon S3 or Google Cloud Storage, the daily visit analysis, and a printable report for a finished study.",
-      "metric": "41 merged pull requests · one module, end to end"
+      "title": "A data-import and reporting module, end to end",
+      "desc": "Took one module from first screen to shareable result: people set up an analysis, bring their own data from CSV files or their Amazon S3 and Google Cloud Storage buckets, follow results day by day, and print a finished report.",
+      "metric": "Own data in · printable report out"
     }
   },
   "writing": {
@@ -327,7 +327,7 @@
       },
       {
         "q": "Where do you work now?",
-        "aHtml": "I'm a Senior Software Engineer at <a href=\"https://lifesight.io\" target=\"_blank\" rel=\"noopener noreferrer\">Lifesight</a>, a marketing measurement company in Bangalore, where I work on the frontend of its Unified Measurement OS."
+        "aHtml": "I'm a Senior Software Engineer at <a href=\"https://lifesight.io\" target=\"_blank\" rel=\"noopener noreferrer\">Lifesight</a>, a marketing analytics company in Bangalore, where I build the frontend of its analytics product."
       }
     ]
   },
