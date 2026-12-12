@@ -728,3 +728,7 @@ dialog.sheet-wide[open] { display: flex; }
   .site-header, .drawer, #nav-overlay, .site-footer, .float-pair, .progress-bar, .toast, .skip-link { display: none !important; }
   body { background: var(--white); color: var(--black); }
 }
+
+a svg:has(> use[href="#i-external"]) { transition: transform var(--dur-quick) var(--ease-out); }
+a:focus-visible svg:has(> use[href="#i-external"]) { transform: translate(2px, -2px); }
+@media (hover: hover) { a:hover svg:has(> use[href="#i-external"]) { transform: translate(2px, -2px); } }
