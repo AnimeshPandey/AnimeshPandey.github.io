@@ -63,6 +63,13 @@ jobs:
 
           echo "✓ Staged $(find _deploy -type f | wc -l) files"
 
+      - name: Build resume PDF from source
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          scripts/build-resume.sh _deploy/resume.pdf
+
       # ── Stamp must run before tests so HTML/JS have real BUILD_IDs ──────────
       - name: Stamp deploy build id for cache busting
         run: |
