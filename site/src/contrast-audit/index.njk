@@ -86,10 +86,10 @@ noindex: true
   .contrast-audit__ratio { font-family: var(--mono); font-variant-numeric: tabular-nums; }
   .contrast-audit__badge {
     font-family: var(--mono); font-size: 11px; font-weight: 600;
-    padding: 2px 8px; border-radius: 999px;
+    padding: 2px 8px; border-radius: 999px; white-space: nowrap;
   }
-  .contrast-audit__badge--pass { color: var(--sage-ink, var(--sage)); background: var(--sage-bg); }
-  .contrast-audit__badge--fail { color: var(--error); background: var(--error-bg); }
+  .contrast-audit__badge--pass { color: var(--ink); background: var(--sage-bg); }
+  .contrast-audit__badge--fail { color: var(--ink); background: var(--error-bg); }
   .contrast-audit__loading { color: var(--ink-3); font-size: 13px; }
 </style>
 
@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', function () {
           '</td>' +
           '<td class="contrast-audit__ratio">' + r.ratio.toFixed(2) + ':1</td>' +
           '<td><span class="contrast-audit__badge contrast-audit__badge--' + (r.pass ? 'pass' : 'fail') + '">' +
-          (r.pass ? 'AA pass' : 'AA fail') +
+          (r.pass ? 'Pass' : 'Fail') +
           '</span></td>' +
           '</tr>'
         );
