@@ -44,3 +44,17 @@ test.describe('Phone layout at 320px', () => {
     expect(await phoneProblems(page)).toEqual([]);
   });
 });
+
+test.describe('Phone keyboard', () => {
+  test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+
+  test('closed career snapshot is out of the tab order; tapping the badge opens it', async ({ page }) => {
+    await page.goto('/');
+    const card = page.locator('[aria-label="Career snapshot"]');
+    await expect(card.getByRole('button', { name: 'Close career snapshot' })).toBeHidden();
+    await page.locator('[aria-label$="tap for career snapshot"]').tap();
+    await expect(card.getByRole('button', { name: 'Close career snapshot' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(card.getByRole('button', { name: 'Close career snapshot' })).toBeHidden();
+  });
+});

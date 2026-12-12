@@ -977,7 +977,7 @@ footer {
 .foot-build {
   display: inline-block; margin-top: 4px;
   font-family: var(--mono); font-size: 11px; color: var(--ink-3);
-  opacity: 0.6; letter-spacing: .02em;
+  letter-spacing: .02em;
 }
 .foot-build a { color: inherit; text-decoration: none; }
 .foot-build a:hover, .foot-build a:focus-visible { opacity: 1; text-decoration: underline; }
