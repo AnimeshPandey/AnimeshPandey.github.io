@@ -318,7 +318,8 @@
     "messageError": "Introduce un mensaje.",
     "formPrivacy": "Tu mensaje se envía de forma segura a mi bandeja de entrada a través de <a href=\"https://web3forms.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Web3Forms</a>. No vendo tus datos.",
     "availChip": "Suele responder en un día",
-    "sending": "Enviando…"
+    "sending": "Enviando…",
+    "tz": "Bangalore, IST (UTC+5:30)"
   },
   "skills": {
     "constellationHint": "Pulsa ? en escritorio para explorar el stack en 3D",
@@ -361,7 +362,10 @@
     "deployed": "publicada",
     "contrast": "Auditoría de contraste",
     "source": "Código fuente",
-    "shortcuts": "para atajos"
+    "shortcuts": "para atajos",
+    "role": "Ingeniero frontend sénior en Bangalore, India.",
+    "gWork": "Trabajo",
+    "gSite": "Este sitio"
   },
   "resume": {
     "modalTitle": "Currículum de Animesh Pandey",
