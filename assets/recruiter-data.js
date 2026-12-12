@@ -46,7 +46,7 @@
     executiveSummary: [
       'Senior frontend engineer with 7+ years shipping data-dense SaaS products: MMM dashboards, microfrontend platforms for 50k+ daily users, and agentic AI interfaces.',
       'At Lifesight, leads frontend for the Unified Measurement OS: multi-touch attribution and a first-party Web SDK, the Shopify integration, agentic AI features for Mia, and platform health (CI validation cut from a 25-minute to a 7-minute median).',
-      'At Tekion, owned 10+ enterprise automotive retail modules, cut load times 30% via Webpack Module Federation, and automated the React 16→18 migration across the entire codebase in days.'
+      'At Tekion, owned 10+ enterprise automotive retail modules, built its microfrontend platform on Webpack Module Federation, and automated the React 16→18 migration across the entire codebase in days.'
     ],
 
     atAGlance: [
@@ -56,9 +56,7 @@
       { label: 'Domains',     value: 'SaaS · MMM · Automotive · GovTech' },
       {
         label: 'Education',
-        value: 'B.Tech CSE · IIITDM Jabalpur · ' +
-               (edu.score ? edu.score.unit + ' ' + edu.score.value + ' / ' + edu.score.scale : 'CPI 7.9 / 10') +
-               ' · ' + (edu.end || 2019)
+        value: 'B.Tech CSE · IIITDM Jabalpur · ' + (edu.end || 2019)
       }
     ],
 
@@ -81,7 +79,7 @@
         label:  (tekionJobs[0] && tekionJobs[0].company) || 'Tekion',
         role:   (tekionJobs[0] && tekionJobs[0].role)    || 'Software Engineer',
         period: period(tekionJobs[0]) + (tekionJobs[1] ? ' (SWE) · ' + period(tekionJobs[1]) + ' (Assoc)' : ''),
-        detail: '10+ MFE modules · Webpack Module Federation · 30% faster loads',
+        detail: '10+ MFE modules · Webpack Module Federation · 50k+ daily users',
         anchor: '#experience'
       },
       {
@@ -95,9 +93,7 @@
         label:  (edu.school) || 'IIITDM Jabalpur',
         role:   (edu.degree) || 'B.Tech Computer Science and Engineering',
         period: (edu.start || 2015) + ' – ' + (edu.end || 2019),
-        detail: edu.score
-          ? edu.score.unit + ' ' + edu.score.value + ' / ' + edu.score.scale + ' · ACM ICPC participant'
-          : 'CPI 7.9 / 10 · ACM ICPC participant',
+        detail: 'ACM ICPC participant',
         anchor: '#education'
       }
     ],
@@ -105,7 +101,7 @@
     topProjects: [
       {
         name:   'Microfrontend Architecture at Scale',
-        metric: '50k+ DAU · −30% load time · 10+ independent teams',
+        metric: '10+ independent teams · Module Federation · Lighthouse budgets in CI',
         anchor: '#projects',
         tags:   ['Module Federation', 'React', 'TypeScript']
       },

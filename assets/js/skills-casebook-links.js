@@ -70,7 +70,7 @@
     var count = document.createElement('span');
     count.className = 'sv-chip-count';
     count.setAttribute('aria-hidden', 'true');
-    count.textContent = entry.count;
+    count.textContent = entry.count + (entry.count === 1 ? ' article' : ' articles');
     link.appendChild(count);
 
     chip.replaceWith(link);

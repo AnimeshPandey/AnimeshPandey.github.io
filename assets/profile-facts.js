@@ -27,14 +27,6 @@
       resume:         '/resume.pdf'
     },
 
-    /* Mirror of .stat-n values in index.html */
-    stats: [
-      { label: 'Experience',    value: '7+',   unit: 'years' },
-      { label: 'Daily users',   value: '50k+', unit: 'at scale'  },
-      { label: 'Load time cut', value: '30%',  unit: 'Webpack MF migration' },
-      { label: 'Mentored',      value: '8+',   unit: 'engineers' }
-    ],
-
     /* Matches <time datetime> values on #experience timeline.
        internship: true entries are shown separately / omitted from highlights. */
     employment: [
@@ -55,7 +47,7 @@
         start:     '2022-04',           // Apr 2022
         end:       '2025-09',           // Sept 2025
         display:   'Apr 2022 – Sept 2025',
-        detail:    'MFE platform · Module Federation · 30% faster loads',
+        detail:    'MFE platform · Module Federation · 50k+ daily users',
         anchor:    '#experience'
       },
       {
@@ -96,7 +88,6 @@
         school:    'IIITDM Jabalpur',
         fullName:  'Indian Institute of Information Technology, Design and Management (IIITDM) Jabalpur',
         degree:    'B.Tech Computer Science and Engineering',
-        score:     { value: 7.9, unit: 'CPI', scale: 10 },  // NOT CGPA; NOT 8.7
         start:     2015,
         end:       2019,
         anchor:    '#education'
@@ -105,13 +96,13 @@
 
     /* Matches .pc-name values in index.html */
     projects: [
-      { name: 'Microfrontend Architecture at Scale',   metric: '50k+ DAU · −30% load time · 10+ teams', anchor: '#projects', tags: ['Module Federation', 'React', 'TypeScript'] },
+      { name: 'Microfrontend Architecture at Scale',   metric: '10+ teams · Module Federation · CI budgets', anchor: '#projects', tags: ['Module Federation', 'React', 'TypeScript'] },
       { name: 'Kerala-WRIS Water Intelligence Platform', metric: 'GovTech · geospatial dashboards · D3.js', anchor: '#projects', tags: ['GovTech', 'D3.js', 'Node.js'] },
       { name: 'Mia: Agentic AI Analytics Interface',   metric: 'Real-time LLM streaming · tool-call panels', anchor: '#projects', tags: ['Agentic AI', 'LangChain', 'Streaming'] },
       { name: 'Attribution Anomaly Intelligence',      metric: 'AI layer · PELT changepoint detection',     anchor: '#projects', tags: ['AI', 'Attribution', 'Lifesight'] },
       { name: 'Marketing Intelligence Dashboard',      metric: 'Enterprise MMM · SSR · Core Web Vitals CI', anchor: '#projects', tags: ['Next.js', 'SSR', 'Playwright'] },
-      { name: 'Enterprise Component Library',          metric: '20+ components · 25% less duplicate code',  anchor: '#projects', tags: ['Design Systems', 'Storybook', 'WCAG 2.1'] },
-      { name: 'AI Dev Tooling Suite',                  metric: '−30% overhead · React 16→18 migration',    anchor: '#projects', tags: ['CLI', 'GitHub Actions', 'GPT-4'] },
+      { name: 'Enterprise Component Library',          metric: '20+ components · Storybook · WCAG 2.1',  anchor: '#projects', tags: ['Design Systems', 'Storybook', 'WCAG 2.1'] },
+      { name: 'AI Dev Tooling Suite',                  metric: 'React 16→18 migration · MFE scaffolder',    anchor: '#projects', tags: ['CLI', 'GitHub Actions', 'GPT-4'] },
       { name: 'Dealer Operations Mobile App',          metric: 'Offline-first · SQLite sync · React Native', anchor: '#projects', tags: ['React Native', 'Redux', 'SQLite'] },
       { name: 'Performance CI Guard',                  metric: 'Webpack bundle budgets · automated regress', anchor: '#projects', tags: ['CI', 'Webpack', 'Performance'] }
     ],

@@ -101,15 +101,9 @@
   },
   "about": {
     "p1": "I'm a Senior Frontend Engineer based in Bangalore, India, with 7+ years of experience building scalable SaaS platforms across analytics, automotive retail, and geospatial domains.",
-    "p2": "At Lifesight, I lead frontend development for a unified marketing intelligence platform, building the dashboards and AI-powered interfaces that help enterprise brands make smarter decisions. Before that, I spent 4+ years at Tekion scaling frontend systems used by 50,000+ daily users.",
+    "p2": "At Lifesight, I lead frontend development for a unified marketing intelligence platform, building the dashboards and AI-powered interfaces that help enterprise brands make smarter decisions. Before that, I spent 4+ years at Tekion scaling frontend systems for enterprise automotive retail.",
     "p3": "I believe great frontend engineering lives at the intersection of technical rigour and product empathy. I care about the milliseconds, the accessibility and the test coverage as much as the code that ships.",
     "faqLabel": "// common questions"
-  },
-  "stats": {
-    "years": "Years experience",
-    "users": "Daily users served",
-    "load": "Load time reduction",
-    "mentored": "Engineers mentored"
   },
   "experience": {
     "to": "to",
@@ -125,7 +119,7 @@
     },
     "tekion": {
       "role": "Software Engineer",
-      "desc": "Owned 10+ mission-critical frontend modules across enterprise automotive retail. Built Storybook-documented component libraries and microfrontend architectures with Webpack Module Federation. Reduced load times by 30% for 50k+ daily users."
+      "desc": "Owned 10+ mission-critical frontend modules across enterprise automotive retail. Built Storybook-documented component libraries and microfrontend architectures with Webpack Module Federation, for a platform with 50k+ daily users."
     },
     "tekionAssociate": {
       "role": "Associate Software Engineer",
@@ -133,7 +127,7 @@
     },
     "vassar": {
       "role": "Software Development Engineer",
-      "desc": "Led frontend development of Kerala-WRIS dashboards providing real-time water resource visibility to millions of residents. Built geospatial visualisation systems for government clients and reduced API overhead by 30% through frontend optimisation."
+      "desc": "Led frontend development of Kerala-WRIS dashboards providing real-time water resource visibility to millions of residents. Built geospatial visualisation systems for government clients."
     },
     "vassarIntern": {
       "role": "Software Development Intern",
@@ -146,14 +140,14 @@
     "microfrontend": {
       "type": "Architecture · Tekion",
       "title": "Microfrontend Architecture at Scale",
-      "desc": "Architected and shipped a production microfrontend system using Webpack Module Federation across 10+ mission-critical enterprise automotive retail modules, each owned by an independent squad. Achieved a 30% reduction in load times through aggressive code splitting and Lighthouse budgets in CI. The platform serves 50,000+ daily active users across dealership and OEM workflows.",
-      "metric": "50k+ daily users · 30% faster loads · 10+ independent teams"
+      "desc": "Architected and shipped a production microfrontend system using Webpack Module Federation across 10+ mission-critical enterprise automotive retail modules, each owned by an independent squad. Code splitting and Lighthouse budgets in CI guarded load time across dealership and OEM workflows.",
+      "metric": "10+ independent teams · Module Federation · Lighthouse budgets in CI"
     },
     "wris": {
       "type": "GovTech · Vassar Labs",
       "title": "Kerala-WRIS Water Intelligence Platform",
-      "desc": "Led frontend development for the Government of Kerala's statewide water resource information system. Built real-time geospatial dashboards over Leaflet with district-level overlays, time-series hydrology charts in Highcharts, and D3.js data-layer visualisations. Reduced API overhead by 30% through frontend caching and request batching strategies.",
-      "metric": "30% API reduction · millions of residents served"
+      "desc": "Led frontend development for the Government of Kerala's statewide water resource information system. Built real-time geospatial dashboards over Leaflet with district-level overlays, time-series hydrology charts in Highcharts, and D3.js data-layer visualisations, with frontend caching and request batching to keep API load down.",
+      "metric": "Statewide GovTech · millions of residents served"
     },
     "mia": {
       "type": "AI Product · Lifesight",
@@ -176,14 +170,14 @@
     "componentLib": {
       "type": "Design System · Tekion",
       "title": "Enterprise Component Library",
-      "desc": "Designed and maintained a Storybook-documented shared component library used across 10+ product modules at Tekion. Built 20+ reusable, accessible UI components with full TypeScript typing, WCAG 2.1 compliance, and interactive documentation. Reduced per-team duplicate code by 25%.",
-      "metric": "20+ components · 25% less duplication · WCAG 2.1"
+      "desc": "Designed and maintained a Storybook-documented shared component library used across 10+ product modules at Tekion. Built 20+ reusable, accessible UI components with full TypeScript typing, WCAG 2.1 compliance, and interactive documentation.",
+      "metric": "20+ components · Storybook · WCAG 2.1"
     },
     "aiTooling": {
       "type": "AI Tooling · Tekion",
       "title": "AI Dev Tooling Suite",
-      "desc": "Internal CLI and VS Code extension that automated the highest-toil parts of Tekion's frontend development cycle, cutting team overhead by 30%. The scaffolder generates a fully wired microfrontend module from a single command. An AI-assisted PR review workflow flags accessibility regressions and performance anti-patterns before human review.",
-      "metric": "30% toil reduction · React 18 migration automated"
+      "desc": "Internal CLI and VS Code extension that automated the highest-toil parts of Tekion's frontend development cycle. The scaffolder generates a fully wired microfrontend module from a single command. An AI-assisted PR review workflow flags accessibility regressions and performance anti-patterns before human review.",
+      "metric": "React 18 migration automated · one-command MFE scaffolder"
     },
     "dealerApp": {
       "type": "Mobile · Tekion",
@@ -233,12 +227,12 @@
         "idea": "Idea"
       },
       "perfBudgets": {
-        "date": "Coming Q3 2026",
+        "date": "Drafting",
         "title": "Building Performance Budgets at Scale",
         "excerpt": "How we wired Lighthouse CI, bundle budgets, and PR comments so 10+ microfrontends couldn't regress Core Web Vitals silently."
       },
       "mfeProduction": {
-        "date": "Coming Q4 2026",
+        "date": "Drafting",
         "title": "Microfrontends: Lessons from Three Years in Production",
         "excerpt": "Module Federation worked until it didn't: versioning, shared dependencies, and the debugging stories nobody puts in the sales deck."
       },
@@ -248,7 +242,7 @@
         "excerpt": "Patterns from MMM and attribution UIs: hierarchy, defaults, and when not to add another chart."
       },
       "react18": {
-        "date": "Coming 2026",
+        "date": "Drafting",
         "title": "From React 16 to 18 Across a Monorepo in Days",
         "excerpt": "The migration playbook we used at Tekion: codemods, feature flags, and the tests that caught what types missed."
       },
@@ -271,8 +265,7 @@
   },
   "education": {
     "heading": "Where I <em>studied</em>",
-    "degree": "B.Tech in Computer Science and Engineering",
-    "cpiLabel": "CPI / 10"
+    "degree": "B.Tech in Computer Science and Engineering"
   },
   "contact": {
     "intro": "Always up for a good conversation about frontend, design systems or agentic UI. If you're building something interesting, say hello.",
