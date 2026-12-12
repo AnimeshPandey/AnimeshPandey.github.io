@@ -318,7 +318,8 @@
     "messageError": "कृपया संदेश दर्ज करें।",
     "formPrivacy": "आपका संदेश <a href=\"https://web3forms.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Web3Forms</a> के ज़रिए सुरक्षित रूप से मेरे इनबॉक्स में भेजा जाता है। मैं आपका डेटा नहीं बेचता।",
     "availChip": "आमतौर पर एक दिन में जवाब देते हैं",
-    "sending": "भेजा जा रहा है…"
+    "sending": "भेजा जा रहा है…",
+    "tz": "बेंगलुरु, IST (UTC+5:30)"
   },
   "skills": {
     "constellationHint": "डेस्कटॉप पर स्टैक 3D में देखने के लिए ? दबाएँ",
@@ -361,7 +362,10 @@
     "deployed": "डिप्लॉय",
     "contrast": "कंट्रास्ट ऑडिट",
     "source": "सोर्स",
-    "shortcuts": "शॉर्टकट के लिए"
+    "shortcuts": "शॉर्टकट के लिए",
+    "role": "बेंगलुरु, भारत में सीनियर फ्रंटएंड इंजीनियर।",
+    "gWork": "काम",
+    "gSite": "यह साइट"
   },
   "resume": {
     "modalTitle": "अनिमेश पाण्डेय का रेज़्यूमे",

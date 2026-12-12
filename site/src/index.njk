@@ -883,12 +883,16 @@ home: true
     <p class="edu-line" id="education"><svg class="icon-sm" aria-hidden="true"><use href="#i-cap"/></svg><span><span data-i18n="education.degree">B.Tech in Computer Science and Engineering</span>, IIITDM Jabalpur, <span class="mono">2015 to 2019</span></span></p>
   </section>
   <section id="contact" aria-labelledby="contact-heading">
+    <div class="contact-grid">
+    <div class="contact-intro">
     <h2 id="contact-heading" data-i18n="sections.contact.title">Let's build something</h2>
     <p class="section-intro" data-i18n="contact.intro">Always up for a good conversation about frontend, design systems or agentic UI. If you're building something interesting, say hello.</p>
     <p class="contact-line">
       <a class="contact-email" href="mailto:animeshpandey1909@gmail.com">animeshpandey1909@gmail.com</a>
       <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-copy-email><svg class="icon-sm" aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="footer.copyEmail">Copy email</span></button>
     </p>
+    <p class="contact-meta"><span data-i18n="contact.availChip">Usually replies within a day</span> · <span data-i18n="contact.tz">Bangalore, IST (UTC+5:30)</span> · <a href="https://linkedin.com/in/pandeyanimesh" rel="me">LinkedIn</a></p>
+    </div>
     <form class="form" id="contactForm" novalidate aria-label="Contact form">
       <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <input type="hidden" name="subject" value="Portfolio contact - anmshpndy.com" />
@@ -911,13 +915,14 @@ home: true
         <textarea id="fmsg" name="message" data-i18n-attr="placeholder" data-i18n="contact.messagePlaceholder" placeholder="Tell me about the role or project..." required aria-describedby="fmsg-err"></textarea>
         <span class="field-error" id="fmsg-err" role="alert"><svg class="icon-sm" aria-hidden="true"><use href="#i-alert"/></svg><span data-i18n="contact.messageError">Please enter a message.</span></span>
       </div>
-      <button type="submit" class="form-btn">
+      <button type="submit" class="btn btn-primary form-btn">
         <span data-i18n="contact.submit">Send message</span>
         <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
       </button>
       <p class="form-privacy" data-i18n-html="contact.formPrivacy">Your message is sent securely to my inbox via <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms</a>. I don't sell your data.</p>
       <div class="form-success" id="formSuccess" role="status" aria-live="polite" tabindex="-1"></div>
     </form>
+    </div>
     <div class="faq">
       <h3 class="sub-title" data-i18n="faq.label">Common questions</h3>
     <div class="faq-list" data-i18n-faq>
