@@ -331,7 +331,11 @@
     "formPrivacy": "आपका संदेश <a href=\"https://web3forms.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Web3Forms</a> के ज़रिए सुरक्षित रूप से मेरे इनबॉक्स में भेजा जाता है। मैं आपका डेटा नहीं बेचता।",
     "availChip": "आमतौर पर एक दिन में जवाब देते हैं",
     "sending": "भेजा जा रहा है…",
-    "tz": "बेंगलुरु, IST (UTC+5:30)"
+    "tz": "बेंगलुरु, IST (UTC+5:30)",
+    "sent": "संदेश भेज दिया गया! मैं जल्द जवाब दूँगा।",
+    "failed": "कुछ गड़बड़ हो गई",
+    "offline": "कनेक्ट नहीं हो सका।",
+    "emailDirect": "मुझे सीधे ईमेल करें →"
   },
   "skills": {
     "constellationHint": "डेस्कटॉप पर स्टैक 3D में देखने के लिए ? दबाएँ",

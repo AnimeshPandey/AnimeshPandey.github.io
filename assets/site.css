@@ -563,7 +563,12 @@ a.sv-chip:hover { border-color: var(--ink); text-decoration: none; }
 .form-privacy { font-size: var(--fs-micro); color: var(--ink-3); }
 .form-privacy a { color: var(--ink-2); }
 .form-success { display: none; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); font-size: var(--fs-small); }
-.form-success.is-success { color: var(--ok); background: var(--sage-bg); }
+.form-success.is-success { color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, var(--bg)); }
+.drawn-check { display: inline-block; width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.drawn-check path { stroke-dasharray: 1; animation: draw var(--dur-slow) var(--ease-out) var(--dur-quick) backwards; }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+.shake { animation: shake var(--dur-slow) var(--ease-out); }
+@keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
 .form-success.is-error { color: var(--error); background: var(--error-bg); }
 .form-success.is-mailto { color: var(--ink); background: var(--surface); }
 .faq { max-width: var(--text-max); margin-top: var(--sp-8); }

@@ -331,7 +331,11 @@
     "formPrivacy": "Tu mensaje se envía de forma segura a mi bandeja de entrada a través de <a href=\"https://web3forms.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Web3Forms</a>. No vendo tus datos.",
     "availChip": "Suele responder en un día",
     "sending": "Enviando…",
-    "tz": "Bangalore, IST (UTC+5:30)"
+    "tz": "Bangalore, IST (UTC+5:30)",
+    "sent": "¡Mensaje enviado! Te respondo pronto.",
+    "failed": "Algo salió mal",
+    "offline": "No se pudo conectar.",
+    "emailDirect": "Escríbeme directamente →"
   },
   "skills": {
     "constellationHint": "Pulsa ? en escritorio para explorar el stack en 3D",

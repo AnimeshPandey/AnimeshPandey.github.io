@@ -73,9 +73,9 @@
       var n = sessionStorage.getItem('cf_name');
       var e = sessionStorage.getItem('cf_email');
       var m = sessionStorage.getItem('cf_msg');
-      if (n && nameEl)  { nameEl.value  = n; syncField(nameEl); }
-      if (e && emailEl) { emailEl.value = e; syncField(emailEl); }
-      if (m && msgEl)   { msgEl.value   = m; syncField(msgEl); }
+      if (n && nameEl)  nameEl.value  = n;
+      if (e && emailEl) emailEl.value = e;
+      if (m && msgEl)   msgEl.value   = m;
     } catch (e) {}
   }
   restoreState();
@@ -90,8 +90,15 @@
   /* ════════════════════════════════════════════
      VALIDATION
   ════════════════════════════════════════════ */
+  function t(k, d) { return (window.AP_I18N && window.AP_I18N.t('contact.' + k)) || d; }
   function setErr(el, errId, show) {
     el.setAttribute('aria-invalid', show ? 'true' : 'false');
+    if (show) {
+      el.classList.remove('shake');
+      void el.offsetWidth;
+      el.classList.add('shake');
+      el.addEventListener('animationend', function () { el.classList.remove('shake'); }, { once: true });
+    }
     var err = document.getElementById(errId);
     if (err) err.classList.toggle('visible', show);
   }
@@ -193,18 +200,15 @@
         form.reset();
         clearState(); /* C18: clear autosave on success */
         /* Clear any lingering aria-invalid states */
-        [nameEl, emailEl, msgEl].forEach(function (el) {
-          el.setAttribute('aria-invalid', 'false');
-          syncField(el); /* reset floating labels */
-        });
+        [nameEl, emailEl, msgEl].forEach(function (el) { el.setAttribute('aria-invalid', 'false'); });
         document.dispatchEvent(new CustomEvent('form-success')); /* E30: haptic */
-        showResult('✓ Message sent! I’ll get back to you soon.', 'is-success');
+        showResult('<svg class="drawn-check" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3 8.5l3 3 7-7"/></svg>' + t('sent', 'Message sent! I’ll get back to you soon.'), 'is-success');
       } else {
         var fb = buildMailto(name, email, msg);
         var detail = (data && data.message) ? ' (' + String(data.message).replace(/</g, '&lt;') + ')' : '';
         showResult(
-          'Something went wrong' + detail + '. ' +
-          '<a href="' + fb + '" class="form-fallback-link">Email me directly →</a>',
+          t('failed', 'Something went wrong') + detail + '. ' +
+          '<a href="' + fb + '" class="form-fallback-link">' + t('emailDirect', 'Email me directly →') + '</a>',
           'is-error'
         );
       }
@@ -213,8 +217,8 @@
       setLoading(false);
       var fb = buildMailto(name, email, msg);
       showResult(
-        'Couldn’t connect. ' +
-        '<a href="' + fb + '" class="form-fallback-link">Open email client →</a>',
+        t('offline', 'Couldn’t connect.') + ' ' +
+        '<a href="' + fb + '" class="form-fallback-link">' + t('emailDirect', 'Email me directly →') + '</a>',
         'is-error'
       );
     });
