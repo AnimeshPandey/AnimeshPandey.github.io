@@ -68,7 +68,11 @@
     "shelfChapters": "capítulos de diseño de sistemas ejecutable",
     "srcBook": "Libro abierto, en GitHub",
     "shelfDaily": "usuarios diarios en una plataforma de microfrontends que ayudé a construir",
-    "srcProd": "En producción, de 2021 a 2025"
+    "srcProd": "En producción, de 2021 a 2025",
+    "spinesHint": "Cada barra es un caso.",
+    "bookHead": "Contenido",
+    "bookAll": "Contenido completo",
+    "bookContents": "Contenido"
   },
   "recruiter": {
     "eyebrow": "resumen",

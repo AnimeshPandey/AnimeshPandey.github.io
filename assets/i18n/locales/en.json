@@ -68,7 +68,11 @@
     "shelfChapters": "chapters of runnable system design",
     "srcBook": "Open book, on GitHub",
     "shelfDaily": "daily users on a microfrontend platform I helped build",
-    "srcProd": "In production, 2021 to 2025"
+    "srcProd": "In production, 2021 to 2025",
+    "spinesHint": "Each bar is one case.",
+    "bookHead": "Contents",
+    "bookAll": "Full contents",
+    "bookContents": "Contents"
   },
   "recruiter": {
     "eyebrow": "brief",
