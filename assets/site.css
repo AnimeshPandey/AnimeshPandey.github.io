@@ -215,6 +215,9 @@ main > section > h2 em, .contact-intro > h2 em { font-style: italic; color: var(
 .hero-grid { display: grid; gap: var(--sp-7); }
 .hero-title { font: 500 var(--fs-display)/var(--lh-tight) var(--serif); letter-spacing: -.025em; text-wrap: balance; }
 .hero-title .dot { color: var(--accent); }
+.hero-title em { font-style: italic; font-weight: 400; color: var(--accent-ink, var(--accent)); }
+@media (max-width: 359px) { .hero-title { font-size: 2.25rem; } }
+:lang(hi) .hero-title em { font-style: normal; }
 .hero-sub { margin-top: var(--sp-5); font-weight: 600; }
 .hero-tag { max-width: 46ch; margin-top: var(--sp-2); font-size: var(--fs-lead); color: var(--ink-2); text-wrap: pretty; }
 .ctas { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-6); }
@@ -222,7 +225,8 @@ main > section > h2 em, .contact-intro > h2 em { font-style: italic; color: var(
 @media (min-width: 900px) {
   #hero { padding-top: var(--sp-8); }
   .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); align-items: start; gap: var(--sp-8); }
-  .hero-text { padding-top: var(--sp-5); }
+  .hero-text { padding-top: var(--sp-5); container-type: inline-size; }
+  .hero-title { font-size: min(var(--fs-display), 11.5cqi); }
 }
 
 /* Stress test card */
