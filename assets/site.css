@@ -336,8 +336,7 @@ main > section > h2 em, .contact-intro > h2 em { font-style: italic; color: var(
 .st-skel { display: block; height: 10px; border-radius: var(--r-sm); background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .st-skel { animation: none; } }
-.st-empty { position: absolute; inset: var(--st-row) 0 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-3); padding: var(--sp-4); text-align: center; color: var(--ink-2); font-size: var(--fs-small); transition: opacity 160ms var(--ease-out); }
-@starting-style { .st-empty { opacity: 0; } }
+.st-empty { position: absolute; inset: var(--st-row) 0 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-3); padding: var(--sp-4); text-align: center; color: var(--ink-2); font-size: var(--fs-small); animation: vt-fade 160ms var(--ease-out); }
 .st-frame[dir="rtl"] .st-table th, .st-frame[dir="rtl"] .st-table td { text-align: right; }
 .st-frame[dir="rtl"] .st-table .num { text-align: left; }
 .st-frame[dir="rtl"] .st-table .num { font-family: inherit; }
@@ -372,13 +371,13 @@ main > section > h2 em, .contact-intro > h2 em { font-style: italic; color: var(
 .xp-fig { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-3); margin-top: var(--sp-2); }
 .xp-stack { position: relative; height: 160px; }
 .xp-stack i { position: absolute; bottom: 8px; left: 16px; width: 64px; height: 64px; background: var(--surface); border: 1.5px solid var(--line-strong);
-  transform: rotateX(60deg) rotateZ(-45deg) translateZ(calc(var(--i) * 30px)); transition: transform var(--dur-slow) var(--ease-out) calc((4 - var(--i)) * 40ms); }
+  transform: rotateX(60deg) rotateZ(-45deg) translateZ(calc(var(--i) * 30px)); animation: xp-rise var(--dur-slow) var(--ease-out) calc((4 - var(--i)) * 40ms) backwards; }
 .xp-stack i:first-child { border-color: var(--accent); }
-@starting-style { .xp-stack i { transform: rotateX(60deg) rotateZ(-45deg) translateZ(0); } }
+@keyframes xp-rise { from { transform: rotateX(60deg) rotateZ(-45deg) translateZ(0); } }
 .xp-labels { padding-top: 3px; list-style: none; }
 .xp-labels li { display: flex; align-items: center; height: 26px; line-height: 1.1; color: var(--ink); }
 @container (max-width: 360px) { .xp-labels li { font-size: var(--fs-micro); } }
-@media (prefers-reduced-motion: reduce) { .xp-stack i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .xp-stack i { animation: none; } }
 
 /* Proof shelf */
 .shelf { list-style: none; display: grid; gap: var(--sp-3); margin-top: var(--sp-7); }
@@ -794,11 +793,11 @@ html:not(.js) .fold-btn { display: none; }
   .js #writing:not(.is-open) .article-excerpt,
   .js #foot-prefs:not(.is-open),
   .js #skills:not(.is-open) :is(.section-intro, .sv-grid),
-  .js #projects:not(.is-open):has([value="top"]:checked) .pc:nth-child(n+4 of [data-g~="top"]):not(:target),
-  .js #projects:not(.is-open):has([value="speed"]:checked) .pc:nth-child(n+4 of [data-g~="speed"]):not(:target),
-  .js #projects:not(.is-open):has([value="rel"]:checked) .pc:nth-child(n+4 of [data-g~="rel"]):not(:target),
-  .js #projects:not(.is-open):has([value="prod"]:checked) .pc:nth-child(n+4 of [data-g~="prod"]):not(:target),
-  .js #projects:not(.is-open):has([value="all"]:checked) .pc:nth-child(n+4 of .pc):not(:target) { display: none; }
+  .js #projects:not(.is-open):has([value="top"]:checked) [data-g~="top"] ~ [data-g~="top"] ~ [data-g~="top"] ~ [data-g~="top"]:not(:target),
+  .js #projects:not(.is-open):has([value="speed"]:checked) [data-g~="speed"] ~ [data-g~="speed"] ~ [data-g~="speed"] ~ [data-g~="speed"]:not(:target),
+  .js #projects:not(.is-open):has([value="rel"]:checked) [data-g~="rel"] ~ [data-g~="rel"] ~ [data-g~="rel"] ~ [data-g~="rel"]:not(:target),
+  .js #projects:not(.is-open):has([value="prod"]:checked) [data-g~="prod"] ~ [data-g~="prod"] ~ [data-g~="prod"] ~ [data-g~="prod"]:not(:target),
+  .js #projects:not(.is-open):has([value="all"]:checked) .pc ~ .pc ~ .pc ~ .pc:not(:target) { display: none; }
 }
 
 .settle, .swap { animation: swap var(--dur-base) var(--ease-out); }
