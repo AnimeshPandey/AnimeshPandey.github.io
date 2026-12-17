@@ -1,0 +1,11 @@
+---
+# Delete once the old /cases/ pages leave Google's index (check March 2027)
+permalink: /cases/sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for target in casesRedirects %}
+  <url><loc>https://anmshpndy.com/cases/{{ target }}</loc><lastmod>2026-12-11</lastmod></url>
+{%- endfor %}
+</urlset>

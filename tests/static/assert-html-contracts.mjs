@@ -28,7 +28,17 @@ assertContains(
   'portfolio-home'
 );
 
-// Casebook hub
+// Google wants a full date and time with a zone on ProfilePage
+for (const page of ['index.html', 'es/index.html', 'hi/index.html']) {
+  const html = fs.readFileSync(path.join(DEPLOY, page), 'utf8');
+  const profile = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+    .flatMap((m) => JSON.parse(m[1])['@graph'] || [])
+    .find((node) => node['@type'] === 'ProfilePage');
+  if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d([+-]\d\d:\d\d|Z)$/.test(profile?.dateModified)) {
+    errors.push(`profile-page: dateModified "${profile?.dateModified}" has no time and zone in ${page}`);
+  }
+}
+
 if (errors.length) {
   console.error('HTML contract failures:');
   errors.forEach((e) => console.error('  -', e));

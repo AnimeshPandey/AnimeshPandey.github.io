@@ -15,9 +15,17 @@ for (const target of redirects) {
   else if (!fs.readFileSync(file, 'utf8').includes(want)) errors.push(`cases/${target} does not point at frontendcasebook.com/${target}`);
 }
 
+const pages = fs.readdirSync(path.join(DEPLOY, 'cases'), { recursive: true })
+  .filter((rel) => path.basename(rel) === 'index.html')
+  .map((rel) => `https://anmshpndy.com/cases/${rel.slice(0, -'index.html'.length)}`);
+const sitemap = path.join(DEPLOY, 'cases/sitemap.xml');
+const listed = fs.existsSync(sitemap) ? [...fs.readFileSync(sitemap, 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]) : [];
+if (listed.length !== pages.length) errors.push(`cases/sitemap.xml lists ${listed.length} addresses, the build has ${pages.length} redirect pages`);
+pages.filter((url) => !listed.includes(url)).forEach((url) => errors.push(`cases/sitemap.xml is missing ${url}`));
+
 if (errors.length) {
   console.error('Deploy route failures:');
   errors.slice(0, 20).forEach((e) => console.error('  -', e));
   process.exit(1);
 }
-console.log('OK:', REQUIRED.length, 'routes and', redirects.length, '/cases/ redirects to frontendcasebook.com');
+console.log('OK:', REQUIRED.length, 'routes and', redirects.length, '/cases/ redirects to frontendcasebook.com, all in cases/sitemap.xml');
