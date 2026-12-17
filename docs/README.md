@@ -12,6 +12,6 @@ If the codebase does not match the documented layer model (e.g. hero logic in `n
 
 ## Not here
 
-**Implementation prompts** for Claude/Cursor live in the planning repo — **[`ideas/projects/case-studies/prompts/`](../../ideas/projects/case-studies/prompts/)** — not under `docs/`. Start with `03-portfolio-resume-sync-declutter-docs-prompt.md`.
+Plans and ideas for this site are in the private [`ideas`](https://github.com/AnimeshPandey/ideas) repo, in `portfolio.md`.
 
 Quick start and deploy: root [README.md](../README.md).
