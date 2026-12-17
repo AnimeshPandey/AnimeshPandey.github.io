@@ -44,6 +44,8 @@ code, pre, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, mon
 
 /* One fitted line of type per row: sizes come from fit.js, solved ahead of time for three shapes. */
 .fit { container: fit / inline-size; position: relative; }
+/* Linux Chrome rounds every letter to a whole pixel without this. */
+.big, .ruler { text-rendering: geometricPrecision; }
 .big { height: 72cqi; font-size: 10cqi; font-weight: 640; line-height: 0; letter-spacing: -.008em; white-space: nowrap; contain: layout; }
 .big > span { line-height: var(--lh, .84); font-size: calc(var(--n) * 1cqi); font-stretch: calc(var(--nw) * 1%); }
 .big > .line { display: block; width: max-content; }
