@@ -31,7 +31,7 @@ npm run test:e2e            # Playwright (starts serve on :8765)
 | E2E spec | Checks |
 |----------|--------|
 | `break.spec.ts` | Each data state, the fixes switch, the typed headline, the width handle, the self-test |
-| `layout.spec.ts` | Nothing spills, overlaps or is cut at several sizes, with text doubled and with WCAG 1.4.12 spacing; layout shift |
+| `layout.spec.ts` | Also in Safari's engine. Nothing spills, overlaps or is cut at several sizes, with text doubled and with WCAG 1.4.12 spacing; layout shift |
 | `a11y.spec.ts` | axe on every page in six themes and every state, a keyboard walk, the shortcuts |
 | `portfolio.spec.ts` | Links, themes, results, shelf, dialogs, contact form, files for search engines and agents |
 | `mobile.spec.ts` | Touch: bars, dragging, the language switch |
