@@ -60,11 +60,11 @@ noindex: true
   .contrast-audit__theme > summary::-webkit-details-marker { display: none; }
   .contrast-audit__theme > summary::before {
     content: '▸'; display: inline-block; transition: transform .15s;
-    color: var(--ink-3); font-size: 11px;
+    color: var(--ink-3); font-size: var(--fs-micro);
   }
   .contrast-audit__theme[open] > summary::before { transform: rotate(90deg); }
   .contrast-audit__current-tag {
-    font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
+    font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .08em;
     text-transform: uppercase; color: var(--accent-ink, var(--accent));
     border: 1px solid var(--accent); border-radius: 999px; padding: 2px 8px;
   }
@@ -75,7 +75,7 @@ noindex: true
     text-align: left; padding: 8px 20px; border-top: 1px solid var(--border);
   }
   .contrast-audit__table th {
-    font-family: var(--mono); font-size: 11px; letter-spacing: .06em;
+    font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .06em;
     text-transform: uppercase; color: var(--ink-3); font-weight: 500;
   }
   .contrast-audit__swatch-pair { display: inline-flex; gap: 3px; margin-right: 8px; vertical-align: middle; }
@@ -85,7 +85,7 @@ noindex: true
   }
   .contrast-audit__ratio { font-family: var(--mono); font-variant-numeric: tabular-nums; }
   .contrast-audit__badge {
-    font-family: var(--mono); font-size: 11px; font-weight: 600;
+    font-family: var(--mono); font-size: var(--fs-micro); font-weight: 600;
     padding: 2px 8px; border-radius: 999px; white-space: nowrap;
   }
   .contrast-audit__badge--pass { color: var(--ink); background: color-mix(in srgb, var(--ok) 16%, var(--bg)); }

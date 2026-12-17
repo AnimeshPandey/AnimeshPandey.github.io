@@ -53,7 +53,6 @@
     var row = $('cb-spines');
     if (!row) return;
     var cap = row.parentNode.querySelector('.spine-t');
-    function group(c) { return /access|ux|psych/i.test(c) ? 'b' : /perf|build|network/i.test(c) ? 'a' : /\bai\b|agent/i.test(c) ? 'c' : 'd'; }
     function show(el) {
       var on = row.querySelector('.is-on');
       if (on) on.classList.remove('is-on');
@@ -62,18 +61,17 @@
     }
     row.addEventListener('mouseover', function (e) { show(e.target.closest('.spine')); });
     row.addEventListener('mouseleave', function () { show(null); });
-    row.addEventListener('click', function (e) { var s = e.target.closest('.spine'); if (s) location.href = s.dataset.href; });
     (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () {
       fetch('https://frontendcasebook.com/feed.xml').then(function (r) { return r.text(); }).then(function (xml) {
-        // ponytail: cap at 48; past that bars get too thin
-        var items = [].slice.call(new DOMParser().parseFromString(xml, 'application/xml').querySelectorAll('item'), 0, 48);
-        items.forEach(function (it) {
-          var t = it.querySelector('title').textContent, c = (it.querySelector('category') || {}).textContent || '';
+        var n = {};
+        new DOMParser().parseFromString(xml, 'application/xml').querySelectorAll('item > category').forEach(function (c) { n[c.textContent] = (n[c.textContent] || 0) + 1; });
+        var topics = Object.keys(n).sort(function (x, y) { return n[y] - n[x]; });
+        row.style.setProperty('--u', Math.max(2, Math.min(4, Math.floor(64 / n[topics[0]]))) + 'px');
+        topics.forEach(function (t) {
           var s = document.createElement('span');
-          s.className = 'spine spine--' + group(c);
-          s.style.setProperty('--sh', (40 + (t.length * 7) % 25) + 'px');
-          s.dataset.t = c + ' · ' + t;
-          s.dataset.href = it.querySelector('link').textContent;
+          s.className = 'spine';
+          s.style.setProperty('--n', n[t]);
+          s.dataset.t = n[t] + ' · ' + t;
           row.appendChild(s);
         });
       }).catch(function () {});

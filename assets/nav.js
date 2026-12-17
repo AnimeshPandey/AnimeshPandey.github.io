@@ -89,8 +89,14 @@
 
   function initDialogs() {
     document.querySelectorAll('dialog.sheet').forEach(function (d) {
+      var began = false;
+      function outside(e) {
+        var r = d.getBoundingClientRect();
+        return e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+      }
+      d.addEventListener('pointerdown', function (e) { began = outside(e); });
       d.addEventListener('click', function (e) {
-        if (e.target === d || e.target.closest('[data-close]')) d.close();
+        if ((began && outside(e)) || e.target.closest('[data-close]')) d.close();
       });
     });
 
