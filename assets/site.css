@@ -405,8 +405,19 @@ main > section > h2 em, .contact-intro > h2 em { font-style: italic; color: var(
 .flip-head { font: 500 var(--fs-micro)/1.3 var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
 .flip-toc { display: grid; gap: 2px; padding-left: 1.2em; font-size: var(--fs-small); }
 .flip-all { position: relative; z-index: 1; width: fit-content; font-size: var(--fs-small); font-weight: 600; }
-.flip-btn { position: absolute; z-index: 1; right: var(--sp-3); bottom: var(--sp-3); }
+.flip-btn { position: absolute; z-index: 1; right: var(--sp-4); bottom: var(--sp-3); }
 @media (prefers-reduced-motion: reduce) { .flip-inner, .spine { transition: none; } }
+.cover { width: 84px; height: auto; margin-bottom: var(--sp-2); border: 1px solid var(--border-2); border-radius: var(--r-sm); }
+@media (max-width: 639px), (min-width: 900px) {
+  .shelf-item--cb, .flip-front { grid-template-columns: minmax(0, 1fr) 84px; column-gap: var(--sp-4); }
+  .shelf-item--cb > *, .flip-front > * { grid-column: 1; }
+  .shelf-item--cb > .spines, .shelf-item--cb > .spine-cap { grid-column: 1 / -1; }
+  .flip-front { grid-template-rows: repeat(4, auto) 1fr; }
+  .shelf-item--cb { grid-template-rows: repeat(6, auto) 1fr; }
+  .cover { grid-column: 2; grid-row: 1 / span 5; }
+  .shelf-item--cb > .cover { grid-row: 3 / span 5; }
+  .flip .cover { margin-bottom: calc(var(--tap) + var(--sp-1)); }
+}
 .shelf-num { font-size: 2rem; font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
 .shelf-what { color: var(--ink-2); font-size: var(--fs-small); }
 .shelf-name { margin-top: var(--sp-2); font-weight: 600; }

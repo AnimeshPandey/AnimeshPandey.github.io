@@ -201,7 +201,7 @@
     }, { passive: true });
     h.addEventListener('focusin', function () { h.classList.remove('is-tucked'); });
     var hero = $('hero');
-    if (hero && 'IntersectionObserver' in window) new IntersectionObserver(function (en) { h.classList.toggle('is-past-hero', !en[0].isIntersecting); }).observe(hero);
+    if (hero && 'IntersectionObserver' in window) new IntersectionObserver(function (en) { h.classList.toggle('is-past-hero', !en[0].isIntersecting); }, { rootMargin: '-56px 0px 0px' }).observe(hero);
     else h.classList.add('is-past-hero');
   }
 

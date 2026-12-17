@@ -63,6 +63,8 @@
     "how2": "<b>CLS</b> suma cuánto se movió el contenido mientras cargaba la página. Las fuentes y esta tarjeta tienen su espacio reservado, así que debería quedarse cerca de 0.",
     "how3": "<b>INP</b> es la respuesta más lenta a tus toques y teclas. Pulsa Siguiente: ese toque ya cuenta en la cifra.",
     "how4": "El verde está por debajo del umbral «bueno» de Google: 2,5 s, 200 ms y 0,1. Mantenerlas ahí es de lo que trata <a class=\"hc-link\" href=\"https://frontendcasebook.com/library/?category=performance\">The Frontend Casebook</a>.",
+    "coverCasebook": "Un caso del Casebook en un móvil: Empty States With One Clear Action",
+    "coverBook": "Portada de Frontend Design Mastery",
     "shelfLabel": "Pruebas",
     "srcStats": "A diario, desde casebook-stats.json",
     "shelfChapters": "capítulos de diseño de sistemas ejecutable",

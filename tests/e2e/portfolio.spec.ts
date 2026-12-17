@@ -153,6 +153,21 @@ test.describe('Proof shelf', () => {
     await expect(page.locator('.flip-front')).toHaveAttribute('inert', '');
     await expect(page.locator('.flip-all')).toBeVisible();
   });
+
+  test('covers load lazily, keep their reserved size and describe themselves', async ({ page }) => {
+    await page.goto('/');
+    const covers = page.locator('.shelf .cover');
+    await expect(covers).toHaveCount(2);
+    for (const img of await covers.all()) {
+      await expect(img).toHaveAttribute('loading', 'lazy');
+      await expect(img).toHaveAttribute('alt', /\S/);
+      const before = await img.boundingBox();
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBe(288);
+      const after = await img.boundingBox();
+      expect([after!.width, Math.round(after!.height)]).toEqual([before!.width, Math.round(before!.height)]);
+    }
+  });
 });
 
 test.describe('Typical vs mine', () => {
