@@ -63,6 +63,8 @@
     "how2": "<b>CLS</b> जोड़ता है कि पेज लोड होते समय चीज़ें कितनी खिसकीं। फ़ॉन्ट और इस कार्ड की जगह पहले से तय है, इसलिए यह 0 के पास रहना चाहिए।",
     "how3": "<b>INP</b> आपके टैप और की-प्रेस पर सबसे धीमी प्रतिक्रिया है। आगे दबाइए: वह टैप अब इस संख्या में शामिल है।",
     "how4": "हरे का मतलब है Google की \"अच्छी\" सीमा से नीचे: 2.5 s, 200 ms और 0.1। इन्हें वहीं रखना ही <a class=\"hc-link\" href=\"https://frontendcasebook.com/library/?category=performance\">The Frontend Casebook</a> का विषय है।",
+    "coverCasebook": "फ़ोन पर Casebook का एक केस: Empty States With One Clear Action",
+    "coverBook": "Frontend Design Mastery का कवर",
     "shelfLabel": "सबूत",
     "srcStats": "रोज़, casebook-stats.json से",
     "shelfChapters": "चलाकर देखने लायक सिस्टम डिज़ाइन के अध्याय",

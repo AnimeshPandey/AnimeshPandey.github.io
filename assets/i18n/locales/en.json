@@ -63,6 +63,8 @@
     "how2": "<b>CLS</b> adds up how far things jumped while the page loaded. The fonts and this card have space reserved, so it should stay near 0.",
     "how3": "<b>INP</b> is the slowest response to your taps and key presses. Press Next: that tap is now in the number.",
     "how4": "Green means under Google's \"good\" line: 2.5 s, 200 ms and 0.1. Keeping them there is what <a class=\"hc-link\" href=\"https://frontendcasebook.com/library/?category=performance\">The Frontend Casebook</a> is about.",
+    "coverCasebook": "A Casebook case on a phone: Empty States With One Clear Action",
+    "coverBook": "Cover of Frontend Design Mastery",
     "shelfLabel": "Proof",
     "srcStats": "Daily, from casebook-stats.json",
     "shelfChapters": "chapters of runnable system design",
