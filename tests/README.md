@@ -20,9 +20,9 @@ npm run test:e2e            # Playwright (starts serve on :8765)
 
 | Script | Checks |
 |--------|--------|
-| `assert-deploy-routes.mjs` | Home, 404, SW, contrast audit, and every `/cases/` redirect points at frontendcasebook.com |
+| `assert-deploy-routes.mjs` | Home, 404, SW, contrast audit, and every `/cases/` redirect points at frontendcasebook.com and is listed in `/cases/sitemap.xml` |
 | `assert-critical-assets.mjs` | Shared chrome JS exists |
-| `assert-html-contracts.mjs` | Required DOM hooks on the home page |
+| `assert-html-contracts.mjs` | Required DOM hooks on the home page; ProfilePage `dateModified` has a time and zone on `/`, `/es/`, `/hi/` |
 | `assert-portfolio-reading-time-honesty.mjs` | Article reading times match their prose |
 | `assert-no-hardcoded-metrics.mjs` | No hand-typed "min read" literals in templates |
 

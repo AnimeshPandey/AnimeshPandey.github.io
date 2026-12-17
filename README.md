@@ -39,7 +39,7 @@ flowchart TB
   Merge --> Inject --> Pages
 ```
 
-**Deploy artifact:** `site/_site/` at repo root paths. Every page is an Eleventy template: the home page is `site/src/index.njk`, the 404 is `site/src/404.njk`, articles are `site/src/<slug>/index.njk`. All of them share `site/src/_includes/partials/` (`head`, `icons`, `chrome` for the header and drawer, `footer` for the footer, dialogs and scripts). `site/src/cases-redirect.njk` writes one redirect page per old `/cases/` URL (list in `site/src/_data/casesRedirects.json`).
+**Deploy artifact:** `site/_site/` at repo root paths. Every page is an Eleventy template: the home page is `site/src/index.njk`, the 404 is `site/src/404.njk`, articles are `site/src/<slug>/index.njk`. All of them share `site/src/_includes/partials/` (`head`, `icons`, `chrome` for the header and drawer, `footer` for the footer, dialogs and scripts). `site/src/cases-redirect.njk` writes one redirect page per old `/cases/` URL (list in `site/src/_data/casesRedirects.json`). `site/src/cases-sitemap.njk` lists the same URLs in `/cases/sitemap.xml`, which is registered in Search Console so Google recrawls them and sees the move. It is left out of `sitemap.xml` and `robots.txt` on purpose. Around March 2027, check whether the old pages have left Google's index; if they have, delete that file, its check in `tests/static/assert-deploy-routes.mjs` and the Search Console entry.
 
 ---
 
