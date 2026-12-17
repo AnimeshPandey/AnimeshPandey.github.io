@@ -73,6 +73,21 @@ test.describe('Portfolio home', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 
+  test('200% text keeps headline words whole and customer names readable on phones', async ({ page }) => {
+    for (const width of [320, 375]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/');
+      await page.addStyleTag({ content: 'html { font-size: 200% }' });
+      await page.evaluate(() => document.fonts.ready);
+      const title = page.locator('.hero-title');
+      const wrapped = await title.evaluate((e) => e.offsetHeight);
+      await title.evaluate((e) => { e.style.overflowWrap = 'normal'; e.style.wordBreak = 'normal'; });
+      expect(await title.evaluate((e) => e.offsetHeight)).toBe(wrapped);
+      expect((await page.locator('#st-body th[scope=row]').first().boundingBox())!.width).toBeGreaterThan(100);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  });
+
   test('sw-migrate script is present', async ({ page }) => {
     await page.goto('/');
     const res = await page.request.get('/assets/sw-migrate.js');
@@ -143,14 +158,63 @@ test.describe('Folded detail', () => {
   });
 });
 
+test.describe('Dialogs', () => {
+  test('close only on a press that starts and ends outside, and hold the page still', async ({ page }) => {
+    await page.goto('/');
+    const keys = page.locator('#shortcuts');
+    const open = async () => { await page.keyboard.press('?'); await expect(keys).toBeVisible(); };
+    await open();
+    const b = (await keys.boundingBox())!;
+    await page.mouse.click(b.x + 8, b.y + b.height / 2);
+    await expect(keys).toBeVisible();
+    await page.mouse.move(b.x + b.width - 40, b.y + 100);
+    await page.mouse.down();
+    await page.mouse.move(10, 10, { steps: 4 });
+    await page.mouse.up();
+    await expect(keys).toBeVisible();
+    await page.mouse.wheel(0, 600);
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    await page.mouse.click(10, 10);
+    await expect(keys).toBeHidden();
+    await open();
+    await keys.locator('[data-close]').click();
+    await expect(keys).toBeHidden();
+  });
+});
+
+test.describe('Speed readings', () => {
+  test('say their rating in words and underline the slow ones', async ({ page }) => {
+    await page.addInitScript(() => {
+      const O = window.PerformanceObserver;
+      class P extends O {
+        constructor(cb: PerformanceObserverCallback) {
+          super((l, o) => cb({ getEntries: () => l.getEntries().map((e) => e.entryType === 'largest-contentful-paint' ? { renderTime: 5200 } : e) } as any, o));
+        }
+      }
+      (window as any).PerformanceObserver = P;
+    });
+    await page.goto('/');
+    await expect(page.locator('#hc-vital-lcp')).toHaveText('5.20s');
+    await expect(page.locator('#hc-vital-lcp + .hc-rate')).toHaveText('poor');
+    await expect(page.locator('#hc-vital-lcp')).toHaveCSS('text-decoration-style', 'wavy');
+    await expect(page.locator('#hc-vital-cls + .hc-rate')).toHaveText('good');
+    await expect(page.locator('#hc-vital-cls')).toHaveCSS('text-decoration-line', 'none');
+  });
+});
+
 test.describe('Proof shelf', () => {
-  test('one bar per Casebook case, and the book turns to its contents', async ({ page }) => {
+  test('one column per Casebook topic, as tall as its case count, and the book turns to its contents', async ({ page }) => {
     const item = (t: string, c: string) => `<item><title>${t}</title><link>https://frontendcasebook.com/${c}/</link><category>${c}</category></item>`;
     await page.route('https://frontendcasebook.com/feed.xml', (r) =>
-      r.fulfill({ contentType: 'application/xml', body: `<rss><channel>${item('A', 'Accessibility')}${item('B', 'Performance CWV')}${item('C', 'React')}</channel></rss>` }));
+      r.fulfill({ contentType: 'application/xml', body: `<rss><channel>${item('A', 'Accessibility')}${item('B', 'React')}${item('C', 'React')}</channel></rss>` }));
     await page.goto('/');
-    await expect(page.locator('#cb-spines .spine')).toHaveCount(3);
-    await expect(page.locator('#cb-spines .spine').first()).toHaveClass(/spine--b/);
+    const cols = page.locator('#cb-spines .spine');
+    await expect(cols).toHaveCount(2);
+    const h = await cols.evaluateAll((els) => els.map((e) => (e as HTMLElement).offsetHeight));
+    expect(h[0]).toBe(2 * h[1]);
+    await cols.first().hover();
+    await expect(page.locator('.spine-t')).toHaveText('2 · React');
     const btn = page.locator('.flip-btn');
     await expect(page.locator('.flip-back')).toHaveAttribute('inert', '');
     await btn.click();

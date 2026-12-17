@@ -26,7 +26,7 @@
 }
 .egg-card-inner { padding: 24px 22px 28px; }
 .egg-card-label {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .14em;
   color: var(--accent); text-transform: uppercase; margin-bottom: 18px;
 }
 .egg-rows { display: flex; flex-direction: column; gap: 0; }
@@ -40,16 +40,16 @@
   color: var(--accent); min-width: 60px;
 }
 .egg-l {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .08em;
   color: var(--ink-2); text-transform: uppercase;
 }
 .egg-note {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .06em;
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .06em;
   color: var(--ink-3); text-align: center; margin-top: 14px; margin-bottom: 0;
 }
 .egg-close {
   display: block; width: 100%; margin-top: 16px;
-  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .1em;
   color: var(--ink-3); text-transform: uppercase;
   background: none; border: 1px solid var(--border); border-radius: 8px;
   padding: 10px; cursor: pointer; transition: color .2s, border-color .2s;
@@ -73,15 +73,15 @@
   pointer-events: none;
 }
 .egg-desktop-title {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .14em;
   color: rgba(247,247,245,.45); text-transform: uppercase;
 }
 .egg-desktop-hint {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .1em;
   color: rgba(247,247,245,.28); text-transform: uppercase;
 }
 .egg-desktop-close {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .1em;
   color: rgba(247,247,245,.5); background: rgba(255,255,255,.07);
   border: 1px solid rgba(255,255,255,.12); border-radius: 8px;
   padding: 8px 14px; cursor: pointer;
@@ -111,15 +111,15 @@
   pointer-events: none;
 }
 .egg-orbit-title {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .14em;
   color: rgba(247,247,245,.4); text-transform: uppercase;
 }
 .egg-orbit-hint {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .1em;
   color: rgba(247,247,245,.25); text-transform: uppercase;
 }
 .egg-orbit-close {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .1em;
   color: rgba(247,247,245,.5); background: rgba(255,255,255,.07);
   border: 1px solid rgba(255,255,255,.12); border-radius: 8px;
   padding: 8px 14px; cursor: pointer;
@@ -136,7 +136,7 @@
 }
 /* Trigger hint injected by JS */
 .egg-orbit-cue {
-  display: block; font-family: var(--mono); font-size: 11px;
+  display: block; font-family: var(--mono); font-size: var(--fs-micro);
   letter-spacing: .1em; text-transform: uppercase; color: var(--ok);
   margin-top: 6px; opacity: 0; transition: opacity .4s ease;
   pointer-events: none; user-select: none;
@@ -171,7 +171,7 @@
 .egg-tm-dot-y { background: #FFBD2E; }
 .egg-tm-dot-g { background: #28C840; }
 .egg-tm-title {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .1em;
   color: rgba(255,255,255,.3); text-transform: uppercase;
 }
 .egg-tm-close-btn {
@@ -190,6 +190,6 @@
 .tm-cmd  { color: rgba(247,247,245,.9); }
 .tm-pass { color: #57c97d; }
 .tm-stat { color: rgba(247,247,245,.55); }
-.tm-meta { color: rgba(247,247,245,.3); font-size: 11px; }
+.tm-meta { color: rgba(247,247,245,.6); font-size: var(--fs-micro); }
 .tm-gap  { display: block; height: .35em; }
 .tm-ok   { color: #57c97d; font-weight: 700; letter-spacing: .02em; }

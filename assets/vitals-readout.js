@@ -22,9 +22,9 @@
     el.classList.remove('hc-vital--good', 'hc-vital--ok', 'hc-vital--poor', 'settle');
     void el.offsetWidth;
     el.classList.add('settle');
-    if (value <= good) el.classList.add('hc-vital--good');
-    else if (value <= needsImprovement) el.classList.add('hc-vital--ok');
-    else el.classList.add('hc-vital--poor');
+    var rate = value <= good ? 'good' : value <= needsImprovement ? 'ok' : 'poor';
+    el.classList.add('hc-vital--' + rate);
+    el.nextElementSibling.textContent = (window.AP_I18N && window.AP_I18N.t('hero.rate_' + rate)) || { good: 'good', ok: 'needs work', poor: 'poor' }[rate];
   }
 
   /* ── INP — slowest interaction so far; first-input catches taps under the 16 ms event threshold ── */
