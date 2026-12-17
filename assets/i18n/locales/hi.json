@@ -470,6 +470,10 @@
     "constellation": "स्किल्स कॉन्स्टेलेशन खोलें"
   },
   "fold": {
+    "showSummaries": "सारांश दिखाएँ",
+    "hideSummaries": "सारांश छिपाएँ",
+    "showPrefs": "थीम और भाषा",
+    "hidePrefs": "थीम और भाषा छिपाएँ",
     "showSkills": "कौशल दिखाएँ",
     "hideSkills": "कौशल छिपाएँ",
     "moreProjects": "और प्रोजेक्ट देखें",

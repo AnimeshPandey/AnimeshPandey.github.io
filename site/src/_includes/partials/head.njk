@@ -3,7 +3,7 @@
 try{if(s.getItem('themev')!=='2'){s.removeItem('theme');s.setItem('themev','2')}}catch(e){}
 var t=null;try{t=s.getItem('theme')}catch(e){}
 if(['light','dark','sage','slate','dusk','high-contrast'].indexOf(t)===-1)t=m('(prefers-contrast: more)')?'high-contrast':m('(prefers-color-scheme: dark)')?'dark':'light';
-d.dataset.theme=t;var l=null;try{l=s.getItem('locale')}catch(e){}if(l)d.lang=l;})();
+d.dataset.theme=t;d.classList.add('js');var l=null;try{l=s.getItem('locale')}catch(e){}if(l)d.lang=l;})();
 </script>
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />

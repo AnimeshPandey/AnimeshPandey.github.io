@@ -209,6 +209,8 @@ test.describe('Language switch', () => {
   test('the pressed language control stays put while the copy reflows', async ({ page }) => {
     await page.goto('/');
     const group = page.locator('.site-footer [data-lang-control]');
+    const fold = page.locator('[data-fold="foot-prefs"]');
+    if (await fold.isVisible()) await fold.click();
     for (const lang of ['hi', 'es', 'en']) {
       await group.scrollIntoViewIfNeeded();
       await page.waitForTimeout(200);
@@ -247,6 +249,8 @@ test.describe('Language switch', () => {
   test('switching language on the home page moves the address to that language', async ({ page }) => {
     await page.goto('/');
     const group = page.locator('.site-footer [data-lang-control]');
+    const fold = page.locator('[data-fold="foot-prefs"]');
+    if (await fold.isVisible()) await fold.click();
     await group.scrollIntoViewIfNeeded();
     await group.locator('label:has(input[value=es])').click();
     await expect(page).toHaveURL(/\/es\/$/);
@@ -313,11 +317,35 @@ test.describe('Phone folds', () => {
     await expect(page.locator('#proj-microfrontend')).toBeVisible();
   });
 
+  test('article summaries and the footer theme and language controls fold, open and fold again', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/');
+    for (const [fold, inside, n] of [['writing', '#writing .article-excerpt', 4], ['foot-prefs', '#foot-prefs fieldset', 2]] as const) {
+      const btn = page.locator(`[data-fold="${fold}"]`);
+      const shown = page.locator(`${inside}:visible`);
+      await expect(btn).toHaveAttribute('aria-expanded', 'false');
+      await expect(shown).toHaveCount(0);
+      await btn.click();
+      await expect(btn).toHaveAttribute('aria-expanded', 'true');
+      await expect(shown).toHaveCount(n);
+      await btn.click();
+      await expect(shown).toHaveCount(0);
+    }
+  });
+
+  test('the home page stays under 9,000 px at 375 px wide', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/');
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(9000);
+  });
+
   test('desktop shows everything with no fold buttons', async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 800 });
     await page.goto('/');
     await expect(page.locator('#projects .pc:visible')).toHaveCount(6);
     await expect(page.locator('#skills .sv-grid')).toBeVisible();
+    await expect(page.locator('#writing .article-excerpt:visible')).toHaveCount(4);
+    await expect(page.locator('#foot-prefs')).toBeVisible();
     await expect(page.locator('.fold-btn:visible')).toHaveCount(0);
   });
 });

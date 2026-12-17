@@ -51,6 +51,10 @@
   --tap: 44px;
 }
 
+@media (max-width: 639px) {
+  :root { --section-gap: var(--sp-7); }
+}
+
 @media (min-width: 900px) {
   :root {
     --section-gap: var(--sp-9);

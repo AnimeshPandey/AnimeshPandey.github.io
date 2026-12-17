@@ -470,6 +470,10 @@
     "constellation": "Open the skills constellation"
   },
   "fold": {
+    "showSummaries": "Show summaries",
+    "hideSummaries": "Hide summaries",
+    "showPrefs": "Theme and language",
+    "hidePrefs": "Hide theme and language",
     "showSkills": "Show skills",
     "hideSkills": "Hide skills",
     "moreProjects": "Show more projects",

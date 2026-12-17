@@ -470,6 +470,10 @@
     "constellation": "Abrir la constelación de habilidades"
   },
   "fold": {
+    "showSummaries": "Ver resúmenes",
+    "hideSummaries": "Ocultar resúmenes",
+    "showPrefs": "Tema e idioma",
+    "hidePrefs": "Ocultar tema e idioma",
     "showSkills": "Mostrar habilidades",
     "hideSkills": "Ocultar habilidades",
     "moreProjects": "Ver más proyectos",

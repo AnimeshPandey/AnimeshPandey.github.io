@@ -179,10 +179,8 @@
     document.querySelectorAll('[data-fold]').forEach(function (btn) {
       var box = $(btn.dataset.fold);
       if (!box) return;
-      box.classList.add('is-folded');
-      btn.hidden = false;
       btn.addEventListener('click', function () {
-        var open = !box.classList.toggle('is-folded');
+        var open = box.classList.toggle('is-open');
         btn.setAttribute('aria-expanded', String(open));
         if (!open) btn.scrollIntoView({ block: 'nearest' });
       });
