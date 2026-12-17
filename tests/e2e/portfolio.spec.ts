@@ -303,6 +303,47 @@ test.describe('200% text', () => {
   }
 });
 
+for (const path of ['/', '/es/', '/hi/']) {
+  test(`${path} keeps the Contents button off the book card's text at any text size`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(path);
+    const covered: string[] = [];
+    for (const width of [320, 375, 768, 1440]) {
+      for (const size of [100, 150, 200]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.evaluate((s) => { document.documentElement.style.fontSize = s + '%'; }, size);
+        for (const face of ['.flip-front', '.flip-back']) {
+          covered.push(...await page.evaluate(([w, s, f]) => {
+            const b = document.querySelector('.flip-btn')!.getBoundingClientRect();
+            return [...document.querySelectorAll(`${f} :not(.cover, :has(*))`)].filter((el) => {
+              const r = document.createRange();
+              r.selectNodeContents(el);
+              return [...r.getClientRects()].some((t) => t.right > b.left && t.left < b.right && t.bottom > b.top && t.top < b.bottom);
+            }).map((el) => `${w}px ${s}% ${f} ${el.className}`);
+          }, [width, size, face]));
+          await page.locator('.flip-btn').click();
+        }
+      }
+    }
+    expect(covered).toEqual([]);
+  });
+}
+
+test('a result line never leaves a lone unit on its last line', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => document.querySelectorAll<HTMLElement>('.pc').forEach((el) => { el.hidden = false; }));
+  for (const width of [320, 375, 414]) {
+    await page.setViewportSize({ width, height: 800 });
+    const lone = await page.locator('.pc-metric span').evaluateAll((els) => els.filter((el) => {
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      const lines = [...r.getClientRects()];
+      return lines.length > 1 && lines[lines.length - 1].width < 40;
+    }).map((el) => el.textContent));
+    expect(lone, `${width}px`).toEqual([]);
+  }
+});
+
 test.describe('Motion kit', () => {
   test('pressed chips draw a check, slow network shimmers then reveals, readings settle', async ({ page }) => {
     await page.goto('/');
