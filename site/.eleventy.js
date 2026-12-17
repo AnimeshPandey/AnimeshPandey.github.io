@@ -1,3 +1,4 @@
+const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
 
@@ -12,16 +13,29 @@ module.exports = function (eleventyConfig) {
     return { words: words, minutes: minutes };
   });
 
+  /* Page text comes from the English locale file, so the markup and the translations cannot drift apart. */
+  const text = (key) => {
+    const en = JSON.parse(fs.readFileSync(path.join(root, 'assets/i18n/locales/en.json'), 'utf8'));
+    const v = key.split('.').reduce((o, k) => o && o[k], en);
+    if (typeof v !== 'string') throw new Error(`No English text for "${key}"`);
+    return v;
+  };
+  eleventyConfig.addFilter('enText', text);
+  eleventyConfig.addShortcode('t', (tag, key, attrs) => `<${tag}${attrs ? ' ' + attrs : ''} data-i18n${/[<&]/.test(text(key)) ? '-html' : ''}="${key}">${text(key)}</${tag}>`);
+  eleventyConfig.addShortcode('ta', (attr, key) => `data-i18n-attr="${attr}" data-i18n="${key}" ${attr}="${text(key).replace(/"/g, '&quot;')}"`);
+
   eleventyConfig.addFilter('isoDate', (d) => new Date(d).toISOString().slice(0, 10));
+  eleventyConfig.addFilter('longDate', (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }));
   eleventyConfig.addFilter('rfc822', (d) => new Date(d).toUTCString());
   eleventyConfig.addCollection('articles', (api) =>
     api.getAll().filter((p) => p.data.publishedAt && !p.data.noindex)
       .sort((a, b) => new Date(b.data.publishedAt) - new Date(a.data.publishedAt)));
 
-  eleventyConfig.on('eleventy.after', ({ dir }) => require('./build-locales')(dir.output));
+  eleventyConfig.on('eleventy.after', ({ dir }) => { require('./build-locales')(dir.output); require('./build-markdown')(dir.output); });
 
   eleventyConfig.addPassthroughCopy({ '../assets': 'assets' });
   eleventyConfig.addPassthroughCopy({ '../favicon.svg': 'favicon.svg' });
+  eleventyConfig.addPassthroughCopy({ '../apple-touch-icon.png': 'apple-touch-icon.png' });
   eleventyConfig.addPassthroughCopy({ '../resume.pdf': 'resume.pdf' });
   eleventyConfig.addPassthroughCopy({ '../site.webmanifest': 'site.webmanifest' });
   eleventyConfig.addPassthroughCopy({ '../sitemap.xml': 'sitemap.xml' });

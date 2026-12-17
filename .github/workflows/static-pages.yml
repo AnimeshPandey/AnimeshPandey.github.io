@@ -88,18 +88,9 @@ jobs:
           set -euo pipefail
           cd _deploy
 
-          JS_FILES=(
-            assets/visuals.js
-            assets/nav.js
-            assets/sw-migrate.js
-            assets/theme.js
-            assets/i18n/i18n.js
-            assets/stress.js
-            assets/vitals-readout.js
-            assets/recruiter.js
-          )
-          for f in "${JS_FILES[@]}"; do
-            npx --yes terser "$f" -o "$f" --compress --mangle && echo "minified $f"
+          for f in assets/*.js assets/i18n/i18n.js; do
+            npx --yes terser "$f" -o "$f" --compress --mangle
+            echo "minified $f"
           done
 
           echo "✓ JS minification complete"

@@ -2,17 +2,10 @@
 layout: layouts/article.njk
 permalink: /streaming-agent-ui-without-chatbot-clipart/index.html
 title: Streaming Agent UI Without the Chatbot Clipart
-description: 'How to build a streaming AI agent UI that feels native to your product instead of bolted on. SSE lifecycle, tool-call panels, AbortController, and UX states, by Animesh Pandey, Senior Frontend Engineer.'
+description: 'How to build a streaming AI agent UI that feels native to your product: the SSE lifecycle, tool-call panels, AbortController and the states users see.'
 canonical: https://anmshpndy.com/streaming-agent-ui-without-chatbot-clipart/
 publishedAt: 2026-05-31
 ---
-<main id="article-content">
-  <div class="article-shell">
-
-    {# Real reading time, computed from the actual prose below — not hand-typed —
-       via the wordStats filter (site/.eleventy.js). #}
-    {% set articleProseHtml %}
-
       <p>Teams add a chat bubble to their product and call it an AI feature. Users click it once, get a spinner for seven seconds, then go back to whatever they were doing. The trouble is the gap between what the model is doing and what the UI shows. An opaque wait is indistinguishable from a broken request.</p>
 
       <p>I've built parts of a streaming agent UI in a multi-tenant analytics product, where users have real work and real deadlines, and an AI feature earns its place only if it saves them time. The UI contract for a streaming agent is almost nothing like a request-response interaction, and a generic chat SDK used without thinking about that contract gives you the spinner-and-wait experience that loses people's trust.</p>
@@ -25,8 +18,8 @@ publishedAt: 2026-05-31
 
       <p>A thin backend proxy solves all of this, and as a Node.js Express route it is 40 lines. It holds the upstream connection to the model, buffers and forwards the SSE stream to the browser, handles retry on upstream error, and enforces a sane timeout on the model call without letting it propagate as a broken pipe to the browser. The proxy is also where you add request authentication, context injection, and model versioning without shipping those details to every client.</p>
 
-      <figure class="article-figure" aria-labelledby="fig1-cap">
-        <pre class="article-diagram-ascii" role="img" aria-labelledby="fig1-cap" tabindex="0">
+      <figure aria-labelledby="fig1-cap">
+        <pre role="img" aria-labelledby="fig1-cap" tabindex="0">
 Browser (React)          Node BFF Proxy           Model API
      │                        │                       │
      │  POST /api/stream       │                       │
@@ -145,8 +138,8 @@ function useAgentStream() {
 
       <p>The state machine has six states, and each one requires deliberate UI treatment. One spinner for thinking, tool execution and a slow network alike gives people an interface they can't read or trust.</p>
 
-      <figure class="article-figure" aria-labelledby="fig2-cap">
-        <pre class="article-diagram-ascii" role="img" aria-labelledby="fig2-cap" tabindex="0">
+      <figure aria-labelledby="fig2-cap">
+        <pre role="img" aria-labelledby="fig2-cap" tabindex="0">
   ┌─────────┐  send()   ┌──────────┐  status:tool   ┌──────────┐
   │  idle   │ ─────────►│ thinking │ ──────────────► │   tool   │
   └─────────┘           └──────────┘                 └──────────┘
@@ -182,8 +175,8 @@ function useAgentStream() {
 
       <p><strong>idle</strong>: The default. The entry point has a text input and a send button. Nothing else. Adding "suggested prompts" or a conversation history header before the user has sent anything increases cognitive load for zero benefit.</p>
 
-      <figure class="article-figure" aria-labelledby="fig3-cap">
-        <pre class="article-diagram-ascii" role="img" aria-labelledby="fig3-cap" tabindex="0">
+      <figure aria-labelledby="fig3-cap">
+        <pre role="img" aria-labelledby="fig3-cap" tabindex="0">
 ┌─────────────────────────────────────────────────────────────┐
 │  Agent panel (fixed width drawer or inline card)            │
 │                                                             │
@@ -261,66 +254,4 @@ function useAgentStream() {
         <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream" target="_blank" rel="noopener noreferrer">MDN: ReadableStream</a>, the Streams API used to consume the SSE byte stream</li>
       </ul>
 
-    {% endset %}
-    {% set stats = articleProseHtml | wordStats %}
-
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a>
-      <span class="breadcrumbs-sep" aria-hidden="true">›</span>
-      <a href="/#writing">Writing</a>
-      <span class="breadcrumbs-sep" aria-hidden="true">›</span>
-      <span aria-current="page">Streaming Agent UI Without the Chatbot Clipart</span>
-    </nav>
-
-    <header class="article-header">
-      <p class="article-label">Frontend Architecture · AI · SSE</p>
-      <h1 class="article-title-main">Streaming Agent UI Without the Chatbot Clipart</h1>
-      <div class="article-byline">
-        <span>Animesh Pandey</span>
-        <span>·</span>
-        <time datetime="2026-05-31">May 31, 2026</time>
-        <span>·</span>
-        <span title="{{ stats.words }} words, measured from this article's actual prose">{{ stats.minutes }} min read</span>
-      </div>
-    </header>
-
-    <div class="article-prose">
-      {{ articleProseHtml | safe }}
-    </div>
-
-    <div class="article-cta">
-      <h2 class="article-cta-label">Keep reading</h2>
-      <a href="https://frontendcasebook.com/" class="article-cta-btn">
-        Read more at The Frontend Casebook <svg class="icon-sm" aria-hidden="true"><use href="#i-external"/></svg>
-      </a>
-      <div class="article-cta-also">
-        <span class="article-cta-also-label">Also on:</span>
-        <a href="https://x.com/anmshpndy" target="_blank" rel="noopener noreferrer" class="article-cta-chip">X / Twitter</a>
-        <a href="https://linkedin.com/in/pandeyanimesh" target="_blank" rel="noopener noreferrer" class="article-cta-chip">LinkedIn</a>
-      </div>
-    </div>
-
-    <div class="article-series">
-      <h2 class="article-series-label">Also by Animesh</h2>
-      <a href="/fundamentals-of-functional-javascript/" class="article-series-link">
-        <span class="article-series-title">Fundamentals of Functional JavaScript</span>
-        <span class="article-series-meta">2021</span>
-      </a>
-    </div>
-
-    <div class="article-author">
-      <div class="article-author-avatar" aria-hidden="true">AP</div>
-      <div>
-        <div class="article-author-name">Animesh Pandey</div>
-        <div class="article-author-role">Senior Frontend Engineer · Bangalore, India</div>
-        <div class="article-author-links">
-          <a href="/">Portfolio</a>
-          <a href="/#writing">More writing</a>
-          <a href="https://linkedin.com/in/pandeyanimesh" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://x.com/anmshpndy" target="_blank" rel="noopener noreferrer">X / Twitter</a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</main>
+    

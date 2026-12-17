@@ -1,5 +1,7 @@
 # Design ideas backlog — 50-idea ledger
 
+> History, from July 2026. Many of the files and features named here were removed in the December 2026 redesigns.
+
 **Origin:** a single "give me 50 more design ideas" ask, answered by re-reading both codebases' data layers (`manifest.json`, `hub-facets.json`, `library-entries.json`, `guide-lines.json`, `mvp-references.json`, `changelog.json`, `theme.css`, portfolio's `profile-facts.js`/`eggs-data.js`/`vitals-readout.js`, `docs/CASEBOOK-ROADMAP.md`) through the lens of every installed design/review skill, hunting for real, unexploited data fields the way the "No. 0NN" and coverage-year-span ideas were found before.
 
 **This document tracks what happened to each of the 50** — shipped, already-done-on-audit, genuinely still open, or explicitly rejected — so the backlog doesn't silently go stale the way `CASEBOOK-ROADMAP.md` itself partly had (see its July 2026 staleness note, corrected as a direct result of this pass).

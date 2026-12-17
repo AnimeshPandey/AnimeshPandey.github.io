@@ -1,207 +1,47 @@
-@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/newsreader-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/newsreader-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 400 500; font-display: swap; src: url('/assets/fonts/newsreader-italic-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 400 500; font-display: swap; src: url('/assets/fonts/newsreader-italic-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/assets/fonts/plus-jakarta-sans-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: 'Plus Jakarta Sans'; font-style: italic; font-weight: 400 700; font-display: swap; src: url('/assets/fonts/plus-jakarta-sans-italic-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Plus Jakarta Sans'; font-style: italic; font-weight: 400 700; font-display: swap; src: url('/assets/fonts/plus-jakarta-sans-italic-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/assets/fonts/jetbrains-mono-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/assets/fonts/jetbrains-mono-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-/* metric-matched fallbacks keep the font swap free of layout shift */
-@font-face { font-family: 'Newsreader Fallback'; src: local('Georgia'); size-adjust: 99%; ascent-override: 74.7%; descent-override: 26.2%; line-gap-override: 0%; }
-@font-face { font-family: 'Newsreader Fallback'; font-style: italic; src: local('Georgia Italic'), local('Georgia-Italic'); size-adjust: 91.1%; ascent-override: 81.2%; descent-override: 28.5%; line-gap-override: 0%; }
-@font-face { font-family: 'Plus Jakarta Sans Fallback'; src: local('Arial'), local('Helvetica'); size-adjust: 104.6%; ascent-override: 99.4%; descent-override: 21%; line-gap-override: 0%; }
+@font-face { font-family: Anek; src: url('/assets/fonts/anek-latin.woff2') format('woff2'); font-weight: 400 700; font-stretch: 75% 125%; font-display: swap; unicode-range: U+0020-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+20AC, U+2212; }
+@font-face { font-family: Anek; src: url('/assets/fonts/anek-latin-ext.woff2') format('woff2'); font-weight: 400 700; font-stretch: 75% 125%; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-017F, U+0218-021B, U+1E9E, U+20B9; }
+@font-face { font-family: 'Anek Hindi'; src: url('/assets/fonts/anek-devanagari.woff2') format('woff2'); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; unicode-range: U+0900-097F, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Anek Fallback'; src: local('Arial'), local('Helvetica Neue'), local('Roboto'); size-adjust: 93%; ascent-override: 96.8%; descent-override: 21.5%; line-gap-override: 0%; }
 
-/* ── Design tokens — light / neutral paper (default) ── */
-:root {
-  color-scheme: light;
-  --bg:             #F7F7F5;
-  --error:          #B3203E;
-  --error-bg:       rgba(179,32,62,.08);
-  --surface:        #EEEEEA;
-  --surface-2:      #E4E4DF;
-  --ink:            #141414;
-  --ink-2:          #4E4E4B;
-  --ink-3:          #61615D;
-  --accent:         #D9481F;
-  --accent-bg:      #FBE2D9;
-  --accent-dim:     rgba(217,72,31,.12);
-  --accent-contrast: #000000;
-  --accent-ink:     #A93716;
-  --border:         #E0E0DB;
-  --border-2:       #CACAC4;
-  --line-strong:    #7A7A75;
-  --ok:             #1F6A48;
-  --warn:           #8A5300;
-  --grid:           rgba(20,20,20,.05);
-  --focus:          var(--accent-ink);
-  --header-bg:      rgba(247,247,245,.92);
-  --serif:          'Newsreader', 'Newsreader Fallback', Georgia, serif;
-  --sans:           'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, sans-serif;
-  --mono:           'JetBrains Mono', Menlo, 'Courier New', monospace;
-  --theme-color-val: #F7F7F5;
-}
+:root, [data-theme] { --real-i: var(--key); --long-i: var(--key); --missing-i: var(--key); --arabic-i: var(--key); --huge-i: var(--key); --rows-i: var(--key); --slow-i: var(--key); --empty-i: var(--key); --tex: none; --pic: none; --sep: 0; }
+:root:not([data-theme]), [data-theme="light"] { --page: #fff; --text: #000; --key: #000; --real: #c9c9c9; --long: #ffe000; --missing: #3be0ea; --arabic: #3ddc71; --huge: #ff70d7; --rows: #ff5f42; --slow: #2a45f5; --empty: #000; --slow-i: #fff; --empty-i: #fff; color-scheme: light; }
+[data-theme="dark"] { --page: #000; --text: #fff; --key: #000; --real: #8f8f8f; --long: #ffe000; --missing: #3be0ea; --arabic: #3ddc71; --huge: #ff70d7; --rows: #ff5f42; --slow: #93a5ff; --empty: #fff; color-scheme: dark; }
+/* An old handheld: one green, eight steps, a pixel grid. */
+[data-theme="pocket"] { --page: #9bbc0f; --text: #08210a; --key: #08210a; --real: #9bbc0f; --long: #e3efae; --missing: #cfe07a; --arabic: #b9d143; --huge: #2c5a22; --rows: #1d4620; --slow: #123417; --empty: #08210a; --huge-i: #e3efae; --rows-i: #e3efae; --slow-i: #e3efae; --empty-i: #e3efae; color-scheme: light; --tex: linear-gradient(#08210a12 1px, transparent 0), linear-gradient(90deg, #08210a12 1px, transparent 0); --tex-s: 3px 3px; --pic: url(#pic-pocket); }
+/* A blueprint: one ink, so each state is a drawn pattern instead of a colour. */
+[data-theme="blueprint"] { --page: #1338a8; --text: #fff; --key: #fff; --real: #1338a8; --long: #1338a8; --missing: #1338a8; --arabic: #1338a8; --huge: #1338a8; --rows: #1338a8; --slow: #1338a8; --empty: #fff; --empty-i: #1338a8; color-scheme: dark; --sep: 1px solid #fff; --line: #ffffff1f; --tex-s: 24px 24px; --pic: url(#pic-blueprint);
+  --real-p: linear-gradient(var(--line) 1px, transparent 0), linear-gradient(90deg, var(--line) 1px, transparent 0);
+  --long-p: linear-gradient(var(--line) 2px, transparent 0 12px, var(--line) 0 14px, transparent 0);
+  --missing-p: radial-gradient(circle at 6px 6px, var(--line) 2.5px, transparent 0), radial-gradient(circle at 18px 18px, var(--line) 2.5px, transparent 0);
+  --arabic-p: repeating-linear-gradient(-45deg, var(--line) 0 2px, transparent 0 8.485px);
+  --huge-p: radial-gradient(circle at 12px 12px, transparent 7px, var(--line) 0 10px, transparent 0);
+  --rows-p: repeating-linear-gradient(var(--line) 0 2px, transparent 0 4px);
+  --slow-p: repeating-linear-gradient(45deg, var(--line) 0 5px, transparent 0 16.97px);
+  --tex: var(--real-p); }
+/* A thermal camera: the bars are a heat scale, cold to hot. */
+[data-theme="thermal"] { --page: #160b39; --text: #fcffa4; --key: #1a0518; --real: #2a0a5e; --long: #5c126e; --missing: #8c2369; --arabic: #a62748; --huge: #f1605d; --rows: #fb8b24; --slow: #fcc32f; --empty: #fcffa4; --real-i: #fcffa4; --long-i: #fcffa4; --missing-i: #fcffa4; --arabic-i: #fcffa4; color-scheme: dark; --pic: url(#pic-heat); }
+/* The "Auto" card: half of each. */
+[data-theme="auto"] { --page: #fff; --text: #fff; --key: #000; --real: #c9c9c9; --long: #ffe000; --missing: #3be0ea; --arabic: #3ddc71; --huge: #ff70d7; --rows: #ff5f42; --slow: #2a45f5; --empty: #000; --tex: linear-gradient(90deg, #fff 50%, #000 0); }
+[data-theme="auto"] b { mix-blend-mode: difference; }
+[data-theme="high-contrast"] { --page: #000; --text: #fff; --key: #fff; --real: #000; --long: #000; --missing: #000; --arabic: #000; --huge: #000; --rows: #000; --slow: #000; --empty: #000; --sep: 2px solid #fff; color-scheme: dark; }
 
-/* ── Dark / Charcoal ── */
-[data-theme="dark"] {
-  color-scheme: dark;
-  --error:          #F47C93;
-  --error-bg:       rgba(244,124,147,.12);
-  --bg:             #111111;
-  --surface:        #191918;
-  --surface-2:      #222221;
-  --ink:            #F2F2EF;
-  --ink-2:          #BDBDB8;
-  --ink-3:          #93938E;
-  --accent:         #F0643A;
-  --accent-bg:      rgba(240,100,58,.14);
-  --accent-dim:     rgba(240,100,58,.10);
-  --accent-contrast: #000000;
-  --accent-ink:     #F0643A;
-  --border:         #2A2A29;
-  --border-2:       #383836;
-  --line-strong:    #737370;
-  --ok:             #6CC490;
-  --warn:           #E2AE4A;
-  --grid:           rgba(242,242,239,.05);
-  --focus:          var(--accent-ink);
-  --header-bg:      rgba(17,17,17,.92);
-  --theme-color-val: #111111;
+:root, [data-theme] {
+  --bg: var(--page); --ink: var(--text);
+  --soft: color-mix(in srgb, var(--ink) 80%, var(--bg)); --tint: color-mix(in srgb, var(--ink) 20%, var(--bg));
 }
-
-/* ── Sage mist — light base, forest-green accent ── */
-[data-theme="sage"] {
-  color-scheme: light;
-  --bg:             #F4F7F4;
-  --surface:        #E8EFE6;
-  --surface-2:      #DAE5D7;
-  --ink:            #1A2218;
-  --ink-2:          #4A5C45;
-  --ink-3:          #586653; /* darkened from #8A9E84 — raw value was 2.21:1 vs --surface-2 (worst-case realistic bg, fails WCAG AA at small text sizes); 4.70:1 */
-  --accent:         #2D7A4F;
-  --accent-bg:      #D4EDE0;
-  --accent-dim:     rgba(45,122,79,.12);
-  --accent-contrast: #FFFFFF; /* #2D7A4F is 5.24:1 vs white (passes WCAG AA), 4.01:1 vs black (fails) */
-  --accent-ink:     #296E47; /* text-on-page-bg; raw #2D7A4F is 4.37:1 vs --surface-2 (fails), darkened 10% toward black passes 4.73:1 */
-  --border:         #C8D9C4;
-  --border-2:       #B5C9B0;
-  --line-strong:    #71806D;
-  --ok:             #2E6B4B;
-  --warn:           #8A5300;
-  --grid:           rgba(28,23,20,.05);
-  --focus:          var(--accent-ink);
-  --header-bg:      rgba(244,247,244,.92);
-  --theme-color-val: #F4F7F4;
-}
-
-/* ── Slate studio — cool dark, cyan-teal accent ── */
-[data-theme="slate"] {
-  color-scheme: dark;
-  --error:          #F2806E;
-  --error-bg:       rgba(224,92,75,.12);
-  --bg:             #141B22;
-  --surface:        #1C2630;
-  --surface-2:      #23303C;
-  --ink:            #E4EEF4;
-  --ink-2:          #9BBACE;
-  --ink-3:          #8299A6; /* lightened from #5C7888 — raw value was 2.88:1 vs --surface-2 (worst-case realistic bg, fails WCAG AA at small text sizes); 4.65:1 */
-  --accent:         #3BBFBF;
-  --accent-bg:      rgba(59,191,191,.14);
-  --accent-dim:     rgba(59,191,191,.10);
-  --accent-contrast: #000000; /* #3BBFBF is 2.24:1 vs white (fails WCAG AA), 9.39:1 vs black */
-  --accent-ink:     #3BBFBF; /* already passes as body text: 7.76:1 vs --bg */
-  --border:         #23323E;
-  --border-2:       #2E4050;
-  --line-strong:    #707F8B;
-  --ok:             #6FC28F;
-  --warn:           #E2AE4A;
-  --grid:           rgba(245,240,232,.05);
-  --focus:          var(--accent-ink);
-  --header-bg:      rgba(20,27,34,.92);
-  --theme-color-val: #141B22;
-  /* backend raw value is 4.01:1 vs --surface (fails), lightened toward white; rest already pass */
-}
-
-/* ── Dusk editorial — deep plum, gold accent ── */
-[data-theme="dusk"] {
-  color-scheme: dark;
-  --error:          #F2806E;
-  --error-bg:       rgba(224,92,75,.12);
-  --bg:             #18131E;
-  --surface:        #211929;
-  --surface-2:      #2C2234;
-  --ink:            #F0EAF8;
-  --ink-2:          #BBA8CC;
-  --ink-3:          #9887A4; /* lightened from #7A6888 — raw value was 3.00:1 vs --surface-2 (worst-case realistic bg, fails WCAG AA at small text sizes); 4.65:1 */
-  --accent:         #D4A840;
-  --accent-bg:      rgba(212,168,64,.14);
-  --accent-dim:     rgba(212,168,64,.10);
-  --accent-contrast: #000000; /* #D4A840 is 2.22:1 vs white (fails WCAG AA), 9.47:1 vs black */
-  --accent-ink:     #D4A840; /* already passes as body text: 8.23:1 vs --bg */
-  --border:         #2E2438;
-  --border-2:       #3C3050;
-  --line-strong:    #796F89;
-  --ok:             #6FC28F;
-  --warn:           #E2AE4A;
-  --grid:           rgba(245,240,232,.05);
-  --focus:          var(--accent-ink);
-  --header-bg:      rgba(24,19,30,.92);
-  --theme-color-val: #18131E;
-}
-
-/* ── High contrast — WCAG-first, near #000/#fff ── */
-[data-theme="high-contrast"] {
-  color-scheme: dark;
-  --error:          #FF6B6B;
-  --error-bg:       rgba(255,107,107,.15);
-  --bg:             #000000;
-  --surface:        #111111;
-  --surface-2:      #1E1E1E;
-  --ink:            #FFFFFF;
-  --ink-2:          #DDDDDD;
-  --ink-3:          #999999;
-  --accent:         #FFD700;
-  --accent-bg:      rgba(255,215,0,.15);
-  --accent-dim:     rgba(255,215,0,.10);
-  --accent-contrast: #000000; /* #FFD700 is 1.4:1 vs white (fails WCAG AA), 14.97:1 vs black */
-  --accent-ink:     #FFD700; /* already passes as body text: 14.97:1 vs --bg */
-  --border:         #333333;
-  --border-2:       #555555;
-  --line-strong:    #999999;
-  --ok:             #44DD88;
-  --warn:           #FFC857;
-  --grid:           rgba(255,255,255,.08);
-  --focus:          var(--accent-ink);
-  --header-bg:      rgba(0,0,0,.96);
-  --theme-color-val: #000000;
-}
-
-/* ── System dark preference — applies only when no theme is explicitly set ── */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --error:          #F47C93;
-    --error-bg:       rgba(244,124,147,.12);
-    --bg:             #111111;
-    --surface:        #191918;
-    --surface-2:      #222221;
-    --ink:            #F2F2EF;
-    --ink-2:          #BDBDB8;
-    --ink-3:          #93938E;
-    --accent:         #F0643A;
-    --accent-bg:      rgba(240,100,58,.14);
-    --accent-dim:     rgba(240,100,58,.10);
-    --accent-contrast: #000000;
-    --accent-ink:     #F0643A;
-    --border:         #2A2A29;
-    --border-2:       #383836;
-    --line-strong:    #737370;
-    --ok:             #6CC490;
-    --warn:           #E2AE4A;
-    --grid:           rgba(242,242,239,.05);
-    --focus:          var(--accent-ink);
-    --header-bg:      rgba(17,17,17,.92);
-    --theme-color-val: #111111;
-  }
-}
+[data-break="long"] { --bg: var(--long); --ink: var(--long-i); --tone: var(--long); }
+[data-break="missing"] { --bg: var(--missing); --ink: var(--missing-i); --tone: var(--missing); }
+[data-break="arabic"] { --bg: var(--arabic); --ink: var(--arabic-i); --tone: var(--arabic); }
+[data-break="huge"] { --bg: var(--huge); --ink: var(--huge-i); --tone: var(--huge); }
+[data-break="rows"] { --bg: var(--rows); --ink: var(--rows-i); --tone: var(--rows); }
+[data-break="slow"] { --bg: var(--slow); --ink: var(--slow-i); --tone: var(--slow); }
+[data-break="empty"] { --bg: var(--empty); --ink: var(--empty-i); --tone: var(--empty); }
+/* Dark keeps its page and colours the words instead. */
+[data-theme="dark"][data-break]:not([data-break="empty"]) { --bg: var(--page); --ink: var(--tone); }
+[data-theme="blueprint"][data-break="long"] { --tex: var(--long-p); }
+[data-theme="blueprint"][data-break="missing"] { --tex: var(--missing-p); }
+[data-theme="blueprint"][data-break="arabic"] { --tex: var(--arabic-p); }
+[data-theme="blueprint"][data-break="huge"] { --tex: var(--huge-p); }
+[data-theme="blueprint"][data-break="rows"] { --tex: var(--rows-p); }
+[data-theme="blueprint"][data-break="slow"] { --tex: var(--slow-p); }
+[data-theme="blueprint"][data-break="empty"] { --tex: none; --pic: none; }

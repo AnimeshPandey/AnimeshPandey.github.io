@@ -19,6 +19,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 import { deployRoot } from './deploy-root.mjs';
 
@@ -54,6 +55,11 @@ function rawWordCount(slug) {
 }
 
 const errors = [];
+const { posts } = createRequire(import.meta.url)(path.join(SITE_SRC, '_data/home.js'));
+for (const p of posts.filter((x) => x.url.startsWith('/'))) {
+  const real = fs.readFileSync(path.join(DEPLOY, p.url, 'index.html'), 'utf8').match(/actual prose">(\d+) min read/)?.[1];
+  if (Number(real) !== p.min) errors.push(`home page says ${p.url} takes ${p.min} min, the article says ${real}`);
+}
 let computedCount = 0;
 const teaserFindings = [];
 
@@ -74,8 +80,8 @@ for (const file of listHtmlFiles(DEPLOY)) {
     if (!(minutes >= 1)) errors.push(`${slug}: computed minutes ${minutes} is not positive`);
     if (!(words > 20)) errors.push(`${slug}: computed word count ${words} implausibly small`);
     const raw = rawWordCount(slug);
-    if (raw !== null && !(words < raw)) {
-      errors.push(`${slug}: computed words ${words} not less than raw file total ${raw}`);
+    if (raw !== null && words > raw) {
+      errors.push(`${slug}: computed words ${words} more than the raw file total ${raw}`);
     }
     const expectedMinutes = Math.max(1, Math.ceil(words / 200));
     if (minutes !== expectedMinutes) {

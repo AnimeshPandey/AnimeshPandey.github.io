@@ -2,23 +2,42 @@
 layout: layouts/article.njk
 permalink: /redesign-2026/index.html
 title: 'Redesign 2026: before and after'
-description: 'What the December 2026 redesign of this site changed, measured the same way on both versions: page height, bytes, requests, LCP, CLS and the slowest interaction.'
+description: 'Two rebuilds of this site in December 2026, measured before and after: bytes, requests, page height, LCP, layout shift and the slowest interaction.'
 canonical: https://anmshpndy.com/redesign-2026/
 publishedAt: 2026-12-12
+updatedAt: 2026-12-18
 ---
-<main id="article-content">
-  <div class="article-shell">
+      <p>I rebuilt this site twice in December 2026. The first round cut the old page down and put a table in the hero that visitors could break with bad data. It still looked like a lot of other portfolios. In the second round the whole page became the thing you break. Both rounds are measured here the same way, against the version they replaced.</p>
 
-    <header class="article-header">
-      <p class="article-label">Colophon</p>
-      <h1 class="article-title-main">Redesign 2026: before and after</h1>
-      <p class="article-byline">12 December 2026. Both versions measured with the same script on the same machine.</p>
-    </header>
+      <h2>Round two: break the page</h2>
+      <p>Eight colour bars sit at the bottom of the screen, like a TV test card. Each one swaps the page's real data for something awkward: long names, missing values, Arabic, huge numbers, 10,000 rows, a slow network, an empty list. A switch turns my layout fixes off, so you can see what they were doing.</p>
+      <table class="numbers">
+        <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Requests on load</th><td>26</td><td>14</td></tr>
+          <tr><th scope="row">Transferred on load</th><td>204&nbsp;KB</td><td>149&nbsp;KB</td></tr>
+          <tr><th scope="row">JavaScript</th><td>25&nbsp;KB</td><td>22&nbsp;KB</td></tr>
+          <tr><th scope="row">CSS</th><td>19&nbsp;KB</td><td>10&nbsp;KB</td></tr>
+          <tr><th scope="row">Fonts</th><td>97&nbsp;KB</td><td>82&nbsp;KB</td></tr>
+          <tr><th scope="row">Largest contentful paint</th><td>0.81&nbsp;s</td><td>0.59&nbsp;s</td></tr>
+          <tr><th scope="row">Page height, phone (375&nbsp;px)</th><td>8,923&nbsp;px</td><td>10,469&nbsp;px</td></tr>
+          <tr><th scope="row">Page height, desktop (1440&nbsp;px)</th><td>7,545&nbsp;px</td><td>8,601&nbsp;px</td></tr>
+          <tr><th scope="row">Cumulative layout shift</th><td>0.001</td><td>0.005</td></tr>
+          <tr><th scope="row">Slowest interaction (long names on and off)</th><td>32&nbsp;ms</td><td>48&nbsp;ms</td></tr>
+        </tbody>
+      </table>
+      <p>Before is commit <code>d52e1ca</code>. Each figure is the median of five loads, on the setup described under round one.</p>
+      <ul>
+        <li><strong>One typeface.</strong> Newsreader, Plus Jakarta Sans and JetBrains Mono gave way to Anek, which has a width axis. The headline uses it to fill the line exactly, whatever the data puts there. The sizes are worked out before the page ships, so nothing moves when it loads.</li>
+        <li><strong>Six palettes that each behave differently.</strong> Light changes the page colour with the data, Dark changes the words, Pocket has eight steps of one green, Blueprint swaps colours for drawn patterns, Thermal is a heat scale and High contrast drops colour altogether.</li>
+        <li><strong>A page that checks itself.</strong> A button in the About section, <em>Try all seven on this screen</em>, puts the page through every state and reports anything that spills or gets cut off.</li>
+      </ul>
+      <p>What got worse: the page is longer, and pressing a bar costs more than breaking one table did, because it redraws everything. Layout shift went up as well. Both are still inside the limits Google calls good (200&nbsp;ms and 0.1).</p>
 
-    <div class="article-prose">
-      <p>In December 2026 I rebuilt the home page of this site. The old page had dozens of scripted effects, six colour themes, three scroll-progress widgets and a fake terminal in the hero. The new one keeps the content and leads with proof: a table you can throw bad data at, numbers you can check, and each project's write-up one tap away.</p>
+      <h2>Round one: fewer effects, more proof</h2>
+      <p>The page before this had dozens of scripted effects, six colour themes, three scroll-progress widgets and a fake terminal in the hero. Round one kept the content and led with proof: a table you could throw bad data at, numbers you could check, and each project's write-up one tap away.</p>
 
-      <h2>The numbers</h2>
+      <h3>The numbers</h3>
       <table class="numbers">
         <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
         <tbody>
@@ -37,11 +56,11 @@ publishedAt: 2026-12-12
       </table>
       <p>Bytes are compressed (gzip). The outside origins before were the two Google Fonts hosts and the Casebook's stats file; after, only the stats file is left.</p>
 
-      <h2>How it was measured</h2>
+      <h3>How it was measured</h3>
       <p>Both versions were built from <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io">this site's repository</a>. Before is commit <code>ebff721</code>, the last one before the redesign started; after is commit <code>ea9f302</code>. Each was served from my laptop with gzip and loaded in Chromium at 375 × 812 px, with a slow 4G profile (150 ms round trip, 1.6 Mbps down) and the CPU slowed four times. Each figure is the median of three loads. The interaction figure is the longest event while opening and closing the menu three times, which is what INP reports for a short visit. Page heights are taken with every write-up closed.</p>
       <p>Visitors on the live site will see different absolute numbers, because GitHub Pages compresses and caches differently, but both versions ran under the same conditions here.</p>
 
-      <h2>What changed</h2>
+      <h3>What changed</h3>
       <ul>
         <li><strong>Scripts.</strong> <code>visuals.js</code> went from 65 KB to 9 KB (15.4 KB to 3.0 KB compressed), and its 39 start-up functions became 7. Card tilt, magnetic buttons, hero parallax, the hero canvas, a typewriter, a cursor spotlight and film grain are gone.</li>
         <li><strong>Styles.</strong> <code>site.css</code> went from 93 KB to 50 KB. Every colour now comes from a token, and a test fails the build on a raw one.</li>
@@ -51,22 +70,5 @@ publishedAt: 2026-12-12
         <li><strong>Layout.</strong> Project cards and roles show their result first; the write-up opens on tap.</li>
       </ul>
 
-      <h2>What got worse</h2>
-      <p>Fonts. The self-hosted files are variable fonts that carry every weight from 200 to 800, and Newsreader also carries an optical-size axis. The page uses one serif weight and one italic. Cutting the files down to the weights in use is the next change.</p>
-    </div>
-
-    <div class="article-author">
-      <div class="article-author-avatar" aria-hidden="true">AP</div>
-      <div>
-        <div class="article-author-name">Animesh Pandey</div>
-        <div class="article-author-role">Senior Frontend Engineer · Bangalore, India</div>
-        <div class="article-author-links">
-          <a href="/">Portfolio</a>
-          <a href="/contrast-audit/">Contrast audit</a>
-          <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io">Source</a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</main>
+      <h3>What got worse</h3>
+      <p>Fonts. The self-hosted files are variable fonts that carry every weight from 200 to 800, and Newsreader also carries an optical-size axis. The page uses one serif weight and one italic. I cut the files down to the weights in use later the same day.</p>

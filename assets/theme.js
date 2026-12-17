@@ -1,81 +1,50 @@
 (function () {
   'use strict';
   var root = document.documentElement;
-  var THEMES = ['light', 'dark', 'sage', 'slate', 'dusk', 'high-contrast'];
-  var DARK = { dark: 1, slate: 1, dusk: 1, 'high-contrast': 1 };
-  var EGGS = ['sage', 'slate', 'dusk'];
+  var THEMES = ['light', 'dark', 'pocket', 'blueprint', 'thermal', 'high-contrast'];
   var mqDark = matchMedia('(prefers-color-scheme: dark)');
   var mqMore = matchMedia('(prefers-contrast: more)');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   function stored() { try { var t = localStorage.getItem('theme'); return THEMES.indexOf(t) > -1 ? t : null; } catch (e) { return null; } }
   function system() { return mqMore.matches ? 'high-contrast' : mqDark.matches ? 'dark' : 'light'; }
 
+  window.tintBar = function () {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  };
+
+  // Fills the screen with the next look, rising from the control that was pressed.
+  window.flood = function (apply, from) {
+    if (!from || !document.startViewTransition || calm.matches) return apply();
+    var r = from.getBoundingClientRect();
+    root.style.setProperty('--l', r.left + 'px');
+    root.style.setProperty('--r', innerWidth - r.right + 'px');
+    document.startViewTransition(apply).ready.catch(function () {});
+  };
+
   function paint(id) {
     root.dataset.theme = id;
-    var meta = document.querySelector('meta[name="theme-color"]');
-    var v = getComputedStyle(root).getPropertyValue('--theme-color-val').trim();
-    if (meta && v) meta.content = v;
-    var btn = document.getElementById('theme-toggle');
-    if (btn) btn.setAttribute('aria-pressed', DARK[id] ? 'true' : 'false');
+    window.tintBar();
     var choice = stored() || 'auto';
     document.querySelectorAll('[data-theme-control] input').forEach(function (r) { r.checked = r.value === choice; });
-    document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: id } }));
   }
 
-  function wave(x, y, fn) {
-    if (!document.startViewTransition || x == null || matchMedia('(prefers-reduced-motion: reduce)').matches) return fn();
-    var r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    var st = root.style;
-    st.setProperty('--vt-x', x + 'px');
-    st.setProperty('--vt-y', y + 'px');
-    st.setProperty('--vt-max', Math.ceil(r + 48) + 'px');
-    st.setProperty('--vt-dur', Math.round(Math.min(1100, Math.max(700, r * .65))) + 'ms');
-    var id = ++wave.id;
-    root.classList.add('vt-wave');
-    document.startViewTransition(fn).finished.finally(function () { if (id === wave.id) root.classList.remove('vt-wave'); });
-  }
-
-  wave.id = 0;
-
-  var quick = [], eggIdx = 0;
-  function set(choice, x, y) {
+  var quick = [], wink = 0, WINKS = ['Please pick a lane.', 'Light, dark, light, dark. Ok.', 'Both look great. Commit to one?', 'Achievement unlocked: indecisive.'];
+  function set(choice, from) {
     var now = Date.now();
-    quick = quick.filter(function (t) { return now - t < 3000; });
-    quick.push(now);
-    if (quick.length >= 5) {
-      quick = [];
-      choice = EGGS[eggIdx++ % EGGS.length];
-      var toast = document.getElementById('copyToast');
-      var winks = (window.__EGG_DATA && window.__EGG_DATA.themeWinks) || ['Found the hidden themes. This one is ' + choice + '.'];
-      if (toast) {
-        toast.textContent = winks[(eggIdx - 1) % winks.length] + ' (' + choice + ')';
-        toast.classList.add('show');
-        setTimeout(function () { toast.classList.remove('show'); }, 2800);
-      }
-    }
+    quick = quick.filter(function (t) { return now - t < 3000; }).concat(now);
+    if (quick.length > 4 && window.toast) { quick = []; window.toast(WINKS[wink++ % WINKS.length]); }
     try { choice === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', choice); } catch (e) {}
-    wave(x, y, function () { paint(choice === 'auto' ? system() : choice); });
+    window.flood(function () { paint(choice === 'auto' ? system() : choice); }, from);
   }
 
   function onSystem() { if (!stored()) paint(system()); }
   mqDark.addEventListener('change', onSystem);
   mqMore.addEventListener('change', onSystem);
-
-  function boot() {
-    paint(stored() || system());
-    var btn = document.getElementById('theme-toggle');
-    if (btn) btn.addEventListener('click', function () {
-      var r = btn.getBoundingClientRect();
-      set(DARK[root.dataset.theme] ? 'light' : 'dark', r.left + r.width / 2, r.top + r.height / 2);
-    });
-    document.addEventListener('change', function (e) {
-      var t = e.target;
-      if (!t.matches || !t.matches('[data-theme-control] input')) return;
-      var r = t.closest('label').getBoundingClientRect();
-      set(t.value, r.left + r.width / 2, r.top + r.height / 2);
-    });
-  }
-
+  document.addEventListener('change', function (e) {
+    if (e.target.matches('[data-theme-control] input')) set(e.target.value, e.target.closest('label'));
+  });
   window.applyTheme = set;
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  paint(stored() || system());
 })();

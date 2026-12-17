@@ -8,10 +8,11 @@
   <meta name="description" content="{{ description }}" />
   <meta name="author" content="Animesh Pandey" />
   <meta name="robots" content="{{ 'noindex' if noindex else 'index, follow' }}" />
-  <meta name="theme-color" content="#F7F7F5" />
+  <meta name="theme-color" content="#ffffff" />
   {% if canonical %}<link rel="canonical" href="{{ canonical }}" />{% endif %}
   {% include "partials/head.njk" %}
   {% if publishedAt and canonical %}
+  <link rel="alternate" type="text/markdown" href="{{ page.url }}index.md" title="This page as Markdown" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="{{ canonical }}" />
   <meta property="og:title" content="{{ title }}" />
@@ -39,13 +40,60 @@
     "publisher": { "@id": "https://anmshpndy.com/#person" },
     "isPartOf": { "@id": "https://anmshpndy.com/#website" }
   } | dump | safe }}</script>
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Animesh Pandey", "item": "https://anmshpndy.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://anmshpndy.com/#writing" },
+      { "@type": "ListItem", "position": 3, "name": title, "item": canonical }
+    ]
+  } | dump | safe }}</script>
   {% endif %}
-  {% if structuredData %}{{ structuredData | safe }}{% endif %}
 </head>
 <body id="top">
 {% set skipTarget = 'article-content' %}
 {% include "partials/chrome.njk" %}
+{%- if publishedAt %}
+<div class="tc strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+{%- endif %}
+<main id="article-content" class="wrap" lang="en">
+  <header>
+    {%- if publishedAt %}
+    {% set stats = content | wordStats %}
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Animesh Pandey</a> <a href="/#writing">Writing</a></nav>
+    {%- endif %}
+    <h1 class="title">{{ (titleHtml or title) | safe }}</h1>
+    {%- if publishedAt %}
+    <p class="note">By Animesh Pandey, <time datetime="{{ publishedAt | isoDate }}">{{ publishedAt | longDate }}</time>{% if updatedAt %}, updated <time datetime="{{ updatedAt | isoDate }}">{{ updatedAt | longDate }}</time>{% endif %}. <span title="{{ stats.words }} words, measured from this article's actual prose">{{ stats.minutes }} min read</span></p>
+    {%- endif %}
+  </header>
+  <article class="prose">
 {{ content | safe }}
+  </article>
+  {%- if publishedAt %}
+  <aside class="after" aria-label="After this article">
+    {%- if also %}
+    <p class="small">Also on {% for a in also %}<a href="{{ a[1] }}">{{ a[0] }}</a>{{ ", " if not loop.last }}{% endfor %}</p>
+    {%- endif %}
+    <h2>More to read</h2>
+    <div class="post">
+      <h3><a href="https://frontendcasebook.com/">The Frontend Casebook</a></h3>
+      <p>Interactive cases on the frontend bugs people hit at work. New writing goes there.</p>
+    </div>
+    {%- for p in home.posts %}{% if p.url != page.url and p.url[0] == '/' %}
+    <div class="post">
+      <h3><a href="{{ p.url }}">{% if p.title %}{{ p.title | safe }}{% else %}{{ ('writing.article.' + p.key + '.title') | enText }}{% endif %}</a></h3>
+      <p class="small"><time datetime="{{ p.date[0] }}">{{ p.date[1] }}</time></p>
+    </div>
+    {%- endif %}{% endfor %}
+    <div class="post">
+      <h3>Animesh Pandey</h3>
+      <p>Senior Frontend Engineer in Bangalore, India. <a href="/#work">See my work</a> or <a href="/#contact">say hello</a>.</p>
+    </div>
+  </aside>
+  {%- endif %}
+</main>
 {% include "partials/footer.njk" %}
 </body>
 </html>

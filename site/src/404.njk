@@ -3,7 +3,7 @@ permalink: /404.html
 eleventyExcludeFromCollections: true
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-break="missing">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -11,38 +11,41 @@ eleventyExcludeFromCollections: true
   {% include "partials/head.njk" %}
   <title>Page not found · Animesh Pandey</title>
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#F7F7F5" />
+  <meta name="theme-color" content="#ffffff" />
 </head>
 <body id="top">
 {% include "partials/chrome.njk" %}
-<main id="main-content" class="page notfound">
-  <p class="nf-line mono" aria-hidden="true"><span class="nf-prompt">$</span> fetch('<span id="nf-path">/this-page</span>') <span class="nf-err">404 Not Found</span></p>
-  <p class="nf-code" aria-hidden="true">4<span>0</span>4</p>
-  <div class="nf-casey">
-    <img src="https://frontendcasebook.com/assets/casey/brand/status/404.png" width="120" height="84" alt="" />
-    <p>Casey couldn't find that page, but the Casebook hub and search still work.</p>
+<main id="main-content" class="wrap" lang="en">
+  <div class="fit"><h1 id="h1" class="big"><span style="--n:19;--nw:80;--m:15;--mw:100;--l:12;--lw:100">Page not found</span></h1></div>
+  <div class="prose">
+    <p class="lead" id="nf">Nothing lives at this address. The link is old, or the page has moved. Try one of these:</p>
+    <ul class="go">
+      <li><a href="/">Animesh Pandey, the front page</a></li>
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/#writing">Writing</a></li>
+      <li><a href="https://frontendcasebook.com/">The Frontend Casebook</a></li>
+      <li><a href="https://frontendcasebook.com/search/">Search the Casebook</a></li>
+    </ul>
   </div>
-  <h1 class="nf-heading">Page not found</h1>
-  <p class="nf-sub">You followed a stale link, or this page moved. Try one of these:</p>
-  <p id="redirect-msg" role="status" aria-live="polite"></p>
-  <ul class="nf-links">
-    <li><a href="https://frontendcasebook.com/" class="plate nf-link">The Frontend Casebook <span class="src">frontendcasebook.com</span></a></li>
-    <li><a href="https://frontendcasebook.com/search/" class="plate nf-link">Search cases and the library <span class="src">search</span></a></li>
-    <li><a href="/" class="plate nf-link">Portfolio home <span class="src">anmshpndy.com</span></a></li>
-    <li><a href="/#writing" class="plate nf-link">Writing <span class="src">#writing</span></a></li>
-    <li><a href="/#contact" class="plate nf-link">Contact <span class="src">#contact</span></a></li>
-  </ul>
 </main>
 {% include "partials/footer.njk" %}
+<script src="/assets/fit.js?v=__AP_BUILD_ID__" defer></script>
 <script>
 (function () {
-  var el = document.getElementById('nf-path');
-  if (el) el.textContent = location.pathname || '/unknown';
-  var map = { '/fundamentals-of-functional-javascript': '/fundamentals-of-functional-javascript/', '/how-well-do-you-know-this': '/how-well-do-you-know-this/' };
-  var target = map[location.pathname.replace(/\/$/, '')];
-  if (!target) return;
-  document.getElementById('redirect-msg').textContent = 'Redirecting to the article...';
-  setTimeout(function () { location.replace(target + location.search); }, 600);
+  var moved = { '/fundamentals-of-functional-javascript': 1, '/how-well-do-you-know-this': 1 }, path = location.pathname.replace(/\/$/, '');
+  if (moved[path]) return location.replace(path + '/' + location.search);
+  var name = path;
+  try { name = decodeURIComponent(path); } catch (e) {}
+  document.addEventListener('DOMContentLoaded', function () {
+    document.fonts.load('640 100px Anek').then(function () {
+      var h1 = document.getElementById('h1'), box = h1.parentNode, was = 0;
+      new ResizeObserver(function () {
+        if (box.clientWidth === was) return;
+        was = box.clientWidth;
+        window.fitInto(h1, (name || '/404').slice(0, 90) + ' is missing');
+      }).observe(box);
+    });
+  });
 })();
 </script>
 </body>

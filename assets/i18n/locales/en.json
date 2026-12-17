@@ -1,137 +1,58 @@
 {
   "meta": {
-    "title": "Animesh Pandey · Senior Frontend Engineer | React, TypeScript, Next.js",
-    "description": "Animesh Pandey is a Senior Frontend Engineer in Bangalore with 7+ years of data-heavy product frontends: analytics SaaS at Lifesight, automotive retail at Tekion (50k+ daily users) and government water dashboards. Open to connect and collaborate."
+    "title": "Animesh Pandey · Senior Frontend Engineer, React, Bangalore",
+    "description": "Senior frontend engineer in Bangalore, 7+ years in. Break this page with long names, missing data, Arabic or 10,000 rows, then turn my fixes back on."
   },
   "nav": {
     "about": "About",
-    "experience": "experience",
-    "skills": "skills",
-    "projects": "projects",
     "writing": "Writing",
-    "education": "education",
-    "contact": "Contact",
-    "resume": "Resume",
-    "downloadResume": "Download Resume",
-    "chooseTheme": "Choose theme",
-    "chooseLanguage": "Choose language",
-    "sections": "Sections menu",
-    "preferences": "Preferences",
-    "language": "Language",
-    "theme": "Theme",
-    "recruiter": "Quick brief",
-    "recruiterShort": "Brief",
     "work": "Work",
-    "casebook": "Casebook",
-    "brief": "Brief"
+    "resume": "Resume",
+    "language": "Language",
+    "email": "Email",
+    "page": "This page"
   },
   "a11y": {
     "skipToMain": "Skip to main content",
     "skipToArticle": "Skip to article",
-    "home": "Animesh Pandey, home",
-    "previewResume": "Preview or download resume",
-    "previewResumeHero": "View resume: preview or download",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
-    "openRecruiterBriefing": "Open quick brief",
-    "exitRecruiterMode": "Exit quick brief",
-    "backToTop": "Back to top",
     "closeBrief": "Close brief",
-    "contact": "Contact",
     "close": "Close"
   },
-  "hero": {
-    "tagline": "Data-heavy products for analytics SaaS, automotive retail and government, for 7+ years.",
-    "ctaCasebook": "The Casebook",
-    "ctaResume": "Resume",
-    "downloadResume": "Download Resume",
-    "viewResume": "View resume",
-    "scrollCue": "scroll",
-    "title": "I build frontends for <em>the&nbsp;data nobody planned&nbsp;for</em>",
-    "byline": "Animesh Pandey, Senior Frontend Engineer in Bangalore",
-    "ctaBrief": "Read the 60-second brief",
-    "ctaEmail": "Email me",
-    "cardLabel": "Selected work and this page, live",
-    "cardCasebook": "interactive frontend cases",
-    "cardBook": "An open book on frontend system design, 100+ chapters",
-    "cardProd": "A microfrontend platform for 50k+ daily users",
-    "howBtn": "How?",
-    "howLabel": "How these numbers are measured",
-    "howNext": "Next",
-    "howClose": "Close",
-    "how1": "<b>LCP</b> is when the biggest thing on screen finished painting, usually the headline. Your browser measured it on this visit; it is not a lab average.",
-    "how2": "<b>CLS</b> adds up how far things jumped while the page loaded. The fonts and this card have space reserved, so it should stay near 0.",
-    "how3": "<b>INP</b> is the slowest response to your taps and key presses. Press Next: that tap is now in the number.",
-    "how4": "Green means under Google's \"good\" line: 2.5 s, 200 ms and 0.1. A dashed underline means slower than that, a wavy one means poor. Keeping them green is what <a class=\"hc-link\" href=\"https://frontendcasebook.com/library/?category=performance\">The Frontend Casebook</a> is about.",
-    "coverCasebook": "A Casebook case on a phone: Empty States With One Clear Action",
-    "coverBook": "Cover of Frontend Design Mastery",
-    "shelfLabel": "Proof",
-    "srcStats": "Daily, from casebook-stats.json",
-    "shelfChapters": "chapters of runnable system design",
-    "srcBook": "Open book, on GitHub",
-    "shelfDaily": "daily users on a microfrontend platform I helped build",
-    "srcProd": "In production, 2021 to 2025",
-    "spinesHint": "Each mark is one case, by topic.",
-    "rate_good": "good",
-    "rate_ok": "needs work",
-    "rate_poor": "poor",
-    "bookHead": "Contents",
-    "bookAll": "Full contents",
-    "bookContents": "Contents",
-    "xpLead": "How the table holds, layer by layer:",
-    "xp5": "Tests at 320 px and axe",
-    "xp4": "A real, labelled table",
-    "xp3": "Skeletons keep the height",
-    "xp2": "Only visible rows render",
-    "xp1": "Intl formats the data"
-  },
   "recruiter": {
-    "eyebrow": "brief",
     "title": "60-second brief",
-    "minimizeLabel": "Minimize the quick brief",
     "email": "Email",
-    "copyBriefLabel": "Copy plain-text brief to clipboard",
     "copyBrief": "Copy brief",
-    "honesty": "Built from this portfolio's public content. No live AI model is involved.",
-    "copied": "Copied"
+    "honesty": "Built from this portfolio's public content. No live AI model is involved."
   },
   "sections": {
-    "about": {
-      "title": "I measure first,",
-      "titleEm": "then I fix"
-    },
-    "experience": {
-      "title": "Where I've shipped"
-    },
     "skills": {
       "title": "Skills, with receipts",
       "intro": "Each one opens its proof: a case I wrote, a project further down, or code you can read."
     },
-    "projects": {
-      "title": "Things I've built"
-    },
     "writing": {
-      "title": "On the craft",
-      "intro": "I write about the JavaScript patterns, system design decisions and frontend trade-offs I run into at work. Most of it never makes it into the docs.",
-      "onThisSite": "On this site",
-      "publishedElsewhere": "Published elsewhere",
       "pipeline": "In the pipeline",
       "pipelineNote": "Essays in progress, on topics from production frontend engineering.",
-      "pipelineFooter": "I share drafts with engineers working on similar problems. <a href=\"#contact\">Say hi</a> if you'd like one."
+      "pipelineFooter": "I share drafts with engineers working on similar problems. <a href=\"#contact\">Say hi</a> if you'd like one.",
+      "title": "Writing"
+    },
+    "experience": {
+      "title": "Where I've worked"
+    },
+    "projects": {
+      "title": "More of my work"
+    },
+    "about": {
+      "title": "I measure first, then I fix"
     },
     "contact": {
-      "title": "Let's build something"
-    },
-    "education": {},
-    "work": {
-      "title": "What I've shipped"
+      "title": "Say hello"
     }
   },
   "about": {
     "p1": "I'm a Senior Frontend Engineer in Bangalore, India. For 7+ years I've built SaaS frontends for marketing analytics, automotive retail and government water data.",
     "p2": "At Lifesight I build the frontend of a data-heavy analytics product: jobs that run for minutes, data imports and reports, and the speed and reliability work that keeps a large React app quick. Before that I spent 4+ years at Tekion scaling frontend systems for automotive retail.",
-    "p3": "How I work: find the slow or broken screen with real data, write the test that fails, then fix it. The live LCP, INP and CLS readout at the top of this page is that habit, applied to this site.",
-    "careerNow": "2025–now"
+    "p3": "How I work: find the slow or broken screen with real data, write the test that fails, then fix it. The bars at the bottom of this page are that habit, applied to my own site.",
+    "photo": "Animesh Pandey"
   },
   "experience": {
     "to": "to",
@@ -163,123 +84,9 @@
     "vassarIntern": {
       "role": "Software Development Intern",
       "desc": "Built a real-time SCADA monitoring system for Andhra Pradesh Water Resources in AngularJS and D3.js, with dashboards for field teams."
-    },
-    "more": "What I did"
-  },
-  "projects": {
-    "intro": "Two public projects you can open today, then selected work across SaaS analytics, automotive retail and GovTech.",
-    "microfrontend": {
-      "type": "Architecture · Tekion",
-      "title": "Microfrontends on Module Federation",
-      "desc": "I designed the microfrontend setup on Webpack Module Federation for an automotive retail platform that 50k+ people use each day, and owned 10+ of its modules. Lazy loading, code splitting and Lighthouse audits cut load times by up to 30%.",
-      "metric": "50k+ daily users · load times down up to 30%"
-    },
-    "wris": {
-      "type": "GovTech · Vassar Labs",
-      "title": "Kerala-WRIS Water Intelligence Platform",
-      "desc": "I led the frontend of the Government of Kerala's water resource information system: live dashboards in Angular 8 with Highcharts charts and Leaflet maps, for government teams and millions of residents. Frontend and network work cut API overhead by 30%.",
-      "metric": "Statewide · API overhead down 30%"
-    },
-    "componentLib": {
-      "type": "Design system · Tekion",
-      "title": "Shared component library",
-      "desc": "I built 20+ reusable components, documented them in Storybook and shared them across product modules. Shared frontend standards cut duplicate code by 25%.",
-      "metric": "20+ components · duplicate code down 25%"
-    },
-    "atWork": "At work",
-    "errors": {
-      "type": "Reliability · Lifesight",
-      "title": "The same error framework, built twice",
-      "desc": "In the older Redux-saga app I built an error framework with five parts. The error boundary went into 141 places, while retries, classification, breadcrumbs and an API-to-component map were never called. In the TanStack rewrite I kept the boundary and moved the rest to where errors happen: typed errors from one API client, retries in the query client, and one logging path that 138 files use.",
-      "metric": "About a third of the code: 6,500 → 2,100 lines"
-    },
-    "ci": {
-      "type": "Speed · Lifesight",
-      "title": "Pull requests that merge 18 minutes sooner",
-      "desc": "Checks on every pull request had a 26-minute median, and nobody had measured why. I timed each step: browser layout tests took 45% of the run, the typecheck ran twice, and the lint cache never hit on a fresh checkout. Layout tests moved to a nightly run, the second typecheck went, and the cache now matches files by content.",
-      "metric": "CI median 26 → under 8 min"
-    },
-    "bundle": {
-      "type": "Speed · Lifesight",
-      "title": "A bundle budget that catches regressions before release",
-      "desc": "The entry bundle has a 400 kB budget. It broke three times in six months, and each time the bundle analyzer led back to imports routed through barrel files; one import line had added 135 kB. One fix took the bundle from 540 to 287 kB. Each of 61 routes now has its own budget, and the build fails when one is crossed.",
-      "metric": "Entry bundle 540 → 287 kB · 61 route budgets"
-    },
-    "firstload": {
-      "type": "Speed · Lifesight",
-      "title": "Signed-in pages that paint a second sooner",
-      "desc": "Every page waited for a 77 kB provider that most screens never used, and pulled in about a hundred small script files. I deferred the provider until after first paint, folded chunks under 10 kB into their neighbours, and started requests that did not depend on each other at the same time.",
-      "metric": "LCP 1.1 to 1.6 s sooner on 4 routes · 41 to 57 fewer requests"
-    },
-    "cls": {
-      "type": "Speed · Lifesight",
-      "title": "Pages that hold still while they load",
-      "desc": "On a phone with a slow connection, the worst page scored 0.136 for layout shift, past Google's 0.1 limit for \"good\". Placeholders now take the size of what replaces them, cards wait for their data before drawing (for five seconds at most), and headers that arrive late stay hidden until they are ready. I measured 16 pages before and after.",
-      "metric": "Worst phone page CLS 0.136 → 0.004"
-    },
-    "session": {
-      "type": "Reliability · Lifesight",
-      "title": "Server errors that keep people signed in",
-      "desc": "Any failed token refresh used to count as an expired session, so a brief server error signed people out. The app now tells an invalid token (401) apart from a failed call (5XX, timeout, offline), retries its start-up requests twice on server errors, and gives each essential API a recovery screen. A link to a deleted record makes one request and opens the default view.",
-      "metric": "No sign-out on a 5XX · dead links 26 s → 6.6 s"
-    },
-    "honest": {
-      "type": "Reliability · Lifesight",
-      "title": "Screens that say what went wrong",
-      "desc": "I made each request on a screen fail in turn (server error, not found, no access, offline) and wrote down what a person would see. Some failures looked like empty data, a form reported success after a timer with no server behind it, and a blocked browser dialog left a button doing nothing. Screens now check for loading, error, filtered and empty states in that order, and offer a retry.",
-      "metric": "Errors no longer pass as empty data"
-    },
-    "deploys": {
-      "type": "Reliability · Lifesight",
-      "title": "Open tabs that notice a new release",
-      "desc": "After a release, tabs left open kept running old code and asked for files that no longer existed. The app now checks for a new build every five minutes and whenever the window regains focus, offers a reload in a toast, and recovers once by itself if a code chunk fails to load.",
-      "metric": "No hard refresh after a release"
-    },
-    "jobs": {
-      "type": "Product · Lifesight",
-      "title": "Honest progress for jobs that take minutes",
-      "desc": "An optimisation run takes seconds to minutes, and the server only reports \"running\" or \"done\". I estimate the duration from a table of past runs and draw a curve that slows as it goes, stopping at 92% until the server confirms. Values that arrive late get their own small loaders. Saved scenarios reopen with their results, and the app asks before it drops unsaved edits.",
-      "metric": "Never shows 100% early · asks before dropping edits"
-    },
-    "graph": {
-      "type": "Product · Lifesight",
-      "title": "A cause-and-effect graph that reads left to right",
-      "desc": "The first layout put cards in three fixed columns, so long chains piled into one column and arrows ran backwards. I replaced it with longest-path layering: inputs on the left, outcomes on the right, and each step one column after its latest cause. Fourteen graph shapes have test fixtures, and a person's own arrangement is saved per graph and reset with one button.",
-      "metric": "Arrows run one way · arrangements remembered"
-    },
-    "blocks": {
-      "type": "Platform · Lifesight",
-      "title": "One table, one form builder, one date picker",
-      "desc": "Tables, forms and date inputs had each been built several ways. I wrote one config-driven table on TanStack Table and Virtual, a form builder driven by config and Zod, and merged four date pickers into one, which also exposed a locale bug in its label. One table that had grown to 900 rows and 44,000 pixels now renders only what is on screen.",
-      "metric": "4 date pickers → 1 · long tables virtualised"
-    },
-    "report": {
-      "type": "Product · Lifesight",
-      "title": "A data-import and reporting module, end to end",
-      "desc": "I built one module from its first screen to a printable result. People set up an analysis, bring their own data from CSV files or their Amazon S3 and Google Cloud Storage buckets, follow results day by day, and print the finished report. The print view is a 5 kB chunk loaded on demand, with no PDF service behind it.",
-      "metric": "Own data in · print view in 5 kB"
-    },
-    "filter": {
-      "label": "Show",
-      "top": "Highlights",
-      "speed": "Speed",
-      "rel": "Reliability",
-      "prod": "Product",
-      "earlier": "Earlier roles",
-      "all": "All"
-    },
-    "how": "How I did it"
+    }
   },
   "writing": {
-    "casebookTitle": "The Frontend Casebook",
-    "casebookDesc": "Interactive frontend case studies, from tap-target sizing and layout shift to React key identity. Each has a demo you can play with and reading levels for junior, mid and staff engineers.",
-    "casebookBtn": "Explore the Casebook",
-    "fdmLead": "Also by me:",
-    "fdmDesc": ", an open book of runnable frontend system design with demos, challenges and interview mocks.",
-    "onSite": "On site",
-    "alsoOn": "Also on",
-    "minRead": "min read",
-    "findMeOn": "Find me on",
     "article": {
       "functionalJs": {
         "title": "Fundamentals of Functional JavaScript",
@@ -312,38 +119,35 @@
         "excerpt": "Module Federation worked until it didn't: versioning, shared dependencies, and the debugging stories nobody puts in the sales deck."
       }
     },
-    "casebookNote": "New long-form writing goes to <a href=\"https://frontendcasebook.com/\">The Frontend Casebook</a>.",
-    "fdmAbout": "An open book of runnable frontend system design, with demos, challenges and interview mocks.",
-    "fdmBtn": "Read the book"
+    "alsoOn": "Also on",
+    "minRead": "min read",
+    "findMeOn": "Find me on",
+    "casebookNote": "New long-form writing goes to <a href=\"https://frontendcasebook.com/\">The Frontend Casebook</a>."
   },
   "education": {
-    "heading": "Where I <em>studied</em>",
-    "degree": "B.Tech in Computer Science and Engineering"
+    "degree": "B.Tech in Computer Science and Engineering",
+    "heading": "Where I studied"
   },
   "contact": {
     "intro": "Always up for a good conversation about frontend, design systems or agentic UI. If you're building something interesting, say hello.",
-    "emailMe": "Email me",
     "name": "Name",
     "email": "Email",
     "message": "Message",
-    "namePlaceholder": "Your name",
-    "emailPlaceholder": "you@company.com",
     "messagePlaceholder": "Tell me about the role or project...",
     "submit": "Send message",
     "nameError": "Please enter your name.",
     "emailError": "Please enter a valid email.",
     "messageError": "Please enter a message.",
     "formPrivacy": "Your message is sent securely to my inbox via <a href=\"https://web3forms.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Web3Forms</a>. I don't sell your data.",
-    "availChip": "Usually replies within a day",
     "sending": "Sending…",
-    "tz": "Bangalore, IST (UTC+5:30)",
     "sent": "Message sent! I’ll get back to you soon.",
     "failed": "Something went wrong",
     "offline": "Couldn’t connect.",
-    "emailDirect": "Email me directly →"
+    "emailDirect": "Email me directly →",
+    "reply": "I usually reply within a day. I am also on",
+    "big": "<span style=\"--n:28.113;--nw:92.8;--m:28.113;--mw:92.8;--l:28.113;--lw:92.8\">Say hello</span>"
   },
   "skills": {
-    "constellationHint": "Press ? on desktop to explore the stack in 3D",
     "groups": {
       "build": "Build",
       "scale": "Scale",
@@ -368,26 +172,17 @@
     }
   },
   "footer": {
-    "location": "Animesh Pandey · Bangalore, India",
-    "backHome": "← anmshpndy.com",
-    "email": "Email",
-    "resume": "Resume",
     "copyEmail": "Copy email",
     "copied": "Copied",
     "emailCopied": "Email copied",
-    "place": "Bangalore, India.",
     "elsewhere": "Elsewhere",
     "stack": "Built with Eleventy into static HTML, CSS and plain JavaScript.",
-    "weight": "KB transferred on this visit.",
-    "build": "Build",
-    "deployed": "deployed",
     "contrast": "Contrast audit",
     "source": "Source",
-    "shortcuts": "for shortcuts",
     "role": "Senior Frontend Engineer in Bangalore, India.",
-    "gWork": "Work",
-    "gSite": "This site",
-    "redesign": "Redesign 2026: before and after."
+    "redesign": "Redesign 2026: before and after.",
+    "build": "Build",
+    "deployed": "deployed"
   },
   "resume": {
     "modalTitle": "Animesh Pandey's resume",
@@ -415,54 +210,13 @@
     ]
   },
   "theme": {
-    "darkToggle": "Dark theme",
     "light": "Light",
     "dark": "Dark",
     "auto": "Auto",
-    "hc": "High contrast"
-  },
-  "st": {
-    "title": "Customers, this week",
-    "src": "Sample data",
-    "ask": "Throw real data at it:",
-    "long": "Long names",
-    "missing": "Missing values",
-    "slow": "Slow network",
-    "rows": "10,000 rows",
-    "huge": "Huge numbers",
-    "rtl": "Arabic",
-    "empty": "Empty",
-    "caption": "Revenue and orders by customer, last 7 days",
-    "colTrend": "7 days",
-    "idle": "5 customers. Press a chip to break it.",
-    "srcMeter": "Live, your device",
-    "loading": "Loading on a slow connection…",
-    "rendered": "{n} rows rendered in {ms} ms",
-    "virtual": "({p} in the page at once)",
-    "missingNote": "Missing numbers show a dash; a missing name shows the customer ID.",
-    "notReported": "not reported",
-    "emptyMsg": "No orders this week yet.",
-    "lastWeek": "Show last week",
-    "emptyStatus": "Empty state shown instead of a blank table.",
-    "why": "Case:",
-    "colName": "Customer",
-    "colRevenue": "Revenue",
-    "colOrders": "Orders",
-    "reset": "Reset",
-    "mRows": "Rows",
-    "mDom": "In page",
-    "mRender": "Render",
-    "mCases": "Edge cases",
-    "noteLong": "Long names wrap to two lines, then end in an ellipsis.",
-    "noteSlow": "Skeleton rows hold the space until the data arrives.",
-    "noteRows": "Only the rows near the screen are in the page.",
-    "noteHuge": "Huge numbers switch to a short form, like 1.2B.",
-    "noteRtl": "Arabic flips the table to read right to left, headers too.",
-    "unnamed": "No name",
-    "cmpLabel": "Compare with a typical table",
-    "cmpTypical": "Typical",
-    "cmpMine": "Mine",
-    "cmpValue": "{n}% typical table"
+    "hc": "High contrast",
+    "pocket": "Pocket",
+    "blueprint": "Blueprint",
+    "thermal": "Thermal"
   },
   "shortcuts": {
     "title": "Keyboard shortcuts",
@@ -470,16 +224,203 @@
     "sections": "Previous or next section",
     "perf": "Live page stats",
     "hire": "Type it to jump to the contact form",
-    "constellation": "Open the skills constellation"
+    "constellation": "See the skills in 3D",
+    "bars": "Press a bar",
+    "test": "Type it to try all seven",
+    "on": "Use single-key shortcuts",
+    "open": "Keyboard shortcuts"
   },
-  "fold": {
-    "showSummaries": "Show summaries",
-    "hideSummaries": "Hide summaries",
-    "showPrefs": "Theme and language",
-    "hidePrefs": "Hide theme and language",
-    "showSkills": "Show skills",
-    "hideSkills": "Hide skills",
-    "moreProjects": "Show more projects",
-    "fewerProjects": "Show fewer projects"
+  "hero": {
+    "ctaBrief": "Read the 60-second brief",
+    "ctaEmail": "Email me",
+    "pattern": "I build frontends for {x}",
+    "real": "the data nobody planned for",
+    "missing": "data that never arrived",
+    "huge": "9,007,199,254,740,993 rows",
+    "rows": "ten thousand rows at once",
+    "slow": "one bar of signal",
+    "empty": "nothing at all",
+    "own": "I build frontends for",
+    "type": "type anything",
+    "lead": "I'm Animesh, a senior frontend engineer in Bangalore. For 7+ years I've built screens that stay up when the data is long, late, missing or in another script. The coloured bars below are seven ways to break this one.",
+    "title": "<span style=\"--n:19.463;--nw:75;--m:13.825;--mw:101.3;--l:13.684;--lw:75\">I build frontends </span><br class=\"bn bm\"><span style=\"--n:20.897;--nw:94;--m:14.915;--mw:125;--l:13.684;--lw:75\">for the </span><br class=\"bl\"><span style=\"--n:20.897;--nw:94;--m:14.915;--mw:125;--l:13.233;--lw:75\">data </span><br class=\"bn bm\"><span style=\"--n:23.428;--nw:125;--m:13.864;--mw:87.5;--l:13.233;--lw:75\">nobody </span><br class=\"bn\"><span style=\"--n:20.903;--nw:96.2;--m:13.864;--mw:87.5;--l:13.233;--lw:75\">planned for</span>"
+  },
+  "projects": {
+    "ci": {
+      "desc": "Checks on every pull request had a 26-minute median, and nobody had measured why. I timed each step: browser layout tests took 45% of the run, the typecheck ran twice, and the lint cache never hit on a fresh checkout. Layout tests moved to a nightly run, the second typecheck went, and the cache now matches files by content."
+    },
+    "bundle": {
+      "desc": "The entry bundle has a 400 kB budget. It broke three times in six months, and each time the bundle analyzer led back to imports routed through barrel files; one import line had added 135 kB. One fix took the bundle from 540 to 287 kB. Each of 61 routes now has its own budget, and the build fails when one is crossed."
+    },
+    "cls": {
+      "desc": "On a phone with a slow connection, the worst page scored 0.136 for layout shift, past Google's 0.1 limit for \"good\". Placeholders now take the size of what replaces them, cards wait for their data before drawing (for five seconds at most), and headers that arrive late stay hidden until they are ready. I measured 16 pages before and after."
+    },
+    "session": {
+      "desc": "Any failed token refresh used to count as an expired session, so a brief server error signed people out. The app now tells an invalid token (401) apart from a failed call (5XX, timeout, offline), retries its start-up requests twice on server errors, and gives each essential API a recovery screen. A link to a deleted record makes one request and opens the default view."
+    },
+    "errors": {
+      "desc": "In the older Redux-saga app I built an error framework with five parts. The error boundary went into 141 places, while retries, classification, breadcrumbs and an API-to-component map were never called. In the TanStack rewrite I kept the boundary and moved the rest to where errors happen: typed errors from one API client, retries in the query client, and one logging path that 138 files use."
+    },
+    "blocks": {
+      "desc": "Tables, forms and date inputs had each been built several ways. I wrote one config-driven table on TanStack Table and Virtual, a form builder driven by config and Zod, and merged four date pickers into one, which also exposed a locale bug in its label. One table that had grown to 900 rows and 44,000 pixels now renders only what is on screen."
+    },
+    "jobs": {
+      "title": "Honest progress for jobs that take minutes",
+      "metric": "Never shows 100% early, asks before dropping edits",
+      "desc": "An optimisation run takes seconds to minutes, and the server only reports \"running\" or \"done\". I estimate the duration from a table of past runs and draw a curve that slows as it goes, stopping at 92% until the server confirms. Values that arrive late get their own small loaders. Saved scenarios reopen with their results, and the app asks before it drops unsaved edits."
+    },
+    "firstload": {
+      "title": "Signed-in pages that paint a second sooner",
+      "metric": "LCP 1.1 to 1.6 s sooner on 4 routes, 41 to 57 fewer requests",
+      "desc": "Every page waited for a 77 kB provider that most screens never used, and pulled in about a hundred small script files. I deferred the provider until after first paint, folded chunks under 10 kB into their neighbours, and started requests that did not depend on each other at the same time."
+    },
+    "honest": {
+      "title": "Screens that say what went wrong",
+      "metric": "Errors no longer pass as empty data",
+      "desc": "I made each request on a screen fail in turn (server error, not found, no access, offline) and wrote down what a person would see. Some failures looked like empty data, a form reported success after a timer with no server behind it, and a blocked browser dialog left a button doing nothing. Screens now check for loading, error, filtered and empty states in that order, and offer a retry."
+    },
+    "deploys": {
+      "title": "Open tabs that notice a new release",
+      "metric": "No hard refresh after a release",
+      "desc": "After a release, tabs left open kept running old code and asked for files that no longer existed. The app now checks for a new build every five minutes and whenever the window regains focus, offers a reload in a toast, and recovers once by itself if a code chunk fails to load."
+    },
+    "graph": {
+      "title": "A cause-and-effect graph that reads left to right",
+      "metric": "Arrows run one way, arrangements remembered",
+      "desc": "The first layout put cards in three fixed columns, so long chains piled into one column and arrows ran backwards. I replaced it with longest-path layering: inputs on the left, outcomes on the right, and each step one column after its latest cause. Fourteen graph shapes have test fixtures, and a person's own arrangement is saved per graph and reset with one button."
+    },
+    "report": {
+      "title": "A data-import and reporting module, end to end",
+      "metric": "Own data in, print view in 5 kB",
+      "desc": "I built one module from its first screen to a printable result. People set up an analysis, bring their own data from CSV files or their Amazon S3 and Google Cloud Storage buckets, follow results day by day, and print the finished report. The print view is a 5 kB chunk loaded on demand, with no PDF service behind it."
+    },
+    "microfrontend": {
+      "title": "Microfrontends on Module Federation",
+      "metric": "50k+ daily users, load times down up to 30%",
+      "desc": "I designed the microfrontend setup on Webpack Module Federation for an automotive retail platform that 50k+ people use each day, and owned 10+ of its modules. Lazy loading, code splitting and Lighthouse audits cut load times by up to 30%."
+    },
+    "componentLib": {
+      "title": "Shared component library",
+      "metric": "20+ components, duplicate code down 25%",
+      "desc": "I built 20+ reusable components, documented them in Storybook and shared them across product modules. Shared frontend standards cut duplicate code by 25%."
+    },
+    "wris": {
+      "title": "Kerala-WRIS Water Intelligence Platform",
+      "metric": "Statewide, API overhead down 30%",
+      "desc": "I led the frontend of the Government of Kerala's water resource information system: live dashboards in Angular 8 with Highcharts charts and Leaflet maps, for government teams and millions of residents. Frontend and network work cut API overhead by 30%."
+    }
+  },
+  "bars": {
+    "label": "Break this page",
+    "real": "Real data",
+    "long": "Long names",
+    "missing": "Missing",
+    "arabic": "Arabic",
+    "huge": "Huge",
+    "rows": "10,000 rows",
+    "slow": "Slow",
+    "empty": "Empty",
+    "fixes": "My fixes",
+    "why": "Why?",
+    "width": "Page width"
+  },
+  "say": {
+    "off": "Fixes off. Now pick a colour.",
+    "long": "Long names. Nothing spills.",
+    "missing": "Missing values, said out loud.",
+    "missingOff": "undefined, null and NaN on show.",
+    "arabic": "Right to left, all the way down.",
+    "arabicOff": "Arabic, laid out backwards.",
+    "huge": "Huge numbers, shortened to fit.",
+    "hugeOff": "The last digit is already wrong.",
+    "empty": "Empty, and it says so.",
+    "emptyOff": "A heading with nothing under it.",
+    "own": "Your words. Still fits.",
+    "rows": "10,000 rows. {n} are in the page.",
+    "rowsOff": "2,000 rows, {n} screens of scrolling.",
+    "wait": "Waiting for the server.",
+    "slow": "Loaded. Nothing below moved.",
+    "slowOff": "Loaded. The page jumped {n} px.",
+    "wide": "{n} px wider than your screen.",
+    "offline": "You're offline. This page still works.",
+    "running": "Running all seven."
+  },
+  "odd": {
+    "name": "No name given",
+    "title": "Untitled",
+    "value": "not recorded",
+    "none": "No results to show yet.",
+    "noneWhy": "An empty screen should say why it is empty, and what to do next.",
+    "back": "Bring the results back"
+  },
+  "work": {
+    "title": "What I made smaller",
+    "note": "Before, then after. Measured at Lifesight, on a data-heavy analytics product. Open one to see how.",
+    "how": "How I did it",
+    "was": "Before",
+    "now": "After"
+  },
+  "results": {
+    "ci": {
+      "title": "Checks on every pull request",
+      "before": "26 min",
+      "after": "under 8 min",
+      "replay": "Replay both runs, 300 times faster"
+    },
+    "bundle": {
+      "title": "Script sent before the first screen",
+      "before": "540 kB",
+      "after": "287 kB",
+      "replay": "Replay both downloads on slow 4G"
+    },
+    "cls": {
+      "title": "Layout shift on the worst phone page",
+      "before": "0.136",
+      "after": "0.004"
+    },
+    "session": {
+      "title": "Wait after opening a deleted link",
+      "before": "26 s",
+      "after": "6.6 s",
+      "replay": "Replay both waits, 5 times faster"
+    },
+    "errors": {
+      "title": "Code that handles errors",
+      "before": "6,500 lines",
+      "after": "2,100 lines"
+    },
+    "blocks": {
+      "title": "Date pickers to keep in step",
+      "before": "4",
+      "after": "1"
+    }
+  },
+  "open": {
+    "title": "Open these today",
+    "casebook": "interactive cases on the bugs people hit at work. Each has a demo you can play with.",
+    "book": "chapters of code that runs, in an open book on frontend system design.",
+    "marks": "One mark per case, one column per topic.",
+    "coverCasebook": "A Casebook case on a phone: Empty States With One Clear Action",
+    "coverBook": "Cover of Frontend Design Mastery",
+    "contents": "Contents",
+    "cover": "Back to the cover",
+    "all": "Read it online"
+  },
+  "live": {
+    "title": "This page, on your device",
+    "wait": "Measuring.",
+    "lcp": "The headline was drawn {n} s after you arrived.",
+    "inp": "Your slowest tap got an answer in {n} ms.",
+    "cls": "Layout shift so far: {n}.",
+    "kb": "{n} kB came over the network.",
+    "run": "Try all seven on this screen",
+    "row": "{w} px too wide, {c} cut off, {ms} ms",
+    "pass": "All seven held at {n} px wide.",
+    "fail": "Something broke at {n} px wide. Please tell me."
+  },
+  "colours": {
+    "title": "Other colours",
+    "note": "Pick one, then press a bar again. Each set breaks the page its own way.",
+    "legend": "Colours"
   }
 }
