@@ -143,12 +143,13 @@
       perf.setAttribute('aria-label', 'Page stats');
       perf.innerHTML = '<div class="perf-panel-inner"><p class="perf-panel-label">' + location.pathname + '</p>' +
         rows.map(function (r) { return '<div class="perf-row"><span>' + r[0] + '</span><strong>' + (r[1] || '–') + '</strong></div>'; }).join('') +
-        '<p class="perf-panel-hint">Shift+P to close</p></div>';
+        '<p class="perf-panel-hint">Esc to close</p></div>';
       perf.addEventListener('click', togglePerf);
       document.body.appendChild(perf);
     }
 
     document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && perf) return togglePerf();
       if (typing(e.target) || e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open], #rm-panel:not([hidden])')) { buf = ''; return; }
       if (e.shiftKey && e.key === 'P') { e.preventDefault(); return togglePerf(); }
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {

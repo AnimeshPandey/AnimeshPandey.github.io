@@ -57,6 +57,11 @@ test.describe('Portfolio home', () => {
     await page.goto('/');
     const card = page.locator('#stress');
     const h0 = (await card.boundingBox())!.height;
+    await page.evaluate(() => {
+      document.getElementById('hc-vital-lcp')!.textContent = '12.34s';
+      document.getElementById('hc-vital-inp')!.textContent = '1040ms';
+    });
+    expect(Math.abs((await card.boundingBox())!.height - h0)).toBeLessThanOrEqual(1);
     for (const k of ['long', 'rtl', 'huge', 'missing', 'slow', 'empty']) {
       await page.locator(`[data-break=${k}]`).click();
       expect(Math.abs((await card.boundingBox())!.height - h0)).toBeLessThanOrEqual(1);

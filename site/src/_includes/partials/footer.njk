@@ -61,7 +61,7 @@
         <span class="colophon-weight" hidden><span data-page-weight></span> <span data-i18n="footer.weight">KB transferred on this visit.</span></span>
         <span class="colophon-build"><a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/commit/__AP_BUILD_ID__"><span data-i18n="footer.build">Build</span> <span class="mono">__AP_BUILD_ID__</span></a>, <span data-i18n="footer.deployed">deployed</span> <time class="mono" datetime="__AP_BUILD_TIME__">__AP_BUILD_TIME__</time></span>
       </p>
-      <p class="foot-copy">© <span id="yr">2026</span> Animesh Pandey<span class="colophon-keys"> · <button type="button" class="link-btn" data-shortcuts aria-haspopup="dialog"><kbd>?</kbd> <span data-i18n="footer.shortcuts">for shortcuts</span></button></span></p>
+      <p class="foot-copy">© <span id="yr">2026</span> Animesh Pandey{% if home %}<span class="colophon-keys"> · <button type="button" class="link-btn" data-shortcuts aria-haspopup="dialog"><kbd>?</kbd> <span data-i18n="footer.shortcuts">for shortcuts</span></button></span>{% endif %}</p>
     </div>
   </div>
 </footer>
@@ -71,6 +71,7 @@
   <a href="#top" class="icon-btn float-btn" id="back-top" data-i18n-attr="aria-label" data-i18n="a11y.backToTop" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
 </div>
 {% endif %}
+{% if home %}
 <dialog id="shortcuts" class="sheet" aria-labelledby="shortcuts-title">
   <div class="sheet-head">
     <h2 id="shortcuts-title" data-i18n="shortcuts.title">Keyboard shortcuts</h2>
@@ -84,6 +85,7 @@
   </dl>
   <button type="button" class="btn btn-secondary" id="constellation-btn" hidden data-i18n="shortcuts.constellation">Open the skills constellation</button>
 </dialog>
+{% endif %}
 <dialog id="resume-preview" class="sheet sheet-wide" aria-labelledby="resume-modal-title">
   <div class="sheet-head">
     <h2 id="resume-modal-title" data-i18n="resume.modalTitle">Animesh Pandey's resume</h2>

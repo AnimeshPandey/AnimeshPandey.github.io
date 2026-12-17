@@ -63,7 +63,7 @@
 
     var rotX = 0.3, rotY = 0, velX = 0.0008, velY = 0.003;
     var dragging = false, lastDX = 0, lastDY = 0;
-    var open = false, raf = null, autoTimer = null;
+    var open = false, raf = null, back = null;
 
     function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
 
@@ -159,12 +159,12 @@
     function openD1() {
       if (open) return;
       open = true;
+      back = document.activeElement;
       resize();
       overlay.classList.add('open');
       overlay.setAttribute('aria-hidden', 'false');
       closeBtn.focus();
       raf = requestAnimationFrame(draw);
-      autoTimer = setTimeout(closeD1, 12000);
     }
 
     function closeD1() {
@@ -173,9 +173,7 @@
       overlay.classList.remove('open');
       overlay.setAttribute('aria-hidden', 'true');
       cancelAnimationFrame(raf);
-      clearTimeout(autoTimer);
-      var hero = document.getElementById('hero');
-      if (hero) { hero.setAttribute('tabindex', '-1'); hero.focus(); }
+      back.focus();
     }
 
     registerClose(closeD1);
@@ -198,6 +196,7 @@
     });
 
     closeBtn.addEventListener('click', closeD1);
+    closeBtn.addEventListener('keydown', function (e) { if (e.key === 'Tab') e.preventDefault(); });
 
     document.addEventListener('keydown', function (e) {
       var inInput = e.target && e.target.matches && e.target.matches('input,textarea,select,[contenteditable]');
@@ -245,12 +244,14 @@
     var tmClose   = term.querySelector('.egg-tm-close-btn');
     var tmOpen    = false;
     var tmTimers  = [];
+    var tmBack    = null;
 
     function clearTimers() { tmTimers.forEach(clearTimeout); tmTimers = []; }
 
     function openTerminal() {
       if (tmOpen) return;
       tmOpen = true;
+      tmBack = document.activeElement;
       tmBody.innerHTML = '';
       clearTimers();
       term.setAttribute('aria-hidden', 'false');
@@ -283,6 +284,7 @@
       if (!tmOpen) return;
       tmOpen = false;
       clearTimers();
+      if (term.contains(document.activeElement)) tmBack.focus();
       term.classList.remove('egg-tm-open');
       term.setAttribute('aria-hidden', 'true');
       term.inert = true;
@@ -325,8 +327,9 @@
   window.Eggs = {
     boot: function (tier, caps) {
       if (tier !== 'desktop') return;
+      if (caps.reducedMotion) return;
       initD1(caps);
-      if (!caps.reducedMotion) initD2(caps);
+      initD2(caps);
     },
     closeAll: function () {
       _closers.forEach(function (fn) { try { fn(); } catch (e) {} });

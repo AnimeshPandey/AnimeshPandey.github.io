@@ -101,6 +101,7 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rmOpen ? closeRM() : openRM(); }
       });
       closeBtn.addEventListener('click', closeRM);
+      closeBtn.addEventListener('keydown', function (e) { if (e.key === 'Tab') e.preventDefault(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && rmOpen) closeRM(); });
       return; /* static path done */
     }
@@ -235,6 +236,7 @@
     });
 
     closeBtn.addEventListener('click', closeOverlay);
+    closeBtn.addEventListener('keydown', function (e) { if (e.key === 'Tab') e.preventDefault(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && open) closeOverlay();
     });
