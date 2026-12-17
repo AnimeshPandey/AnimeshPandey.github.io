@@ -768,14 +768,35 @@ a:focus-visible svg:has(> use[href="#i-external"]) { transform: translate(2px, -
 .fold-btn { margin-top: var(--sp-4); }
 .fold-btn[aria-expanded="false"] > :last-child, .fold-btn[aria-expanded="true"] > :first-child { display: none; }
 #projects:has([value="earlier"]:checked) .fold-btn { display: none; }
+html:not(.js) .fold-btn { display: none; }
 @media (min-width: 640px) { .fold-btn { display: none; } }
 @media (max-width: 639px) {
-  #skills.is-folded .sv-grid,
-  #projects.is-folded:has([value="top"]:checked) .pc:nth-child(n+4 of [data-g~="top"]):not(:target),
-  #projects.is-folded:has([value="speed"]:checked) .pc:nth-child(n+4 of [data-g~="speed"]):not(:target),
-  #projects.is-folded:has([value="rel"]:checked) .pc:nth-child(n+4 of [data-g~="rel"]):not(:target),
-  #projects.is-folded:has([value="prod"]:checked) .pc:nth-child(n+4 of [data-g~="prod"]):not(:target),
-  #projects.is-folded:has([value="all"]:checked) .pc:nth-child(n+4 of .pc):not(:target) { display: none; }
+  #hero { padding-top: var(--sp-6); }
+  .hero-grid { gap: var(--sp-6); }
+  .shelf { margin-top: var(--sp-6); }
+  .product { padding: var(--sp-4); }
+  .sub { margin-top: var(--sp-7); }
+  .writing-pipeline { margin-top: var(--sp-6); }
+  .foot-inner { padding-top: var(--sp-6); }
+  .timeline { gap: var(--sp-6); }
+  .pc { padding: var(--sp-4) var(--sp-4) var(--sp-1); }
+  .about-intro, .about-body { display: block; }
+  .about-photo { float: right; width: 104px; margin: 6px 0 var(--sp-2) var(--sp-4); }
+  .about-body > p + p { margin-top: var(--sp-4); }
+  .career { margin-top: var(--sp-6); }
+  .faq { margin-top: var(--sp-7); }
+  .subhead-row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin: var(--sp-6) 0 var(--sp-2); }
+  .subhead-row > .writing-subhead { margin: 0; }
+  .subhead-row > .fold-btn { min-height: var(--tap); margin: 0; }
+  .foot-inner > .fold-btn { justify-self: start; margin: 0; }
+  .js #writing:not(.is-open) .article-excerpt,
+  .js #foot-prefs:not(.is-open),
+  .js #skills:not(.is-open) :is(.section-intro, .sv-grid),
+  .js #projects:not(.is-open):has([value="top"]:checked) .pc:nth-child(n+4 of [data-g~="top"]):not(:target),
+  .js #projects:not(.is-open):has([value="speed"]:checked) .pc:nth-child(n+4 of [data-g~="speed"]):not(:target),
+  .js #projects:not(.is-open):has([value="rel"]:checked) .pc:nth-child(n+4 of [data-g~="rel"]):not(:target),
+  .js #projects:not(.is-open):has([value="prod"]:checked) .pc:nth-child(n+4 of [data-g~="prod"]):not(:target),
+  .js #projects:not(.is-open):has([value="all"]:checked) .pc:nth-child(n+4 of .pc):not(:target) { display: none; }
 }
 
 .settle, .swap { animation: swap var(--dur-base) var(--ease-out); }
