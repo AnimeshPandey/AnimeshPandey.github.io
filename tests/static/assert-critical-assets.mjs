@@ -5,11 +5,19 @@ import { deployRoot } from './deploy-root.mjs';
 
 const DEPLOY = deployRoot();
 const PORTFOLIO = [
-  'assets/theme.js',
-  'assets/nav.js',
+  'assets/theme.css',
   'assets/site.css',
-  'assets/stress.js',
+  'assets/theme.js',
   'assets/i18n/i18n.js',
+  'assets/site.js',
+  'assets/fit.js',
+  'assets/break.js',
+  'assets/home.js',
+  'assets/constellation.js',
+  'assets/contact.js',
+  'assets/og-image.png',
+  'apple-touch-icon.png',
+  'index.md',
 ];
 
 const missing = [];

@@ -1,264 +1,44 @@
 ---
 layout: layouts/article.njk
 permalink: /contrast-audit/index.html
-title: Theme Contrast Audit
-description: 'Live WCAG 2.1 contrast ratios computed from the actual CSS custom properties behind each of this site’s 6 themes, rather than a static report.'
+title: Contrast audit
+description: 'WCAG 2.1 contrast ratios for every theme and every state on this site, measured in your browser from the colours it is using now.'
 noindex: true
 ---
-<main id="article-content">
-  <div class="article-shell contrast-audit-shell">
-
-    <header class="article-header">
-      <p class="article-label">Design diagnostics</p>
-      <h1 class="article-title-main">Theme contrast audit</h1>
-      <p class="article-byline">
-        Computed live from theme.css's actual custom properties, in your browser, right now:
-        <span data-contrast-audit-summary>checking 6 themes…</span>
-      </p>
-    </header>
-
-    <div class="article-prose">
-      <p>
-        Every color pair below is measured with the real WCAG 2.1 relative-luminance
-        formula against the CSS custom property values currently loaded from
-        <code>theme.css</code>. Nothing here is retyped from a comment or a past
-        audit. If a color changes, this page's numbers change with it.
-      </p>
-    </div>
-
-    <div class="contrast-audit" data-contrast-audit>
-      <div data-contrast-audit-grid class="contrast-audit__grid">
-        <p class="contrast-audit__loading">Reading theme.css…</p>
-      </div>
-    </div>
-
-    <div class="article-cta">
-      <h2 class="article-cta-label">Keep reading</h2>
-      <a href="https://frontendcasebook.com/" class="article-cta-btn">
-        Read more at The Frontend Casebook <svg class="icon-sm" aria-hidden="true"><use href="#i-external"/></svg>
-      </a>
-    </div>
-
-  </div>
-</main>
-
-<style>
-  .contrast-audit-shell { max-width: 760px; }
-  .contrast-audit__grid {
-    display: flex; flex-direction: column; gap: 14px; margin-top: 32px;
-  }
-  .contrast-audit__theme {
-    border: 1px solid var(--border); border-radius: var(--radius, 12px);
-    background: var(--surface); overflow: hidden;
-  }
-  .contrast-audit__theme[open] { padding-bottom: 4px; }
-  .contrast-audit__theme > summary {
-    cursor: pointer; list-style: none; padding: 16px 20px;
-    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-    font-family: var(--sans); font-weight: 600; color: var(--ink);
-  }
-  .contrast-audit__theme > summary::-webkit-details-marker { display: none; }
-  .contrast-audit__theme > summary::before {
-    content: '▸'; display: inline-block; transition: transform .15s;
-    color: var(--ink-3); font-size: var(--fs-micro);
-  }
-  .contrast-audit__theme[open] > summary::before { transform: rotate(90deg); }
-  .contrast-audit__current-tag {
-    font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .08em;
-    text-transform: uppercase; color: var(--accent-ink, var(--accent));
-    border: 1px solid var(--accent); border-radius: 999px; padding: 2px 8px;
-  }
-  .contrast-audit__table {
-    width: 100%; border-collapse: collapse; font-size: 13.5px;
-  }
-  .contrast-audit__table th, .contrast-audit__table td {
-    text-align: left; padding: 8px 20px; border-top: 1px solid var(--border);
-  }
-  .contrast-audit__table th {
-    font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .06em;
-    text-transform: uppercase; color: var(--ink-3); font-weight: 500;
-  }
-  .contrast-audit__swatch-pair { display: inline-flex; gap: 3px; margin-right: 8px; vertical-align: middle; }
-  .contrast-audit__swatch {
-    width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--border-2);
-    display: inline-block;
-  }
-  .contrast-audit__ratio { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-  .contrast-audit__badge {
-    font-family: var(--mono); font-size: var(--fs-micro); font-weight: 600;
-    padding: 2px 8px; border-radius: 999px; white-space: nowrap;
-  }
-  .contrast-audit__badge--pass { color: var(--ink); background: color-mix(in srgb, var(--ok) 16%, var(--bg)); }
-  .contrast-audit__badge--fail { color: var(--ink); background: var(--error-bg); }
-  .contrast-audit__loading { color: var(--ink-3); font-size: 13px; }
-</style>
+<p>Six themes, eight states, two text colours each. Your browser resolves the real colours from <code>theme.css</code> and works out the WCAG 2.1 ratio. Nothing here is typed in by hand, so a colour change shows up straight away.</p>
+<p><strong id="summary" role="status">Measuring 96 pairs of colours, right here in your browser.</strong></p>
+{%- set themes = [["light", "Light"], ["dark", "Dark"], ["pocket", "Pocket"], ["blueprint", "Blueprint"], ["thermal", "Thermal"], ["high-contrast", "High contrast"]] %}
+{%- set states = [["", "Real data"], ["long", "Long names"], ["missing", "Missing"], ["arabic", "Arabic"], ["huge", "Huge"], ["rows", "10,000 rows"], ["slow", "Slow"], ["empty", "Empty"]] %}
+<table class="audit" id="audit">
+  <caption class="vh">Contrast ratio of body text, then of quieter text, in each theme and state</caption>
+  <thead><tr role="row"><td role="cell"></td>{% for s in states %}<th scope="col" role="columnheader"><span>{{ s[1] }}</span></th>{% endfor %}</tr></thead>
+  <tbody>
+    {%- for t in themes %}
+    <tr role="row"><th scope="row" role="rowheader">{{ t[1] }}</th>{% for s in states %}<td role="cell"><div data-theme="{{ t[0] }}"{% if s[0] %} data-break="{{ s[0] }}"{% endif %}><b>?</b> <small>?</small></div></td>{% endfor %}</tr>
+    {%- endfor %}
+  </tbody>
+</table>
+<p class="small">The large figure is body text, the small one is quieter text. Both need 4.5 or more.</p>
 
 <script src="/assets/js/contrast.js" defer></script>
-<script defer>
+<script>
 document.addEventListener('DOMContentLoaded', function () {
-  if (!window.ContrastUtils) return;
-
-  var THEME_ORDER = ['light', 'dark', 'sage', 'slate', 'dusk', 'high-contrast'];
-  var THEME_LABEL = {
-    light: 'Warm paper (light, default)',
-    dark: 'Charcoal (dark)',
-    sage: 'Sage mist (light)',
-    slate: 'Slate studio (dark)',
-    dusk: 'Dusk editorial (dark)',
-    'high-contrast': 'High contrast',
-  };
-  var SELECTOR_FOR_THEME = {
-    light: ':root',
-    dark: '[data-theme="dark"]',
-    sage: '[data-theme="sage"]',
-    slate: '[data-theme="slate"]',
-    dusk: '[data-theme="dusk"]',
-    'high-contrast': '[data-theme="high-contrast"]',
-  };
-
-  // Real values, read straight from the loaded stylesheet rules — not
-  // retyped from theme.css's own comments, so this audit can't quietly
-  // drift out of sync with the CSS it's describing.
-  function collectThemeVars() {
-    var themes = {};
-    THEME_ORDER.forEach(function (t) { themes[t] = {}; });
-
-    Array.prototype.forEach.call(document.styleSheets, function (sheet) {
-      var rules;
-      try {
-        rules = sheet.cssRules || sheet.rules;
-      } catch (e) {
-        return; // cross-origin sheet; not applicable here, skip defensively
-      }
-      if (!rules) return;
-      Array.prototype.forEach.call(rules, function (rule) {
-        if (!rule.style || !rule.selectorText) return;
-        THEME_ORDER.forEach(function (themeKey) {
-          if (rule.selectorText !== SELECTOR_FOR_THEME[themeKey]) return;
-          for (var i = 0; i < rule.style.length; i++) {
-            var prop = rule.style.item(i);
-            if (prop.indexOf('--') === 0) {
-              themes[themeKey][prop] = rule.style.getPropertyValue(prop).trim();
-            }
-          }
-        });
-      });
-    });
-
-    // Themes inherit any token they don't set from :root, as the cascade does.
-    THEME_ORDER.forEach(function (themeKey) {
-      Object.keys(themes.light).forEach(function (k) {
-        if (themes[themeKey][k] === undefined) themes[themeKey][k] = themes.light[k];
-      });
-    });
-
-    // Resolve `var(--x)` references within the same theme's own map
-    // (a few passes cover any chaining).
-    THEME_ORDER.forEach(function (themeKey) {
-      var vars = themes[themeKey];
-      for (var pass = 0; pass < 3; pass++) {
-        Object.keys(vars).forEach(function (k) {
-          var m = /^var\((--[\w-]+)\)$/.exec(vars[k]);
-          if (m && vars[m[1]] !== undefined) vars[k] = vars[m[1]];
-        });
-      }
-    });
-
-    return themes;
+  var low = Infinity, pass = 0, all = 0, pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  // A pixel turns any CSS colour syntax into plain red, green and blue.
+  function rgb(colour) {
+    pen.fillStyle = colour;
+    pen.fillRect(0, 0, 1, 1);
+    return 'rgb(' + [].slice.call(pen.getImageData(0, 0, 1, 1).data, 0, 3).join(', ') + ')';
   }
-
-  function ratioRow(label, fg, bg, backdrop, isLarge) {
-    var ratio = window.ContrastUtils.contrastRatio(fg, bg, backdrop);
-    var pass = window.ContrastUtils.passesAA(ratio, isLarge);
-    return {
-      label: label,
-      fg: fg,
-      bg: bg,
-      ratio: ratio,
-      pass: pass,
-    };
-  }
-
-  function renderTheme(themeKey, vars, currentTheme) {
-    var v = vars;
-    var rows = [
-      ratioRow('Body text', v['--ink'], v['--bg'], v['--bg'], false),
-      ratioRow('Secondary text', v['--ink-2'], v['--bg'], v['--bg'], false),
-      ratioRow('Muted text (worst-case surface)', v['--ink-3'], v['--surface-2'], v['--surface-2'], false),
-      ratioRow('Accent used as body text', v['--accent-ink'], v['--surface-2'], v['--surface-2'], false),
-      ratioRow('Button text on accent fill', v['--accent-contrast'], v['--accent'], v['--accent'], false),
-      ratioRow('Error text (worst-case surface)', v['--error'], v['--surface-2'], v['--surface-2'], false),
-      ratioRow('Good reading (worst-case surface)', v['--ok'], v['--surface-2'], v['--surface-2'], false),
-      ratioRow('Needs-work reading (worst-case surface)', v['--warn'], v['--surface-2'], v['--surface-2'], false),
-      ratioRow('Control border, 3:1 (worst-case surface)', v['--line-strong'], v['--surface-2'], v['--surface-2'], true),
-    ];
-
-    var passCount = rows.filter(function (r) { return r.pass; }).length;
-    var isCurrent = themeKey === currentTheme;
-
-    var rowsHtml = rows
-      .map(function (r) {
-        if (r.ratio == null) {
-          return (
-            '<tr><td>' + r.label + '</td><td colspan="2">value unavailable</td></tr>'
-          );
-        }
-        return (
-          '<tr>' +
-          '<td>' +
-          '<span class="contrast-audit__swatch-pair">' +
-          '<span class="contrast-audit__swatch" style="background:' + r.fg + '"></span>' +
-          '<span class="contrast-audit__swatch" style="background:' + r.bg + '"></span>' +
-          '</span>' +
-          r.label +
-          '</td>' +
-          '<td class="contrast-audit__ratio">' + r.ratio.toFixed(2) + ':1</td>' +
-          '<td><span class="contrast-audit__badge contrast-audit__badge--' + (r.pass ? 'pass' : 'fail') + '">' +
-          (r.pass ? 'Pass' : 'Fail') +
-          '</span></td>' +
-          '</tr>'
-        );
-      })
-      .join('');
-
-    var details = document.createElement('details');
-    details.className = 'contrast-audit__theme';
-    if (isCurrent) details.open = true;
-    details.innerHTML =
-      '<summary>' +
-      THEME_LABEL[themeKey] +
-      ' <span class="contrast-audit__ratio">(' + passCount + '/' + rows.length + ' pairs pass AA)</span>' +
-      (isCurrent ? ' <span class="contrast-audit__current-tag">Viewing now</span>' : '') +
-      '</summary>' +
-      '<table class="contrast-audit__table">' +
-      '<thead><tr><th>Pair</th><th>Ratio</th><th>WCAG AA</th></tr></thead>' +
-      '<tbody>' + rowsHtml + '</tbody>' +
-      '</table>';
-    return details;
-  }
-
-  var currentTheme = document.documentElement.dataset.theme || 'light';
-  var themes = collectThemeVars();
-  var grid = document.querySelector('[data-contrast-audit-grid]');
-  var summary = document.querySelector('[data-contrast-audit-summary]');
-  if (!grid) return;
-
-  grid.innerHTML = '';
-  var totalPass = 0;
-  var totalPairs = 0;
-  THEME_ORDER.forEach(function (themeKey) {
-    var vars = themes[themeKey];
-    if (!vars || !vars['--bg']) return; // stylesheet rule not found; skip rather than show zeros
-    var el = renderTheme(themeKey, vars, currentTheme);
-    grid.appendChild(el);
-    var rowCount = el.querySelectorAll('tbody tr').length;
-    var passRowCount = el.querySelectorAll('.contrast-audit__badge--pass').length;
-    totalPairs += rowCount;
-    totalPass += passRowCount;
+  pen.canvas.width = pen.canvas.height = 1;
+  document.querySelectorAll('#audit td :is(b, small)').forEach(function (el) {
+    var ratio = ContrastUtils.contrastRatio(rgb(getComputedStyle(el).color), rgb(getComputedStyle(el.parentNode).backgroundColor)), ok = ratio >= 4.5;
+    el.textContent = ratio.toFixed(1) + (ok ? '' : ' fails');
+    el.dataset.ratio = ratio.toFixed(2);
+    all++;
+    if (ok) pass++;
+    low = Math.min(low, ratio);
   });
-
-  if (summary) {
-    summary.textContent = totalPass + ' of ' + totalPairs + ' checked pairs pass WCAG AA across ' + THEME_ORDER.length + ' themes';
-  }
+  document.getElementById('summary').textContent = pass + ' of ' + all + ' pairs pass WCAG AA. The lowest is ' + low.toFixed(2) + ' to 1.';
 });
 </script>

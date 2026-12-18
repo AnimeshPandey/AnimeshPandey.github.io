@@ -3,8 +3,8 @@ import fs from 'fs';
 import path from 'path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
-// Tokens live in theme.css and styles/foundation.css; eggs.css is the theme easter egg.
-const FILES = ['assets/site.css', 'assets/recruiter.css'];
+// Tokens live in theme.css.
+const FILES = ['assets/site.css'];
 const RAW = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|color)\(/i;
 
 const hits = [];

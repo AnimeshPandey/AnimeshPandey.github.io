@@ -1,17 +1,12 @@
 # Documentation
 
-Human-readable technical documentation for **anmshpndy.com** (`AnimeshPandey.github.io`).
-
 | File | Purpose |
 |------|---------|
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Exhaustive reference — layers, files, load order, subsystems, deploy, SW, **alignment status** (doc vs code drift), maintainer workflows |
-
-## Repo alignment
-
-If the codebase does not match the documented layer model (e.g. hero logic in `nav.js`, inline FAQ CSS), check the **alignment status** section in [ARCHITECTURE.md](ARCHITECTURE.md) and fix drift directly — there is no separate alignment prompt file.
-
-## Not here
+| [../README.md](../README.md) | Start here: run it, change it, deploy it |
+| [../DESIGN.md](../DESIGN.md) | The design system |
+| [../PRODUCT.md](../PRODUCT.md) | Who the site is for |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | How the code fits together |
+| [DESIGN-PRINCIPLES.md](DESIGN-PRINCIPLES.md) | Why every number on the site has to be real |
+| [DESIGN-IDEAS-BACKLOG.md](DESIGN-IDEAS-BACKLOG.md) | History: 50 ideas from July 2026 and what became of them |
 
 Plans and ideas for this site are in the private [`ideas`](https://github.com/AnimeshPandey/ideas) repo, in `portfolio.md`.
-
-Quick start and deploy: root [README.md](../README.md).

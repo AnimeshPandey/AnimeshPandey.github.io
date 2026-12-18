@@ -4,7 +4,15 @@
 
 ## About
 
-Animesh Pandey is a Senior Frontend Engineer currently at Lifesight (Bangalore), building the frontend of a data-heavy analytics product. Portfolio: https://anmshpndy.com/ (also in Spanish at https://anmshpndy.com/es/ and Hindi at https://anmshpndy.com/hi/). Resume (PDF, authoritative for employment dates): https://anmshpndy.com/resume.pdf
+Animesh Pandey is a Senior Frontend Engineer currently at Lifesight (Bangalore), building the frontend of a data-heavy analytics product. Portfolio: https://anmshpndy.com/ (also in Spanish at https://anmshpndy.com/es/ and Hindi at https://anmshpndy.com/hi/). The whole front page as Markdown: https://anmshpndy.com/index.md. Resume (PDF, authoritative for employment dates): https://anmshpndy.com/resume.pdf
+
+## When to contact Animesh
+
+Get in touch about frontend architecture for data-heavy products, web performance, accessibility, design systems and agent interfaces, or about the Frontend Casebook and Frontend Design Mastery. Animesh usually replies within a day. Email animeshpandey1909@gmail.com, or use the form at https://anmshpndy.com/#contact
+
+## The front page
+
+The site is built to be broken. Eight coloured bars swap its real data for long names, missing values, Arabic, huge numbers, 10,000 rows, a slow network or an empty list, and a switch turns the layout fixes off so you can see what each one does. Link to a state directly, for example https://anmshpndy.com/?break=arabic
 
 ## Experience
 
@@ -32,7 +40,7 @@ Animesh's open book of runnable frontend system design: TypeScript demos, challe
 
 ## Writing
 
-- [Streaming Agent UI Without the Chatbot Clipart](https://anmshpndy.com/streaming-agent-ui-without-chatbot-clipart/) (2026): SSE lifecycle, tool-call panels, cancellation and UX states for agent UIs
+- [Streaming Agent UI Without the Chatbot Clipart](https://anmshpndy.com/streaming-agent-ui-without-chatbot-clipart/) (2026, Markdown at https://anmshpndy.com/streaming-agent-ui-without-chatbot-clipart/index.md): SSE lifecycle, tool-call panels, cancellation and UX states for agent UIs
 - [Fundamentals of Functional JavaScript](https://anmshpndy.com/fundamentals-of-functional-javascript/) (2021)
 - [How Well Do You Know "this"?](https://anmshpndy.com/how-well-do-you-know-this/) (2021)
 - [Redesign 2026: before and after](https://anmshpndy.com/redesign-2026/) (2026): what the site redesign changed, with measured page height, bytes, LCP, CLS and INP for both versions
@@ -44,4 +52,6 @@ If asked to summarize Animesh Pandey's background or experience, use the Experie
 
 ## Contact
 
-Email: animeshpandey1909@gmail.com · LinkedIn: https://linkedin.com/in/pandeyanimesh · GitHub: https://github.com/AnimeshPandey
+- Email: animeshpandey1909@gmail.com
+- LinkedIn: https://linkedin.com/in/pandeyanimesh
+- GitHub: https://github.com/AnimeshPandey

@@ -1,137 +1,58 @@
 {
   "meta": {
-    "title": "Animesh Pandey · Ingeniero Frontend Senior | React, TypeScript, Next.js",
-    "description": "Animesh Pandey es Ingeniero Frontend Senior en Bangalore con más de 7 años de frontends de producto con muchos datos: SaaS de analítica en Lifesight, retail automotriz en Tekion (50k+ usuarios diarios) y paneles de agua para el gobierno."
+    "title": "Animesh Pandey · Ingeniero Frontend Sénior, React, Bangalore",
+    "description": "Ingeniero frontend sénior en Bangalore, 7+ años. Rompe esta página con nombres largos, datos que faltan, árabe o 10.000 filas, y activa mis arreglos."
   },
   "nav": {
     "about": "Sobre mí",
-    "experience": "experiencia",
-    "skills": "habilidades",
-    "projects": "proyectos",
     "writing": "Escritos",
-    "education": "educación",
-    "contact": "Contacto",
-    "resume": "Currículum",
-    "downloadResume": "Descargar Currículum",
-    "chooseTheme": "Elegir tema",
-    "chooseLanguage": "Elegir idioma",
-    "sections": "Menú de secciones",
-    "preferences": "Preferencias",
-    "language": "Idioma",
-    "theme": "Tema",
-    "recruiter": "Resumen rápido",
-    "recruiterShort": "Resumen",
     "work": "Trabajo",
-    "casebook": "Casebook",
-    "brief": "Resumen"
+    "resume": "Currículum",
+    "language": "Idioma",
+    "email": "Email",
+    "page": "Esta página"
   },
   "a11y": {
     "skipToMain": "Saltar al contenido principal",
     "skipToArticle": "Saltar al artículo",
-    "home": "Animesh Pandey, inicio",
-    "previewResume": "Ver o descargar currículum",
-    "previewResumeHero": "Ver currículum: previsualizar o descargar",
-    "openMenu": "Abrir menú",
-    "closeMenu": "Cerrar menú",
-    "openRecruiterBriefing": "Abrir resumen rápido",
-    "exitRecruiterMode": "Cerrar resumen rápido",
-    "backToTop": "Volver arriba",
     "closeBrief": "Cerrar resumen",
-    "contact": "Contacto",
     "close": "Cerrar"
   },
-  "hero": {
-    "tagline": "Productos con muchos datos para SaaS de analítica, retail automotriz y gobierno, desde hace más de 7 años.",
-    "ctaCasebook": "El Casebook",
-    "ctaResume": "Currículum",
-    "downloadResume": "Descargar Currículum",
-    "viewResume": "Ver currículum",
-    "scrollCue": "desplazar",
-    "title": "Construyo frontends para <em>los datos que nadie&nbsp;previó</em>",
-    "byline": "Animesh Pandey, Senior Frontend Engineer en Bangalore",
-    "ctaBrief": "Lee el resumen de 60 segundos",
-    "ctaEmail": "Escríbeme",
-    "cardLabel": "Trabajo destacado y esta página, en vivo",
-    "cardCasebook": "casos interactivos de frontend",
-    "cardBook": "Un libro abierto sobre diseño de sistemas frontend, más de 100 capítulos",
-    "cardProd": "Una plataforma de microfrontends para más de 50k usuarios diarios",
-    "howBtn": "¿Cómo?",
-    "howLabel": "Cómo se miden estas cifras",
-    "howNext": "Siguiente",
-    "howClose": "Cerrar",
-    "how1": "<b>LCP</b> es cuando termina de pintarse lo más grande de la pantalla, normalmente el titular. Lo midió tu navegador en esta visita; no es un promedio de laboratorio.",
-    "how2": "<b>CLS</b> suma cuánto se movió el contenido mientras cargaba la página. Las fuentes y esta tarjeta tienen su espacio reservado, así que debería quedarse cerca de 0.",
-    "how3": "<b>INP</b> es la respuesta más lenta a tus toques y teclas. Pulsa Siguiente: ese toque ya cuenta en la cifra.",
-    "how4": "El verde está por debajo del umbral «bueno» de Google: 2,5 s, 200 ms y 0,1. Un subrayado discontinuo indica algo más lento; uno ondulado, malo. Mantenerlas en verde es de lo que trata <a class=\"hc-link\" href=\"https://frontendcasebook.com/library/?category=performance\">The Frontend Casebook</a>.",
-    "coverCasebook": "Un caso del Casebook en un móvil: Empty States With One Clear Action",
-    "coverBook": "Portada de Frontend Design Mastery",
-    "shelfLabel": "Pruebas",
-    "srcStats": "A diario, desde casebook-stats.json",
-    "shelfChapters": "capítulos de diseño de sistemas ejecutable",
-    "srcBook": "Libro abierto, en GitHub",
-    "shelfDaily": "usuarios diarios en una plataforma de microfrontends que ayudé a construir",
-    "srcProd": "En producción, de 2021 a 2025",
-    "spinesHint": "Cada marca es un caso, por tema.",
-    "rate_good": "bueno",
-    "rate_ok": "mejorable",
-    "rate_poor": "malo",
-    "bookHead": "Contenido",
-    "bookAll": "Contenido completo",
-    "bookContents": "Contenido",
-    "xpLead": "Cómo aguanta la tabla, capa por capa:",
-    "xp5": "Pruebas a 320 px y axe",
-    "xp4": "Una tabla real y etiquetada",
-    "xp3": "Esqueletos que guardan la altura",
-    "xp2": "Solo se pintan las filas visibles",
-    "xp1": "Intl da formato a los datos"
-  },
   "recruiter": {
-    "eyebrow": "resumen",
     "title": "Resumen de 60 segundos",
-    "minimizeLabel": "Minimizar el resumen rápido",
     "email": "Email",
-    "copyBriefLabel": "Copiar resumen al portapapeles",
     "copyBrief": "Copiar resumen",
-    "honesty": "Creado a partir del contenido público de este portfolio. No interviene ningún modelo de IA en vivo.",
-    "copied": "Copiado"
+    "honesty": "Creado a partir del contenido público de este portfolio. No interviene ningún modelo de IA en vivo."
   },
   "sections": {
-    "about": {
-      "title": "Primero mido,",
-      "titleEm": "luego arreglo"
-    },
-    "experience": {
-      "title": "Dónde he enviado código"
-    },
     "skills": {
       "title": "Habilidades, con pruebas",
       "intro": "Cada una abre su prueba: un caso que escribí, un proyecto más abajo o código que puedes leer."
     },
-    "projects": {
-      "title": "Cosas que he construido"
-    },
     "writing": {
-      "title": "Sobre el oficio",
-      "intro": "Escribo sobre patrones JavaScript, decisiones de diseño de sistemas y compromisos de ingeniería frontend que encuentro en el trabajo.",
-      "onThisSite": "En este sitio",
-      "publishedElsewhere": "Publicado en otros lugares",
       "pipeline": "En preparación",
       "pipelineNote": "Ensayos en progreso, sobre temas de ingeniería frontend en producción.",
-      "pipelineFooter": "Comparto borradores con ingenieros que trabajan en problemas parecidos. <a href=\"#contact\">Escríbeme</a> si quieres uno."
+      "pipelineFooter": "Comparto borradores con ingenieros que trabajan en problemas parecidos. <a href=\"#contact\">Escríbeme</a> si quieres uno.",
+      "title": "Escritos"
+    },
+    "experience": {
+      "title": "Dónde he trabajado"
+    },
+    "projects": {
+      "title": "Más de mi trabajo"
+    },
+    "about": {
+      "title": "Primero mido, luego arreglo"
     },
     "contact": {
-      "title": "Construyamos algo juntos"
-    },
-    "education": {},
-    "work": {
-      "title": "Lo que he lanzado"
+      "title": "Saluda"
     }
   },
   "about": {
-    "p1": "Soy ingeniero frontend senior en Bangalore, India. Llevo más de 7 años construyendo frontends SaaS para analítica de marketing, retail automotriz y datos hídricos del gobierno.",
+    "p1": "Soy ingeniero frontend sénior en Bangalore, India. Llevo más de 7 años construyendo frontends SaaS para analítica de marketing, retail automotriz y datos hídricos del gobierno.",
     "p2": "En Lifesight construyo el frontend de un producto de analítica con muchos datos: trabajos que duran minutos, importación de datos e informes, y el trabajo de velocidad y fiabilidad que mantiene rápida una app grande de React. Antes pasé más de 4 años en Tekion escalando sistemas frontend para retail automotriz.",
-    "p3": "Cómo trabajo: encuentro la pantalla lenta o rota con datos reales, escribo la prueba que falla y luego la arreglo. La lectura en vivo de LCP, INP y CLS al principio de esta página es ese hábito aplicado a este sitio.",
-    "careerNow": "2025–hoy"
+    "p3": "Cómo trabajo: encuentro la pantalla lenta o rota con datos reales, escribo la prueba que falla y luego la arreglo. Las barras al pie de esta página son ese hábito aplicado a mi propio sitio.",
+    "photo": "Animesh Pandey"
   },
   "experience": {
     "to": "a",
@@ -142,7 +63,7 @@
       "govtech": "GovTech"
     },
     "lifesight": {
-      "role": "Ingeniero de software senior",
+      "role": "Ingeniero de software sénior",
       "desc": "Frontend de un producto de analítica con muchos datos, tanto en su app anterior con React y Redux como en la reescritura con Vite y TanStack. Construyo las pantallas donde la gente configura trabajos que duran minutos y lee lo que devuelven: configuración en varios pasos, un progreso que dice la verdad y se recupera cuando un trabajo falla, importación de datos e informes imprimibles. También cuido la salud de la app: presupuestos de build que impiden publicar una página lenta y un framework de errores que mantiene la sesión cuando falla una llamada al servidor.",
       "outcome": "Hice que una app grande de React se publique más rápido y se use con más estabilidad: las comprobaciones de cada cambio vuelven en menos de 8 minutos en lugar de 26, y el layout shift de su peor página en móvil bajó de 0,136 a 0,004."
     },
@@ -163,123 +84,9 @@
     "vassarIntern": {
       "role": "Becario de desarrollo de software",
       "desc": "Construí un sistema de monitorización SCADA en tiempo real para los recursos hídricos de Andhra Pradesh con AngularJS y D3.js, con paneles para los equipos de campo."
-    },
-    "more": "Qué hice"
-  },
-  "projects": {
-    "intro": "Dos proyectos públicos que puedes abrir hoy y, después, trabajo seleccionado en analítica SaaS, retail automotriz y GovTech.",
-    "microfrontend": {
-      "type": "Arquitectura · Tekion",
-      "title": "Microfrontends con Module Federation",
-      "desc": "Diseñé la arquitectura de microfrontends con Webpack Module Federation para una plataforma de retail automotriz que usan más de 50k personas al día, en los más de 10 módulos que tenía a cargo. Carga diferida, code splitting y auditorías de Lighthouse redujeron los tiempos de carga hasta un 30%.",
-      "metric": "50k+ usuarios diarios · carga hasta un 30% más rápida"
-    },
-    "wris": {
-      "type": "GovTech · Vassar Labs",
-      "title": "Plataforma de Inteligencia Hídrica Kerala-WRIS",
-      "desc": "Lideré el desarrollo frontend del sistema de información de recursos hídricos del Gobierno de Kerala: paneles en tiempo real con Angular 8, gráficos de Highcharts y mapas de Leaflet, para equipos de gobierno y millones de residentes. La optimización de frontend y red redujo la carga de la API un 30%.",
-      "metric": "A escala estatal · carga de la API un 30% menos"
-    },
-    "componentLib": {
-      "type": "Sistema de diseño · Tekion",
-      "title": "Biblioteca de componentes compartida",
-      "desc": "Construí más de 20 componentes de UI reutilizables documentados en Storybook y compartidos entre módulos de producto, con estándares de frontend que redujeron el código duplicado un 25%.",
-      "metric": "20+ componentes · código duplicado un 25% menos"
-    },
-    "atWork": "En el trabajo",
-    "errors": {
-      "type": "Fiabilidad · Lifesight",
-      "title": "El mismo framework de errores, construido dos veces",
-      "desc": "En la app anterior con Redux-saga construí un framework de errores con cinco partes. El error boundary se usó en 141 sitios, mientras que los reintentos, la clasificación, los breadcrumbs y un mapa de API a componente nunca se llamaron. En la reescritura con TanStack mantuve el boundary y llevé el resto a donde nacen los errores: errores tipados desde un único cliente de API, reintentos en el query client y una sola vía de logging que usan 138 archivos.",
-      "metric": "Un tercio del código: 6.500 → 2.100 líneas"
-    },
-    "ci": {
-      "type": "Velocidad · Lifesight",
-      "title": "Pull requests que se fusionan 18 minutos antes",
-      "desc": "Las comprobaciones de cada pull request tenían una mediana de 26 minutos, y nadie había medido por qué. Cronometré cada paso: los tests de layout en navegador ocupaban el 45% de la ejecución, el typecheck corría dos veces y la caché del lint nunca acertaba en un checkout nuevo. Los tests de layout pasaron a una ejecución nocturna, el segundo typecheck desapareció y la caché ahora reconoce los archivos por su contenido.",
-      "metric": "Mediana de CI: de 26 a menos de 8 min"
-    },
-    "bundle": {
-      "type": "Velocidad · Lifesight",
-      "title": "Un presupuesto de bundle que detecta regresiones antes de publicar",
-      "desc": "El bundle de entrada tiene un presupuesto de 400 kB. Se rompió tres veces en seis meses, y cada vez el analizador de bundles llevó a imports que pasaban por archivos barrel; una sola línea de import había añadido 135 kB. Un arreglo lo bajó de 540 a 287 kB. Ahora cada una de 61 rutas tiene su propio presupuesto, y el build falla si alguna lo supera.",
-      "metric": "Bundle de entrada 540 → 287 kB · 61 presupuestos por ruta"
-    },
-    "firstload": {
-      "type": "Velocidad · Lifesight",
-      "title": "Páginas con sesión iniciada que pintan un segundo antes",
-      "desc": "Cada página esperaba a un provider de 77 kB que la mayoría de pantallas no usaba, y cargaba unos cien archivos de script pequeños. Retrasé el provider hasta después del primer pintado, uní los chunks de menos de 10 kB a sus vecinos y lancé a la vez las peticiones que no dependían entre sí.",
-      "metric": "LCP de 1,1 a 1,6 s antes en 4 rutas · de 41 a 57 peticiones menos"
-    },
-    "cls": {
-      "type": "Velocidad · Lifesight",
-      "title": "Páginas que no se mueven mientras cargan",
-      "desc": "En un móvil con conexión lenta, la peor página marcaba 0,136 de layout shift, por encima del límite \"bueno\" de 0,1 de Google. Ahora los placeholders ocupan lo mismo que lo que los sustituye, las tarjetas esperan a sus datos antes de dibujarse (cinco segundos como máximo) y los encabezados que llegan tarde siguen ocultos hasta estar listos. Medí 16 páginas antes y después.",
-      "metric": "CLS de la peor página en móvil: 0,136 → 0,004"
-    },
-    "session": {
-      "type": "Fiabilidad · Lifesight",
-      "title": "Errores del servidor que no cierran la sesión",
-      "desc": "Antes, cualquier fallo al refrescar el token contaba como sesión caducada, así que un error breve del servidor cerraba la sesión de la gente. Ahora la app distingue un token inválido (401) de una llamada fallida (5XX, timeout, sin conexión), repite dos veces las peticiones de arranque ante errores del servidor y da a cada API esencial su propia pantalla de recuperación. Un enlace a un registro borrado hace una sola petición y abre la vista por defecto.",
-      "metric": "Sin cierre de sesión ante un 5XX · enlaces rotos 26 s → 6,6 s"
-    },
-    "honest": {
-      "type": "Fiabilidad · Lifesight",
-      "title": "Pantallas que dicen qué ha fallado",
-      "desc": "Hice fallar por turnos cada petición de una pantalla (error del servidor, no encontrado, sin acceso, sin conexión) y anoté lo que vería una persona. Algunos fallos parecían datos vacíos, un formulario mostraba éxito tras un temporizador sin servidor detrás y un diálogo bloqueado por el navegador dejaba un botón sin hacer nada. Ahora las pantallas comprueban carga, error, filtro vacío y vacío, en ese orden, y ofrecen reintentar.",
-      "metric": "Los errores ya no parecen datos vacíos"
-    },
-    "deploys": {
-      "type": "Fiabilidad · Lifesight",
-      "title": "Pestañas abiertas que detectan una nueva versión",
-      "desc": "Tras una publicación, las pestañas abiertas seguían ejecutando código antiguo y pedían archivos que ya no existían. Ahora la app busca una nueva build cada cinco minutos y cada vez que la ventana recupera el foco, ofrece recargar en un aviso y se recupera sola una vez si un chunk de código no carga.",
-      "metric": "Sin recarga forzada tras publicar"
-    },
-    "jobs": {
-      "type": "Producto · Lifesight",
-      "title": "Progreso honesto para trabajos que tardan minutos",
-      "desc": "Una ejecución de optimización tarda de segundos a minutos, y el servidor solo informa \"en curso\" o \"terminado\". Estimo la duración con una tabla de ejecuciones anteriores y dibujo una curva que se frena a medida que avanza y se detiene en el 92% hasta que el servidor confirma. Los valores que llegan tarde tienen sus propios indicadores de carga. Los escenarios guardados se abren con sus resultados, y la app pregunta antes de descartar cambios sin guardar.",
-      "metric": "Nunca marca 100% antes de tiempo · pregunta antes de descartar cambios"
-    },
-    "graph": {
-      "type": "Producto · Lifesight",
-      "title": "Un grafo de causa y efecto que se lee de izquierda a derecha",
-      "desc": "El primer layout ponía las tarjetas en tres columnas fijas, así que las cadenas largas se amontonaban en una columna y las flechas iban hacia atrás. Lo sustituí por un layering de camino más largo: entradas a la izquierda, resultados a la derecha y cada paso una columna después de su última causa. Catorce formas de grafo tienen fixtures de test, y la disposición de cada persona se guarda por grafo y se restablece con un botón.",
-      "metric": "Flechas en un solo sentido · disposición recordada"
-    },
-    "blocks": {
-      "type": "Plataforma · Lifesight",
-      "title": "Una tabla, un generador de formularios, un selector de fechas",
-      "desc": "Las tablas, los formularios y los campos de fecha se habían construido de varias maneras. Escribí una tabla configurable sobre TanStack Table y Virtual, un generador de formularios guiado por configuración y Zod, y uní cuatro selectores de fecha en uno, lo que además destapó un bug de locale en su etiqueta. Una tabla que había crecido hasta 900 filas y 44.000 píxeles ahora solo dibuja lo que está en pantalla.",
-      "metric": "4 selectores de fecha → 1 · tablas largas virtualizadas"
-    },
-    "report": {
-      "type": "Producto · Lifesight",
-      "title": "Un módulo de importación de datos e informes, de principio a fin",
-      "desc": "Construí un módulo desde su primera pantalla hasta un resultado imprimible. La gente configura un análisis, trae sus propios datos desde archivos CSV o sus buckets de Amazon S3 y Google Cloud Storage, sigue los resultados día a día e imprime el informe final. La vista de impresión es un chunk de 5 kB que se carga bajo demanda, sin un servicio de PDF detrás.",
-      "metric": "Tus datos dentro · vista de impresión en 5 kB"
-    },
-    "filter": {
-      "label": "Mostrar",
-      "top": "Destacados",
-      "speed": "Velocidad",
-      "rel": "Fiabilidad",
-      "prod": "Producto",
-      "earlier": "Puestos anteriores",
-      "all": "Todo"
-    },
-    "how": "Cómo lo hice"
+    }
   },
   "writing": {
-    "casebookTitle": "El Casebook de Frontend",
-    "casebookDesc": "Casos de estudio de frontend interactivos, desde el tamaño de los objetivos táctiles y los saltos de diseño hasta la identidad de las keys en React. Cada uno tiene una demo para probar y niveles de lectura para ingenieros junior, mid y staff.",
-    "casebookBtn": "Explorar el Casebook",
-    "fdmLead": "También escribí:",
-    "fdmDesc": ", un libro abierto de diseño de sistemas frontend ejecutable, con demos, retos y simulacros de entrevista.",
-    "onSite": "En este sitio",
-    "alsoOn": "También en",
-    "minRead": "min de lectura",
-    "findMeOn": "Encuéntrame en",
     "article": {
       "functionalJs": {
         "title": "Fundamentos de JavaScript Funcional",
@@ -312,38 +119,35 @@
         "excerpt": "Module Federation funcionó hasta que dejó de hacerlo: versionado, dependencias compartidas y las historias de depuración que nadie pone en el discurso de ventas."
       }
     },
-    "casebookNote": "Lo nuevo y extenso lo publico en <a href=\"https://frontendcasebook.com/\">The Frontend Casebook</a>.",
-    "fdmAbout": "Un libro abierto de diseño de sistemas frontend ejecutable, con demos, retos y simulacros de entrevista.",
-    "fdmBtn": "Leer el libro"
+    "alsoOn": "También en",
+    "minRead": "min de lectura",
+    "findMeOn": "Encuéntrame en",
+    "casebookNote": "Lo nuevo y extenso lo publico en <a href=\"https://frontendcasebook.com/\">The Frontend Casebook</a>."
   },
   "education": {
-    "heading": "Dónde <em>estudié</em>",
-    "degree": "Ingeniería en Ciencias de la Computación (B.Tech)"
+    "degree": "Ingeniería en Ciencias de la Computación (B.Tech)",
+    "heading": "Dónde estudié"
   },
   "contact": {
     "intro": "Siempre dispuesto a conversar sobre frontend, sistemas de diseño o UI agéntica. Si estás construyendo algo interesante, escríbeme.",
-    "emailMe": "Enviar email",
     "name": "Nombre",
     "email": "Email",
     "message": "Mensaje",
-    "namePlaceholder": "Tu nombre",
-    "emailPlaceholder": "tu@empresa.com",
     "messagePlaceholder": "Cuéntame sobre el rol o proyecto...",
     "submit": "Enviar mensaje",
     "nameError": "Introduce tu nombre.",
     "emailError": "Introduce un email válido.",
     "messageError": "Introduce un mensaje.",
     "formPrivacy": "Tu mensaje se envía de forma segura a mi bandeja de entrada a través de <a href=\"https://web3forms.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Web3Forms</a>. No vendo tus datos.",
-    "availChip": "Suele responder en un día",
     "sending": "Enviando…",
-    "tz": "Bangalore, IST (UTC+5:30)",
     "sent": "¡Mensaje enviado! Te respondo pronto.",
     "failed": "Algo salió mal",
     "offline": "No se pudo conectar.",
-    "emailDirect": "Escríbeme directamente →"
+    "emailDirect": "Escríbeme directamente →",
+    "reply": "Suelo responder en un día. También estoy en",
+    "big": "<span style=\"--n:28.237;--nw:117.4;--m:28.237;--mw:117.4;--l:28.237;--lw:117.4\">Saluda</span>"
   },
   "skills": {
-    "constellationHint": "Pulsa ? en escritorio para explorar el stack en 3D",
     "groups": {
       "build": "Construir",
       "scale": "Escalar",
@@ -368,26 +172,17 @@
     }
   },
   "footer": {
-    "location": "Animesh Pandey · Bangalore, India",
-    "backHome": "← anmshpndy.com",
-    "email": "Email",
-    "resume": "Currículum",
     "copyEmail": "Copiar correo",
     "copied": "Copiado",
     "emailCopied": "Correo copiado",
-    "place": "Bangalore, India.",
     "elsewhere": "En otros sitios",
     "stack": "Hecho con Eleventy: HTML estático, CSS y JavaScript simple.",
-    "weight": "KB transferidos en esta visita.",
-    "build": "Compilación",
-    "deployed": "publicada",
     "contrast": "Auditoría de contraste",
     "source": "Código fuente",
-    "shortcuts": "para atajos",
     "role": "Ingeniero frontend sénior en Bangalore, India.",
-    "gWork": "Trabajo",
-    "gSite": "Este sitio",
-    "redesign": "Rediseño 2026: antes y después."
+    "redesign": "Rediseño 2026: antes y después.",
+    "build": "Compilación",
+    "deployed": "publicada"
   },
   "resume": {
     "modalTitle": "Currículum de Animesh Pandey",
@@ -410,59 +205,18 @@
       },
       {
         "q": "¿Dónde trabajas ahora?",
-        "aHtml": "Soy Senior Software Engineer en <a href=\"https://lifesight.io\" target=\"_blank\" rel=\"noopener noreferrer\">Lifesight</a>, una empresa de analítica de marketing en Bangalore, donde construyo el frontend de su producto de analítica."
+        "aHtml": "Soy Sénior Software Engineer en <a href=\"https://lifesight.io\" target=\"_blank\" rel=\"noopener noreferrer\">Lifesight</a>, una empresa de analítica de marketing en Bangalore, donde construyo el frontend de su producto de analítica."
       }
     ]
   },
   "theme": {
-    "darkToggle": "Tema oscuro",
     "light": "Claro",
     "dark": "Oscuro",
     "auto": "Automático",
-    "hc": "Alto contraste"
-  },
-  "st": {
-    "title": "Clientes, esta semana",
-    "src": "Datos de ejemplo",
-    "ask": "Ponlo a prueba con datos reales:",
-    "long": "Nombres largos",
-    "missing": "Valores faltantes",
-    "slow": "Red lenta",
-    "rows": "10.000 filas",
-    "huge": "Cifras enormes",
-    "rtl": "Árabe",
-    "empty": "Vacío",
-    "caption": "Ingresos y pedidos por cliente, últimos 7 días",
-    "colTrend": "7 días",
-    "idle": "5 clientes. Pulsa una opción para romperlo.",
-    "srcMeter": "En vivo, tu dispositivo",
-    "loading": "Cargando con una conexión lenta…",
-    "rendered": "{n} filas renderizadas en {ms} ms",
-    "virtual": "({p} en la página a la vez)",
-    "missingNote": "Un número ausente muestra un guion; un nombre ausente, el ID.",
-    "notReported": "sin datos",
-    "emptyMsg": "Todavía no hay pedidos esta semana.",
-    "lastWeek": "Ver la semana pasada",
-    "emptyStatus": "Se muestra un estado vacío en lugar de una tabla en blanco.",
-    "why": "Caso:",
-    "colName": "Cliente",
-    "colRevenue": "Ingresos",
-    "colOrders": "Pedidos",
-    "reset": "Restablecer",
-    "mRows": "Filas",
-    "mDom": "En página",
-    "mRender": "Render",
-    "mCases": "Casos límite",
-    "noteLong": "Los nombres largos usan dos líneas y acaban en «…».",
-    "noteSlow": "Las filas esqueleto reservan el espacio hasta que llegan los datos.",
-    "noteRows": "Solo las filas cercanas a la pantalla están en la página.",
-    "noteHuge": "Los números enormes pasan a una forma corta, como 1.2B.",
-    "noteRtl": "En árabe la tabla se lee de derecha a izquierda, cabeceras incluidas.",
-    "unnamed": "Sin nombre",
-    "cmpLabel": "Comparar con una tabla típica",
-    "cmpTypical": "Típica",
-    "cmpMine": "La mía",
-    "cmpValue": "{n}% tabla típica"
+    "hc": "Alto contraste",
+    "pocket": "Consola",
+    "blueprint": "Plano",
+    "thermal": "Térmico"
   },
   "shortcuts": {
     "title": "Atajos de teclado",
@@ -470,16 +224,203 @@
     "sections": "Sección anterior o siguiente",
     "perf": "Estadísticas de la página en vivo",
     "hire": "Escríbelo para ir al formulario de contacto",
-    "constellation": "Abrir la constelación de habilidades"
+    "constellation": "Ver las habilidades en 3D",
+    "bars": "Pulsar una barra",
+    "test": "Escríbelo para probar los siete",
+    "on": "Usar atajos de una tecla",
+    "open": "Atajos de teclado"
   },
-  "fold": {
-    "showSummaries": "Ver resúmenes",
-    "hideSummaries": "Ocultar resúmenes",
-    "showPrefs": "Tema e idioma",
-    "hidePrefs": "Ocultar tema e idioma",
-    "showSkills": "Mostrar habilidades",
-    "hideSkills": "Ocultar habilidades",
-    "moreProjects": "Ver más proyectos",
-    "fewerProjects": "Ver menos proyectos"
+  "hero": {
+    "ctaBrief": "Lee el resumen de 60 segundos",
+    "ctaEmail": "Escríbeme",
+    "pattern": "Construyo frontends para {x}",
+    "real": "los datos que nadie previó",
+    "missing": "datos que nunca llegaron",
+    "huge": "9.007.199.254.740.993 filas",
+    "rows": "diez mil filas a la vez",
+    "slow": "una sola barra de señal",
+    "empty": "nada en absoluto",
+    "own": "Construyo frontends para",
+    "type": "lo que quieras",
+    "lead": "Soy Animesh, ingeniero frontend sénior en Bangalore. Llevo más de 7 años haciendo pantallas que aguantan cuando los datos son largos, llegan tarde, faltan o están en otro alfabeto. Las barras de colores de abajo son siete formas de romper esta.",
+    "title": "<span style=\"--n:21.222;--nw:105;--m:14.172;--mw:82.5;--l:12.897;--lw:75\">Construyo </span><br class=\"bn\"><span style=\"--n:21.116;--nw:76.8;--m:14.172;--mw:82.5;--l:12.897;--lw:75\">frontends </span><br class=\"bm\"><span style=\"--n:21.116;--nw:76.8;--m:14.182;--mw:113.5;--l:12.897;--lw:75\">para </span><br class=\"bn bl\"><span style=\"--n:21.131;--nw:85.1;--m:14.182;--mw:113.5;--l:12.547;--lw:75\">los datos </span><br class=\"bm\"><span style=\"--n:21.131;--nw:85.1;--m:14.178;--mw:98.8;--l:12.547;--lw:75\">que </span><br class=\"bn\"><span style=\"--n:21.154;--nw:89.6;--m:14.178;--mw:98.8;--l:12.547;--lw:75\">nadie previó</span>"
+  },
+  "projects": {
+    "ci": {
+      "desc": "Las comprobaciones de cada pull request tenían una mediana de 26 minutos, y nadie había medido por qué. Cronometré cada paso: los tests de layout en navegador ocupaban el 45% de la ejecución, el typecheck corría dos veces y la caché del lint nunca acertaba en un checkout nuevo. Los tests de layout pasaron a una ejecución nocturna, el segundo typecheck desapareció y la caché ahora reconoce los archivos por su contenido."
+    },
+    "bundle": {
+      "desc": "El bundle de entrada tiene un presupuesto de 400 kB. Se rompió tres veces en seis meses, y cada vez el analizador de bundles llevó a imports que pasaban por archivos barrel; una sola línea de import había añadido 135 kB. Un arreglo lo bajó de 540 a 287 kB. Ahora cada una de 61 rutas tiene su propio presupuesto, y el build falla si alguna lo supera."
+    },
+    "cls": {
+      "desc": "En un móvil con conexión lenta, la peor página marcaba 0,136 de layout shift, por encima del límite \"bueno\" de 0,1 de Google. Ahora los placeholders ocupan lo mismo que lo que los sustituye, las tarjetas esperan a sus datos antes de dibujarse (cinco segundos como máximo) y los encabezados que llegan tarde siguen ocultos hasta estar listos. Medí 16 páginas antes y después."
+    },
+    "session": {
+      "desc": "Antes, cualquier fallo al refrescar el token contaba como sesión caducada, así que un error breve del servidor cerraba la sesión de la gente. Ahora la app distingue un token inválido (401) de una llamada fallida (5XX, timeout, sin conexión), repite dos veces las peticiones de arranque ante errores del servidor y da a cada API esencial su propia pantalla de recuperación. Un enlace a un registro borrado hace una sola petición y abre la vista por defecto."
+    },
+    "errors": {
+      "desc": "En la app anterior con Redux-saga construí un framework de errores con cinco partes. El error boundary se usó en 141 sitios, mientras que los reintentos, la clasificación, los breadcrumbs y un mapa de API a componente nunca se llamaron. En la reescritura con TanStack mantuve el boundary y llevé el resto a donde nacen los errores: errores tipados desde un único cliente de API, reintentos en el query client y una sola vía de logging que usan 138 archivos."
+    },
+    "blocks": {
+      "desc": "Las tablas, los formularios y los campos de fecha se habían construido de varias maneras. Escribí una tabla configurable sobre TanStack Table y Virtual, un generador de formularios guiado por configuración y Zod, y uní cuatro selectores de fecha en uno, lo que además destapó un bug de locale en su etiqueta. Una tabla que había crecido hasta 900 filas y 44.000 píxeles ahora solo dibuja lo que está en pantalla."
+    },
+    "jobs": {
+      "title": "Progreso honesto para trabajos que tardan minutos",
+      "metric": "Nunca marca 100% antes de tiempo, pregunta antes de descartar cambios",
+      "desc": "Una ejecución de optimización tarda de segundos a minutos, y el servidor solo informa \"en curso\" o \"terminado\". Estimo la duración con una tabla de ejecuciones anteriores y dibujo una curva que se frena a medida que avanza y se detiene en el 92% hasta que el servidor confirma. Los valores que llegan tarde tienen sus propios indicadores de carga. Los escenarios guardados se abren con sus resultados, y la app pregunta antes de descartar cambios sin guardar."
+    },
+    "firstload": {
+      "title": "Páginas con sesión iniciada que pintan un segundo antes",
+      "metric": "LCP de 1,1 a 1,6 s antes en 4 rutas, de 41 a 57 peticiones menos",
+      "desc": "Cada página esperaba a un provider de 77 kB que la mayoría de pantallas no usaba, y cargaba unos cien archivos de script pequeños. Retrasé el provider hasta después del primer pintado, uní los chunks de menos de 10 kB a sus vecinos y lancé a la vez las peticiones que no dependían entre sí."
+    },
+    "honest": {
+      "title": "Pantallas que dicen qué ha fallado",
+      "metric": "Los errores ya no parecen datos vacíos",
+      "desc": "Hice fallar por turnos cada petición de una pantalla (error del servidor, no encontrado, sin acceso, sin conexión) y anoté lo que vería una persona. Algunos fallos parecían datos vacíos, un formulario mostraba éxito tras un temporizador sin servidor detrás y un diálogo bloqueado por el navegador dejaba un botón sin hacer nada. Ahora las pantallas comprueban carga, error, filtro vacío y vacío, en ese orden, y ofrecen reintentar."
+    },
+    "deploys": {
+      "title": "Pestañas abiertas que detectan una nueva versión",
+      "metric": "Sin recarga forzada tras publicar",
+      "desc": "Tras una publicación, las pestañas abiertas seguían ejecutando código antiguo y pedían archivos que ya no existían. Ahora la app busca una nueva build cada cinco minutos y cada vez que la ventana recupera el foco, ofrece recargar en un aviso y se recupera sola una vez si un chunk de código no carga."
+    },
+    "graph": {
+      "title": "Un grafo de causa y efecto que se lee de izquierda a derecha",
+      "metric": "Flechas en un solo sentido, disposición recordada",
+      "desc": "El primer layout ponía las tarjetas en tres columnas fijas, así que las cadenas largas se amontonaban en una columna y las flechas iban hacia atrás. Lo sustituí por un layering de camino más largo: entradas a la izquierda, resultados a la derecha y cada paso una columna después de su última causa. Catorce formas de grafo tienen fixtures de test, y la disposición de cada persona se guarda por grafo y se restablece con un botón."
+    },
+    "report": {
+      "title": "Un módulo de importación de datos e informes, de principio a fin",
+      "metric": "Tus datos dentro, vista de impresión en 5 kB",
+      "desc": "Construí un módulo desde su primera pantalla hasta un resultado imprimible. La gente configura un análisis, trae sus propios datos desde archivos CSV o sus buckets de Amazon S3 y Google Cloud Storage, sigue los resultados día a día e imprime el informe final. La vista de impresión es un chunk de 5 kB que se carga bajo demanda, sin un servicio de PDF detrás."
+    },
+    "microfrontend": {
+      "title": "Microfrontends con Module Federation",
+      "metric": "50k+ usuarios diarios, carga hasta un 30% más rápida",
+      "desc": "Diseñé la arquitectura de microfrontends con Webpack Module Federation para una plataforma de retail automotriz que usan más de 50k personas al día, en los más de 10 módulos que tenía a cargo. Carga diferida, code splitting y auditorías de Lighthouse redujeron los tiempos de carga hasta un 30%."
+    },
+    "componentLib": {
+      "title": "Biblioteca de componentes compartida",
+      "metric": "20+ componentes, código duplicado un 25% menos",
+      "desc": "Construí más de 20 componentes de UI reutilizables documentados en Storybook y compartidos entre módulos de producto, con estándares de frontend que redujeron el código duplicado un 25%."
+    },
+    "wris": {
+      "title": "Plataforma de Inteligencia Hídrica Kerala-WRIS",
+      "metric": "A escala estatal, carga de la API un 30% menos",
+      "desc": "Lideré el desarrollo frontend del sistema de información de recursos hídricos del Gobierno de Kerala: paneles en tiempo real con Angular 8, gráficos de Highcharts y mapas de Leaflet, para equipos de gobierno y millones de residentes. La optimización de frontend y red redujo la carga de la API un 30%."
+    }
+  },
+  "bars": {
+    "label": "Rompe esta página",
+    "real": "Datos reales",
+    "long": "Nombres largos",
+    "missing": "Faltantes",
+    "arabic": "Árabe",
+    "huge": "Enormes",
+    "rows": "10.000 filas",
+    "slow": "Lento",
+    "empty": "Vacío",
+    "fixes": "Mis arreglos",
+    "why": "¿Por qué?",
+    "width": "Ancho de la página"
+  },
+  "say": {
+    "off": "Sin arreglos. Elige un color.",
+    "long": "Nombres largos. Nada se sale.",
+    "missing": "Faltan valores, y lo dice.",
+    "missingOff": "undefined, null y NaN a la vista.",
+    "arabic": "De derecha a izquierda, hasta el final.",
+    "arabicOff": "Árabe, colocado al revés.",
+    "huge": "Números enormes, abreviados para caber.",
+    "hugeOff": "El último dígito ya está mal.",
+    "empty": "Vacío, y lo dice.",
+    "emptyOff": "Un título sin nada debajo.",
+    "own": "Tus palabras. Sigue cabiendo.",
+    "rows": "10.000 filas. Hay {n} en la página.",
+    "rowsOff": "2.000 filas, {n} pantallas de scroll.",
+    "wait": "Esperando al servidor.",
+    "slow": "Cargado. Nada se movió debajo.",
+    "slowOff": "Cargado. La página saltó {n} px.",
+    "wide": "{n} px más ancho que tu pantalla.",
+    "offline": "Sin conexión. Esta página sigue funcionando.",
+    "running": "Probando los siete."
+  },
+  "odd": {
+    "name": "Sin nombre",
+    "title": "Sin título",
+    "value": "sin registrar",
+    "none": "Todavía no hay resultados.",
+    "noneWhy": "Una pantalla vacía debe decir por qué lo está y qué hacer después.",
+    "back": "Recuperar los resultados"
+  },
+  "work": {
+    "title": "Lo que hice más pequeño",
+    "note": "Antes y después. Medido en Lifesight, en un producto de analítica con muchos datos. Abre uno para ver cómo.",
+    "how": "Cómo lo hice",
+    "was": "Antes",
+    "now": "Después"
+  },
+  "results": {
+    "ci": {
+      "title": "Comprobaciones en cada pull request",
+      "before": "26 min",
+      "after": "menos de 8 min",
+      "replay": "Ver ambas ejecuciones, 300 veces más rápido"
+    },
+    "bundle": {
+      "title": "Código enviado antes de la primera pantalla",
+      "before": "540 kB",
+      "after": "287 kB",
+      "replay": "Ver ambas descargas en 4G lento"
+    },
+    "cls": {
+      "title": "Saltos de diseño en la peor página móvil",
+      "before": "0,136",
+      "after": "0,004"
+    },
+    "session": {
+      "title": "Espera al abrir un enlace borrado",
+      "before": "26 s",
+      "after": "6,6 s",
+      "replay": "Ver ambas esperas, 5 veces más rápido"
+    },
+    "errors": {
+      "title": "Código que maneja errores",
+      "before": "6.500 líneas",
+      "after": "2.100 líneas"
+    },
+    "blocks": {
+      "title": "Selectores de fecha que mantener",
+      "before": "4",
+      "after": "1"
+    }
+  },
+  "open": {
+    "title": "Ábrelos hoy",
+    "casebook": "casos interactivos sobre los fallos que la gente encuentra en el trabajo. Cada uno trae una demo para jugar.",
+    "book": "capítulos de código que se ejecuta, en un libro abierto sobre diseño de sistemas frontend.",
+    "marks": "Una marca por caso, una columna por tema.",
+    "coverCasebook": "Un caso del Casebook en un móvil: Empty States With One Clear Action",
+    "coverBook": "Portada de Frontend Design Mastery",
+    "contents": "Contenido",
+    "cover": "Volver a la portada",
+    "all": "Leerlo en línea"
+  },
+  "live": {
+    "title": "Esta página, en tu dispositivo",
+    "wait": "Midiendo.",
+    "lcp": "El titular se dibujó {n} s después de que llegaras.",
+    "inp": "Tu toque más lento tuvo respuesta en {n} ms.",
+    "cls": "Saltos de diseño hasta ahora: {n}.",
+    "kb": "Llegaron {n} kB por la red.",
+    "run": "Probar los siete en esta pantalla",
+    "row": "{w} px de más, {c} cortados, {ms} ms",
+    "pass": "Los siete aguantaron a {n} px de ancho.",
+    "fail": "Algo se rompió a {n} px de ancho. Cuéntamelo, por favor."
+  },
+  "colours": {
+    "title": "Otros colores",
+    "note": "Elige uno y vuelve a pulsar una barra. Cada paleta rompe la página a su manera.",
+    "legend": "Colores"
   }
 }

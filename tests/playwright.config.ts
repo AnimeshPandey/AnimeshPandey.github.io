@@ -25,7 +25,7 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
-    { name: 'iphone', use: { ...devices['iPhone 13'] }, testMatch: /mobile\.spec\.ts/ },
+    { name: 'iphone', use: { ...devices['iPhone 13'] }, testMatch: /(mobile|layout)\.spec\.ts/ },
     { name: 'pixel', use: { ...devices['Pixel 7'] }, testMatch: /mobile\.spec\.ts/ },
   ],
   webServer: {

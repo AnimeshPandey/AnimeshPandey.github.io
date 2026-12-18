@@ -1,6 +1,6 @@
 # Design principles
 
-**Last updated:** July 2026
+**Last updated:** December 2026
 
 This document exists so the site's core design discipline lives in one place instead of scattered across code comments. Read this before adding a stat, a badge, a count, or a timestamp anywhere on the portfolio or Casebook.
 
@@ -19,7 +19,9 @@ Both products exist to demonstrate frontend engineering judgment to an audience 
 ### Real examples already in the codebase
 
 - **Reading time** (`site/.eleventy.js`'s `wordStats` filter, `cases/.eleventy.js`'s `caseReadingStats`): computed at build time from the actual rendered prose (Casebook: only the default tone's chapters, since three tones render into the DOM simultaneously), never a flat hand-typed guess. One computed source feeds both the hub card and the article/case cover, so the two can't independently drift.
-- **Web Vitals readout** (`vitals-readout.js`): reads the real Performance API for the current session. If the browser doesn't support a metric, it shows "—", not a fabricated placeholder number.
+- **This visit, measured** (`home.js`): reads the real Performance API for the current session. If the browser doesn't support a metric, the sentence about it is left out.
+- **Result bars** (`site/src/_data/home.js`): drawn from the two measured numbers, so the picture and the text cannot disagree.
+- **Contrast audit** (`/contrast-audit/`): worked out in the visitor's browser from the colours the page is using.
 - **Card-catalog numbers** (`reading-card.njk`, case cover's "No. 0NN" stamp): derived from the entry's real position in an ordered, filtered list — not a static index that drifts when entries are reordered or added.
 - **"New" badge** (Casebook hub cards): computed client-side from the real `publishedAt` date against `Date.now()`, specifically so it can't go stale between deploys the way a build-time-only check would.
 - **Return streak** (`casey-guide.js`): counted from real `completedAt` timestamps in local progress state over the last 7 days — not a generic "nice job" with no real count behind it.
@@ -41,10 +43,3 @@ A flagship/highlight badge that's applied to every item defeats its own purpose 
 - `tests/static/assert-no-hardcoded-metrics.mjs` — greps template *source* for a literal digit sitting next to "min read" or "No. `<n>`" outside a Nunjucks expression — the generic shape of this entire bug class. New hits fail the build unless explicitly allowlisted with a stated reason (e.g. a teaser page whose full prose lives externally and genuinely can't be measured locally).
 
 When adding a new real-data feature, prefer adding a matching guard in `tests/static/` over trusting code review alone — see `docs/DESIGN-IDEAS-BACKLOG.md` for the running list of what still needs one.
-
----
-
-## Shared conventions worth reusing
-
-- **`·` as the separator idiom** — used consistently for meta lines (case cover's `{{ readableDate }}`, company detail's `{{ years }} coverage`, the homepage footer's build stamp). Default to reusing this rather than inventing a new separator per component.
-- **Motion**: hover/press feedback should feel like the same signature across both products — Casebook's `.case-card:hover` lift (`translateY(-2px)` + soft shadow) and the portfolio's card-tilt interaction should stay in the same duration/easing family rather than drifting per-component.

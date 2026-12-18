@@ -19,7 +19,7 @@ anmshpndy.com is the personal site of Animesh Pandey, Senior Frontend Engineer i
 
 ## Positioning
 
-The headline is "I build frontends for the data nobody planned for", and the page tests that claim in front of the visitor: a table they can break with long names, missing values, 10,000 rows, Arabic and a slow network, with live speed readings from their own device.
+The headline is "I build frontends for the data nobody planned for", and the page itself is the proof. Eight coloured bars swap its real data for long names, missing values, Arabic, huge numbers, 10,000 rows, a slow network or an empty list, and a switch turns the layout fixes off so the visitor can see what they do.
 
 ## Operating Context
 
@@ -29,22 +29,22 @@ The headline is "I build frontends for the data nobody planned for", and the pag
 
 ## Capabilities and Constraints
 
-- English, Hindi and Spanish. English strings in the templates and `assets/i18n/locales/en.json` must match.
-- Light, Dark, Auto and High contrast themes. Sage, Slate and Dusk are an easter egg.
+- English, Hindi and Spanish. Page text lives in `assets/i18n/locales/`; the templates read `en.json` at build time.
+- Six themes (Light, Dark, Pocket, Blueprint, Thermal, High contrast) and Auto. Each changes how the bars behave, not only the colours.
 - Plain CSS and JavaScript, no framework. The page is readable with JavaScript off.
-- Phones first: 375 and 320 px are checked before desktop. The home page stays under 9,000 px tall at 375 px.
+- Phones first: 375 and 320 px are checked before desktop. Every page, state, theme and language must hold from 280 to 2560 px wide and at 200% text.
 - The Casebook's code lives in its own repository. Only redirects for old `/cases/` addresses remain here.
 
 ## Brand Commitments
 
 - Voice: plain, first person, specific. No em dashes in site copy.
-- "AP" monogram, the Newsreader headline face and one signal colour.
-- Shares its paper-and-ink look with the Casebook, so both read as one author.
+- The eight colour bars, and one typeface (Anek) whose width changes to fit.
+- The Casebook keeps its own paper-and-ink look. The two sites link to each other and do not have to match.
 
 ## Evidence on Hand
 
-- Live: Web Vitals from the visitor's own device, the Casebook case count from `casebook-stats.json`, build id and deploy time in the footer, the theme contrast audit at `/contrast-audit/`.
-- Real artefacts: a Casebook case screenshot, the book cover, articles on this site and elsewhere, the resume.
+- Live: Web Vitals from the visitor's own device, a self-test of all seven states on the visitor's screen, the Casebook case count from `casebook-stats.json`, build id and deploy time in the footer, the theme contrast audit at `/contrast-audit/`.
+- Real artefacts: the book cover, the logos of past employers, a photo of Animesh, articles on this site and elsewhere, the resume.
 - Not available, never to be invented: recommendations or quotes, employer screenshots, customer names, internal figures.
 
 ## Product Principles
@@ -57,4 +57,4 @@ The headline is "I build frontends for the data nobody planned for", and the pag
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA, checked by axe in CI on 9 pages in 6 themes. Every page works by keyboard, at 200% text, with custom text spacing, in forced colours and with reduced motion.
+WCAG 2.2 AA, checked by axe in CI on 9 pages in 6 themes, and on the home page in every state. Every page works by keyboard, at 200% text, with custom text spacing, in forced colours and with reduced motion.

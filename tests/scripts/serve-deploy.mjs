@@ -20,6 +20,7 @@ const MIME = {
   '.woff2': 'font/woff2',
   '.xml': 'application/xml',
   '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
   '.pdf': 'application/pdf',
 };
 
@@ -42,11 +43,16 @@ const server = http.createServer((req, res) => {
   }
   let target = file;
   if (fs.existsSync(target) && fs.statSync(target).isDirectory()) {
+    if (!req.url.split('?')[0].endsWith('/')) {
+      res.writeHead(301, { Location: req.url.replace(/(\?|$)/, '/$1') });
+      res.end();
+      return;
+    }
     target = path.join(target, 'index.html');
   }
   if (!fs.existsSync(target)) {
-    res.writeHead(404, { 'Content-Type': 'text/plain' });
-    res.end('Not found');
+    res.writeHead(404, { 'Content-Type': MIME['.html'] });
+    fs.createReadStream(path.join(DEPLOY, '404.html')).pipe(res);
     return;
   }
   const ext = path.extname(target);

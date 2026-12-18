@@ -6,11 +6,12 @@ description: 'An introduction to functional programming concepts in JavaScript: 
 canonical: https://anmshpndy.com/fundamentals-of-functional-javascript/
 publishedAt: 2021-03-06
 updatedAt: 2026-12-11
+also:
+  - ['Medium', 'https://javascript.plainenglish.io/functional-javascript-fundamentals-469859265014']
+  - ['Dev.to', 'https://dev.to/anmshpndy/functional-javascript-fundamentals-44f2']
+  - ['Daily.dev', 'https://app.daily.dev/posts/fundamentals-of-functional-javascript-kl1qrpj68']
 ---
-<main id="article-content">
-  <div class="article-shell">
-
-    {% set articleProseHtml %}{% raw %}
+{% raw %}
 <h2>Introduction</h2>
 <p>Is <em>Functional Programming</em> any style of code that utilizes <em>functions</em>? If only it was that simple!
 Functions are indeed at the core of <em>Functional Programming</em>, but it's how we <em>use</em> those functions that make our implementation <em>functional</em>.</p>
@@ -37,7 +38,7 @@ Functions are indeed at the core of <em>Functional Programming</em>, but it's ho
 <p>Let's try to understand <strong>Functions</strong> more completely, with the example of very basic Mathematics.</p>
 <p>You may remember reading about <code>f(x)</code> in school, or the equation <code>y = f(x)</code>.
 Let's assume the equation <code>f(x) = x<sup>2</sup> - 1</code>. What does that mean? What does it mean to graph that equation? Here's the graph:</p>
-<figure class="article-figure"><img src="/assets/articles/fjs-plot.png" alt="Plot of f(x) = x^2 - 1, a parabola crossing the x-axis at -1 and 1" width="400" height="342" loading="lazy" decoding="async" /><figcaption>Plot for <code>f(x) = x^2 - 1</code></figcaption></figure>
+<figure><img src="/assets/articles/fjs-plot.png" alt="Plot of f(x) = x^2 - 1, a parabola crossing the x-axis at -1 and 1" width="400" height="342" loading="lazy" decoding="async" /><figcaption>Plot for <code>f(x) = x^2 - 1</code></figcaption></figure>
 <p>It's equivalent to :</p>
 <pre tabindex="0"><code class="language-javascript">function f(x) {
    return Math.pow(x,2) - 1;
@@ -611,67 +612,4 @@ f();
 <li>Functional-Light JS book by Kyle Simpson, for inspiring this article, as well as,</li>
 <li>FrontEnd Masters : Functional-Light JavaScript</li>
 </ul>
-    {% endraw %}{% endset %}
-    {% set stats = articleProseHtml | wordStats %}
-
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a>
-      <span class="breadcrumbs-sep" aria-hidden="true">›</span>
-      <a href="/#writing">Writing</a>
-      <span class="breadcrumbs-sep" aria-hidden="true">›</span>
-      <span aria-current="page">Fundamentals of Functional JavaScript</span>
-    </nav>
-
-    <header class="article-header">
-      <p class="article-label">JavaScript · Functional Programming</p>
-      <h1 class="article-title-main">Fundamentals of Functional JavaScript</h1>
-      <div class="article-byline">
-        <span>Animesh Pandey</span>
-        <span>·</span>
-        <time datetime="2021-03-06">March 6, 2021</time>
-        <span>·</span>
-        <span title="{{ stats.words }} words, measured from this article's actual prose">{{ stats.minutes }} min read</span>
-      </div>
-    </header>
-
-    <div class="article-prose">
-      {{ articleProseHtml | safe }}
-    </div>
-
-    <div class="article-cta">
-      <h2 class="article-cta-label">Keep reading</h2>
-      <a href="https://frontendcasebook.com/" class="article-cta-btn">
-        Read more at The Frontend Casebook <svg class="icon-sm" aria-hidden="true"><use href="#i-external"/></svg>
-      </a>
-      <div class="article-cta-also">
-        <span class="article-cta-also-label">Also on:</span>
-        <a href="https://javascript.plainenglish.io/functional-javascript-fundamentals-469859265014" target="_blank" rel="noopener noreferrer" class="article-cta-chip">Medium</a>
-        <a href="https://dev.to/anmshpndy/functional-javascript-fundamentals-44f2" target="_blank" rel="noopener noreferrer" class="article-cta-chip">Dev.to</a>
-        <a href="https://app.daily.dev/posts/fundamentals-of-functional-javascript-kl1qrpj68" target="_blank" rel="noopener noreferrer" class="article-cta-chip">Daily.dev</a>
-      </div>
-    </div>
-
-    <div class="article-series">
-      <h2 class="article-series-label">Also by Animesh</h2>
-      <a href="/how-well-do-you-know-this/" class="article-series-link">
-        <span class="article-series-title">How Well Do You Know <code>this</code>?</span>
-        <span class="article-series-meta">2021</span>
-      </a>
-    </div>
-
-    <div class="article-author">
-      <div class="article-author-avatar" aria-hidden="true">AP</div>
-      <div>
-        <div class="article-author-name">Animesh Pandey</div>
-        <div class="article-author-role">Senior Frontend Engineer · Bangalore, India</div>
-        <div class="article-author-links">
-          <a href="/">Portfolio</a>
-          <a href="/#writing">More writing</a>
-          <a href="https://linkedin.com/in/pandeyanimesh" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://x.com/anmshpndy" target="_blank" rel="noopener noreferrer">X / Twitter</a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</main>
+    {% endraw %}

@@ -1,4 +1,3 @@
-/* === assets/i18n/i18n.js === */
 (function () {
   'use strict';
 
@@ -12,7 +11,7 @@
       announcer = document.createElement('div');
       announcer.setAttribute('role', 'status');
       announcer.setAttribute('aria-live', 'polite');
-      announcer.className = 'visually-hidden';
+      announcer.className = 'vh';
       document.body.appendChild(announcer);
     }
     announcer.textContent = msg;
@@ -64,64 +63,6 @@
       if (val != null) el.innerHTML = val;
     });
 
-    applyListTemplates(dict, doc);
-    applyFaqList(dict, doc);
-  }
-
-  function applyFaqList(dict, doc) {
-    var items = dict && dict.faq && dict.faq.items;
-    if (!Array.isArray(items)) return;
-    var list = doc.querySelector('.faq-list[data-i18n-faq]');
-    if (!list) return;
-    var tpl = list.querySelector('[data-i18n-faq-item]');
-    if (!tpl) return;
-    var parent = tpl.parentNode;
-    parent.querySelectorAll('[data-i18n-faq-item]').forEach(function (n) { n.remove(); });
-    items.forEach(function (item) {
-      var node = tpl.cloneNode(true);
-      node.removeAttribute('data-i18n-faq-item');
-      var q = node.querySelector('[data-i18n-field="q"]');
-      var a = node.querySelector('[data-i18n-field="a"]');
-      var aHtml = node.querySelector('[data-i18n-field="aHtml"]');
-      if (q) q.textContent = item.q || '';
-      if (aHtml && item.aHtml != null) aHtml.innerHTML = item.aHtml;
-      else if (a) a.textContent = item.a || '';
-      parent.appendChild(node);
-    });
-  }
-
-  function applyListTemplates(dict, doc) {
-    doc.querySelectorAll('[data-i18n-list]').forEach(function (container) {
-      var path = container.getAttribute('data-i18n-list');
-      var parts = path.split('.');
-      var arr = dict;
-      for (var i = 0; i < parts.length; i++) {
-        if (!arr) return;
-        arr = arr[parts[i]];
-      }
-      if (!Array.isArray(arr)) return;
-      var tpl = container.querySelector('[data-i18n-item]');
-      if (!tpl) return;
-      var parent = tpl.parentNode;
-      parent.querySelectorAll('[data-i18n-item]').forEach(function (n) { n.remove(); });
-      arr.forEach(function (item, idx) {
-        var node = tpl.cloneNode(true);
-        node.removeAttribute('data-i18n-item');
-        node.querySelectorAll('[data-i18n-field]').forEach(function (field) {
-          var f = field.getAttribute('data-i18n-field');
-          if (item[f] != null) {
-            if (field.tagName === 'UL' || field.classList.contains('i18n-bullets')) {
-              field.innerHTML = (item[f] || []).map(function (b) {
-                return '<li>' + b + '</li>';
-              }).join('');
-            } else {
-              field.textContent = item[f];
-            }
-          }
-        });
-        parent.appendChild(node);
-      });
-    });
   }
 
   function applyLangMeta(locale, doc) {
@@ -132,7 +73,7 @@
 
   function applyMeta(dict, doc) {
     doc = doc || document;
-    if (!dict || !dict.meta) return;
+    if (!dict || !dict.meta || !doc.getElementById('hero')) return;
     if (dict.meta.title) doc.title = dict.meta.title;
     var desc = doc.querySelector('meta[name="description"]');
     if (desc && dict.meta.description) desc.setAttribute('content', dict.meta.description);
@@ -148,74 +89,61 @@
   }
 
   var currentLocale = DEFAULT_LOCALE;
-  var dictCache = {};
+  var dictCache = {}, dict = null;
 
-  function setLocale(locale, silent, anchor) {
-    if (LOCALES.indexOf(locale) === -1) locale = DEFAULT_LOCALE;
+  function load(locale) {
+    return dictCache[locale] || (dictCache[locale] = fetch('/assets/i18n/locales/' + locale + '.json', { priority: 'low' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).catch(function (e) { delete dictCache[locale]; throw e; }));
+  }
 
-    function finish(dict) {
-      dictCache[locale] = dict;
-      var pin = anchor && !anchor.closest('#mobile-nav') ? anchor.getBoundingClientRect().top : null;
+  function setLocale(locale, anchor) {
+    // Without its font the new text is laid out twice, and the second time moves the page.
+    var font = locale === 'hi' && document.fonts && document.fonts.load('1em "Anek Hindi"', 'अ').catch(function () {});
+    return Promise.all([load(locale), font]).then(function (got) {
+      var next = got[0];
+      var pin = anchor && anchor.getBoundingClientRect().top;
       function apply() {
+        document.dispatchEvent(new Event('beforelocale'));
+        dict = next;
         currentLocale = locale;
         applyTranslations(dict);
         applyLangMeta(locale);
         applyMeta(dict);
         syncPicker(locale);
-        if (!silent && /^\/(?:(?:es|hi)\/)?$/.test(location.pathname)) {
-          history.replaceState(history.state, '', (locale === 'en' ? '/' : '/' + locale + '/') + location.search + location.hash);
-        }
+        document.dispatchEvent(new Event('localechange'));
+        if (!anchor) return;
+        if (/^\/(?:(?:es|hi)\/)?$/.test(location.pathname)) history.replaceState(history.state, '', (locale === 'en' ? '/' : '/' + locale + '/') + location.search + location.hash);
         // Copy length differs per language; keep the pressed control where the finger is.
-        if (pin !== null) {
-          var root = document.documentElement, sb = root.style.scrollBehavior;
-          root.style.scrollBehavior = 'auto';
-          document.body.style.paddingBottom = '';
-          window.scrollBy(0, anchor.getBoundingClientRect().top - pin);
-          // At the page end a shorter page clamps the scroll; give the lost height back below.
-          var left = anchor.getBoundingClientRect().top - pin;
-          if (left > 1) { document.body.style.paddingBottom = Math.ceil(left) + 'px'; window.scrollBy(0, left); }
-          root.style.scrollBehavior = sb;
-        }
+        window.scrollBy({ top: anchor.getBoundingClientRect().top - pin, behavior: 'instant' });
       }
-      var root = document.documentElement;
-      if (!silent && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        root.classList.add('vt-fade');
-        document.startViewTransition(apply).finished.finally(function () { root.classList.remove('vt-fade'); });
-      } else apply();
+      if (anchor && window.flood) window.flood(apply, anchor.querySelector(':checked + .name') || anchor); else apply();
+      if (!anchor) return;
       try { localStorage.setItem('locale', locale); } catch (e) {}
-      if (!silent) announce('Language changed to ' + locale);
-    }
-
-    if (dictCache[locale]) {
-      finish(dictCache[locale]);
-      return;
-    }
-
-    fetch('/assets/i18n/locales/' + locale + '.json')
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(finish)
-      .catch(function () {
-        if (locale !== DEFAULT_LOCALE) setLocale(DEFAULT_LOCALE, true);
-        else announce('Could not load language');
-      });
+      announce(new Intl.DisplayNames(locale, { type: 'language' }).of(locale));
+    }).catch(function () {
+      syncPicker(currentLocale);
+      if (anchor) announce('Could not load that language. Check your connection and try again.');
+    });
   }
 
   document.addEventListener('change', function (e) {
-    if (e.target.matches && e.target.matches('[data-lang-control] input')) setLocale(e.target.value, false, e.target.closest('[data-lang-control]'));
+    if (e.target.matches && e.target.matches('[data-lang-control] input')) setLocale(e.target.value, e.target.closest('[data-lang-control]'));
   });
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { setLocale(detectLocale(), true); });
-  } else {
-    setLocale(detectLocale(), true);
-  }
+  // The page already arrives in its own language; only load the words the scripts need.
+  var want = detectLocale(), ready;
+  if (want === document.documentElement.lang) {
+    currentLocale = want;
+    syncPicker(want);
+    ready = load(want).then(function (d) { dict = d; }).catch(function () {});
+  } else ready = setLocale(want);
 
   window.AP_I18N = {
+    ready: ready,
     setLocale: setLocale,
     getLocale: function () { return currentLocale; },
-    t: function (key) { return t(dictCache[currentLocale] || {}, key); }
+    t: function (key, n) { var v = t(dict, key); return v && n != null ? v.replace('{n}', n) : v; }
   };
 })();

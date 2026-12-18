@@ -1,32 +1,25 @@
 ---
 permalink: /index.html
 eleventyExcludeFromCollections: true
-home: true
+isHome: true
 ---
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="text-scale" content="scale" />
   <script>(function(){try{var l=localStorage.getItem('locale')||(navigator.language||'').slice(0,2).toLowerCase();if(location.pathname==='/'&&(l==='es'||l==='hi'))location.replace('/'+l+'/'+location.search+location.hash)}catch(e){}})()</script>
-  <!-- Deploy injects the public Web3Forms key -->
+  <!-- The deploy fills in the public Web3Forms key -->
   <meta name="web3forms-access-key" content="YOUR_WEB3FORMS_ACCESS_KEY" />
   {% include "partials/head.njk" %}
 
-  <!-- Primary SEO -->
-  <title>Animesh Pandey · Senior Frontend Engineer | React, TypeScript, Next.js</title>
-  <meta name="description" content="Animesh Pandey is a Senior Frontend Engineer in Bangalore with 7+ years of data-heavy product frontends: analytics SaaS at Lifesight, automotive retail at Tekion (50k+ daily users) and government water dashboards. Open to connect and collaborate." />
-  <meta name="keywords" content="Animesh Pandey, Senior Frontend Engineer, React Developer, ReactJS, TypeScript, Next.js, Microfrontends, Design Systems, SSR, Frontend Developer Bangalore, SaaS, Lifesight, Tekion, IIITDM Jabalpur, hire frontend engineer, React consultant India, staff engineer, JavaScript developer, functional JavaScript, frontend architect" />
+  <title>Animesh Pandey · Senior Frontend Engineer, React, Bangalore</title>
+  <meta name="description" content="Senior frontend engineer in Bangalore, 7+ years in. Break this page with long names, missing data, Arabic or 10,000 rows, then turn my fixes back on." />
 
-  <!-- Geographic -->
-  <meta name="geo.region" content="IN-KA" />
-  <meta name="geo.placename" content="Bangalore, Karnataka, India" />
-  <meta name="geo.position" content="12.9716;77.5946" />
-  <meta name="ICBM" content="12.9716, 77.5946" />
   <meta name="author" content="Animesh Pandey" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-  <meta name="theme-color" content="#F7F7F5" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="color-scheme" content="light dark" />
   <link rel="canonical" href="https://anmshpndy.com/" />
   <link rel="alternate" hreflang="en" href="https://anmshpndy.com/" />
@@ -35,1020 +28,253 @@ home: true
   <link rel="alternate" hreflang="x-default" href="https://anmshpndy.com/" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
-  <!-- Identity verification -->
   <link rel="me" href="https://github.com/AnimeshPandey" />
   <link rel="me" href="https://linkedin.com/in/pandeyanimesh" />
   <link rel="me" href="https://x.com/anmshpndy" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://anmshpndy.com/" />
   <meta property="og:title" content="Animesh Pandey · Senior Frontend Engineer" />
-  <meta property="og:description" content="7+ years of data-heavy product frontends: analytics SaaS at Lifesight, microfrontends for 50k+ daily users at Tekion, government water dashboards. Based in Bangalore." />
+  <meta property="og:description" content="Senior frontend engineer in Bangalore, 7+ years in. Break this page with long names, missing data, Arabic or 10,000 rows, then turn my fixes back on." />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:site_name" content="Animesh Pandey" />
   <meta property="og:image" content="https://anmshpndy.com/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Animesh Pandey · Senior Frontend Engineer, Bangalore" />
+  <meta property="og:image:alt" content="I build frontends for the data nobody planned for, above eight colour bars. Animesh Pandey, senior frontend engineer." />
   <meta property="profile:first_name" content="Animesh" />
   <meta property="profile:last_name" content="Pandey" />
 
-  <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@anmshpndy" />
   <meta name="twitter:creator" content="@anmshpndy" />
   <meta name="twitter:title" content="Animesh Pandey · Senior Frontend Engineer" />
-  <meta name="twitter:description" content="7+ years of data-heavy product frontends: analytics SaaS, microfrontends, government dashboards. Bangalore." />
+  <meta name="twitter:description" content="Senior frontend engineer in Bangalore, 7+ years in. Break this page with long names, missing data, Arabic or 10,000 rows, then turn my fixes back on." />
   <meta name="twitter:image" content="https://anmshpndy.com/assets/og-image.png" />
 
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://anmshpndy.com/#website",
-        "url": "https://anmshpndy.com/",
-        "name": "Animesh Pandey · Senior Frontend Engineer",
-        "description": "Portfolio of Animesh Pandey, Senior Frontend Engineer with 7+ years building scalable SaaS platforms.",
-        "inLanguage": "en-IN"
-      },
-      {
-        "@type": "ProfilePage",
-        "@id": "https://anmshpndy.com/#profilepage",
-        "url": "https://anmshpndy.com/",
-        "name": "Animesh Pandey · Senior Frontend Engineer",
-        "isPartOf": {"@id": "https://anmshpndy.com/#website"},
-        "mainEntity": {"@id": "https://anmshpndy.com/#person"},
-        "dateModified": "2026-12-11T00:00:00+05:30",
-        "inLanguage": "en-IN"
-      },
-      {
-        "@type": "Person",
-        "@id": "https://anmshpndy.com/#person",
-        "name": "Animesh Pandey",
-        "givenName": "Animesh",
-        "familyName": "Pandey",
-        "alternateName": ["anmshpndy", "Animesh Pandey"],
-        "identifier": [
-          {"@type": "PropertyValue", "propertyID": "GitHub", "value": "AnimeshPandey"},
-          {"@type": "PropertyValue", "propertyID": "X", "value": "anmshpndy"},
-          {"@type": "PropertyValue", "propertyID": "LinkedIn", "value": "pandeyanimesh"}
-        ],
-        "jobTitle": "Senior Frontend Engineer",
-        "description": "Senior Frontend Engineer with 7+ years of experience building scalable, high-performance SaaS platforms across analytics, automotive retail, and geospatial domains.",
-        "email": "animeshpandey1909@gmail.com",
-        "telephone": "+91-8318717926",
-        "url": "https://anmshpndy.com/",
-        "image": "https://anmshpndy.com/assets/img/portrait-420.webp",
-        "sameAs": [
-          "https://linkedin.com/in/pandeyanimesh",
-          "https://github.com/AnimeshPandey",
-          "https://x.com/anmshpndy",
-          "https://hackernoon.com/u/anmshpndy",
-          "https://anmshpndy.medium.com/",
-          "https://dev.to/anmshpndy",
-          "https://app.daily.dev/anmshpndy",
-          "https://hashnode.com/@anmshpndy",
-          "https://frontendcasebook.com/"
-        ],
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Bangalore",
-          "addressRegion": "Karnataka",
-          "addressCountry": "IN"
-        },
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "Indian Institute of Information Technology, Design and Management Jabalpur",
-          "alternateName": "IIITDM Jabalpur"
-        },
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Lifesight"
-        },
-        "knowsAbout": [
-          "React","ReactJS","Next.js","TypeScript","JavaScript",
-          "Microfrontends","Design Systems","Server-Side Rendering",
-          "Performance Optimization","Accessibility","WCAG 2.1",
-          "Webpack","Module Federation","Redux","Storybook",
-          "REST APIs","Node.js","CI/CD","GitHub Actions",
-          "TanStack Query","Zustand","Vite","Playwright","Frontend Architecture"
-        ],
-        "hasCredential": {
-          "@type": "EducationalOccupationalCredential",
-          "name": "B.Tech in Computer Science and Engineering",
-          "educationalLevel": "Bachelor's Degree",
-          "credentialCategory": "degree"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://anmshpndy.com/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Who is Animesh Pandey?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Animesh Pandey is a Senior Frontend Engineer based in Bangalore, India, with 7+ years of experience building product frontends with React and TypeScript, from analytics SaaS to microfrontends on Webpack Module Federation. He has worked at Lifesight, Tekion and Vassar Labs."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How can I reach Animesh Pandey?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Animesh Pandey is happy to connect with engineers and teams working on frontend, design systems and agentic UI, and open to collaborating on writing or open source. Email animeshpandey1909@gmail.com or message him on LinkedIn."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What technologies does Animesh Pandey specialise in?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Animesh specialises in React and TypeScript, TanStack Router and Query, Zustand and Redux, microfrontends on Webpack Module Federation, design systems, performance budgets and Core Web Vitals, accessibility (WCAG 2.1), testing with Vitest, Jest and Playwright, and CI with GitHub Actions."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where does Animesh Pandey currently work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Animesh Pandey currently works as a Senior Software Engineer at Lifesight, a marketing analytics company in Bangalore, India, where he builds the frontend of its analytics product."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is Animesh Pandey's educational background?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Animesh Pandey holds a B.Tech in Computer Science and Engineering from the Indian Institute of Information Technology, Design and Management (IIITDM) Jabalpur, graduating in 2019."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Has Animesh Pandey published any technical articles?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Animesh Pandey has published articles on JavaScript and functional programming, including 'Fundamentals of Functional JavaScript' (Medium / JavaScript in Plain English) and 'Everything You Need to Know About this in JavaScript' (HackerNoon). His writing is available at anmshpndy.com/fundamentals-of-functional-javascript/ and anmshpndy.com/how-well-do-you-know-this/."
-            }
-          }
-        ]
-      },
-      {
-        "@type": "Article",
-        "@id": "https://hackernoon.com/everything-you-need-to-know-about-this-vo2933yg",
-        "headline": "Everything You Need to Know About \"this\" in JavaScript",
-        "description": "How JavaScript decides what 'this' refers to: implicit, explicit and new binding, with examples.",
-        "url": "https://hackernoon.com/everything-you-need-to-know-about-this-vo2933yg",
-        "datePublished": "2021-03-11",
-        "dateModified": "2021-03-11",
-        "author": {"@id": "https://anmshpndy.com/#person"},
-        "publisher": {"@type": "Organization", "name": "HackerNoon"},
-        "inLanguage": "en",
-        "keywords": ["JavaScript","this keyword","binding","frontend"]
-      },
-      {
-        "@type": "Book",
-        "@id": "https://anmshpndy.com/frontend-design-mastery/#book",
-        "name": "Frontend Design Mastery",
-        "url": "https://anmshpndy.com/frontend-design-mastery/",
-        "description": "Runnable frontend system design: TypeScript demos, challenges and interview mocks for web performance, virtualization and browser fundamentals.",
-        "author": {"@id": "https://anmshpndy.com/#person"},
-        "inLanguage": "en",
-        "sameAs": "https://github.com/AnimeshPandey/frontend-design-mastery"
-      },
-      {
-        "@type": "BlogPosting",
-        "@id": "https://anmshpndy.com/streaming-agent-ui-without-chatbot-clipart/",
-        "headline": "Streaming Agent UI Without the Chatbot Clipart",
-        "description": "How to build a streaming AI agent UI that feels native to your product: SSE lifecycle, tool-call panels, AbortController and UX states.",
-        "url": "https://anmshpndy.com/streaming-agent-ui-without-chatbot-clipart/",
-        "datePublished": "2026-05-31",
-        "dateModified": "2026-05-31",
-        "author": {"@id": "https://anmshpndy.com/#person"},
-        "publisher": {"@id": "https://anmshpndy.com/#person"},
-        "inLanguage": "en",
-        "keywords": ["agentic UI","streaming","SSE","React","frontend architecture"]
-      },
-      {
-        "@type": "BlogPosting",
-        "@id": "https://anmshpndy.com/fundamentals-of-functional-javascript/",
-        "headline": "Fundamentals of Functional JavaScript",
-        "description": "An introduction to functional programming concepts in JavaScript: pure functions, first-class functions, higher-order functions, immutability, and declarative thinking.",
-        "url": "https://anmshpndy.com/fundamentals-of-functional-javascript/",
-        "datePublished": "2021-03-06",
-        "dateModified": "2026-12-11",
-        "author": {"@id": "https://anmshpndy.com/#person"},
-        "publisher": {"@id": "https://anmshpndy.com/#person"},
-        "inLanguage": "en",
-        "keywords": ["JavaScript","functional programming","pure functions","higher order functions","immutability","webdev"]
-      },
-      {
-        "@type": "BlogPosting",
-        "@id": "https://anmshpndy.com/how-well-do-you-know-this/",
-        "headline": "How Well Do You Know \"this\"?",
-        "description": "A deep dive into JavaScript's this keyword: the four binding rules, call-site context, and how to predict what this refers to at runtime.",
-        "url": "https://anmshpndy.com/how-well-do-you-know-this/",
-        "datePublished": "2021-02-28",
-        "dateModified": "2026-12-11",
-        "author": {"@id": "https://anmshpndy.com/#person"},
-        "publisher": {"@id": "https://anmshpndy.com/#person"},
-        "inLanguage": "en",
-        "keywords": ["JavaScript","this keyword","binding rules","call-site","JavaScript context","webdev"]
-      }
-    ]
-  }
-  </script>
+  <link rel="alternate" type="text/markdown" href="/index.md" title="This page as Markdown" />
+  <script type="application/ld+json">{{ home.schema | dump | safe }}</script>
 </head>
 <body id="top">
 {% include "partials/chrome.njk" %}
-<div id="rm-panel" class="rm-panel" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rm-panel-title" aria-describedby="rm-panel-desc">
-  <div class="rm-panel-backdrop" aria-hidden="true"></div>
-  <div class="rm-panel-sheet">
-    <div class="sheet-head">
-      <h2 id="rm-panel-title" data-i18n="recruiter.title">60-second brief</h2>
-      <button type="button" class="icon-btn" id="rm-panel-close" data-i18n-attr="aria-label" data-i18n="a11y.closeBrief" aria-label="Close brief"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
-    </div>
-    <div class="rm-panel-body" id="rm-body" tabindex="0" role="region" aria-labelledby="rm-panel-title"></div>
-    <div class="rm-panel-foot">
-      <div class="rm-foot-ctas">
-        <a href="/resume.pdf" class="btn btn-primary" data-resume data-i18n="nav.resume">Resume</a>
-        <a href="mailto:animeshpandey1909@gmail.com" class="btn btn-secondary" data-i18n="recruiter.email">Email</a>
-        <button type="button" class="btn btn-secondary" id="rm-copy-brief" data-i18n="recruiter.copyBrief">Copy brief</button>
+<main id="main-content">
+<section id="hero" class="wrap" aria-labelledby="h1">
+  <div class="fit">{% t "h1", "hero.title", 'id="h1" class="big"' %}</div>
+  <div class="top">
+    <div class="own">{% t "label", "hero.own", 'for="own"' %}<input id="own" type="search" maxlength="70" {% ta "placeholder", "hero.type" %} autocomplete="off" spellcheck="false" enterkeyhint="done" /></div>
+    <div>
+      {% t "p", "hero.lead", 'class="lead"' %}
+      <div class="acts">
+        {% t "button", "hero.ctaBrief", 'type="button" class="btn" data-dialog="brief" aria-haspopup="dialog"' %}
+        {% t "a", "hero.ctaEmail", 'class="btn line" href="mailto:animeshpandey1909@gmail.com"' %}
       </div>
-      <p class="rm-honesty" id="rm-panel-desc" data-i18n="recruiter.honesty">Built from this portfolio's public content. No live AI model is involved.</p>
     </div>
   </div>
+</section>
+
+<div class="dock" id="dock" dir="ltr" role="region" {% ta "aria-label", "bars.label" %}>
+  <div class="say"><div>
+    <p><output id="out"></output> {% t "a", "bars.why", 'id="why" hidden' %}</p>
+    <button type="button" class="sw" id="sw" role="switch" aria-checked="true">{% t "span", "bars.fixes" %}<i aria-hidden="true"></i></button>
+  </div></div>
+  <div class="keys" id="keys">
+    {%- for k in ["real", "long", "missing", "arabic", "huge", "rows", "slow", "empty"] %}
+    <button type="button" data-key="{{ k }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{% t "b", "bars." + k %}</button>
+    {%- endfor %}
+  </div>
 </div>
-<main id="main-content">
-  <section id="hero" aria-label="Introduction">
-    <div class="hero-grid">
-      <div class="hero-text">
-        <h1 class="hero-title"><span data-i18n-html="hero.title">I build frontends for <em>the&nbsp;data nobody planned&nbsp;for</em></span><span class="dot" aria-hidden="true">.</span></h1>
-        <p class="hero-sub" data-i18n="hero.byline">Animesh Pandey, Senior Frontend Engineer in Bangalore</p>
-        <p class="hero-tag" data-i18n="hero.tagline">Data-heavy products for analytics SaaS, automotive retail and government, for 7+ years.</p>
-        <div class="ctas">
-          <button type="button" class="btn btn-primary btn-lg" id="hero-brief-btn" data-brief aria-haspopup="dialog" data-i18n="hero.ctaBrief">Read the 60-second brief</button>
-          <a href="mailto:animeshpandey1909@gmail.com" class="btn btn-secondary btn-lg" data-i18n="hero.ctaEmail">Email me</a>
-        </div>
+
+<section id="work" class="wrap sec" aria-labelledby="work-h">
+  {% t "h2", "work.title", 'id="work-h"' %}
+  {% t "p", "work.note", 'class="note" id="work-note"' %}
+  <div id="rows">
+    {%- for r in home.results %}
+    <details class="row" id="proj-{{ r.id }}" data-b="{{ r.b }}" data-a="{{ r.a }}">
+      <summary>
+        {% t "h3", "results." + r.id + ".title", "data-odd" %}
+        {% t "span", "work.how", 'class="more"' %}
+        <span class="bars">
+          <span class="was">{% t "span", "work.was", 'class="vh"' %}<i></i>{% t "span", "results." + r.id + ".before", 'class="v"' %}</span>
+          <span class="now" style="--p:{{ (r.a / r.b) | round(3) }};--k:{{ (r.b / r.a) | round(2) }}">{% t "span", "work.now", 'class="vh"' %}<i></i>{% t "span", "results." + r.id + ".after", 'class="v"' %}</span>
+        </span>
+      </summary>
+      <div class="how">
+        {% t "p", "projects." + r.id + ".desc" %}
+        <p class="tags">{{ r.tags | join(", ") }}</p>
+        {%- if r.replay %}
+        {% t "button", "results." + r.id + ".replay", 'type="button" class="btn line" data-replay="' + r.replay + '"' %}
+        {%- endif %}
       </div>
-      <div class="hero-card st" id="stress" role="group" aria-labelledby="st-title">
-        <div class="st-top">
-          <h2 class="st-title" id="st-title" data-i18n="st.title">Customers, this week</h2>
-          <span class="src" data-i18n="st.src">Sample data</span>
-        </div>
-        <div class="st-askrow"><p class="st-ask" id="st-ask" data-i18n="st.ask">Throw real data at it:</p><button type="button" class="link-btn st-reset" id="st-reset" hidden data-i18n="st.reset">Reset</button></div>
-        <div class="st-chips" role="group" aria-labelledby="st-ask">
-          <button type="button" class="chip" aria-pressed="false" data-break="long"><span data-i18n="st.long">Long names</span></button>
-          <button type="button" class="chip" aria-pressed="false" data-break="missing"><span data-i18n="st.missing">Missing values</span></button>
-          <button type="button" class="chip" aria-pressed="false" data-break="slow"><span data-i18n="st.slow">Slow network</span></button>
-          <button type="button" class="chip" aria-pressed="false" data-break="rows"><span data-i18n="st.rows">10,000 rows</span></button>
-          <button type="button" class="chip" aria-pressed="false" data-break="huge"><span data-i18n="st.huge">Huge numbers</span></button>
-          <button type="button" class="chip" aria-pressed="false" data-break="rtl"><span data-i18n="st.rtl">Arabic</span></button>
-          <button type="button" class="chip" aria-pressed="false" data-break="empty"><span data-i18n="st.empty">Empty</span></button>
-        </div>
-        <div class="st-cmp" id="st-cmp">
-          <div class="st-frame" id="st-frame">
-            <table class="st-table">
-              <caption class="visually-hidden" data-i18n="st.caption">Revenue and orders by customer, last 7 days</caption>
-              <thead><tr><th scope="col"><span data-i18n="st.colName">Customer</span><span class="st-ar" lang="ar">العميل</span></th><th scope="col" class="num"><span data-i18n="st.colRevenue">Revenue</span><span class="st-ar" lang="ar">الإيرادات</span></th><th scope="col" class="num"><span data-i18n="st.colOrders">Orders</span><span class="st-ar" lang="ar">الطلبات</span></th><th scope="col" class="trend"><span data-i18n="st.colTrend">7 days</span><span class="st-ar" lang="ar">7 أيام</span></th></tr></thead>
-              <tbody id="st-body">
-<tr><th scope="row"><span class="st-name">Juniper &amp; Co</span></th><td class="num">$12,400</td><td class="num">182</td><td class="trend"><svg viewBox="0 0 56 16" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,14 9.3,9.2 18.7,11.6 28,6.8 37.3,2 46.7,9.2 56,4.4"/></svg></td></tr>
-<tr><th scope="row"><span class="st-name">Kestrel Labs</span></th><td class="num">$9,800</td><td class="num">96</td><td class="trend"><svg viewBox="0 0 56 16" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,14 9.3,8.9 18.7,3.7 28,7.1 37.3,10.6 46.7,2 56,5.4"/></svg></td></tr>
-<tr><th scope="row"><span class="st-name">Halcyon</span></th><td class="num">$5,600</td><td class="num">41</td><td class="trend"><svg viewBox="0 0 56 16" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,14 9.3,8.9 18.7,12.3 28,2 37.3,3.7 46.7,7.1 56,5.4"/></svg></td></tr>
-<tr><th scope="row"><span class="st-name">Brightwater</span></th><td class="num">$4,300</td><td class="num">233</td><td class="trend"><svg viewBox="0 0 56 16" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,2 9.3,4.4 18.7,6.8 28,11.6 37.3,9.2 46.7,14 56,9.2"/></svg></td></tr>
-<tr><th scope="row"><span class="st-name">Orchard Co-op</span></th><td class="num">$1,200</td><td class="num">18</td><td class="trend"><svg viewBox="0 0 56 16" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,14 9.3,10 18.7,3.3 28,8.7 37.3,4.7 46.7,2 56,6"/></svg></td></tr>
-              </tbody>
-            </table>
-            <div class="st-naive-wrap" aria-hidden="true">
-              <table class="st-naive" dir="ltr">
-                <thead><tr><th><span data-i18n="st.colName">Customer</span></th><th class="num"><span data-i18n="st.colRevenue">Revenue</span></th><th class="num"><span data-i18n="st.colOrders">Orders</span></th><th><span data-i18n="st.colTrend">7 days</span></th></tr></thead>
-                <tbody id="st-naive-body"></tbody>
-              </table>
-            </div>
-          </div>
-          <div class="st-split" id="st-split" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-i18n-attr="aria-label" data-i18n="st.cmpLabel" aria-label="Compare with a typical table"><span class="st-grip" aria-hidden="true"><span data-i18n="st.cmpTypical">Typical</span><span data-i18n="st.cmpMine">Mine</span></span></div>
-        </div>
-        <dl class="st-load" aria-label="What the table is handling now">
-          <div><dt data-i18n="st.mRows">Rows</dt><dd id="st-m-rows">5</dd></div>
-          <div><dt data-i18n="st.mDom">In page</dt><dd id="st-m-dom">5</dd></div>
-          <div><dt data-i18n="st.mRender">Render</dt><dd id="st-m-ms">—</dd></div>
-          <div><dt data-i18n="st.mCases">Edge cases</dt><dd id="st-m-cases">0/7</dd></div>
-        </dl>
-        <div class="st-out">
-          <p class="st-status" id="st-status" role="status" aria-live="polite" data-i18n="st.idle">5 customers. Press a chip to break it.</p>
-          <p class="st-case" id="st-case"></p>
-        </div>
-        <div class="st-meter">
-          <dl class="hc-vitals" aria-label="Real-time performance of this page" title="Measured from this single page load, not averaged across visitors">
-            <div class="hc-vital" data-vital="lcp"><dt>LCP</dt><dd id="hc-vital-lcp">—</dd><dd class="hc-rate visually-hidden"></dd></div>
-            <div class="hc-vital" data-vital="inp"><dt>INP</dt><dd id="hc-vital-inp">—</dd><dd class="hc-rate visually-hidden"></dd></div>
-            <div class="hc-vital" data-vital="cls"><dt>CLS</dt><dd id="hc-vital-cls">—</dd><dd class="hc-rate visually-hidden"></dd></div>
-          </dl>
-          <span class="src" data-i18n="st.srcMeter">Live, your device</span>
-          <button type="button" class="link-btn hc-how" id="hc-how-btn" aria-expanded="false" aria-controls="hc-how-panel" data-i18n="hero.howBtn">How?</button>
-        </div>
-        <div class="hc-how-panel" id="hc-how-panel" hidden>
-          <ol class="hc-how-beats" aria-live="polite">
-            <li class="xp">
-              <p data-i18n="hero.xpLead">How the table holds, layer by layer:</p>
-              <div class="xp-fig">
-                <div class="xp-stack" aria-hidden="true"><i style="--i:4"></i><i style="--i:3"></i><i style="--i:2"></i><i style="--i:1"></i><i style="--i:0"></i></div>
-                <ol class="xp-labels">
-                  <li data-i18n="hero.xp5">Tests at 320 px and axe</li>
-                  <li data-i18n="hero.xp4">A real, labelled table</li>
-                  <li data-i18n="hero.xp3">Skeletons keep the height</li>
-                  <li data-i18n="hero.xp2">Only visible rows render</li>
-                  <li data-i18n="hero.xp1">Intl formats the data</li>
-                </ol>
-              </div>
-            </li>
-            <li data-vital="lcp" hidden data-i18n-html="hero.how1"><b>LCP</b> is when the biggest thing on screen finished painting, usually the headline. Your browser measured it on this visit; it is not a lab average.</li>
-            <li data-vital="cls" data-i18n-html="hero.how2" hidden><b>CLS</b> adds up how far things jumped while the page loaded. The fonts and this card have space reserved, so it should stay near 0.</li>
-            <li data-vital="inp" data-i18n-html="hero.how3" hidden><b>INP</b> is the slowest response to your taps and key presses. Press Next: that tap is now in the number.</li>
-            <li data-i18n-html="hero.how4" hidden>Green means under Google's "good" line: 2.5 s, 200 ms and 0.1. A dashed underline means slower than that, a wavy one means poor. Keeping them green is what <a href="https://frontendcasebook.com/library/?category=performance">The Frontend Casebook</a> is about.</li>
-          </ol>
-          <div class="hc-how-foot">
-            <span class="hc-how-count mono" aria-hidden="true">1 / 5</span>
-            <button type="button" class="btn btn-secondary btn-sm hc-how-next"><span data-i18n="hero.howNext">Next</span><span data-i18n="hero.howClose" hidden>Close</span></button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <ul class="shelf" data-i18n-attr="aria-label" data-i18n="hero.shelfLabel" aria-label="Proof">
-      <li><div class="shelf-item shelf-item--cb">
-        <div class="spines" id="cb-spines" aria-hidden="true"></div>
-        <p class="spine-cap" aria-hidden="true"><span data-i18n="hero.spinesHint">Each mark is one case, by topic.</span><span class="spine-t" lang="en"></span></p>
-        <img class="cover" src="/assets/img/casebook-case-288.webp" width="288" height="384" loading="lazy" decoding="async" data-i18n-attr="alt" data-i18n="hero.coverCasebook" alt="A Casebook case on a phone: Empty States With One Clear Action" />
-        <span class="shelf-num mono" id="hc-case-count">233</span>
-        <span class="shelf-what" data-i18n="hero.cardCasebook">interactive frontend cases</span>
-        <a class="shelf-name" href="https://frontendcasebook.com/">The Frontend Casebook</a>
-        <span class="src" data-i18n="hero.srcStats">Daily, from casebook-stats.json</span>
-      </div></li>
-      <li><div class="shelf-item flip" data-flip>
-        <div class="flip-inner">
-          <div class="flip-face flip-front">
-            <img class="cover" src="/assets/img/fdm-cover-288.webp" width="288" height="384" loading="lazy" decoding="async" data-i18n-attr="alt" data-i18n="hero.coverBook" alt="Cover of Frontend Design Mastery" />
-            <span class="shelf-num mono">143</span>
-            <span class="shelf-what" data-i18n="hero.shelfChapters">chapters of runnable system design</span>
-            <a class="shelf-name" href="https://anmshpndy.com/frontend-design-mastery/">Frontend Design Mastery</a>
-            <span class="src" data-i18n="hero.srcBook">Open book, on GitHub</span>
-          </div>
-          <div class="flip-face flip-back" inert>
-            <p class="flip-head" data-i18n="hero.bookHead">Contents</p>
-            <ol class="flip-toc" lang="en">
-              <li>The browser, data and interaction</li>
-              <li>Platform architecture</li>
-              <li>Security, identity and privacy</li>
-              <li>Agentic AI interfaces</li>
-            </ol>
-            <a class="flip-all" href="https://anmshpndy.com/frontend-design-mastery/" data-i18n="hero.bookAll">Full contents</a>
-          </div>
-        </div>
-        <button type="button" class="chip flip-btn" aria-pressed="false" hidden data-i18n="hero.bookContents">Contents</button>
-      </div></li>
-      <li><div class="shelf-item">
-        <span class="shelf-num mono">50k+</span>
-        <span class="shelf-what" data-i18n="hero.shelfDaily">daily users on a microfrontend platform I helped build</span>
-        <span class="shelf-name">Tekion</span>
-        <span class="src" data-i18n="hero.srcProd">In production, 2021 to 2025</span>
-      </div></li>
-    </ul>
-  </section>
-
-  <section id="work" aria-labelledby="work-heading">
-    <p class="sec-label" aria-hidden="true"><span class="sec-n">01</span> · <span data-i18n="nav.work">Work</span></p>
-    <h2 id="work-heading" data-i18n="sections.work.title">What I've shipped</h2>
-    <p class="section-intro" data-i18n="projects.intro">Two public projects you can open today, then selected work across SaaS analytics, automotive retail and GovTech.</p>
-    <div class="products">
-      <a class="plate product" href="https://frontendcasebook.com/">
-        <span class="product-name" data-i18n="writing.casebookTitle">The Frontend Casebook</span>
-        <span class="product-desc" data-i18n="writing.casebookDesc">Interactive frontend case studies, from tap-target sizing and layout shift to React key identity. Each has a demo you can play with and reading levels for junior, mid and staff engineers.</span>
-        <span class="product-go"><span data-i18n="writing.casebookBtn">Explore the Casebook</span><svg class="icon-sm" aria-hidden="true"><use href="#i-external"/></svg></span>
-      </a>
-      <a class="plate product" href="https://anmshpndy.com/frontend-design-mastery/">
-        <span class="product-name">Frontend Design Mastery</span>
-        <span class="product-desc" data-i18n="writing.fdmAbout">An open book of runnable frontend system design, with demos, challenges and interview mocks.</span>
-        <span class="product-go"><span data-i18n="writing.fdmBtn">Read the book</span><svg class="icon-sm" aria-hidden="true"><use href="#i-external"/></svg></span>
-      </a>
-    </div>
-    <div class="sub" id="experience">
-      <h3 class="sub-title" data-i18n="sections.experience.title">Where I've shipped</h3>
-    <div class="timeline">
-
-      <article class="t-item">
-        <div class="t-meta">
-          <span class="t-date"><time datetime="2025-12">Dec 2025</time> <span data-i18n="experience.to">to</span> <time data-i18n="experience.present">Present</time></span>
-          <img class="t-logo t-logo--lifesight" src="/assets/logos/lifesight.png" width="28" height="28" alt="" loading="lazy" decoding="async">
-          <a href="https://lifesight.io" class="t-co" target="_blank" rel="noopener noreferrer">Lifesight</a>
-          <span class="t-loc"><svg class="icon-sm" aria-hidden="true"><use href="#i-pin"/></svg>Bangalore</span>
-          <span class="t-industry" data-i18n="experience.industries.saasAnalytics">SaaS Analytics</span>
-        </div>
-        <h4 class="t-role" data-i18n="experience.lifesight.role">Senior Software Engineer</h4>
-        <p class="t-outcome" data-i18n="experience.lifesight.outcome">Made a large React app faster to ship and steadier to use: checks on every change come back in under 8 minutes instead of 26, and layout shift on its worst phone page fell from 0.136 to 0.004.</p>
-        <details class="fold">
-          <summary data-i18n="experience.more">What I did</summary>
-          <p class="t-desc" data-i18n="experience.lifesight.desc">Frontend for a data-heavy analytics product, on both its older React and Redux app and the Vite and TanStack rewrite. I build the screens where people set up jobs that run for minutes and read what comes back: multi-step setup, progress that tells the truth and recovers when a job fails, data imports and printable reports. I also look after the app's health: build budgets that stop a slow page from shipping, and an error framework that keeps people signed in when a server call fails.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">TanStack Query</span><span class="tag">Zustand</span><span class="tag">Redux-saga</span><span class="tag">Playwright</span>
-          </div>
-        </details>
-      </article>
-
-      <article class="t-item">
-        <div class="t-meta">
-          <span class="t-date"><time datetime="2022-04">Apr 2022</time> <span data-i18n="experience.to">to</span> <time datetime="2025-09">Sept 2025</time></span>
-          <img class="t-logo t-logo--tekion" src="/assets/logos/tekion.png" width="28" height="28" alt="" loading="lazy" decoding="async">
-          <a href="https://tekion.com" class="t-co" target="_blank" rel="noopener noreferrer">Tekion</a>
-          <span class="t-loc"><svg class="icon-sm" aria-hidden="true"><use href="#i-pin"/></svg>Bangalore</span>
-          <span class="t-industry" data-i18n="experience.industries.automotiveRetail">Automotive Retail</span>
-        </div>
-        <h4 class="t-role" data-i18n="experience.tekion.role">Software Engineer</h4>
-        <p class="t-outcome" data-i18n="experience.tekion.outcome">Owned 10+ modules of an automotive retail platform that 50k+ people use every day.</p>
-        <details class="fold">
-          <summary data-i18n="experience.more">What I did</summary>
-          <p class="t-desc" data-i18n="experience.tekion.desc">Designed microfrontend architecture on Webpack Module Federation and Storybook-documented component libraries. Lazy loading, code splitting and Lighthouse audits cut load times by up to 30%.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Redux</span><span class="tag">Module Federation</span><span class="tag">GitHub Actions</span>
-          </div>
-        </details>
-        <div class="t-sub">
-          <div class="t-meta">
-            <span class="t-date"><time datetime="2021-01">Jan 2021</time> <span data-i18n="experience.to">to</span> <time datetime="2022-04">Apr 2022</time></span>
-          </div>
-          <h4 class="t-role" data-i18n="experience.tekionAssociate.role">Associate Software Engineer</h4>
-          <details class="fold">
-            <summary data-i18n="experience.more">What I did</summary>
-            <p class="t-desc" data-i18n="experience.tekionAssociate.desc">Built automotive retail apps in React, Redux and React Native, plus 20+ reusable UI components and microfrontend modules, documented in Storybook and used across engineering teams.</p>
-            <div class="tags" aria-label="Technologies used">
-              <span class="tag">React</span><span class="tag">Redux</span><span class="tag">React Native</span><span class="tag">Storybook</span>
-            </div>
-          </details>
-        </div>
-      </article>
-
-      <article class="t-item">
-        <div class="t-meta">
-          <span class="t-date"><time datetime="2019-06">Jun 2019</time> <span data-i18n="experience.to">to</span> <time datetime="2021-01">Jan 2021</time></span>
-          <img class="t-logo t-logo--vassar" src="/assets/logos/vassar.png" width="28" height="28" alt="" loading="lazy" decoding="async">
-          <a href="https://vassarlabs.com" class="t-co" target="_blank" rel="noopener noreferrer">Vassar Labs</a>
-          <span class="t-loc"><svg class="icon-sm" aria-hidden="true"><use href="#i-pin"/></svg>Hyderabad</span>
-          <span class="t-industry" data-i18n="experience.industries.govtech">GovTech</span>
-        </div>
-        <h4 class="t-role" data-i18n="experience.vassar.role">Software Development Engineer</h4>
-        <p class="t-outcome" data-i18n="experience.vassar.outcome">Led the frontend of Kerala-WRIS, which gives millions of residents real-time water resource data.</p>
-        <details class="fold">
-          <summary data-i18n="experience.more">What I did</summary>
-          <p class="t-desc" data-i18n="experience.vassar.desc">Built geospatial visualisation systems for government clients.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">Angular</span><span class="tag">Highcharts</span><span class="tag">Leaflet</span><span class="tag">D3.js</span>
-          </div>
-        </details>
-        <div class="t-sub">
-          <div class="t-meta">
-            <span class="t-date"><time datetime="2018-05">May 2018</time> <span data-i18n="experience.to">to</span> <time datetime="2018-11">Nov 2018</time></span>
-          </div>
-          <h4 class="t-role" data-i18n="experience.vassarIntern.role">Software Development Intern</h4>
-          <details class="fold">
-            <summary data-i18n="experience.more">What I did</summary>
-            <p class="t-desc" data-i18n="experience.vassarIntern.desc">Built a real-time SCADA monitoring system for Andhra Pradesh Water Resources in AngularJS and D3.js, with dashboards for field teams.</p>
-            <div class="tags" aria-label="Technologies used">
-              <span class="tag">AngularJS</span><span class="tag">D3.js</span>
-            </div>
-          </details>
-        </div>
-      </article>
-
-    </div>
-    </div>
-    <div class="sub" id="projects">
-      <h3 class="sub-title" data-i18n="projects.atWork">At work</h3>
-    <fieldset class="pf">
-      <legend class="visually-hidden" data-i18n="projects.filter.label">Show</legend>
-      <label class="pf-opt"><input type="radio" name="pf" value="top" checked><span data-i18n="projects.filter.top">Highlights</span><span class="pf-n" aria-hidden="true">6</span></label>
-      <label class="pf-opt"><input type="radio" name="pf" value="speed"><span data-i18n="projects.filter.speed">Speed</span><span class="pf-n" aria-hidden="true">4</span></label>
-      <label class="pf-opt"><input type="radio" name="pf" value="rel"><span data-i18n="projects.filter.rel">Reliability</span><span class="pf-n" aria-hidden="true">4</span></label>
-      <label class="pf-opt"><input type="radio" name="pf" value="prod"><span data-i18n="projects.filter.prod">Product</span><span class="pf-n" aria-hidden="true">4</span></label>
-      <label class="pf-opt"><input type="radio" name="pf" value="earlier"><span data-i18n="projects.filter.earlier">Earlier roles</span><span class="pf-n" aria-hidden="true">3</span></label>
-      <label class="pf-opt"><input type="radio" name="pf" value="all"><span data-i18n="projects.filter.all">All</span><span class="pf-n" aria-hidden="true">15</span></label>
-    </fieldset>
-    <div class="projects-grid">
-
-      <article class="pc" id="proj-ci" data-g="top speed">
-        <p class="pc-type" data-i18n="projects.ci.type">Speed · Lifesight</p>
-        <h4 class="pc-name" data-i18n="projects.ci.title">Pull requests that merge 18 minutes sooner</h4>
-        <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-bolt"/></svg>
-          <span data-i18n="projects.ci.metric">CI median 26 → under 8 min</span>
-        </div>
-        <details class="fold">
-          <summary data-i18n="projects.how">How I did it</summary>
-          <p class="pc-desc" data-i18n="projects.ci.desc">Checks on every pull request had a 26-minute median, and nobody had measured why. I timed each step: browser layout tests took 45% of the run, the typecheck ran twice, and the lint cache never hit on a fresh checkout. Layout tests moved to a nightly run, the second typecheck went, and the cache now matches files by content.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">GitHub Actions</span><span class="tag">ESLint</span><span class="tag">Vitest</span>
-          </div>
-        </details>
-      </article>
-
-      <article class="pc" id="proj-bundle" data-g="speed">
-        <p class="pc-type" data-i18n="projects.bundle.type">Speed · Lifesight</p>
-        <h4 class="pc-name" data-i18n="projects.bundle.title">A bundle budget that catches regressions before release</h4>
-        <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-layers"/></svg>
-          <span data-i18n="projects.bundle.metric">Entry bundle 540 → 287 kB · 61 route budgets</span>
-        </div>
-        <details class="fold">
-          <summary data-i18n="projects.how">How I did it</summary>
-          <p class="pc-desc" data-i18n="projects.bundle.desc">The entry bundle has a 400 kB budget. It broke three times in six months, and each time the bundle analyzer led back to imports routed through barrel files; one import line had added 135 kB. One fix took the bundle from 540 to 287 kB. Each of 61 routes now has its own budget, and the build fails when one is crossed.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">Vite</span><span class="tag">Rollup</span><span class="tag">GitHub Actions</span>
-          </div>
-        </details>
-      </article>
-
-      <article class="pc" id="proj-firstload" data-g="speed">
-        <p class="pc-type" data-i18n="projects.firstload.type">Speed · Lifesight</p>
-        <h4 class="pc-name" data-i18n="projects.firstload.title">Signed-in pages that paint a second sooner</h4>
-        <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-bolt"/></svg>
-          <span data-i18n="projects.firstload.metric">LCP 1.1 to 1.6 s sooner on 4 routes · 41 to 57 fewer requests</span>
-        </div>
-        <details class="fold">
-          <summary data-i18n="projects.how">How I did it</summary>
-          <p class="pc-desc" data-i18n="projects.firstload.desc">Every page waited for a 77 kB provider that most screens never used, and pulled in about a hundred small script files. I deferred the provider until after first paint, folded chunks under 10 kB into their neighbours, and started requests that did not depend on each other at the same time.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">Vite</span><span class="tag">Lighthouse</span><span class="tag">TanStack Query</span>
-          </div>
-        </details>
-      </article>
-
-      <article class="pc" id="proj-cls" data-g="top speed">
-        <p class="pc-type" data-i18n="projects.cls.type">Speed · Lifesight</p>
-        <h4 class="pc-name" data-i18n="projects.cls.title">Pages that hold still while they load</h4>
-        <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-check"/></svg>
-          <span data-i18n="projects.cls.metric">Worst phone page CLS 0.136 → 0.004</span>
-        </div>
-        <details class="fold">
-          <summary data-i18n="projects.how">How I did it</summary>
-          <p class="pc-desc" data-i18n="projects.cls.desc">On a phone with a slow connection, the worst page scored 0.136 for layout shift, past Google's 0.1 limit for "good". Placeholders now take the size of what replaces them, cards wait for their data before drawing (for five seconds at most), and headers that arrive late stay hidden until they are ready. I measured 16 pages before and after.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">React</span><span class="tag">Playwright</span><span class="tag">Web Vitals</span>
-          </div>
-        </details>
-      </article>
-
-      <article class="pc" id="proj-session" data-g="top rel">
-        <p class="pc-type" data-i18n="projects.session.type">Reliability · Lifesight</p>
-        <h4 class="pc-name" data-i18n="projects.session.title">Server errors that keep people signed in</h4>
-        <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-alert"/></svg>
-          <span data-i18n="projects.session.metric">No sign-out on a 5XX · dead links 26 s → 6.6 s</span>
-        </div>
-        <details class="fold">
-          <summary data-i18n="projects.how">How I did it</summary>
-          <p class="pc-desc" data-i18n="projects.session.desc">Any failed token refresh used to count as an expired session, so a brief server error signed people out. The app now tells an invalid token (401) apart from a failed call (5XX, timeout, offline), retries its start-up requests twice on server errors, and gives each essential API a recovery screen. A link to a deleted record makes one request and opens the default view.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">TanStack Query</span><span class="tag">TanStack Router</span><span class="tag">React</span>
-          </div>
-        </details>
-      </article>
-
-      <article class="pc" id="proj-errors" data-g="top rel">
-        <p class="pc-type" data-i18n="projects.errors.type">Reliability · Lifesight</p>
-        <h4 class="pc-name" data-i18n="projects.errors.title">The same error framework, built twice</h4>
-        <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-code"/></svg>
-          <span data-i18n="projects.errors.metric">About a third of the code: 6,500 → 2,100 lines</span>
-        </div>
-        <details class="fold">
-          <summary data-i18n="projects.how">How I did it</summary>
-          <p class="pc-desc" data-i18n="projects.errors.desc">In the older Redux-saga app I built an error framework with five parts. The error boundary went into 141 places, while retries, classification, breadcrumbs and an API-to-component map were never called. In the TanStack rewrite I kept the boundary and moved the rest to where errors happen: typed errors from one API client, retries in the query client, and one logging path that 138 files use.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">React</span><span class="tag">Redux-saga</span><span class="tag">TanStack Query</span>
-          </div>
-        </details>
-      </article>
-
-      <article class="pc" id="proj-honest" data-g="rel">
-        <p class="pc-type" data-i18n="projects.honest.type">Reliability · Lifesight</p>
-        <h4 class="pc-name" data-i18n="projects.honest.title">Screens that say what went wrong</h4>
-        <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-alert"/></svg>
-          <span data-i18n="projects.honest.metric">Errors no longer pass as empty data</span>
-        </div>
-        <details class="fold">
-          <summary data-i18n="projects.how">How I did it</summary>
-          <p class="pc-desc" data-i18n="projects.honest.desc">I made each request on a screen fail in turn (server error, not found, no access, offline) and wrote down what a person would see. Some failures looked like empty data, a form reported success after a timer with no server behind it, and a blocked browser dialog left a button doing nothing. Screens now check for loading, error, filtered and empty states in that order, and offer a retry.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Playwright</span>
-          </div>
-        </details>
-      </article>
-
-      <article class="pc" id="proj-deploys" data-g="rel">
-        <p class="pc-type" data-i18n="projects.deploys.type">Reliability · Lifesight</p>
-        <h4 class="pc-name" data-i18n="projects.deploys.title">Open tabs that notice a new release</h4>
-        <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-check"/></svg>
-          <span data-i18n="projects.deploys.metric">No hard refresh after a release</span>
-        </div>
-        <details class="fold">
-          <summary data-i18n="projects.how">How I did it</summary>
-          <p class="pc-desc" data-i18n="projects.deploys.desc">After a release, tabs left open kept running old code and asked for files that no longer existed. The app now checks for a new build every five minutes and whenever the window regains focus, offers a reload in a toast, and recovers once by itself if a code chunk fails to load.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">Vite</span><span class="tag">React</span>
-          </div>
-        </details>
-      </article>
-
-      <article class="pc" id="proj-jobs" data-g="top prod">
-        <p class="pc-type" data-i18n="projects.jobs.type">Product · Lifesight</p>
-        <h4 class="pc-name" data-i18n="projects.jobs.title">Honest progress for jobs that take minutes</h4>
-        <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-clock"/></svg>
-          <span data-i18n="projects.jobs.metric">Never shows 100% early · asks before dropping edits</span>
-        </div>
-        <details class="fold">
-          <summary data-i18n="projects.how">How I did it</summary>
-          <p class="pc-desc" data-i18n="projects.jobs.desc">An optimisation run takes seconds to minutes, and the server only reports "running" or "done". I estimate the duration from a table of past runs and draw a curve that slows as it goes, stopping at 92% until the server confirms. Values that arrive late get their own small loaders. Saved scenarios reopen with their results, and the app asks before it drops unsaved edits.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">React</span><span class="tag">TanStack Query</span><span class="tag">Zustand</span>
-          </div>
-        </details>
-      </article>
-
-      <article class="pc" id="proj-graph" data-g="prod">
-        <p class="pc-type" data-i18n="projects.graph.type">Product · Lifesight</p>
-        <h4 class="pc-name" data-i18n="projects.graph.title">A cause-and-effect graph that reads left to right</h4>
-        <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-layers"/></svg>
-          <span data-i18n="projects.graph.metric">Arrows run one way · arrangements remembered</span>
-        </div>
-        <details class="fold">
-          <summary data-i18n="projects.how">How I did it</summary>
-          <p class="pc-desc" data-i18n="projects.graph.desc">The first layout put cards in three fixed columns, so long chains piled into one column and arrows ran backwards. I replaced it with longest-path layering: inputs on the left, outcomes on the right, and each step one column after its latest cause. Fourteen graph shapes have test fixtures, and a person's own arrangement is saved per graph and reset with one button.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vitest</span>
-          </div>
-        </details>
-      </article>
-
-      <article class="pc" id="proj-blocks" data-g="prod">
-        <p class="pc-type" data-i18n="projects.blocks.type">Platform · Lifesight</p>
-        <h4 class="pc-name" data-i18n="projects.blocks.title">One table, one form builder, one date picker</h4>
-        <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-code"/></svg>
-          <span data-i18n="projects.blocks.metric">4 date pickers → 1 · long tables virtualised</span>
-        </div>
-        <details class="fold">
-          <summary data-i18n="projects.how">How I did it</summary>
-          <p class="pc-desc" data-i18n="projects.blocks.desc">Tables, forms and date inputs had each been built several ways. I wrote one config-driven table on TanStack Table and Virtual, a form builder driven by config and Zod, and merged four date pickers into one, which also exposed a locale bug in its label. One table that had grown to 900 rows and 44,000 pixels now renders only what is on screen.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">TanStack Table</span><span class="tag">Zod</span><span class="tag">React</span>
-          </div>
-        </details>
-      </article>
-
-      <article class="pc" id="proj-report" data-g="prod">
-        <p class="pc-type" data-i18n="projects.report.type">Product · Lifesight</p>
-        <h4 class="pc-name" data-i18n="projects.report.title">A data-import and reporting module, end to end</h4>
-        <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-download"/></svg>
-          <span data-i18n="projects.report.metric">Own data in · print view in 5 kB</span>
-        </div>
-        <details class="fold">
-          <summary data-i18n="projects.how">How I did it</summary>
-          <p class="pc-desc" data-i18n="projects.report.desc">I built one module from its first screen to a printable result. People set up an analysis, bring their own data from CSV files or their Amazon S3 and Google Cloud Storage buckets, follow results day by day, and print the finished report. The print view is a 5 kB chunk loaded on demand, with no PDF service behind it.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Zod</span>
-          </div>
-        </details>
-      </article>
-
-      <article class="pc" id="proj-microfrontend" data-g="top earlier">
-        <p class="pc-type" data-i18n="projects.microfrontend.type">Architecture · Tekion</p>
-        <h4 class="pc-name" data-i18n="projects.microfrontend.title">Microfrontends on Module Federation</h4>
-        <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-users"/></svg>
-          <span data-i18n="projects.microfrontend.metric">50k+ daily users · load times down up to 30%</span>
-        </div>
-        <details class="fold">
-          <summary data-i18n="projects.how">How I did it</summary>
-          <p class="pc-desc" data-i18n="projects.microfrontend.desc">I designed the microfrontend setup on Webpack Module Federation for an automotive retail platform that 50k+ people use each day, and owned 10+ of its modules. Lazy loading, code splitting and Lighthouse audits cut load times by up to 30%.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">Webpack Module Federation</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Redux</span><span class="tag">Lighthouse</span>
-          </div>
-        </details>
-      </article>
-
-      <article class="pc" id="proj-components" data-g="earlier">
-        <p class="pc-type" data-i18n="projects.componentLib.type">Design system · Tekion</p>
-        <h4 class="pc-name" data-i18n="projects.componentLib.title">Shared component library</h4>
-        <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-layers"/></svg>
-          <span data-i18n="projects.componentLib.metric">20+ components · duplicate code down 25%</span>
-        </div>
-        <details class="fold">
-          <summary data-i18n="projects.how">How I did it</summary>
-          <p class="pc-desc" data-i18n="projects.componentLib.desc">I built 20+ reusable components, documented them in Storybook and shared them across product modules. Shared frontend standards cut duplicate code by 25%.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Storybook</span><span class="tag">Design systems</span>
-          </div>
-        </details>
-      </article>
-
-      <article class="pc" id="proj-wris" data-g="earlier">
-        <p class="pc-type" data-i18n="projects.wris.type">GovTech · Vassar Labs</p>
-        <h4 class="pc-name" data-i18n="projects.wris.title">Kerala-WRIS Water Intelligence Platform</h4>
-        <div class="pc-metric">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-bolt"/></svg>
-          <span data-i18n="projects.wris.metric">Statewide · API overhead down 30%</span>
-        </div>
-        <details class="fold">
-          <summary data-i18n="projects.how">How I did it</summary>
-          <p class="pc-desc" data-i18n="projects.wris.desc">I led the frontend of the Government of Kerala's water resource information system: live dashboards in Angular 8 with Highcharts charts and Leaflet maps, for government teams and millions of residents. Frontend and network work cut API overhead by 30%.</p>
-          <div class="tags" aria-label="Technologies used">
-            <span class="tag">Angular 8</span><span class="tag">Highcharts</span><span class="tag">Leaflet</span>
-          </div>
-        </details>
-      </article>
-
-    </div>
-    <button type="button" class="btn btn-secondary fold-btn" data-fold="projects" aria-controls="projects" aria-expanded="false"><span data-i18n="fold.moreProjects">Show more projects</span><span data-i18n="fold.fewerProjects">Show fewer projects</span></button>
-    </div>
-    <div class="sub" id="skills">
-      <h3 class="sub-title" id="skills-heading"><button type="button" class="skills-heading-trigger" data-i18n="sections.skills.title">Skills, with receipts</button></h3>
-    <p class="section-intro" data-i18n="sections.skills.intro">Each one opens its proof: a case I wrote, a project further down, or code you can read.</p>
-    <button type="button" class="btn btn-secondary fold-btn" data-fold="skills" aria-controls="skills" aria-expanded="false"><span data-i18n="fold.showSkills">Show skills</span><span data-i18n="fold.hideSkills">Hide skills</span></button>
-
-    <div class="sv-grid">
-      <div class="sv-card sv-card--frontend">
-        <h4 class="sv-head"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="skills.groups.build">Build</span></h4>
-        <ul class="sv-chips">
-          <li><a class="sv-chip sv-feat" href="https://frontendcasebook.com/key-prop-identity/"><span>React</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
-          <li><a class="sv-chip" href="https://frontendcasebook.com/closure-stale-state/"><span>JavaScript &amp; TypeScript</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
-          <li><a class="sv-chip" href="#proj-components"><span data-i18n="skills.items.designSystems">Design systems</span><span class="sv-proof" data-i18n="skills.proof.project">project</span></a></li>
-          <li><a class="sv-chip" href="https://frontendcasebook.com/focus-visible-not-outline-none/"><span data-i18n="skills.items.a11y">Accessibility</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
-          <li><a class="sv-chip" href="#proj-wris"><span data-i18n="skills.items.dataviz">Data visualisation</span><span class="sv-proof" data-i18n="skills.proof.project">project</span></a></li>
-        </ul>
-      </div>
-      <div class="sv-card sv-card--architecture">
-        <h4 class="sv-head"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="skills.groups.scale">Scale</span></h4>
-        <ul class="sv-chips">
-          <li><a class="sv-chip sv-feat" href="#proj-microfrontend"><span>Microfrontends</span><span class="sv-proof" data-i18n="skills.proof.project">project</span></a></li>
-          <li><a class="sv-chip" href="https://frontendcasebook.com/hydration-two-trees/"><span>Next.js &amp; SSR</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
-          <li><a class="sv-chip" href="https://frontendcasebook.com/lcp-not-hero-image/"><span>Core Web Vitals</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
-          <li><a class="sv-chip" href="https://frontendcasebook.com/url-as-source-of-truth/"><span data-i18n="skills.items.stateArch">State architecture</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
-        </ul>
-      </div>
-      <div class="sv-card sv-card--testing">
-        <h4 class="sv-head"><svg class="icon" aria-hidden="true"><use href="#i-beaker"/></svg><span data-i18n="skills.groups.ship">Test &amp; ship</span></h4>
-        <ul class="sv-chips">
-          <li><a class="sv-chip sv-feat" href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/tree/main/tests/e2e"><span>Playwright</span><span class="sv-proof" data-i18n="skills.proof.code">code</span></a></li>
-          <li><a class="sv-chip" href="#proj-ci"><span data-i18n="skills.items.ci">CI pipelines</span><span class="sv-proof" data-i18n="skills.proof.project">project</span></a></li>
-          <li><a class="sv-chip" href="https://frontendcasebook.com/secrets-in-client-bundle/"><span data-i18n="skills.items.security">Frontend security</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
-        </ul>
-      </div>
-      <div class="sv-card sv-card--ai">
-        <h4 class="sv-head"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg><span data-i18n="skills.groups.ai">AI interfaces</span></h4>
-        <ul class="sv-chips">
-          <li><a class="sv-chip sv-feat" href="https://frontendcasebook.com/streaming-tokens-ui-buffer/"><span data-i18n="skills.items.streaming">Streaming LLM UI</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
-          <li><a class="sv-chip" href="/streaming-agent-ui-without-chatbot-clipart/"><span data-i18n="skills.items.agents">Agent interfaces</span><span class="sv-proof" data-i18n="skills.proof.article">article</span></a></li>
-          <li><a class="sv-chip" href="https://frontendcasebook.com/mcp-host-client-server/"><span>MCP</span><span class="sv-proof" data-i18n="skills.proof.case">case</span></a></li>
-        </ul>
-      </div>
-    </div>
-    </div>
-  </section>
-  <section id="writing" aria-labelledby="writing-heading">
-    <p class="sec-label" aria-hidden="true"><span class="sec-n">02</span> · <span data-i18n="nav.writing">Writing</span></p>
-    <h2 id="writing-heading" data-i18n="sections.writing.title">On the craft</h2>
-    <p class="writing-intro" data-i18n="sections.writing.intro">I write about the JavaScript patterns, system design decisions and frontend trade-offs I run into at work. Most of it never makes it into the docs.</p>
-
-    <p class="writing-intro" data-i18n-html="writing.casebookNote">New long-form writing goes to <a href="https://frontendcasebook.com/">The Frontend Casebook</a>.</p>
-    <div class="subhead-row">
-      <h3 class="writing-subhead" data-i18n="sections.writing.onThisSite">On this site</h3>
-      <button type="button" class="link-btn fold-btn" data-fold="writing" aria-controls="writing" aria-expanded="false"><span data-i18n="fold.showSummaries">Show summaries</span><span data-i18n="fold.hideSummaries">Hide summaries</span></button>
-    </div>
-    <div class="articles-list articles-list--on-site" role="list">
-
-      <div class="article-item article-item--featured" role="listitem">
-        <div class="article-meta">
-          <span class="article-date"><time datetime="2021-03-06">Mar 2021</time></span>
-          <span class="article-badge" data-i18n="writing.onSite">On site</span>
-          <div class="article-crosspost" aria-label="Also published on">
-            <span data-i18n="writing.alsoOn">Also on</span>
-            <a href="https://javascript.plainenglish.io/functional-javascript-fundamentals-469859265014" target="_blank" rel="noopener noreferrer">Medium</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://dev.to/anmshpndy/functional-javascript-fundamentals-44f2" target="_blank" rel="noopener noreferrer">Dev.to</a>
-          </div>
-          <span class="article-readtime" aria-label="Estimated read time">
-            <svg class="icon-sm" aria-hidden="true"><use href="#i-clock"/></svg>
-            23 <span data-i18n="writing.minRead">min read</span>
-          </span>
-        </div>
-        <h4 class="article-title">
-          <a href="/fundamentals-of-functional-javascript/" data-i18n="writing.article.functionalJs.title">
-            Fundamentals of Functional JavaScript
-          </a>
-        </h4>
-        <p class="article-excerpt" data-i18n="writing.article.functionalJs.excerpt">What a function is, why a procedure isn't one, declarative versus imperative code, and how functions take inputs and return outputs.</p>
-      </div>
-
-      <div class="article-item" role="listitem">
-        <div class="article-meta">
-          <span class="article-date"><time datetime="2021-02-28">Feb 2021</time></span>
-          <span class="article-badge" data-i18n="writing.onSite">On site</span>
-          <div class="article-crosspost" aria-label="Also published on">
-            <span data-i18n="writing.alsoOn">Also on</span>
-            <a href="https://anmshpndy.medium.com/how-well-do-you-know-this-ff6c22e21f00" target="_blank" rel="noopener noreferrer">Medium</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://dev.to/anmshpndy/how-well-do-you-know-this-2cg1" target="_blank" rel="noopener noreferrer">Dev.to</a>
-          </div>
-          <span class="article-readtime" aria-label="Estimated read time">
-            <svg class="icon-sm" aria-hidden="true"><use href="#i-clock"/></svg>
-            13 <span data-i18n="writing.minRead">min read</span>
-          </span>
-        </div>
-        <h4 class="article-title">
-          <a href="/how-well-do-you-know-this/">
-            How Well Do You Know <code>this</code>?
-          </a>
-        </h4>
-        <p class="article-excerpt" data-i18n="writing.article.knowThis.excerpt">JavaScript's this is a runtime binding set by the call site, and four rules decide it: new, explicit, implicit and default, in that order of precedence.</p>
-      </div>
-
-      <div class="article-item article-item--featured" role="listitem">
-        <div class="article-meta">
-          <span class="article-date"><time datetime="2026-05-31">May 2026</time></span>
-          <span class="article-badge" data-i18n="writing.onSite">On site</span>
-          <span class="article-readtime" aria-label="Estimated read time">
-            <svg class="icon-sm" aria-hidden="true"><use href="#i-clock"/></svg>
-            18 <span data-i18n="writing.minRead">min read</span>
-          </span>
-        </div>
-        <h4 class="article-title">
-          <a href="/streaming-agent-ui-without-chatbot-clipart/" data-i18n="writing.article.streamingAgent.title">
-            Streaming Agent UI Without the Chatbot Clipart
-          </a>
-        </h4>
-        <p class="article-excerpt" data-i18n="writing.article.streamingAgent.excerpt">How to build a streaming AI agent UI that feels native to your product. SSE lifecycle, tool-call panels, AbortController, UX states for thinking, streaming and error, and why skipping the chat bubble is the right call.</p>
-      </div>
-
-    </div>
-    <h3 class="writing-subhead" data-i18n="sections.writing.publishedElsewhere">Published elsewhere</h3>
-    <div class="articles-list articles-list--external" role="list">
-
-      <div class="article-item" role="listitem">
-        <div class="article-meta">
-          <span class="article-date"><time datetime="2021-03-11">Mar 2021</time></span>
-          <span class="article-badge">
-            <svg class="icon-sm" aria-hidden="true"><use href="#i-hackernoon"/></svg>
-            HackerNoon
-          </span>
-          <span class="article-readtime" aria-label="Estimated read time">
-            <svg class="icon-sm" aria-hidden="true"><use href="#i-clock"/></svg>
-            8 <span data-i18n="writing.minRead">min read</span>
-          </span>
-        </div>
-        <h4 class="article-title">
-          <a href="https://hackernoon.com/everything-you-need-to-know-about-this-vo2933yg" target="_blank" rel="noopener noreferrer">
-            Everything You Need to Know About <code>this</code> in JavaScript
-            <svg class="icon-sm ext-icon" aria-hidden="true"><use href="#i-external"/></svg>
-          </a>
-        </h4>
-        <p class="article-excerpt" data-i18n="writing.article.hackerNoonThis.excerpt">JavaScript's most misunderstood keyword, with real examples of implicit, explicit and new binding.</p>
-      </div>
-
-    </div>
-    <div class="writing-profiles">
-      <span class="profiles-label" data-i18n="writing.findMeOn">Find me on</span>
-      <div class="profile-chips">
-        <a href="https://hackernoon.com/u/anmshpndy" class="profile-chip" target="_blank" rel="noopener noreferrer" aria-label="HackerNoon profile">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-hackernoon"/></svg>HackerNoon
-        </a>
-        <a href="https://anmshpndy.medium.com/" class="profile-chip" target="_blank" rel="noopener noreferrer" aria-label="Medium profile">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-medium"/></svg>Medium
-        </a>
-        <a href="https://dev.to/anmshpndy" class="profile-chip" target="_blank" rel="noopener noreferrer" aria-label="Dev.to profile">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-devto"/></svg>Dev.to
-        </a>
-        <a href="https://app.daily.dev/anmshpndy" class="profile-chip" target="_blank" rel="noopener noreferrer" aria-label="Daily.dev profile">
-          <svg class="icon-sm" aria-hidden="true"><use href="#i-dailydev"/></svg>Daily.dev
-        </a>
-      </div>
-    </div>
-    <details class="writing-pipeline">
-    <summary><h3 class="writing-subhead writing-subhead--pipeline" data-i18n="sections.writing.pipeline">In the pipeline</h3></summary>
-    <p class="writing-pipeline-note" data-i18n="sections.writing.pipelineNote">Essays in progress, on topics from production frontend engineering.</p>
-    <div class="writing-list writing-list--pipeline">
-
-      <div class="wi">
-        <div>
-          <h4 class="wi-title" data-i18n="writing.pipeline.perfBudgets.title">Building Performance Budgets at Scale</h4>
-          <p class="wi-excerpt" data-i18n="writing.pipeline.perfBudgets.excerpt">How we wired Lighthouse CI, bundle budgets, and PR comments so 10+ microfrontends couldn't regress Core Web Vitals silently.</p>
-        </div>
-        <span class="wi-badge wi-badge--draft" aria-label="Status: Draft" data-i18n="writing.pipeline.status.draft">Draft</span>
-      </div>
-
-      <div class="wi">
-        <div>
-          <h4 class="wi-title" data-i18n="writing.pipeline.mfeProduction.title">Microfrontends: Lessons from Three Years in Production</h4>
-          <p class="wi-excerpt" data-i18n="writing.pipeline.mfeProduction.excerpt">Module Federation worked until it didn't: versioning, shared dependencies, and the debugging stories nobody puts in the sales deck.</p>
-        </div>
-        <span class="wi-badge wi-badge--outline" aria-label="Status: Outline" data-i18n="writing.pipeline.status.outline">Outline</span>
-      </div>
-
-    </div>
-    <p class="writing-pipeline-footer" data-i18n-html="sections.writing.pipelineFooter">I share drafts with engineers working on similar problems. <a href="#contact">Say hi</a> if you'd like one.</p>
     </details>
-  </section>
-  <section id="about" aria-labelledby="about-heading">
-    <p class="sec-label" aria-hidden="true"><span class="sec-n">03</span> · <span data-i18n="nav.about">About</span></p>
-    <h2 id="about-heading"><span data-i18n="sections.about.title">I measure first,</span> <em data-i18n="sections.about.titleEm">then I fix</em></h2>
-    <div class="about-intro">
-      <img class="about-photo" src="/assets/img/portrait-420.webp" srcset="/assets/img/portrait-240.webp 240w, /assets/img/portrait-420.webp 420w" sizes="(min-width: 768px) 200px, 120px" width="420" height="420" alt="Animesh Pandey" loading="lazy" decoding="async" />
-    <div class="about-body">
-        <p data-i18n="about.p1">I'm a Senior Frontend Engineer in <strong>Bangalore, India</strong>. For 7+ years I've built SaaS frontends for marketing analytics, automotive retail and government water data.</p>
-        <p data-i18n="about.p2">At Lifesight I build the frontend of a data-heavy analytics product: jobs that run for minutes, data imports and reports, and the speed and reliability work that keeps a large React app quick. Before that I spent 4+ years at Tekion scaling frontend systems for automotive retail.</p>
-        <p data-i18n="about.p3">How I work: find the slow or broken screen with real data, write the test that fails, then fix it. The live LCP, INP and CLS readout at the top of this page is that habit, applied to this site.</p>
-    </div>
-    </div>
-    <figure class="career">
-      <div class="career-bar" id="careerBar" aria-hidden="true">
-        <div class="career-seg career-seg--vassar" data-company="Vassar Labs" data-from="2019-06" data-to="2021-01"></div>
-        <div class="career-seg career-seg--tekion" data-company="Tekion" data-from="2021-01" data-to="2025-09"></div>
-        <div class="career-seg career-seg--lifesight" data-company="Lifesight" data-from="2025-12" data-to="present"></div>
-      </div>
-      <figcaption class="career-legend">
-        <span class="career-key career-key--vassar">Vassar Labs <span class="career-years">2019–21</span></span>
-        <span class="career-key career-key--tekion">Tekion <span class="career-years">2021–25</span></span>
-        <span class="career-key career-key--lifesight">Lifesight <span class="career-years" data-i18n="about.careerNow">2025–now</span></span>
-      </figcaption>
-    </figure>
-    <p class="edu-line" id="education"><svg class="icon-sm" aria-hidden="true"><use href="#i-cap"/></svg><span><span data-i18n="education.degree">B.Tech in Computer Science and Engineering</span>, IIITDM Jabalpur, <span class="mono">2015 to 2019</span></span></p>
-  </section>
-  <section id="contact" aria-labelledby="contact-heading">
-    <div class="contact-grid">
-    <div class="contact-intro">
-    <p class="sec-label" aria-hidden="true"><span class="sec-n">04</span> · <span data-i18n="nav.contact">Contact</span></p>
-    <h2 id="contact-heading" data-i18n="sections.contact.title">Let's build something</h2>
-    <p class="section-intro" data-i18n="contact.intro">Always up for a good conversation about frontend, design systems or agentic UI. If you're building something interesting, say hello.</p>
-    <p class="contact-line">
-      <a class="contact-email" href="mailto:animeshpandey1909@gmail.com">animeshpandey1909@gmail.com</a>
-      <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-copy-email><svg class="icon-sm" aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="footer.copyEmail">Copy email</span></button>
-    </p>
-    <p class="contact-meta"><span data-i18n="contact.availChip">Usually replies within a day</span> · <span data-i18n="contact.tz">Bangalore, IST (UTC+5:30)</span> · <a href="https://linkedin.com/in/pandeyanimesh" rel="me">LinkedIn</a></p>
-    </div>
-    <form class="form" id="contactForm" novalidate aria-label="Contact form">
-      <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <input type="hidden" name="subject" value="Portfolio contact - anmshpndy.com" />
-      <input type="hidden" name="from_name" value="Portfolio Contact Form" />
+    {%- endfor %}
+  </div>
+  <div id="alt" hidden></div>
+</section>
 
-      <div class="form-row">
-        <div class="field">
-          <label for="fname" data-i18n="contact.name">Name</label>
-          <input type="text" id="fname" name="name" data-i18n-attr="placeholder" data-i18n="contact.namePlaceholder" placeholder="Your name" required autocomplete="name" inputmode="text" aria-describedby="fname-err" />
-          <span class="field-error" id="fname-err" role="alert"><svg class="icon-sm" aria-hidden="true"><use href="#i-alert"/></svg><span data-i18n="contact.nameError">Please enter your name.</span></span>
+<section id="open" class="wrap sec" aria-labelledby="open-h">
+  {% t "h2", "open.title", 'id="open-h"' %}
+  <div class="shelf">
+    <article class="item">
+      <h3><a href="https://frontendcasebook.com/" data-odd>The Frontend Casebook</a></h3>
+      <p class="num" id="case-count">233</p>
+      {% t "p", "open.casebook" %}
+      <img class="cover" src="/assets/img/casebook-case-288.webp" width="288" height="384" loading="lazy" decoding="async" {% ta "alt", "open.coverCasebook" %} />
+      <div class="marks" id="marks" aria-hidden="true">{% for m in home.marks %}<i style="--n:{{ m[1] }}" data-t="{{ m[0] }}"></i>{% endfor %}</div>
+      <p class="marks-cap small" aria-hidden="true">{% t "span", "open.marks" %}<span lang="en" hidden></span></p>
+    </article>
+    <article class="item flip" id="flip">
+      <div class="faces">
+        <div class="face">
+          <h3><a href="https://anmshpndy.com/frontend-design-mastery/" data-odd>Frontend Design Mastery</a></h3>
+          <p class="num">143</p>
+          {% t "p", "open.book" %}
+          <img class="cover" src="/assets/img/fdm-cover-288.webp" width="288" height="384" loading="lazy" decoding="async" {% ta "alt", "open.coverBook" %} />
         </div>
-        <div class="field">
-          <label for="femail" data-i18n="contact.email">Email</label>
-          <input type="email" id="femail" name="email" data-i18n-attr="placeholder" data-i18n="contact.emailPlaceholder" placeholder="you@company.com" required autocomplete="email" inputmode="email" aria-describedby="femail-err" />
-          <span class="field-error" id="femail-err" role="alert"><svg class="icon-sm" aria-hidden="true"><use href="#i-alert"/></svg><span data-i18n="contact.emailError">Please enter a valid email.</span></span>
+        <div class="face back" inert>
+          <ol lang="en">{% for c in home.toc %}<li>{{ c }}</li>{% endfor %}</ol>
+          {% t "a", "open.all", 'href="https://anmshpndy.com/frontend-design-mastery/"' %}
         </div>
+      </div>
+      <button type="button" class="btn line flip-btn" aria-pressed="false">{% t "span", "open.contents" %}</button>
+    </article>
+  </div>
+</section>
+
+<section id="experience" class="wrap sec" aria-labelledby="experience-h">
+  {% t "h2", "sections.experience.title", 'id="experience-h"' %}
+  {%- for j in home.jobs %}
+  <article class="job">
+    <img class="logo{{ ' logo-pad' if j.pad }}" src="/assets/logos/{{ j.logo }}.png" width="56" height="56" loading="lazy" decoding="async" alt="" />
+    <h3><a href="{{ j.url }}" data-odd>{{ j.name }}</a></h3>
+    {%- for r in j.roles %}
+    <div class="role">
+      <p>{% t "b", "experience." + r.key + ".role" %}</p>
+      <p class="when"><time datetime="{{ r.from[0] }}">{{ r.from[1] }}</time> {% t "span", "experience.to" %} {% if r.to %}<time datetime="{{ r.to[0] }}">{{ r.to[1] }}</time>{% else %}{% t "span", "experience.present" %}{% endif %}, {{ j.place }}</p>
+      {%- if r.outcome %}
+      {% t "p", "experience." + r.key + ".outcome" %}
+      <details class="fold">
+        <summary>{% t "span", "work.how", 'class="more"' %}</summary>
+        <div class="how">{% t "p", "experience." + r.key + ".desc" %}<p class="tags">{{ r.tags | join(", ") }}</p></div>
+      </details>
+      {%- else %}
+      <details class="fold">
+        <summary>{% t "span", "work.how", 'class="more"' %}</summary>
+        {% t "p", "experience." + r.key + ".desc", 'class="how"' %}
+      </details>
+      {%- endif %}
+    </div>
+    {%- endfor %}
+  </article>
+  {%- endfor %}
+</section>
+
+<section id="projects" class="wrap sec" aria-labelledby="projects-h">
+  {% t "h2", "sections.projects.title", 'id="projects-h"' %}
+  {%- for p in home.projects %}
+  <details class="fold two" id="proj-{{ p.id }}">
+    <summary>{% t "h3", "projects." + (p.key or p.id) + ".title", "data-odd" %}{% t "span", "projects." + (p.key or p.id) + ".metric", 'class="small"' %}</summary>
+    <div class="how">{% t "p", "projects." + (p.key or p.id) + ".desc" %}<p class="tags">{{ p.tags | join(", ") }}</p></div>
+  </details>
+  {%- endfor %}
+</section>
+
+<section id="skills" class="wrap sec" aria-labelledby="skills-h">
+  {% t "h2", "sections.skills.title", 'id="skills-h"' %}
+  {% t "p", "sections.skills.intro", 'class="note"' %}
+  {%- for g in home.skills %}
+  <div class="skill">
+    {% t "h3", "skills.groups." + g.key %}
+    <ul>
+      {%- for s in g.items %}
+      <li>{% if s[3] %}{% t "a", "skills.items." + s[0], 'href="' + s[1] + '"' %}{% else %}<a href="{{ s[1] }}" lang="en">{{ s[0] }}</a>{% endif %} {% t "small", "skills.proof." + s[2] %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endfor %}
+  <p class="acts">{% t "button", "shortcuts.constellation", 'type="button" class="btn line" data-constellation aria-haspopup="dialog"' %}</p>
+</section>
+
+<section id="writing" class="wrap sec" aria-labelledby="writing-h">
+  {% t "h2", "sections.writing.title", 'id="writing-h"' %}
+  {% t "p", "writing.casebookNote", 'class="note"' %}
+  {%- for p in home.posts %}
+  <article class="post">
+    <h3>{% if p.title %}<a href="{{ p.url }}">{{ p.title | safe }}</a>{% else %}{% t "a", "writing.article." + p.key + ".title", 'href="' + p.url + '"' %}{% endif %}</h3>
+    {% t "p", "writing.article." + p.key + ".excerpt" %}
+    <p class="small"><time datetime="{{ p.date[0] }}">{{ p.date[1] }}</time>, {{ p.min }}
+      {% t "span", "writing.minRead" %}{% if p.on %}, {{ p.on }}{% endif %}{% if p.also %}. {% t "span", "writing.alsoOn" %} {% for a in p.also %}<a href="{{ a[1] }}">{{ a[0] }}</a>{{ ", " if not loop.last }}{% endfor %}{% endif %}</p>
+  </article>
+  {%- endfor %}
+  <details class="fold">
+    <summary>{% t "h3", "sections.writing.pipeline" %}{% t "span", "sections.writing.pipelineNote", 'class="small"' %}</summary>
+    <div class="how copy">
+      {%- for w in [["perfBudgets", "draft"], ["mfeProduction", "outline"]] %}
+      <div>{% t "h4", "writing.pipeline." + w[0] + ".title" %}{% t "p", "writing.pipeline." + w[0] + ".excerpt" %}<p class="small">{% t "span", "writing.pipeline.status." + w[1] %}</p></div>
+      {%- endfor %}
+      {% t "p", "sections.writing.pipelineFooter" %}
+    </div>
+  </details>
+  <p class="small">{% t "span", "writing.findMeOn" %} <a href="https://hackernoon.com/u/anmshpndy">HackerNoon</a>, <a href="https://anmshpndy.medium.com/">Medium</a>, <a href="https://dev.to/anmshpndy">Dev.to</a>, <a href="https://app.daily.dev/anmshpndy">Daily.dev</a></p>
+</section>
+
+<section id="about" class="wrap sec" aria-labelledby="about-h">
+  {% t "h2", "sections.about.title", 'id="about-h"' %}
+  <div class="split">
+    <div class="me"><img src="/assets/img/portrait-240.webp" width="240" height="240" loading="lazy" decoding="async" {% ta "alt", "about.photo" %} /></div>
+    <div class="copy">
+      {% t "p", "about.p1" %}
+      {% t "p", "about.p2" %}
+      {% t "p", "about.p3" %}
+      <div id="education">{% t "h3", "education.heading" %}<p>{% t "span", "education.degree" %}, IIITDM Jabalpur, 2015 {% t "span", "experience.to" %} 2019</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="live" class="wrap sec" aria-labelledby="live-h">
+  {% t "h2", "live.title", 'id="live-h"' %}
+  {% t "p", "live.wait", 'class="lead live" id="vitals"' %}
+  <p class="acts">{% t "button", "live.run", 'type="button" class="btn" id="run"' %}</p>
+  <ol class="tests" id="tests"></ol>
+  <p id="verdict" role="status"></p>
+</section>
+
+<section id="contact" class="wrap sec" aria-labelledby="contact-h">
+  <div class="fit">{% t "h2", "contact.big", 'id="contact-h" class="big short"' %}</div>
+  <div class="split">
+    <div>
+      {% t "p", "contact.intro", 'class="lead"' %}
+      <p>{% t "span", "contact.reply" %} <a href="https://linkedin.com/in/pandeyanimesh">LinkedIn</a></p>
+      <p class="acts"><a class="btn" href="mailto:animeshpandey1909@gmail.com">animeshpandey1909@gmail.com</a><button type="button" class="btn line" data-copy-email>{% t "span", "footer.copyEmail" %}</button></p>
+    </div>
+    <form class="form" id="contactForm" novalidate aria-labelledby="contact-h">
+      <input type="checkbox" name="botcheck" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="field">
+        {% t "label", "contact.name", 'for="fname"' %}
+        <input type="text" id="fname" name="name" required autocomplete="name" aria-describedby="fname-err" />
+        {% t "p", "contact.nameError", 'class="field-error" id="fname-err"' %}
       </div>
       <div class="field">
-        <label for="fmsg" data-i18n="contact.message">Message</label>
-        <textarea id="fmsg" name="message" data-i18n-attr="placeholder" data-i18n="contact.messagePlaceholder" placeholder="Tell me about the role or project..." required aria-describedby="fmsg-err"></textarea>
-        <span class="field-error" id="fmsg-err" role="alert"><svg class="icon-sm" aria-hidden="true"><use href="#i-alert"/></svg><span data-i18n="contact.messageError">Please enter a message.</span></span>
+        {% t "label", "contact.email", 'for="femail"' %}
+        <input type="email" id="femail" name="email" required autocomplete="email" aria-describedby="femail-err" />
+        {% t "p", "contact.emailError", 'class="field-error" id="femail-err"' %}
       </div>
-      <button type="submit" class="btn btn-primary form-btn">
-        <span data-i18n="contact.submit">Send message</span>
-        <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
-      </button>
-      <p class="form-privacy" data-i18n-html="contact.formPrivacy">Your message is sent securely to my inbox via <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms</a>. I don't sell your data.</p>
-      <div class="form-success" id="formSuccess" role="status" aria-live="polite" tabindex="-1"></div>
+      <div class="field">
+        {% t "label", "contact.message", 'for="fmsg"' %}
+        <textarea id="fmsg" name="message" {% ta "placeholder", "contact.messagePlaceholder" %} required aria-describedby="fmsg-err"></textarea>
+        {% t "p", "contact.messageError", 'class="field-error" id="fmsg-err"' %}
+      </div>
+      <p><button type="submit" class="btn form-btn">{% t "span", "contact.submit" %}</button></p>
+      <div class="form-success" id="formSuccess" role="status" tabindex="-1"></div>
+      {% t "p", "contact.formPrivacy", 'class="small"' %}
     </form>
-    </div>
-    <div class="faq">
-      <h3 class="sub-title" data-i18n="faq.label">Common questions</h3>
-    <div class="faq-list" data-i18n-faq>
-
-      <details class="faq-item" data-i18n-faq-item>
-        <summary class="faq-q" data-i18n-field="q">How do I reach you?</summary>
-        <div class="faq-a">
-          <p data-i18n-field="aHtml">Happy to connect with engineers and teams working on frontend, design systems and agentic UI, and open to collaborating on writing or open source. Email <a href="mailto:animeshpandey1909@gmail.com">animeshpandey1909@gmail.com</a> or message on <a href="https://linkedin.com/in/pandeyanimesh" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
-        </div>
-      </details>
-
-    </div>
-    </div>
-  </section>
+  </div>
+  <div class="faq">
+    {% t "h3", "faq.label", 'class="vh"' %}
+    {%- for i in [0, 1, 2] %}
+    <details class="fold two"><summary>{% t "h4", "faq.items." + i + ".q" %}<span class="more" aria-hidden="true"></span></summary><div class="how">{% t "p", "faq.items." + i + ".aHtml" %}</div></details>
+    {%- endfor %}
+  </div>
+</section>
 </main>
 {% include "partials/footer.njk" %}
 </body>

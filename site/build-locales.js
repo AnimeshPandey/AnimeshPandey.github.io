@@ -21,6 +21,14 @@ module.exports = function buildLocales(outDir) {
     set('meta[property="og:locale"]', 'content', OG_LOCALE[loc]);
     for (const k of ['og:title', 'twitter:title']) set(`meta[property="${k}"], meta[name="${k}"]`, 'content', dict.meta && dict.meta.title);
     for (const k of ['og:description', 'twitter:description']) set(`meta[property="${k}"], meta[name="${k}"]`, 'content', dict.meta && dict.meta.description);
+    // Structured data has to say what this page says, so its questions and address follow the language.
+    const ld = document.querySelector('script[type="application/ld+json"]');
+    const data = JSON.parse(ld.textContent);
+    for (const node of data['@graph']) {
+      if (node['@type'] === 'ProfilePage') Object.assign(node, { '@id': `${ORIGIN}/${loc}/#webpage`, url: `${ORIGIN}/${loc}/`, inLanguage: loc, name: dict.meta.title, description: dict.meta.description });
+      if (node['@type'] === 'FAQPage') Object.assign(node, { '@id': `${ORIGIN}/${loc}/#faq`, inLanguage: loc, mainEntity: dict.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.aHtml.replace(/<[^>]+>/g, '') } })) });
+    }
+    ld.textContent = JSON.stringify(data);
     fs.mkdirSync(path.join(outDir, loc), { recursive: true });
     fs.writeFileSync(path.join(outDir, loc, 'index.html'), document.toString());
   }

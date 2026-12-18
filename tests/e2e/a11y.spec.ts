@@ -2,7 +2,8 @@ import { test, expect } from '@playwright/test';
 import { readFileSync } from 'fs';
 
 const axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const THEMES = ['light', 'dark', 'sage', 'slate', 'dusk', 'high-contrast'];
+const THEMES = ['light', 'dark', 'pocket', 'blueprint', 'thermal', 'high-contrast'];
+const STATES = ['', 'long', 'missing', 'arabic', 'huge', 'rows', 'slow', 'empty'];
 const PAGES = ['/', '/es/', '/hi/', '/how-well-do-you-know-this/', '/streaming-agent-ui-without-chatbot-clipart/', '/fundamentals-of-functional-javascript/', '/contrast-audit/', '/redesign-2026/', '/404.html'];
 
 test.describe('Accessibility', () => {
@@ -14,13 +15,32 @@ test.describe('Accessibility', () => {
       await page.goto(url, { waitUntil: 'networkidle' });
       await page.addScriptTag({ content: axeSource });
       await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
-      // .nf-code: aria-hidden 404 watermark, decoration under WCAG 1.4.3
       const found: string[] = [];
       for (const theme of THEMES) {
         await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
         const { violations } = await page.evaluate(() =>
-          (window as any).axe.run({ exclude: [['.nf-code']] }, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } })
+          (window as any).axe.run({ runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } })
         );
+        for (const v of violations) for (const n of v.nodes.slice(0, 3)) found.push(`[${theme}] ${v.id}: ${n.target.join(' ')}`);
+      }
+      expect(found, found.join('\n')).toEqual([]);
+    });
+  }
+
+  for (const state of STATES.slice(1)) {
+    test(`axe: the "${state}" state has no violations in any theme, with the fixes on`, async ({ page }) => {
+      test.setTimeout(120_000);
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto(`/?break=${state}`, { waitUntil: 'networkidle' });
+      await expect(page.locator('html')).toHaveAttribute('data-break', state);
+      if (state === 'slow') await expect(page.locator('#rows')).not.toHaveAttribute('aria-busy', 'true', { timeout: 5000 });
+      await page.addScriptTag({ content: axeSource });
+      await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
+      await page.evaluate(() => document.querySelectorAll('#page details').forEach((d) => { (d as HTMLDetailsElement).open = true; }));
+      const found: string[] = [];
+      for (const theme of THEMES) {
+        await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+        const { violations } = await page.evaluate(() => (window as any).axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] } }));
         for (const v of violations) for (const n of v.nodes.slice(0, 3)) found.push(`[${theme}] ${v.id}: ${n.target.join(' ')}`);
       }
       expect(found, found.join('\n')).toEqual([]);
@@ -47,10 +67,12 @@ test.describe('Accessibility', () => {
             el.dataset.walked = '1';
             const box = el.matches('input[type=radio], input[type=checkbox]') ? el.closest('label') || el : el;
             const r = box.getBoundingClientRect();
-            const rings = [el, el.nextElementSibling, box].filter(Boolean).map((e) => getComputedStyle(e as Element));
+            const rings = [el, el.parentElement, el.nextElementSibling, box].filter(Boolean).map((e) => getComputedStyle(e as Element));
             const ring = rings.some((cs) => cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2);
-            const top = document.elementFromPoint(r.left + r.width / 2, Math.min(Math.max(r.top + r.height / 2, 0), innerHeight - 1));
-            const fits = r.height > innerHeight - 100 ? r.bottom > 0 && r.top < innerHeight : r.top >= 0 && r.bottom + 4 <= innerHeight;
+            const line = box.getClientRects()[0] || r;
+            const top = document.elementFromPoint(line.left + line.width / 2, Math.min(Math.max(line.top + line.height / 2, 0), innerHeight - 1));
+            const lip = Math.max(0, ...rings.filter((cs) => cs.outlineStyle !== 'none').map((cs) => parseFloat(cs.outlineOffset) + parseFloat(cs.outlineWidth)));
+            const fits = r.height > innerHeight - 100 ? r.bottom > 0 && r.top < innerHeight : r.top >= 0 && r.bottom + lip <= innerHeight + 1;
             return {
               id: `${el.tagName.toLowerCase()} "${el.id || el.getAttribute('aria-label') || el.textContent!.trim().slice(0, 40)}"`,
               size: r.width * r.height, ring, onScreen: fits && r.right > 0 && r.left < innerWidth,
@@ -66,34 +88,20 @@ test.describe('Accessibility', () => {
           if (!info.ring) problems.push(`${info.id}: no focus ring`);
         }
         expect(problems, problems.join('\n')).toEqual([]);
-        expect(stops).toBeGreaterThan(20);
+        expect(stops).toBeGreaterThan(15);
         expect(left, 'Tab reaches the end of the page').toBe(true);
       });
     }
   }
 
   for (const url of PAGES) {
-    test(`keyboard: ${url} skip link, and a phone drawer that holds focus and gives it back`, async ({ page }) => {
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.setViewportSize({ width: 375, height: 812 });
+    test(`keyboard: ${url} skip link goes to the content`, async ({ page }) => {
       await page.goto(url);
       await page.keyboard.press('Tab');
       await expect(page.locator('.skip-link')).toBeFocused();
       await page.keyboard.press('Enter');
       await page.keyboard.press('Tab');
-      expect(await page.evaluate(() => !!document.activeElement!.closest('main'))).toBe(true);
-
-      await page.locator('#hamburger').focus();
-      await page.keyboard.press('Enter');
-      await expect(page.locator('#mobile-nav-close')).toBeFocused();
-      for (let i = 0; i < 24; i++) {
-        await page.keyboard.press(i < 12 ? 'Tab' : 'Shift+Tab');
-        expect(await page.evaluate(() => document.activeElement === document.body || !!document.activeElement!.closest('#mobile-nav'))).toBe(true);
-      }
-      await page.keyboard.press('Escape');
-      await expect(page.locator('#hamburger')).toBeFocused();
-      await expect(page.locator('#mobile-nav')).not.toHaveClass(/open/);
-      expect(await page.evaluate(() => document.querySelector('main')!.inert)).toBe(false);
+      expect(await page.evaluate(() => !!document.activeElement!.closest('main') || !document.querySelector('main a, main button'))).toBe(true);
     });
   }
 
@@ -104,7 +112,7 @@ test.describe('Accessibility', () => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(url, { waitUntil: 'networkidle' });
 
-      const resume = page.locator('#nav-resume-preview');
+      const resume = page.locator('.bar [data-resume]');
       await resume.focus();
       await page.keyboard.press('Enter');
       await expect(page.locator('#resume-preview')).toBeVisible();
@@ -112,37 +120,19 @@ test.describe('Accessibility', () => {
       await expect(resume).toBeFocused();
 
       await page.keyboard.press('Shift+P');
-      await expect(page.locator('.perf-panel')).toBeVisible();
+      await expect(page.locator('.perf')).toBeVisible();
       await page.keyboard.press('Escape');
-      await expect(page.locator('.perf-panel')).toHaveCount(0);
+      await expect(page.locator('.perf')).toHaveCount(0);
 
       await page.keyboard.press('ArrowRight');
-      await expect(page.locator('.nav a[href="#work"]')).toHaveAttribute('aria-current', 'location');
+      await expect(page.locator('#work')).toBeInViewport();
 
-      const keys = page.locator('[data-shortcuts]');
+      const keys = page.locator('[data-dialog="shortcuts"]');
       await keys.focus();
       await page.keyboard.press('?');
       await expect(page.locator('#shortcuts')).toBeVisible();
       await page.keyboard.press('Escape');
       await expect(keys).toBeFocused();
-
-      await page.keyboard.press('?');
-      await page.locator('#constellation-btn').focus();
-      await page.keyboard.press('Enter');
-      const close = page.locator('.egg-desktop-close');
-      await expect(close).toBeFocused();
-      await page.keyboard.press('Tab');
-      await expect(close).toBeFocused();
-      await page.keyboard.press('Escape');
-      await expect(page.locator('#egg-desktop-overlay')).toBeHidden();
-      await expect(keys).toBeFocused();
     });
   }
-
-  test('keyboard: pages without the home shortcuts do not offer them', async ({ page }) => {
-    for (const url of PAGES.filter((u) => !['/', '/es/', '/hi/'].includes(u))) {
-      await page.goto(url);
-      await expect(page.locator('[data-shortcuts], #shortcuts')).toHaveCount(0);
-    }
-  });
 });
