@@ -1,5 +1,5 @@
 // Opens every page at every size and lists what breaks. Works on any site.
-// node scripts/sweep.mjs <origin> --pages=/,/es/ [--states=,long,empty --param=break] [--themes=light,dark --theme-key=theme] [--text=200] [--sizes=320x568,...]
+// node scripts/sweep.mjs <origin> --pages=/,/es/ [--states=,long,empty --param=break] [--themes=light,dark --theme-key=theme] [--text=200] [--sizes=320x568,...] [--except='#a,.b' (may clip their own text)]
 import { chromium } from '@playwright/test';
 import { layoutAudit } from '../lib/layout-audit.js';
 
@@ -9,6 +9,7 @@ const list = (k, d) => arg(k, d).split(',');
 const SIZES = '280x653,320x568,344x882,360x640,375x812,390x844,412x915,430x932,480x800,540x720,600x960,653x280,667x375,720x1280,768x1024,820x1180,844x390,853x1280,912x1368,932x430,1024x600,1024x1366,1180x820,1280x720,1366x768,1440x900,1536x864,1920x1080,2560x1440';
 const sizes = list('sizes', SIZES).map((s) => s.split('x').map(Number));
 const [param, themeKey, text] = [arg('param', 'break'), arg('theme-key', 'theme'), +arg('text', 100)];
+const except = arg('except', '') ? [{ selector: arg('except') }] : [];
 
 const browser = await chromium.launch();
 const seen = new Map();
@@ -31,7 +32,7 @@ for (const touch of [true, false]) {
         await page.setViewportSize({ width, height });
         await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 30)))));
         checks++;
-        for (const p of await page.evaluate(layoutAudit, { width, touch })) {
+        for (const p of await page.evaluate(layoutAudit, { width, touch, except })) {
           const key = `${path}${state ? ' ' + state : ''}: ${p.replace(/-?\d+ (to|by) -?\d+|\d+px on \d+px/, '').trim()}`;
           if (!seen.has(key)) seen.set(key, { at: [], first: p });
           seen.get(key).at.push(`${width}x${height}${theme ? ' ' + theme : ''}`);
