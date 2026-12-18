@@ -1,14 +1,16 @@
 /** Runs inside the page. Returns what a person would call broken at this size. */
-function layoutAudit({ width, touch }) {
+// except: [{ selector, reason }]; only their own clipping is excused.
+function layoutAudit({ width, touch, except = [] }) {
   const out = new Set();
   const name = (el) => `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}${el.classList[0] ? '.' + el.classList[0] : ''} "${(el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 32)}"`;
+  const excused = (el) => except.some((x) => el.matches(x.selector));
   const shown = (el) => el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
   // What scrolls or ends in an ellipsis on purpose only counts as far as its own box.
   const boxes = (el) => {
     const found = [];
     for (let p = el; p && p !== document.body; p = p.parentElement) {
       const cs = getComputedStyle(p);
-      if (/auto|scroll/.test(cs.overflowX + cs.overflowY) || cs.textOverflow === 'ellipsis') found.push(p.getBoundingClientRect());
+      if (/auto|scroll/.test(cs.overflowX + cs.overflowY) || cs.textOverflow === 'ellipsis' || excused(p)) found.push(p.getBoundingClientRect());
     }
     return found;
   };
@@ -33,7 +35,7 @@ function layoutAudit({ width, touch }) {
       if (r.width < 2 || r.height < 2) continue;
       if ((r.right > width + 1.5 || r.left < -1.5)) out.add(`text past the edge: ${name(el)} ${Math.round(r.left)} to ${Math.round(r.right)}`);
       // Line boxes carry empty space above and below the letters.
-      if (fixed && (q.bottom > innerHeight + 2 || q.top < -2)) out.add(`fixed text off the screen: ${name(el)}`);
+      if (fixed && (r.bottom > innerHeight + 2 || r.top < -2)) out.add(`fixed text off the screen: ${name(el)}`);
       const line = { el, fixed, l: r.left + 1, r: r.right - 1, t: r.top + r.height * 0.28, b: r.bottom - r.height * 0.28 };
       all.push(line);
       if (!fixed) lines.push(line);
@@ -51,12 +53,14 @@ function layoutAudit({ width, touch }) {
   for (const el of document.querySelectorAll('input[placeholder]')) {
     const cs = getComputedStyle(el);
     pen.font = `${getComputedStyle(el, '::placeholder').fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    if (el.clientWidth && !el.closest('dialog:not([open])') && pen.measureText(el.placeholder).width > el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 1) out.add(`hint cut short: ${el.placeholder}`);
+    // An input's clientWidth already leaves out its padding in Chromium.
+    const room = el.getBoundingClientRect().width - ['borderLeftWidth', 'borderRightWidth', 'paddingLeft', 'paddingRight'].reduce((s, k) => s + parseFloat(cs[k]), 0);
+    if (el.clientWidth && !el.closest('dialog:not([open])') && pen.measureText(el.placeholder).width > room + 1) out.add(`hint cut short: ${el.placeholder}`);
   }
 
   for (const el of document.querySelectorAll('body *')) {
     const cs = getComputedStyle(el);
-    if (!/hidden|clip/.test(cs.overflowX + cs.overflowY) || el.clientWidth < 3 || !el.textContent.trim() || hiddenText(el) || !shown(el) || cs.clipPath !== 'none') continue;
+    if (!/hidden|clip/.test(cs.overflowX + cs.overflowY) || excused(el) || el.clientWidth < 3 || !el.textContent.trim() || hiddenText(el) || !shown(el) || cs.clipPath !== 'none') continue;
     const box = el.getBoundingClientRect();
     const held = pinned(el);
     if (all.some((r) => el.contains(r.el) && (held || !r.fixed) && (r.r > box.right + 2 || r.l < box.left - 2 || r.b > box.bottom + 2 || r.t < box.top - 2))) out.add(`cut off: ${name(el)}`);
