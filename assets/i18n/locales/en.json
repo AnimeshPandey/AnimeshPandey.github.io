@@ -133,7 +133,6 @@
     "name": "Name",
     "email": "Email",
     "message": "Message",
-    "messagePlaceholder": "Tell me about the role or project...",
     "submit": "Send message",
     "nameError": "Please enter your name.",
     "emailError": "Please enter a valid email.",
@@ -169,7 +168,9 @@
       "project": "project",
       "code": "code",
       "article": "article"
-    }
+    },
+    "moreCases": "more like it",
+    "bookChapter": "book, chapter"
   },
   "footer": {
     "copyEmail": "Copy email",

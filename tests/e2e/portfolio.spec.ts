@@ -98,8 +98,11 @@ test.describe('Detail on demand', () => {
 
   test('every skill links to its proof', async ({ page }) => {
     await page.goto('/');
-    const links = page.locator('#skills li a');
+    const links = page.locator('#skills li > a');
     await expect(links).toHaveCount(15);
+    const more = await page.locator('#skills .more-proof a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect([0, 18]).toContain(more.length);
+    for (const href of more) expect(href).toMatch(/^https:\/\/frontendcasebook\.com\/(cases\/\?track=[a-z-]+|book\/\d{2,3}-[a-z0-9-]+\/)$/);
     for (const link of await links.all()) {
       const href = (await link.getAttribute('href'))!;
       if (href.startsWith('#')) await expect(page.locator(href)).toHaveCount(1);

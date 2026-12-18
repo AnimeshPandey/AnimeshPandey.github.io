@@ -116,7 +116,7 @@ isHome: true
   <div class="shelf">
     <article class="item">
       <h3><a href="https://frontendcasebook.com/" data-odd>The Frontend Casebook</a></h3>
-      <p class="num" id="case-count">233</p>
+      <p class="num" id="case-count">{{ casebook.count or 233 }}</p>
       {% t "p", "open.casebook" %}
       <img class="cover" src="/assets/img/casebook-case-288.webp" width="288" height="384" loading="lazy" decoding="async" {% ta "alt", "open.coverCasebook" %} />
       <div class="marks" id="marks" aria-hidden="true">{% for m in home.marks %}<i style="--n:{{ m[1] }}" data-t="{{ m[0] }}"></i>{% endfor %}</div>
@@ -186,7 +186,7 @@ isHome: true
     {% t "h3", "skills.groups." + g.key %}
     <ul>
       {%- for s in g.items %}
-      <li>{% if s[3] %}{% t "a", "skills.items." + s[0], 'href="' + s[1] + '"' %}{% else %}<a href="{{ s[1] }}" lang="en">{{ s[0] }}</a>{% endif %} {% t "small", "skills.proof." + s[2] %}</li>
+      <li>{% if s[3] %}{% t "a", "skills.items." + s[0], 'href="' + s[1] + '"' %}{% else %}<a href="{{ s[1] }}" lang="en">{{ s[0] }}</a>{% endif %} {% t "small", "skills.proof." + s[2] %}{% set r = casebook.receipts[s[1]] %}{% if r %} <small class="more-proof"><a href="{{ r.track }}">{{ r.more }} {% t "span", "skills.moreCases" %}</a> · <a href="{{ r.chapter }}">{% t "span", "skills.bookChapter" %} {{ r.num }}</a></small>{% endif %}</li>
       {%- endfor %}
     </ul>
   </div>
@@ -260,7 +260,7 @@ isHome: true
       </div>
       <div class="field">
         {% t "label", "contact.message", 'for="fmsg"' %}
-        <textarea id="fmsg" name="message" {% ta "placeholder", "contact.messagePlaceholder" %} required aria-describedby="fmsg-err"></textarea>
+        <textarea id="fmsg" name="message" required aria-describedby="fmsg-err"></textarea>
         {% t "p", "contact.messageError", 'class="field-error" id="fmsg-err"' %}
       </div>
       <p><button type="submit" class="btn form-btn">{% t "span", "contact.submit" %}</button></p>
