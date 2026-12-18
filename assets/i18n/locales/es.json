@@ -169,7 +169,9 @@
       "project": "proyecto",
       "code": "código",
       "article": "artículo"
-    }
+    },
+    "moreCases": "más como este",
+    "bookChapter": "libro, capítulo"
   },
   "footer": {
     "copyEmail": "Copiar correo",

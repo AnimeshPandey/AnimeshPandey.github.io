@@ -169,7 +169,9 @@
       "project": "प्रोजेक्ट",
       "code": "कोड",
       "article": "लेख"
-    }
+    },
+    "moreCases": "और ऐसे केस",
+    "bookChapter": "किताब, अध्याय"
   },
   "footer": {
     "copyEmail": "ईमेल कॉपी करें",

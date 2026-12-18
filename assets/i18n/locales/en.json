@@ -169,7 +169,9 @@
       "project": "project",
       "code": "code",
       "article": "article"
-    }
+    },
+    "moreCases": "more like it",
+    "bookChapter": "book, chapter"
   },
   "footer": {
     "copyEmail": "Copy email",
