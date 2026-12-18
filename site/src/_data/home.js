@@ -97,7 +97,7 @@ module.exports = {
         jobTitle: 'Senior Frontend Engineer',
         description: 'Senior frontend engineer with 7+ years of data-heavy product frontends for marketing analytics, automotive retail and government water data.',
         email: 'animeshpandey1909@gmail.com', telephone: '+91-8318717926', url: SITE + '/', image: SITE + '/assets/img/portrait-420.webp',
-        sameAs: ['https://linkedin.com/in/pandeyanimesh', 'https://github.com/AnimeshPandey', 'https://x.com/anmshpndy', 'https://hackernoon.com/u/anmshpndy', 'https://anmshpndy.medium.com/', 'https://dev.to/anmshpndy', 'https://app.daily.dev/anmshpndy', 'https://hashnode.com/@anmshpndy'],
+        sameAs: ['https://linkedin.com/in/pandeyanimesh', 'https://github.com/AnimeshPandey', 'https://frontendcasebook.com/about/', 'https://github.com/AnimeshPandey/frontend-design-mastery', 'https://x.com/anmshpndy', 'https://hackernoon.com/u/anmshpndy', 'https://anmshpndy.medium.com/', 'https://dev.to/anmshpndy', 'https://app.daily.dev/anmshpndy', 'https://hashnode.com/@anmshpndy'],
         address: { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressRegion: 'Karnataka', addressCountry: 'IN' },
         alumniOf: { '@type': 'CollegeOrUniversity', name: 'Indian Institute of Information Technology, Design and Management Jabalpur', alternateName: 'IIITDM Jabalpur' },
         hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'B.Tech in Computer Science and Engineering', educationalLevel: "Bachelor's Degree", credentialCategory: 'degree' },
