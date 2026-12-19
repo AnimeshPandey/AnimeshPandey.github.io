@@ -87,6 +87,7 @@ isHome: true
 <section id="work" class="wrap sec" aria-labelledby="work-h">
   {% t "h2", "work.title", 'id="work-h"' %}
   {% t "p", "work.note", 'class="note" id="work-note"' %}
+  <p class="desk-link"><a class="btn line" href="/review-desk/">{% t "span", "work.review" %}</a></p>
   <div id="rows">
     {%- for r in home.results %}
     <details class="row" id="proj-{{ r.id }}" data-b="{{ r.b }}" data-a="{{ r.a }}">

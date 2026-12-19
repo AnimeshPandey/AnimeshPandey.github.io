@@ -359,7 +359,8 @@
     "note": "Antes y después. Medido en Lifesight, en un producto de analítica con muchos datos. Abre uno para ver cómo.",
     "how": "Cómo lo hice",
     "was": "Antes",
-    "now": "Después"
+    "now": "Después",
+    "review": "Revisa un pull request conmigo"
   },
   "results": {
     "ci": {
