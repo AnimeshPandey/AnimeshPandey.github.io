@@ -359,7 +359,8 @@
     "note": "Before, then after. Measured at Lifesight, on a data-heavy analytics product. Open one to see how.",
     "how": "How I did it",
     "was": "Before",
-    "now": "After"
+    "now": "After",
+    "review": "Review a pull request with me"
   },
   "results": {
     "ci": {

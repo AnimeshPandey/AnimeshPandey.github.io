@@ -1,0 +1,57 @@
+---
+layout: layouts/article.njk
+permalink: /review-desk/index.html
+title: 'Review desk'
+titleHtml: 'Review this pull request'
+description: 'A made-up pull request of about 80 lines. Flag the lines you would question, then see what I would block, what I would let go, and why.'
+canonical: https://anmshpndy.com/review-desk/
+---
+<p class="lead">A teammate wants to merge the change below: a React search box that shows results as you type. Some lines have real problems. Some only look like they do.</p>
+<p class="js-only">Tap up to five lines you would question, then compare your review with mine: what I would block, what I would let go, and why.</p>
+<p class="nojs">My comments sit under the lines they are about. With JavaScript on, you can flag lines yourself before you see mine.</p>
+
+<div class="desk" id="desk">
+  <p class="pr-head"><b>Search: show results as you type</b><br><span class="small">2 files, 78 lines added. Made up for this page.</span></p>
+  {%- for f in files %}
+  {%- set short = f.name.split('/') | last %}
+  <h2 class="pr-file"><code>{{ f.name }}</code></h2>
+  <ol class="diff" aria-label="{{ short }}">
+    {%- for l in f.lines %}
+    <li{% if l.p %} data-p="{{ l.p }}"{% endif %}{% if not l.t %} class="blank"{% endif %}{% if l.i %} style="--i:{{ l.i }}"{% endif %}><span class="n">{{ loop.index }}</span><code>{{ l.t | escape }}</code>
+      {%- if l.c %}{% set n = notes[l.c] %}
+      <div class="note-c" data-k="{{ 'block' if n.block else 'let' }}">
+        <p><b>{{ 'Block.' if n.block else 'Let go.' }}</b> {{ n.html | safe }}</p>
+        <p class="small"><a href="/#contact" data-about="{{ short }}, line {{ loop.index }}">Disagree? Tell me why</a></p>
+      </div>
+      {%- endif %}</li>
+    {%- endfor %}
+  </ol>
+  {%- endfor %}
+  <div class="desk-bar js-only">
+    <p id="desk-status" role="status">No lines flagged yet.</p>
+    <button type="button" class="btn" id="desk-show">Show my review</button>
+  </div>
+</div>
+
+<section class="verdict" id="verdict" aria-labelledby="verdict-h">
+  <h2 id="verdict-h">My verdict: request changes</h2>
+  <p>Three things to fix before this merges, and two to let go. The two problems in the effect share one fix, a cleanup that clears the timer and aborts the request:</p>
+<pre><code>  const controller = new AbortController();
+  const timer = setTimeout(() =&gt; {
+    // …
+    fetch(url, { signal: controller.signal })
+      // …
+      .catch((err: Error) =&gt; {
+        if (err.name !== 'AbortError') setError(err.message);
+      });
+  }, DELAY_MS);
+  return () =&gt; {
+    clearTimeout(timer);
+    controller.abort();
+  };
+}, [query]);</code></pre>
+  <p>The label is one more line: <code>&lt;label htmlFor="docs-search"&gt;Search the docs&lt;/label&gt;</code>, with <code>id="docs-search"</code> on the input.</p>
+  <p>Think I got one wrong? That is the point of this page. <a href="/#contact" data-about="the verdict">Tell me which</a>.</p>
+</section>
+
+<script src="/assets/review.js" defer></script>
