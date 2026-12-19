@@ -23,9 +23,10 @@
     document.startViewTransition(apply).ready.catch(function () {});
   };
 
-  function paint(id) {
+  function paint(id, first) {
     root.dataset.theme = id;
-    window.tintBar();
+    // Reading a colour before the first frame forces an early style pass.
+    if (first) requestAnimationFrame(function () { setTimeout(window.tintBar); }); else window.tintBar();
     var choice = stored() || 'auto';
     document.querySelectorAll('[data-theme-control] input').forEach(function (r) { r.checked = r.value === choice; });
   }
@@ -46,5 +47,5 @@
     if (e.target.matches('[data-theme-control] input')) set(e.target.value, e.target.closest('label'));
   });
   window.applyTheme = set;
-  paint(stored() || system());
+  paint(stored() || system(), true);
 })();

@@ -7,6 +7,8 @@ const STATES = ['', 'long', 'missing', 'arabic', 'huge', 'rows', 'slow', 'empty'
 const PAGES = ['/', '/es/', '/hi/', '/how-well-do-you-know-this/', '/streaming-agent-ui-without-chatbot-clipart/', '/fundamentals-of-functional-javascript/', '/contrast-audit/', '/redesign-2026/', '/404.html'];
 
 test.describe('Accessibility', () => {
+  // axe goes in as an inline script, which the page's own policy rightly blocks.
+  test.use({ bypassCSP: true });
   test.skip(({ isMobile }) => isMobile, 'desktop project covers this');
 
   for (const url of PAGES) {

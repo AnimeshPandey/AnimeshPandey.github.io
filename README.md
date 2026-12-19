@@ -47,8 +47,8 @@ flowchart TB
 
 | Layer | Tech |
 |-------|------|
-| **Pages** | Eleventy [`site/`](site/): home, 404 and articles. After the build, `build-locales.js` writes `/es/` and `/hi/`, and `build-markdown.js` writes an `index.md` next to every page |
-| **Styles** | `assets/theme.css` (fonts, six palettes, eight states) → `assets/site.css` (everything else) |
+| **Pages** | Eleventy [`site/`](site/): home, 404 and articles. After the build, `build-locales.js` writes `/es/` and `/hi/`, and `build-markdown.js` writes an `index.md` next to every page, then `build-csp.js` adds each page's Content-Security-Policy |
+| **Styles** | `assets/theme.css` (fonts, six palettes, eight states) → `assets/site.css` (everything else), both inlined into each page's `<style>` so the first paint waits on no request |
 | **Scripts** | `theme.js`, `i18n/i18n.js`, `site.js` on every page; `fit.js`, `break.js`, `home.js`, `contact.js` on the home page; `constellation.js` only when the skills globe is opened |
 | **Type** | Anek, self-hosted and subset. Its width axis is what lets the headline fit any data |
 | **SW** | `sw.js` is a pass-through (no fetch handler); `sw-migrate.js` clears old caches |
