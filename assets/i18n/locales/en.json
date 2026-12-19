@@ -423,5 +423,13 @@
     "title": "Other colours",
     "note": "Pick one, then press a bar again. Each set breaks the page its own way.",
     "legend": "Colours"
+  },
+  "see": {
+    "legend": "See this page as",
+    "typical": "Typical colour vision",
+    "protanopia": "Protanopia (red-blind)",
+    "deuteranopia": "Deuteranopia (green-blind)",
+    "tritanopia": "Tritanopia (blue-blind)",
+    "achromatopsia": "Achromatopsia (no colour)"
   }
 }

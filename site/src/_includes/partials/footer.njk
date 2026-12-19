@@ -19,6 +19,12 @@
     <label><input type="radio" name="lang" value="es" /><span class="name" lang="es">Español</span></label>
     <label><input type="radio" name="lang" value="hi" /><span class="name" lang="hi">हिन्दी</span></label>
   </fieldset>
+  <fieldset class="langs" data-see-control>
+    {% t "legend", "see.legend" %}
+    {%- for k in ["typical", "protanopia", "deuteranopia", "tritanopia", "achromatopsia"] %}
+    <label><input type="radio" name="see" value="{{ k }}"{% if k == "typical" %} checked{% endif %} />{% t "span", "see." + k, 'class="name"' %}</label>
+    {%- endfor %}
+  </fieldset>
   <nav class="foot" {% ta "aria-label", "footer.elsewhere" %}>
     <a href="https://frontendcasebook.com/">Casebook</a>
     <a href="https://anmshpndy.com/frontend-design-mastery/">Frontend Design Mastery</a>

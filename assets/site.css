@@ -23,6 +23,11 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .16em
 code, pre, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 ::selection { background: var(--ink); color: var(--bg); }
+:root { accent-color: var(--ink); scrollbar-color: var(--soft) var(--bg); }
+html[data-see="protanopia"] { filter: url(#see-protanopia); }
+html[data-see="deuteranopia"] { filter: url(#see-deuteranopia); }
+html[data-see="tritanopia"] { filter: url(#see-tritanopia); }
+html[data-see="achromatopsia"] { filter: url(#see-achromatopsia); }
 [hidden] { display: none !important; }
 .defs { position: absolute; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -214,7 +219,7 @@ summary::-webkit-details-marker { display: none; }
 .cards { --on: var(--ink); display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem .6rem; margin-top: 1.25rem; }
 .card { position: relative; display: block; font-size: 1rem; font-weight: 600; font-stretch: 85%; line-height: 1.2; }
 .card input, .langs input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.swatch { display: grid; grid-template-rows: 1fr auto; height: 5.75rem; margin-bottom: .5rem; border: 2px solid var(--on); overflow: hidden; background: var(--tex) var(--bg); background-size: var(--tex-s, auto); color: var(--ink); }
+.swatch { display: grid; grid-template-rows: 1fr auto; min-height: 5.75rem; margin-bottom: .5rem; border: 2px solid var(--on); overflow: hidden; background: var(--tex) var(--bg); background-size: var(--tex-s, auto); color: var(--ink); }
 .swatch b { padding: .5rem .4rem 0; font-size: 2.25rem; line-height: .84; font-weight: 640; font-stretch: 75%; }
 .swatch .tc { height: 2.25rem; }
 .card .name { border-radius: 2px; }
@@ -389,7 +394,7 @@ kbd { display: inline-block; min-width: 1.7em; padding: .1em .4em; border: 1.5px
   .me img { float: none; width: 8rem; height: 8rem; margin: 0; }
   .cards { grid-template-columns: repeat(7, 1fr); }
   .card { font-size: 1.125rem; font-stretch: 100%; }
-  .swatch { height: 9rem; }
+  .swatch { min-height: 9rem; }
   .prose { font-size: 1.1875rem; }
 }
 @container sec (min-width: 78rem) { .bars > span { --t: 460px; } }
