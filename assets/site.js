@@ -13,6 +13,12 @@
     window.toast.timer = setTimeout(function () { el.classList.remove('show'); }, 2600);
   };
 
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches('[data-see-control] input')) return;
+    var v = e.target.value, d = document.documentElement;
+    if (v === 'typical') delete d.dataset.see; else d.dataset.see = v;
+  });
+
   /* Dialogs */
   document.querySelectorAll('dialog').forEach(function (d) {
     var began = false;

@@ -423,5 +423,13 @@
     "title": "Otros colores",
     "note": "Elige uno y vuelve a pulsar una barra. Cada paleta rompe la página a su manera.",
     "legend": "Colores"
+  },
+  "see": {
+    "legend": "Ver esta página como",
+    "typical": "Visión del color típica",
+    "protanopia": "Protanopía (sin rojo)",
+    "deuteranopia": "Deuteranopía (sin verde)",
+    "tritanopia": "Tritanopía (sin azul)",
+    "achromatopsia": "Acromatopsia (sin color)"
   }
 }

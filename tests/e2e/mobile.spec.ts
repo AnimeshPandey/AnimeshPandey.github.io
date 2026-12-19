@@ -64,7 +64,7 @@ test.describe('Language switch', () => {
 
   test('the pressed control stays put while the copy reflows', async ({ page }) => {
     await page.goto('/');
-    const group = page.locator('.langs');
+    const group = page.locator('[data-lang-control]');
     await group.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     for (const lang of ['hi', 'es', 'en']) {
       await page.waitForTimeout(300);
