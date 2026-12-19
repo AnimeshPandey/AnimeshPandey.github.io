@@ -119,7 +119,7 @@ test.describe('Detail on demand', () => {
       await expect(img).toHaveAttribute('alt', /\S/);
       const before = await img.boundingBox();
       await img.scrollIntoViewIfNeeded();
-      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(200);
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth >= el.getBoundingClientRect().width * devicePixelRatio)).toBe(true);
       const after = await img.boundingBox();
       expect([Math.round(after!.width), Math.round(after!.height)]).toEqual([Math.round(before!.width), Math.round(before!.height)]);
     }

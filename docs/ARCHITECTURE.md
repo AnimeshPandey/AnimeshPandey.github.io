@@ -6,7 +6,7 @@
 
 1. Templates in `site/src/` read their text from `assets/i18n/locales/en.json` through two shortcodes: `{% t "p", "key" %}` writes an element, `{% ta "aria-label", "key" %}` writes an attribute. A missing key fails the build.
 2. `site/src/_data/home.js` holds the home page's facts and builds the structured data from them.
-3. After Eleventy finishes, `site/build-locales.js` writes `/es/` and `/hi/` (text, meta tags, structured data, `hreflang`), and `site/build-markdown.js` writes `index.md` beside each page.
+3. After Eleventy finishes, `site/build-locales.js` writes `/es/` and `/hi/` (text, meta tags, structured data, `hreflang`), and `site/build-markdown.js` writes `index.md` beside each page. Last, `site/build-csp.js` adds a Content-Security-Policy meta tag to every page, with a hash for each of its inline scripts; `tests/static/assert-csp.mjs` fails the deploy if a script and its hash drift apart.
 4. CI builds the resume from LaTeX, stamps `__AP_BUILD_ID__`, minifies the scripts, runs the static tests, injects the two secrets and deploys.
 
 Everything readable is in the HTML. Without JavaScript the page still reads, folds and links; the bars, the handle and the typing field are hidden.

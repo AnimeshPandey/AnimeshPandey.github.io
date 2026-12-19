@@ -20,7 +20,7 @@
   },
   "recruiter": {
     "title": "Resumen de 60 segundos",
-    "email": "Email",
+    "email": "Escríbeme",
     "copyBrief": "Copiar resumen",
     "honesty": "Creado a partir del contenido público de este portfolio. No interviene ningún modelo de IA en vivo."
   },
@@ -32,7 +32,7 @@
     "writing": {
       "pipeline": "En preparación",
       "pipelineNote": "Ensayos en progreso, sobre temas de ingeniería frontend en producción.",
-      "pipelineFooter": "Comparto borradores con ingenieros que trabajan en problemas parecidos. <a href=\"#contact\">Escríbeme</a> si quieres uno.",
+      "pipelineFooter": "Comparto borradores con ingenieros que trabajan en problemas parecidos. <a href=\"#contact\">Salúdame</a> si quieres uno.",
       "title": "Escritos"
     },
     "experience": {

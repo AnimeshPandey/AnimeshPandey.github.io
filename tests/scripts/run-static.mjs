@@ -23,6 +23,7 @@ const scripts = [
   'assert-no-hardcoded-metrics.mjs',
   'assert-no-em-dashes.mjs',
   'assert-no-raw-colours.mjs',
+  'assert-csp.mjs',
 ];
 
 let failed = 0;

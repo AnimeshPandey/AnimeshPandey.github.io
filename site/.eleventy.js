@@ -24,6 +24,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addShortcode('t', (tag, key, attrs) => `<${tag}${attrs ? ' ' + attrs : ''} data-i18n${/[<&]/.test(text(key)) ? '-html' : ''}="${key}">${text(key)}</${tag}>`);
   eleventyConfig.addShortcode('ta', (attr, key) => `data-i18n-attr="${attr}" data-i18n="${key}" ${attr}="${text(key).replace(/"/g, '&quot;')}"`);
 
+  // Inline, so the first paint waits on no second request.
+  eleventyConfig.addShortcode('css', (f) => fs.readFileSync(path.join(root, 'assets', f), 'utf8'));
   eleventyConfig.addFilter('isoDate', (d) => new Date(d).toISOString().slice(0, 10));
   eleventyConfig.addFilter('longDate', (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }));
   eleventyConfig.addFilter('rfc822', (d) => new Date(d).toUTCString());
@@ -31,7 +33,7 @@ module.exports = function (eleventyConfig) {
     api.getAll().filter((p) => p.data.publishedAt && !p.data.noindex)
       .sort((a, b) => new Date(b.data.publishedAt) - new Date(a.data.publishedAt)));
 
-  eleventyConfig.on('eleventy.after', ({ dir }) => { require('./build-locales')(dir.output); require('./build-markdown')(dir.output); });
+  eleventyConfig.on('eleventy.after', ({ dir }) => { require('./build-locales')(dir.output); require('./build-markdown')(dir.output); require('./build-csp')(dir.output); });
 
   eleventyConfig.addPassthroughCopy({ '../assets': 'assets' });
   eleventyConfig.addPassthroughCopy({ '../favicon.svg': 'favicon.svg' });

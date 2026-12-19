@@ -1,4 +1,5 @@
 const BOOK = 'https://frontendcasebook.com/book/';
+const TRACK = { react: 'React', javascript: 'JavaScript', accessibility: 'Accessibility', 'performance-cwv': 'Performance', 'state-architecture': 'State architecture', security: 'Security', 'ai-frontend-integration': 'AI frontend integration', 'agent-architecture': 'Agent architecture' };
 const CHAPTER = {
   'key-prop-identity': '30-react-keys-lists-effects',
   'closure-stale-state': '02-event-loop',
@@ -22,6 +23,7 @@ module.exports = async () => {
       receipts[`https://frontendcasebook.com/${slug}/`] = {
         more: items.filter((i) => i.tags.includes(track)).length - 1,
         track: `https://frontendcasebook.com/cases/?track=${track}`,
+        trackName: TRACK[track] || track,
         chapter: `${BOOK}${chapter}/`,
         num: chapter.slice(0, chapter.indexOf('-')),
       };

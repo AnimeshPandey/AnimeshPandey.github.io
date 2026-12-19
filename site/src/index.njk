@@ -118,7 +118,7 @@ isHome: true
       <h3><a href="https://frontendcasebook.com/" data-odd>The Frontend Casebook</a></h3>
       <p class="num" id="case-count">{{ casebook.count or 233 }}</p>
       {% t "p", "open.casebook" %}
-      <img class="cover" src="/assets/img/casebook-case-288.webp" width="288" height="384" loading="lazy" decoding="async" {% ta "alt", "open.coverCasebook" %} />
+      <img class="cover" src="/assets/img/casebook-case-288.webp" srcset="/assets/img/casebook-case-192.webp 192w, /assets/img/casebook-case-288.webp 288w" sizes="(min-width: 53rem) 10rem, 6.5rem" width="288" height="384" loading="lazy" decoding="async" {% ta "alt", "open.coverCasebook" %} />
       <div class="marks" id="marks" aria-hidden="true">{% for m in home.marks %}<i style="--n:{{ m[1] }}" data-t="{{ m[0] }}"></i>{% endfor %}</div>
       <p class="marks-cap small" aria-hidden="true">{% t "span", "open.marks" %}<span lang="en" hidden></span></p>
     </article>
@@ -128,7 +128,7 @@ isHome: true
           <h3><a href="https://anmshpndy.com/frontend-design-mastery/" data-odd>Frontend Design Mastery</a></h3>
           <p class="num">143</p>
           {% t "p", "open.book" %}
-          <img class="cover" src="/assets/img/fdm-cover-288.webp" width="288" height="384" loading="lazy" decoding="async" {% ta "alt", "open.coverBook" %} />
+          <img class="cover" src="/assets/img/fdm-cover-288.webp" srcset="/assets/img/fdm-cover-192.webp 192w, /assets/img/fdm-cover-288.webp 288w" sizes="(min-width: 53rem) 10rem, 6.5rem" width="288" height="384" loading="lazy" decoding="async" {% ta "alt", "open.coverBook" %} />
         </div>
         <div class="face back" inert>
           <ol lang="en">{% for c in home.toc %}<li>{{ c }}</li>{% endfor %}</ol>
@@ -186,7 +186,7 @@ isHome: true
     {% t "h3", "skills.groups." + g.key %}
     <ul>
       {%- for s in g.items %}
-      <li>{% if s[3] %}{% t "a", "skills.items." + s[0], 'href="' + s[1] + '"' %}{% else %}<a href="{{ s[1] }}" lang="en">{{ s[0] }}</a>{% endif %} {% t "small", "skills.proof." + s[2] %}{% set r = casebook.receipts[s[1]] %}{% if r %} <small class="more-proof"><a href="{{ r.track }}">{{ r.more }} {% t "span", "skills.moreCases" %}</a> · <a href="{{ r.chapter }}">{% t "span", "skills.bookChapter" %} {{ r.num }}</a></small>{% endif %}</li>
+      <li>{% if s[3] %}{% t "a", "skills.items." + s[0], 'href="' + s[1] + '"' %}{% else %}<a href="{{ s[1] }}" lang="en">{{ s[0] }}</a>{% endif %} {% t "small", "skills.proof." + s[2] %}{% set r = casebook.receipts[s[1]] %}{% if r %} <small class="more-proof"><a href="{{ r.track }}">{{ r.more }} {% t "span", "skills.moreCases" %}<span class="vh" lang="en"> ({{ r.trackName }} track)</span></a> · <a href="{{ r.chapter }}">{% t "span", "skills.bookChapter" %} {{ r.num }}</a></small>{% endif %}</li>
       {%- endfor %}
     </ul>
   </div>
@@ -202,7 +202,7 @@ isHome: true
     <h3>{% if p.title %}<a href="{{ p.url }}">{{ p.title | safe }}</a>{% else %}{% t "a", "writing.article." + p.key + ".title", 'href="' + p.url + '"' %}{% endif %}</h3>
     {% t "p", "writing.article." + p.key + ".excerpt" %}
     <p class="small"><time datetime="{{ p.date[0] }}">{{ p.date[1] }}</time>, {{ p.min }}
-      {% t "span", "writing.minRead" %}{% if p.on %}, {{ p.on }}{% endif %}{% if p.also %}. {% t "span", "writing.alsoOn" %} {% for a in p.also %}<a href="{{ a[1] }}">{{ a[0] }}</a>{{ ", " if not loop.last }}{% endfor %}{% endif %}</p>
+      {% t "span", "writing.minRead" %}{% if p.on %}, {{ p.on }}{% endif %}{% if p.also %}. {% t "span", "writing.alsoOn" %} {% for a in p.also %}<a href="{{ a[1] }}">{{ a[0] }}<span class="vh">, </span>{% if p.title %}<span class="vh">{{ p.title | striptags }}</span>{% else %}{% t "span", "writing.article." + p.key + ".title", 'class="vh"' %}{% endif %}</a>{{ ", " if not loop.last }}{% endfor %}{% endif %}</p>
   </article>
   {%- endfor %}
   <details class="fold">
