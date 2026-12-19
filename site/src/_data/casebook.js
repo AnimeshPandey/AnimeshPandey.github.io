@@ -1,5 +1,5 @@
 const BOOK = 'https://frontendcasebook.com/book/';
-const TRACK = { react: 'React', javascript: 'JavaScript', accessibility: 'Accessibility', 'performance-cwv': 'Performance', 'state-architecture': 'State architecture', security: 'Security', 'ai-frontend-integration': 'AI frontend integration', 'agent-architecture': 'Agent architecture' };
+const DATA = 'https://frontendcasebook.com/data/';
 const CHAPTER = {
   'key-prop-identity': '30-react-keys-lists-effects',
   'closure-stale-state': '02-event-loop',
@@ -12,23 +12,30 @@ const CHAPTER = {
   'mcp-host-client-server': '93-agent-protocol-landscape',
 };
 
-// ponytail: build-time read; offline builds drop the receipt counts and keep the stored case count.
+// ponytail: build-time read of the Casebook's public data (docs/contracts there); offline builds drop the receipts.
+const get = async (file) => {
+  const r = await fetch(DATA + file, { signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error(`${file}: ${r.status}`);
+  return r.json();
+};
+
 module.exports = async () => {
   try {
-    const { items } = await (await fetch('https://frontendcasebook.com/feed.json', { signal: AbortSignal.timeout(8000) })).json();
+    const [{ cases }, { tracks }] = await Promise.all([get('cases.json'), get('tracks.json')]);
     const receipts = {};
     for (const [slug, chapter] of Object.entries(CHAPTER)) {
-      const track = items.find((i) => i.url.endsWith(`/${slug}/`))?.tags[0];
-      if (!track) continue;
-      receipts[`https://frontendcasebook.com/${slug}/`] = {
-        more: items.filter((i) => i.tags.includes(track)).length - 1,
-        track: `https://frontendcasebook.com/cases/?track=${track}`,
-        trackName: TRACK[track] || track,
+      const c = cases.find((x) => x.slug === slug);
+      const t = c && tracks.find((x) => x.id === c.track);
+      if (!t) continue;
+      receipts[c.url] = {
+        more: t.liveCases - 1,
+        track: t.url,
+        trackName: t.label,
         chapter: `${BOOK}${chapter}/`,
         num: chapter.slice(0, chapter.indexOf('-')),
       };
     }
-    return { receipts, count: items.length };
+    return { receipts, count: cases.length };
   } catch {
     return { receipts: {} };
   }
