@@ -25,7 +25,7 @@ Personal portfolio and technical writing — static site deployed via GitHub Pag
 ```mermaid
 flowchart TB
   subgraph sources [Source]
-    SiteEleventy[site/ Eleventy: home, 404, articles]
+    SiteEleventy[site/ Eleventy: home, 404, articles, review desk]
     Assets[assets/ shared static]
   end
   subgraph ci [GitHub Actions]
@@ -47,7 +47,7 @@ flowchart TB
 
 | Layer | Tech |
 |-------|------|
-| **Pages** | Eleventy [`site/`](site/): home, 404 and articles. After the build, `build-locales.js` writes `/es/` and `/hi/`, and `build-markdown.js` writes an `index.md` next to every page, then `build-csp.js` adds each page's Content-Security-Policy |
+| **Pages** | Eleventy [`site/`](site/): home, 404, articles and the review desk (`site/src/review-desk/`, a made-up pull request to review; its script is `assets/review.js`). After the build, `build-locales.js` writes `/es/` and `/hi/`, and `build-markdown.js` writes an `index.md` next to every page, then `build-csp.js` adds each page's Content-Security-Policy |
 | **Styles** | `assets/theme.css` (fonts, six palettes, eight states) → `assets/site.css` (everything else), both inlined into each page's `<style>` so the first paint waits on no request |
 | **Scripts** | `theme.js`, `i18n/i18n.js`, `site.js` on every page; `fit.js`, `break.js`, `home.js`, `contact.js` on the home page; `constellation.js` only when the skills globe is opened |
 | **Type** | Anek, self-hosted and subset. Its width axis is what lets the headline fit any data |
