@@ -182,7 +182,7 @@ function ask(i, r) {
   const dl = el('dl', 'facts');
   for (const [k, v] of Object.entries(input)) {
     const row = el('div');
-    row.append(el('dt', null, LABELS[k] ?? k), el('dd', null, k === 'fareChange' && Number.isFinite(v) ? money(v) : typeof v === 'number' ? num(v) : String(v)));
+    row.append(el('dt', null, LABELS[k] ?? k), el('dd', typeof v === 'number' ? 'n' : null, k === 'fareChange' && Number.isFinite(v) ? money(v) : typeof v === 'number' ? num(v) : String(v)));
     dl.append(row);
   }
   const acts = el('p', 'acts'), yes = el('button', 'btn', 'Approve'), no = el('button', 'btn line', 'Decline');
@@ -194,7 +194,7 @@ function ask(i, r) {
   what.setAttribute('role', 'group');
   what.setAttribute('aria-labelledby', id);
   r.asking = { i, c, what, said, state: 'open' };
-  announce(`The agent needs your OK: ${title.textContent}`);
+  announce('The agent needs your OK before it acts.');
 }
 
 function decide(r, yes) {
@@ -231,11 +231,11 @@ function finish(r, error) {
   const dl = el('dl', 'facts');
   for (const [k, v] of rows) {
     const row = el('div');
-    row.append(el('dt', null, k), el('dd', null, v));
+    row.append(el('dt', null, k), el('dd', k === 'Fare change' ? 'n' : null, v));
     dl.append(row);
   }
   add('Receipt', 'receipt', dl, el('p', 'small', d.yes ? (c?.data ? 'Taken from the booking system’s reply, not from what the agent said.' : 'The booking system’s reply could not be read. Check the booking before you travel.') : 'Nothing was changed.'));
-  announce(d.yes ? `Done. Moved to the ${c?.data?.sailing ?? 'new sailing'}.` : 'Done. Nothing was changed.');
+  announce(d.yes ? 'Done. The booking was moved.' : 'Done. Nothing was changed.');
 }
 
 function stop(r) {
@@ -272,4 +272,7 @@ root.addEventListener('click', (e) => {
 root.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && go.dataset.mode === 'stop') { e.preventDefault(); stop(run); }
 });
+const req = $('ac-req');
+req.textContent = tape.input;
+if (req.scrollHeight > req.clientHeight + 1) Object.assign(req, { tabIndex: 0, ariaLabel: 'Your message' });
 if (matchMedia('(min-width: 64rem)').matches) $('ac-events').open = true;
