@@ -43,23 +43,23 @@ canonical: https://anmshpndy.com/agent-console/
 <dl class="faults-how">
   <div>
     <dt>Drop the line</dt>
-    <dd>The stream stops halfway through a sentence. The screen keeps the text, waits a second and asks to carry on after the last event it showed. The agent sends a few of those events again, as real servers do after a reconnect, so every event carries a number and the screen skips any number it has already seen. No letter is lost or shown twice. With many people on one server, that wait has to grow and vary: <a href="https://frontendcasebook.com/websocket-reconnect/">reconnect with backoff</a>.</dd>
+    <dd>The stream stops halfway through a sentence. The screen keeps the text, reconnects after a second and asks for everything after the last event it showed. Every event carries a number, so the few that come twice are skipped: no letter is lost or shown twice. With many people on one server, that wait has to grow and vary: <a href="https://frontendcasebook.com/websocket-reconnect/">reconnect with backoff</a>.</dd>
   </div>
   <div>
     <dt>Slow tool</dt>
-    <dd>Each tool call shows its name, what it was asked and how long it has been running. After three seconds the screen says so in words, and Stop keeps working. Before the approval, stopping is safe and the screen says nothing was changed. More on <a href="https://frontendcasebook.com/tool-call-panel-transparency/">tool-call panels people trust</a>.</dd>
+    <dd>Each tool call shows its name, what it was asked and how long it has run. At three seconds the screen says so in words. Stop always works, and before the approval it can say truthfully that nothing changed. More on <a href="https://frontendcasebook.com/tool-call-panel-transparency/">tool-call panels people trust</a>.</dd>
   </div>
   <div>
     <dt>Junk reply</dt>
-    <dd>Every tool reply is checked against the shape the screen expects before anything is drawn from it. An error page is shown as plain text, never as HTML, and nothing on screen claims a sailing it did not get. The agent asks the tool again. More on <a href="https://frontendcasebook.com/tool-schema-validation-zod/">tool schemas the UI can render</a>.</dd>
+    <dd>Every tool reply is checked against the shape the screen expects. An error page is shown as plain text, never as HTML, nothing is drawn from it, and the agent asks again. More on <a href="https://frontendcasebook.com/tool-schema-validation-zod/">tool schemas the UI can render</a>.</dd>
   </div>
   <div>
     <dt>Press twice</dt>
-    <dd>Send turns into Stop the moment it is pressed, so the second tap of a double tap would stop the run it just started. A press that lands within 400 ms of the button changing is ignored, and an approval can be decided only once. The server needs the same care: <a href="https://frontendcasebook.com/idempotency-retry/">idempotent retries</a>.</dd>
+    <dd>Send becomes Stop as soon as it is pressed, so the second tap of a double tap would stop the new run. A press within 400 ms of the button changing is ignored, and an approval counts once. The server needs <a href="https://frontendcasebook.com/idempotency-retry/">idempotent retries</a> too.</dd>
   </div>
   <div>
     <dt>Decline</dt>
-    <dd>The approval card is drawn from the tool call’s own arguments, not from the agent’s sentence, so what you approve is what would run. Saying no changes nothing, and the receipt says so. A receipt after a yes comes from the booking system’s reply, not from what the agent says it did. More on <a href="https://frontendcasebook.com/human-approval-gate-deploy/">approval gates</a>.</dd>
+    <dd>The approval card is drawn from the tool call’s own arguments, not the agent’s sentence, so what you approve is what would run. Saying no changes nothing, and the receipt says so. After a yes, the receipt comes from the booking system’s reply, not the agent’s words. More on <a href="https://frontendcasebook.com/human-approval-gate-deploy/">approval gates</a>.</dd>
   </div>
 </dl>
 
