@@ -361,7 +361,8 @@
     "was": "Before",
     "now": "After",
     "review": "Review a pull request with me",
-    "agent": "Break an agent"
+    "agent": "Break an agent",
+    "stress": "Break any page"
   },
   "results": {
     "ci": {

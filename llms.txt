@@ -46,6 +46,7 @@ Animesh's open book of runnable frontend system design: TypeScript demos, challe
 - [Redesign 2026: before and after](https://anmshpndy.com/redesign-2026/) (2026): what the site redesign changed, with measured page height, bytes, LCP, CLS and INP for both versions
 - [Review desk](https://anmshpndy.com/review-desk/) (2026): a made-up 78-line React pull request; flag the lines you would question, then see which I would block, which I would let go, and why
 - [Break this agent](https://anmshpndy.com/agent-console/) (2026): a scripted agent (not a live model) rebooks a cancelled ferry; turn on faults (dropped line, slow tool, junk reply, double press) or decline its request, and see how the screen recovers
+- [Break any page](https://anmshpndy.com/break-any-page/) (2026): a bookmarklet and console snippet that fill a page you own with worst-case data (long and unbroken text, Arabic, emoji, huge and negative numbers, broken images, empty and 1,000-item lists), then list what spilled, overlapped or got cut off. It makes no requests.
 - RSS feed: https://anmshpndy.com/feed.xml
 
 ## For AI assistants

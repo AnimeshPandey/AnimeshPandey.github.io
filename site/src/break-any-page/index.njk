@@ -1,0 +1,52 @@
+---
+layout: layouts/article.njk
+permalink: /break-any-page/index.html
+title: 'Stress bookmarklet'
+titleHtml: 'Break any page'
+description: 'A bookmarklet that fills a page you own with worst-case data: long names, Arabic, emoji, huge numbers, broken images, empty and thousand-item lists. Then it lists what spilled, overlapped or got cut off. It sends nothing anywhere.'
+canonical: https://anmshpndy.com/break-any-page/
+---
+<p class="lead">The worst-case data I test this site with, for any page you own. One click fills the page with long names, unbroken tokens, Arabic and emoji, huge and negative numbers, broken images, and lists that are empty or a thousand items long. Then it lists what spilled, overlapped or got cut off.</p>
+<p class="scripted"><b>It sends nothing anywhere.</b> The script makes no requests: images become <code>data:,</code>, lists that hold frames or video are only emptied, never copied, and the report stays on your screen and in your console. Click it again, or press Put the page back, to undo every change. The page then loads its own images again, the way it did the first time.</p>
+
+<h2>Install it</h2>
+<p class="acts install"><a class="btn" id="bm" href="{{ stress.href }}">Break any page</a></p>
+<p>Drag the button to your bookmarks bar. Then open a page you own and click the bookmark.</p>
+<p>No bookmarks bar, or a page whose security policy blocks bookmarklets, this one included? Paste the snippet into the browser console instead. On a phone, save any bookmark, then replace its address with the copied bookmarklet.</p>
+<p class="acts js-only"><button type="button" class="btn line" data-copy="snippet">Copy the console snippet</button><button type="button" class="btn line" data-copy="href">Copy the bookmarklet</button></p>
+<p class="small status" id="bm-note" role="status"></p>
+<details class="snippet">
+  <summary><span class="more"><span>Read the snippet first</span></span></summary>
+  <pre tabindex="0" aria-label="The console snippet"><code>{{ stress.snippet }}</code></pre>
+</details>
+
+<h2>Try it here</h2>
+<p>A made-up crew list, built the way many lists are: names and numbers that never wrap, and roles in a pill that clips. With the data it was designed for, it looks fine.</p>
+<div class="sd" id="demo">
+  <h3>Tonight’s crew</h3>
+  <p class="sd-find"><label for="sd-q">Find crew</label> <input id="sd-q" type="search" value="Ana" /></p>
+  <ul class="sd-list">
+    <li><img src="/assets/stress/crew.svg" alt="" width="40" height="40" /><span class="sd-name">Ana Ruiz</span><span class="sd-role">Captain</span><span class="sd-n">12 sailings</span></li>
+    <li><img src="/assets/stress/crew.svg" alt="" width="40" height="40" /><span class="sd-name">Tom Hale</span><span class="sd-role">Deckhand</span><span class="sd-n">9 sailings</span></li>
+    <li><img src="/assets/stress/crew.svg" alt="" width="40" height="40" /><span class="sd-name">Li Wei</span><span class="sd-role">Engineer</span><span class="sd-n">15 sailings</span></li>
+  </ul>
+  <p class="sd-total">3 crew, 36 sailings this week</p>
+</div>
+<div class="acts js-only sd-acts">
+  <button type="button" class="btn" id="sd-run">Break it</button>
+  <label class="fault"><input type="checkbox" role="switch" id="sd-fix" /><span><b>Fixed CSS</b> <span class="small">Rows that shrink, long words that break, pills that wrap.</span></span></label>
+</div>
+
+<h2>What it changes</h2>
+<dl class="faults-how">
+  <div><dt>Text</dt><dd>Each piece of text gets one of four: an 85-character name added, an 83-character email address with no spaces in its place, Arabic before it, or emoji and Hindi before it.</dd></div>
+  <div><dt>Numbers</dt><dd>Each number becomes 123,456,789,012, −98,765,432,109.99 or 0, in turn.</dd></div>
+  <div><dt>Images</dt><dd>Every image breaks. An image with no alt text is reported, because nothing stands in for it.</dd></div>
+  <div><dt>Lists</dt><dd>The first list gets 1,000 copies of its own items, the next is emptied, and so on down the page.</dd></div>
+  <div><dt>Text fields</dt><dd>Each one gets more than 400 characters of the same mix, as if typed.</dd></div>
+</dl>
+
+<h2>What it reports</h2>
+<p>The checks that guard this site in its own tests, from <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/blob/main/tests/lib/layout-audit.js">layout-audit.js</a>: a page that scrolls sideways, text past the edge of the screen, text on text, text cut off by its box, words broken into a column of letters, and hints cut short. On a touch screen it also reports targets under 44 px. It checks the width your window has now, so narrow it and press Check again. It cannot see inside frames or other shadow roots.</p>
+<script src="/break-any-page/stress.js?v=__AP_BUILD_ID__"></script>
+<script type="module" src="/assets/stress/page.js?v=__AP_BUILD_ID__"></script>
