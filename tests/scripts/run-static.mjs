@@ -24,6 +24,7 @@ const scripts = [
   'assert-no-em-dashes.mjs',
   'assert-no-raw-colours.mjs',
   'assert-csp.mjs',
+  'assert-no-contact-in-jsonld.mjs',
 ];
 
 let failed = 0;
