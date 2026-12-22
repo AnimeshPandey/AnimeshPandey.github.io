@@ -56,7 +56,7 @@ html[data-see="achromatopsia"] { filter: url(#see-achromatopsia); }
 .big > .line { display: block; width: max-content; }
 .big br { display: none; }
 .big .bn { display: inline; }
-.big[dir="rtl"] { letter-spacing: 0; }
+.big[dir="rtl"], .ruler[dir="rtl"] { letter-spacing: 0; }
 @container fit (min-width: 448px) {
   .big { height: 36cqi; }
   .big > span { font-size: calc(var(--m) * 1cqi); font-stretch: calc(var(--mw) * 1%); }
