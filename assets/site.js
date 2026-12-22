@@ -32,13 +32,15 @@
   function openDialog(id) { var d = $(id); if (d && !document.querySelector('dialog[open]')) d.showModal(); }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-dialog]');
-    if (b) return openDialog(b.dataset.dialog);
+    // Safari never focuses a tapped button, so the dialog would hand focus back to the page.
+    if (b) { b.focus({ preventScroll: true }); return openDialog(b.dataset.dialog); }
     var r = e.target.closest('[data-resume]'), box = $('resume-preview');
     if (!r || e.metaKey || e.ctrlKey || e.shiftKey || matchMedia('(pointer: coarse)').matches || navigator.pdfViewerEnabled === false) return;
     e.preventDefault();
     var frame = box.querySelector('iframe'), open = document.querySelector('dialog[open]');
     if (!frame.src) frame.src = frame.dataset.src;
     if (open) open.close();
+    r.focus({ preventScroll: true });
     box.showModal();
   });
   if (/[?&](brief|recruiter)=1/.test(location.search)) openDialog('brief');
