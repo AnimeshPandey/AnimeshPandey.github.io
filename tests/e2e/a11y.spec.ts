@@ -49,6 +49,44 @@ test.describe('Accessibility', () => {
     });
   }
 
+  test('a typed headline keeps the hero controls readable in every theme', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.locator('#own').fill('أشخاص مشغولون جدا');
+    await page.locator('#own').blur();
+    await expect(page.locator('html')).toHaveAttribute('data-break', 'own');
+    await page.addScriptTag({ content: axeSource });
+    await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
+    const found: string[] = [];
+    for (const theme of THEMES) {
+      await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+      const { violations } = await page.evaluate(() => (window as any).axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] } }));
+      for (const v of violations) for (const n of v.nodes.slice(0, 3)) found.push(`[${theme}] ${v.id}: ${n.target.join(' ')}`);
+      // axe files text the same colour as its background under "incomplete", not as a violation.
+      found.push(...(await page.evaluate((t) => {
+        const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+        const lum = (c: string) => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 1, 1); ctx.fillStyle = c; ctx.fillRect(0, 0, 1, 1); return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0); };
+        const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+        const under = (el: Element | null) => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (!/^rgba\(.*,\s*0\)$/.test(c) && c !== 'transparent') return c; } return '#fff'; };
+        const brief = [...document.querySelectorAll('#hero button')].find((b) => /60-second/.test(b.textContent!))!;
+        const out: string[] = [];
+        for (const [name, el, edge] of [['brief', brief, false], ['email', document.querySelector('#hero a[href^="mailto"]')!, true], ['typed text', document.getElementById('own')!, false], ['input rule', document.querySelector('#hero .own')!, true]] as const) {
+          const cs = getComputedStyle(el), text = ratio(cs.color, under(el)), rule = ratio(cs.borderBottomColor, under(el.parentElement));
+          if (text < 4.5) out.push(`[${t}] ${name} text ${text.toFixed(2)}:1`);
+          if (edge && (cs.borderBottomStyle === 'none' || rule < 3)) out.push(`[${t}] ${name} border ${cs.borderBottomStyle} ${rule.toFixed(2)}:1`);
+        }
+        const input = document.getElementById('own')!, box = input.parentElement!;
+        input.focus();
+        const ring = getComputedStyle(box);
+        if (ring.outlineStyle === 'none' || ratio(ring.outlineColor, under(box.parentElement)) < 3) out.push(`[${t}] input focus ring ${ring.outlineStyle}`);
+        input.blur();
+        return out;
+      }, theme)));
+    }
+    expect(found, found.join('\n')).toEqual([]);
+  });
+
   for (const width of [1440, 375]) {
     for (const url of PAGES) {
       test(`keyboard walk: ${url} at ${width}px, every stop is on screen, uncovered and ringed, with no trap`, async ({ page }) => {
