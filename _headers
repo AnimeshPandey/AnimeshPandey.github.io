@@ -1,4 +1,5 @@
-# GitHub Pages / CDN hints — HTML always revalidate; hashed query strings on CSS/JS
+# GitHub Pages ignores this file: it serves every path with Cache-Control: max-age=600.
+# These rules apply only on a host that reads _headers (Netlify, Cloudflare Pages).
 /*.html
   Cache-Control: max-age=0, must-revalidate
 
