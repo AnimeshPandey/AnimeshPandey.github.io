@@ -38,7 +38,7 @@
 [data-break="slow"] { --bg: var(--slow); --ink: var(--slow-i); --tone: var(--slow); }
 [data-break="empty"] { --bg: var(--empty); --ink: var(--empty-i); --tone: var(--empty); }
 /* Dark keeps its page and colours the words instead. */
-[data-theme="dark"][data-break]:not([data-break="empty"]) { --bg: var(--page); --ink: var(--tone); }
+[data-theme="dark"][data-break]:not([data-break="empty"]) { --bg: var(--page); --ink: var(--tone, var(--text)); }
 [data-theme="blueprint"][data-break="long"] { --tex: var(--long-p); }
 [data-theme="blueprint"][data-break="missing"] { --tex: var(--missing-p); }
 [data-theme="blueprint"][data-break="arabic"] { --tex: var(--arabic-p); }
