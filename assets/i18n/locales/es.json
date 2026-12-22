@@ -360,7 +360,8 @@
     "how": "Cómo lo hice",
     "was": "Antes",
     "now": "Después",
-    "review": "Revisa un pull request conmigo"
+    "review": "Revisa un pull request conmigo",
+    "agent": "Rompe un agente"
   },
   "results": {
     "ci": {

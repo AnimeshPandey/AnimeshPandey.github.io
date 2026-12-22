@@ -1,0 +1,69 @@
+---
+layout: layouts/article.njk
+permalink: /agent-console/index.html
+title: 'Agent console'
+titleHtml: 'Break this agent'
+description: 'A scripted agent rebooks a cancelled ferry. Drop its line, slow a tool, feed it junk, press twice or say no, and watch the screen recover.'
+canonical: https://anmshpndy.com/agent-console/
+---
+<p class="lead">An agent is moving a passenger off a cancelled 18:40 ferry. It streams its answer, looks things up with tools, asks before it changes anything and hands over a receipt. Your job is to break it.</p>
+<p class="scripted"><b>This agent is a script, not a live model.</b> It plays the same recorded events every time, so each fault does the same thing on every run. The booking, sailings and fares are made up.</p>
+<p class="js-only">Press <b>Send</b> for a clean run. Then turn on a fault, before or during a run, and send again.</p>
+<p class="nojs">The console needs JavaScript. What each fault does, and how the screen deals with it, is written out below.</p>
+
+<div class="console js-only" id="console">
+  <div class="screen">
+    <div class="talk-box">
+      <ol class="talk" id="ac-talk" tabindex="0" aria-label="Conversation with the agent">
+        <li class="idle"><p>Press Send. The agent will find your booking, check the sailings left tonight, ask your OK before it moves you and give you a receipt, all in this box.</p></li>
+      </ol>
+      <button type="button" class="btn jump" id="ac-jump" hidden>Jump to latest</button>
+    </div>
+    <div class="compose">
+      <p class="req"><span class="small">Your message</span> <span id="ac-req">My 18:40 ferry was cancelled. Put me on the next one.</span></p>
+      <button type="button" class="btn" id="ac-go" data-act="go" data-mode="send">Send</button>
+    </div>
+  </div>
+  <p id="ac-status" class="small status" role="status"></p>
+  <fieldset class="faults">
+    <legend>Break it</legend>
+    <label class="fault"><input type="checkbox" role="switch" name="fault" value="drop" /><span><b>Drop the line</b> <span class="small">The connection drops partway through a sentence.</span></span></label>
+    <label class="fault"><input type="checkbox" role="switch" name="fault" value="slow" /><span><b>Slow tool</b> <span class="small">Looking up sailings takes seven seconds longer.</span></span></label>
+    <label class="fault"><input type="checkbox" role="switch" name="fault" value="junk" /><span><b>Junk reply</b> <span class="small">The sailings tool sends back an error page instead of data.</span></span></label>
+    <label class="fault"><input type="checkbox" role="switch" name="fault" value="double" /><span><b>Press twice</b> <span class="small">Every press lands twice, like a double tap on a slow phone.</span></span></label>
+    <p class="small">Or say no: press <b>Decline</b> when it asks.</p>
+  </fieldset>
+  <details class="events" id="ac-events">
+    <summary><span class="more"><span>Events received: <span id="ac-n">0</span></span></span></summary>
+    <ol id="ac-ev" class="ev" tabindex="0" aria-label="Events, in the order they arrived"></ol>
+  </details>
+</div>
+
+<h2>What each fault does</h2>
+<dl class="faults-how">
+  <div>
+    <dt>Drop the line</dt>
+    <dd>The stream stops halfway through a sentence. The screen keeps the text, reconnects after a second and asks for everything after the last event it showed. Every event carries a number, so the few that come twice are skipped: no letter is lost or shown twice. With many people on one server, that wait has to grow and vary: <a href="https://frontendcasebook.com/websocket-reconnect/">reconnect with backoff</a>.</dd>
+  </div>
+  <div>
+    <dt>Slow tool</dt>
+    <dd>Each tool call shows its name, what it was asked and how long it has run. At three seconds the screen says so in words. Stop always works, and before the approval it can say truthfully that nothing changed. More on <a href="https://frontendcasebook.com/tool-call-panel-transparency/">tool-call panels people trust</a>.</dd>
+  </div>
+  <div>
+    <dt>Junk reply</dt>
+    <dd>Every tool reply is checked against the shape the screen expects. An error page is shown as plain text, never as HTML, nothing is drawn from it, and the agent asks again. More on <a href="https://frontendcasebook.com/tool-schema-validation-zod/">tool schemas the UI can render</a>.</dd>
+  </div>
+  <div>
+    <dt>Press twice</dt>
+    <dd>Send becomes Stop as soon as it is pressed, so the second tap of a double tap would stop the new run. A press within 400 ms of the button changing is ignored, and an approval counts once. The server needs <a href="https://frontendcasebook.com/idempotency-retry/">idempotent retries</a> too.</dd>
+  </div>
+  <div>
+    <dt>Decline</dt>
+    <dd>The approval card is drawn from the tool call’s own arguments, not the agent’s sentence, so what you approve is what would run. Saying no changes nothing, and the receipt says so. After a yes, the receipt comes from the booking system’s reply, not the agent’s words. More on <a href="https://frontendcasebook.com/human-approval-gate-deploy/">approval gates</a>.</dd>
+  </div>
+</dl>
+
+<h2>The tape</h2>
+<p>Everything the agent does is a list of events in one file, <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/blob/main/assets/agent/tape.js">tape.js</a>: the waits between them, and the events themselves, named as in the <a href="https://docs.ag-ui.com/concepts/events">AG-UI protocol</a>. The pause for your OK follows AG-UI’s draft <a href="https://docs.ag-ui.com/concepts/interrupts">interrupts</a>. A small <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/blob/main/assets/agent/player.js">player</a> turns the tape into streams and applies the faults. Open <b>Events received</b> to watch them arrive, including the ones skipped after a reconnect.</p>
+
+<script type="module" src="/assets/agent/console.js?v=__AP_BUILD_ID__"></script>

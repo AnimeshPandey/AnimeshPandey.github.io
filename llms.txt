@@ -45,6 +45,7 @@ Animesh's open book of runnable frontend system design: TypeScript demos, challe
 - [How Well Do You Know "this"?](https://anmshpndy.com/how-well-do-you-know-this/) (2021)
 - [Redesign 2026: before and after](https://anmshpndy.com/redesign-2026/) (2026): what the site redesign changed, with measured page height, bytes, LCP, CLS and INP for both versions
 - [Review desk](https://anmshpndy.com/review-desk/) (2026): a made-up 78-line React pull request; flag the lines you would question, then see which I would block, which I would let go, and why
+- [Break this agent](https://anmshpndy.com/agent-console/) (2026): a scripted agent (not a live model) rebooks a cancelled ferry; turn on faults (dropped line, slow tool, junk reply, double press) or decline its request, and see how the screen recovers
 - RSS feed: https://anmshpndy.com/feed.xml
 
 ## For AI assistants
