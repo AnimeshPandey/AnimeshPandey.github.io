@@ -361,7 +361,8 @@
     "was": "Antes",
     "now": "Después",
     "review": "Revisa un pull request conmigo",
-    "agent": "Rompe un agente"
+    "agent": "Rompe un agente",
+    "stress": "Rompe cualquier página"
   },
   "results": {
     "ci": {

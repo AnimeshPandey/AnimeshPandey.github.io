@@ -434,14 +434,32 @@ html.js body:has(.desk-bar) { padding-bottom: 9rem; }
 .fault input { flex: none; width: 1.5rem; height: 1.5rem; margin: .05rem 0 0; }
 .fault > span { display: grid; }
 .faults > p { padding-block: .5rem; }
-.events summary { display: flex; align-items: center; min-height: 2.75rem; list-style: none; font-variant-numeric: tabular-nums; }
-.events .more { font-size: 1.125rem; font-weight: 600; color: inherit; }
+:is(.events, .snippet) summary { display: flex; align-items: center; min-height: 2.75rem; list-style: none; font-variant-numeric: tabular-nums; }
+:is(.events, .snippet) .more { font-size: 1.125rem; font-weight: 600; color: inherit; }
 .prose .ev { max-height: 20rem; overflow: auto; padding: 0; list-style: none; border-top: 2px solid var(--ink); font: .9rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
 .prose .ev li { margin: 0; padding-block: .15rem; border-bottom: 1px solid var(--tint); }
 .ev .dup { color: var(--soft); text-decoration: line-through; }
 .faults-how > div { padding-block: 1rem; border-top: 2px solid var(--ink); }
 .faults-how dt { font-size: 1.3125rem; font-weight: 640; }
 .faults-how dd { margin-top: .3rem; }
+
+/* Break any page */
+.install .btn { cursor: grab; }
+.prose .snippet pre { max-height: 20rem; overflow: auto; overflow-wrap: anywhere; white-space: pre-wrap; font-size: .9rem; }
+.sd { margin-block: 1.5rem 0; padding: 1rem; border: 2px solid var(--ink); }
+.prose .sd h3 { margin: 0; }
+.sd-find { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.sd input { min-width: 0; min-height: 2.75rem; padding: 0 .75rem; font: inherit; color: inherit; background: var(--bg); border: 2px solid var(--ink); border-radius: 0; }
+.prose .sd-list { margin: 1rem 0; padding: 0; list-style: none; }
+.prose .sd-list li { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin: 0; padding-block: .5rem; border-top: 1px solid var(--ink); }
+.sd-list img { flex: none; width: 2.5rem; height: 2.5rem; }
+.sd-name { font-weight: 600; white-space: nowrap; }
+.sd-role { flex: none; max-width: 9rem; overflow: hidden; white-space: nowrap; padding-inline: .5rem; border: 1px solid var(--ink); }
+.sd-n { margin-inline-start: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sd.fixed li > * { min-width: 0; }
+.sd.fixed :is(.sd-name, .sd-role, .sd-n, .sd-total) { white-space: normal; overflow-wrap: anywhere; }
+.sd.fixed .sd-role { flex: 0 1 auto; max-width: none; }
+.sd-acts { align-items: center; }
 @container sec (min-width: 34rem) {
   .faults { grid-template-columns: 1fr 1fr; }
   .faults legend, .faults > p { grid-column: 1 / -1; }
