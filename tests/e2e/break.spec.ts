@@ -64,6 +64,29 @@ test('typing your own headline always fits, whatever is typed', async ({ page })
   await expect(h1).toHaveText('I build frontends for the data nobody planned for');
 });
 
+test('a typed headline in any script stays inside its box at every width', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const own = page.locator('#own'), h1 = page.locator('#h1');
+  const texts = ['أشخاص مشغولون جدا', 'אנשים עסוקים מאוד', 'काम करने वाले लोग', '为那些非常非常忙碌的人们打造', 'people 👩‍👩‍👧 who 🚀 ship', 'maria.fernanda.castellanos.villanueva.hernandez@accounts.example-company-name.co.uk'];
+  for (const [width, height] of [[320, 568], [375, 812], [768, 1024], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    for (const text of texts) {
+      await own.fill(text);
+      await expect(h1).toContainText((await own.inputValue()).slice(-2));
+      const r = await h1.evaluate((h) => {
+        const box = h.parentElement!.getBoundingClientRect();
+        const lines = [...h.children].map((s) => { const g = document.createRange(); g.selectNodeContents(s); return g.getBoundingClientRect(); });
+        return { left: Math.min(...lines.map((l) => l.left)) - box.left, right: Math.max(...lines.map((l) => l.right)) - box.right, widest: Math.max(...lines.map((l) => l.width)) - box.width };
+      });
+      expect.soft(r.left, `${text} at ${width}: left edge`).toBeGreaterThanOrEqual(-2);
+      expect.soft(r.right, `${text} at ${width}: right edge`).toBeLessThanOrEqual(2);
+      expect.soft(r.widest, `${text} at ${width}: widest line`).toBeLessThanOrEqual(2);
+    }
+  }
+});
+
 test('a link opens a state, an unknown one is ignored, and the address follows the bars', async ({ page }) => {
   await page.goto('/?break=arabic');
   await expect(html(page)).toHaveAttribute('data-break', 'arabic');

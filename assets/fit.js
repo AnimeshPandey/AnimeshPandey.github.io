@@ -1,23 +1,31 @@
 // Breaks any text into lines that each fill the box, using the font's width axis before its size.
 (function () {
   'use strict';
-  var AXIS = [75, 100, 125], seen = new Map(), ruler;
+  var AXIS = [75, 100, 125], seen = new Map(), ruler, font;
+  var rtl = function (t) { return /[\u0600-\u06FF]/.test(t); };
   var split = window.Intl && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
   var graphemes = function (w) { return split ? Array.from(split.segment(w), function (s) { return s.segment; }) : Array.from(w); };
 
-  function measure(text, host) {
-    var hit = seen.get(text);
-    if (hit) return hit;
+  function rule(host, dir) {
     if (!ruler) {
       ruler = document.createElement('span');
       ruler.className = 'ruler';
       ruler.setAttribute('aria-hidden', 'true');
       host.after(ruler);
     }
+    // Measure in the headline's own fallback fonts, or Arabic measures narrow.
+    ruler.style.fontFamily = getComputedStyle(host).fontFamily;
+    ruler.dir = dir;
+    return ruler.style.fontFamily + '|' + ruler.dir;
+  }
+
+  function measure(text) {
+    var key = font + '\n' + text, hit = seen.get(key);
+    if (hit) return hit;
     ruler.textContent = text;
     var w = AXIS.map(function (a) { ruler.style.fontStretch = a + '%'; return ruler.getBoundingClientRect().width / 100; });
     ruler.textContent = '';
-    seen.set(text, w);
+    seen.set(key, w);
     return w;
   }
 
@@ -41,9 +49,10 @@
   }
 
   window.fit = function (text, W, H, host) {
-    var LH = /[؀-ۿ]/.test(text) ? 1.12 : /[ऀ-෿]/.test(text) ? 1.06 : 0.84;
-    var u = units(text), gap = measure('a a', host).map(function (v, i) { return v - 2 * measure('a', host)[i]; });
-    var w = u.map(function (x) { return measure(x.t, host); });
+    var LH = rtl(text) ? 1.12 : /[ऀ-෿]/.test(text) ? 1.06 : 0.84;
+    font = rule(host, rtl(text) ? 'rtl' : 'ltr');
+    var u = units(text), gap = measure('a a').map(function (v, i) { return v - 2 * measure('a')[i]; });
+    var w = u.map(function (x) { return measure(x.t); });
     var sum = function (a, b, k) {
       var s = 0;
       for (var i = a; i < b; i++) s += w[i][k] + (i > a && u[i].space ? gap[k] : 0);
@@ -85,7 +94,7 @@
   };
   window.fitInto = function (h1, text) {
     var box = h1.parentNode.clientWidth, H = box < 448 ? 72 : box < 768 ? 36 : 24;
-    h1.dir = /[\u0600-\u06FF]/.test(text) ? 'rtl' : 'ltr';
+    h1.dir = rtl(text) ? 'rtl' : 'ltr';
     var lines = window.fit(text, 1000, H * 10, h1);
     h1.replaceChildren.apply(h1, lines.map(function (l) {
       var s = document.createElement('span');
