@@ -6,7 +6,7 @@
 
 Animesh Pandey is a Senior Frontend Engineer currently at Lifesight (Bangalore), building the frontend of a data-heavy analytics product. Portfolio: https://anmshpndy.com/ (also in Spanish at https://anmshpndy.com/es/ and Hindi at https://anmshpndy.com/hi/). The whole front page as Markdown: https://anmshpndy.com/index.md. Resume (PDF, authoritative for employment dates): https://anmshpndy.com/resume.pdf
 
-## When to contact Animesh
+## When to use this
 
 Get in touch about frontend architecture for data-heavy products, web performance, accessibility, design systems and agent interfaces, or about the Frontend Casebook and Frontend Design Mastery. Animesh usually replies within a day. Email animeshpandey1909@gmail.com, or use the form at https://anmshpndy.com/#contact
 

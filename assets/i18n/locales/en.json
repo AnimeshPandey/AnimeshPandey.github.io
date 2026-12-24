@@ -27,11 +27,11 @@
   "sections": {
     "skills": {
       "title": "Skills, with receipts",
-      "intro": "Each one opens its proof: a case I wrote, a project further down, or code you can read."
+      "intro": "Open one to see its proof."
     },
     "writing": {
       "pipeline": "In the pipeline",
-      "pipelineNote": "Essays in progress, on topics from production frontend engineering.",
+      "pipelineNote": "Drafts in progress.",
       "pipelineFooter": "I share drafts with engineers working on similar problems. <a href=\"#contact\">Say hi</a> if you'd like one.",
       "title": "Writing"
     },
@@ -49,9 +49,8 @@
     }
   },
   "about": {
-    "p1": "I'm a Senior Frontend Engineer in Bangalore, India. For 7+ years I've built SaaS frontends for marketing analytics, automotive retail and government water data.",
-    "p2": "At Lifesight I build the frontend of a data-heavy analytics product: jobs that run for minutes, data imports and reports, and the speed and reliability work that keeps a large React app quick. Before that I spent 4+ years at Tekion scaling frontend systems for automotive retail.",
-    "p3": "How I work: find the slow or broken screen with real data, write the test that fails, then fix it. The bars at the bottom of this page are that habit, applied to my own site.",
+    "p1": "At Lifesight I build the frontend of a data-heavy analytics product. Before that, 4+ years at Tekion on automotive retail.",
+    "p2": "How I work: find the broken screen with real data, write the failing test, then fix it.",
     "photo": "Animesh Pandey"
   },
   "experience": {
@@ -65,12 +64,12 @@
     "lifesight": {
       "role": "Senior Software Engineer",
       "desc": "Frontend for a data-heavy analytics product, on both its older React and Redux app and the Vite and TanStack rewrite. I build the screens where people set up jobs that run for minutes and read what comes back: multi-step setup, progress that tells the truth and recovers when a job fails, data imports and printable reports. I also look after the app's health: build budgets that stop a slow page from shipping, and an error framework that keeps people signed in when a server call fails.",
-      "outcome": "Made a large React app faster to ship and steadier to use: checks on every change come back in under 8 minutes instead of 26, and layout shift on its worst phone page fell from 0.136 to 0.004."
+      "outcome": "Made a large React app faster to ship and steadier to use: checks in under 8 minutes instead of 26, and worst phone-page layout shift down from 0.136 to 0.004."
     },
     "tekion": {
       "role": "Software Engineer",
       "desc": "Designed microfrontend architecture on Webpack Module Federation and Storybook-documented component libraries. Lazy loading, code splitting and Lighthouse audits cut load times by up to 30%.",
-      "outcome": "Owned 10+ modules of an automotive retail platform that 50k+ people use every day."
+      "outcome": "Owned 10+ modules of an automotive retail platform used by 50k+ people daily."
     },
     "tekionAssociate": {
       "role": "Associate Software Engineer",
@@ -79,7 +78,7 @@
     "vassar": {
       "role": "Software Development Engineer",
       "desc": "Built geospatial visualisation systems for government clients.",
-      "outcome": "Led the frontend of Kerala-WRIS, which gives millions of residents real-time water resource data."
+      "outcome": "Led the frontend of Kerala-WRIS: real-time water data for millions of residents."
     },
     "vassarIntern": {
       "role": "Software Development Intern",
@@ -90,17 +89,17 @@
     "article": {
       "functionalJs": {
         "title": "Fundamentals of Functional JavaScript",
-        "excerpt": "What a function is, why a procedure isn't one, declarative versus imperative code, and how functions take inputs and return outputs."
+        "excerpt": "What makes a function, and declarative versus imperative code."
       },
       "knowThis": {
-        "excerpt": "JavaScript's this is a runtime binding set by the call site, and four rules decide it: new, explicit, implicit and default, in that order of precedence."
+        "excerpt": "The four rules that decide what JavaScript's this points to."
       },
       "streamingAgent": {
         "title": "Streaming Agent UI Without the Chatbot Clipart",
-        "excerpt": "How to build a streaming AI agent UI that feels native to your product. SSE lifecycle, tool-call panels, AbortController, UX states for thinking, streaming and error, and why skipping the chat bubble is the right call."
+        "excerpt": "Streaming agent UI built into the product, not a chat bubble."
       },
       "hackerNoonThis": {
-        "excerpt": "JavaScript's most misunderstood keyword, with real examples of implicit, explicit and new binding."
+        "excerpt": "JavaScript's most misunderstood keyword."
       }
     },
     "pipeline": {
@@ -120,9 +119,9 @@
       }
     },
     "alsoOn": "Also on",
-    "minRead": "min read",
+    "minRead": "min",
     "findMeOn": "Find me on",
-    "casebookNote": "New long-form writing goes to <a href=\"https://frontendcasebook.com/\">The Frontend Casebook</a>."
+    "casebookNote": "New writing goes to <a href=\"https://frontendcasebook.com/\">The Frontend Casebook</a>."
   },
   "education": {
     "degree": "B.Tech in Computer Science and Engineering",
@@ -169,7 +168,7 @@
       "code": "code",
       "article": "article"
     },
-    "moreCases": "more like it",
+    "moreCases": "more",
     "bookChapter": "book, chapter"
   },
   "footer": {
@@ -244,7 +243,7 @@
     "empty": "nothing at all",
     "own": "I build frontends for",
     "type": "type anything",
-    "lead": "I'm Animesh, a senior frontend engineer in Bangalore. For 7+ years I've built screens that stay up when the data is long, late, missing or in another script. The coloured bars below are seven ways to break this one.",
+    "lead": "I'm Animesh, a senior frontend engineer in Bangalore. For 7+ years I've built screens that hold up when data is long, late, missing or in another script. Below, seven ways to break this one.",
     "title": "<span style=\"--n:19.463;--nw:75;--m:13.825;--mw:101.3;--l:13.684;--lw:75\">I build frontends </span><br class=\"bn bm\"><span style=\"--n:20.897;--nw:94;--m:14.915;--mw:125;--l:13.684;--lw:75\">for the </span><br class=\"bl\"><span style=\"--n:20.897;--nw:94;--m:14.915;--mw:125;--l:13.233;--lw:75\">data </span><br class=\"bn bm\"><span style=\"--n:23.428;--nw:125;--m:13.864;--mw:87.5;--l:13.233;--lw:75\">nobody </span><br class=\"bn\"><span style=\"--n:20.903;--nw:96.2;--m:13.864;--mw:87.5;--l:13.233;--lw:75\">planned for</span>"
   },
   "projects": {
@@ -267,32 +266,32 @@
       "desc": "Tables, forms and date inputs had each been built several ways. I wrote one config-driven table on TanStack Table and Virtual, a form builder driven by config and Zod, and merged four date pickers into one, which also exposed a locale bug in its label. One table that had grown to 900 rows and 44,000 pixels now renders only what is on screen."
     },
     "jobs": {
-      "title": "Honest progress for jobs that take minutes",
-      "metric": "Never shows 100% early, asks before dropping edits",
+      "title": "Honest progress for long jobs",
+      "metric": "Never 100% early; asks before dropping edits",
       "desc": "An optimisation run takes seconds to minutes, and the server only reports \"running\" or \"done\". I estimate the duration from a table of past runs and draw a curve that slows as it goes, stopping at 92% until the server confirms. Values that arrive late get their own small loaders. Saved scenarios reopen with their results, and the app asks before it drops unsaved edits."
     },
     "firstload": {
-      "title": "Signed-in pages that paint a second sooner",
+      "title": "Signed-in pages paint sooner",
       "metric": "LCP 1.1 to 1.6 s sooner on 4 routes, 41 to 57 fewer requests",
       "desc": "Every page waited for a 77 kB provider that most screens never used, and pulled in about a hundred small script files. I deferred the provider until after first paint, folded chunks under 10 kB into their neighbours, and started requests that did not depend on each other at the same time."
     },
     "honest": {
-      "title": "Screens that say what went wrong",
+      "title": "Screens that say what failed",
       "metric": "Errors no longer pass as empty data",
       "desc": "I made each request on a screen fail in turn (server error, not found, no access, offline) and wrote down what a person would see. Some failures looked like empty data, a form reported success after a timer with no server behind it, and a blocked browser dialog left a button doing nothing. Screens now check for loading, error, filtered and empty states in that order, and offer a retry."
     },
     "deploys": {
-      "title": "Open tabs that notice a new release",
-      "metric": "No hard refresh after a release",
+      "title": "Tabs that notice a release",
+      "metric": "No hard refresh needed",
       "desc": "After a release, tabs left open kept running old code and asked for files that no longer existed. The app now checks for a new build every five minutes and whenever the window regains focus, offers a reload in a toast, and recovers once by itself if a code chunk fails to load."
     },
     "graph": {
-      "title": "A cause-and-effect graph that reads left to right",
+      "title": "A cause-and-effect graph, left to right",
       "metric": "Arrows run one way, arrangements remembered",
       "desc": "The first layout put cards in three fixed columns, so long chains piled into one column and arrows ran backwards. I replaced it with longest-path layering: inputs on the left, outcomes on the right, and each step one column after its latest cause. Fourteen graph shapes have test fixtures, and a person's own arrangement is saved per graph and reset with one button."
     },
     "report": {
-      "title": "A data-import and reporting module, end to end",
+      "title": "A data-import and reporting module",
       "metric": "Own data in, print view in 5 kB",
       "desc": "I built one module from its first screen to a printable result. People set up an analysis, bring their own data from CSV files or their Amazon S3 and Google Cloud Storage buckets, follow results day by day, and print the finished report. The print view is a 5 kB chunk loaded on demand, with no PDF service behind it."
     },
@@ -357,7 +356,7 @@
   },
   "work": {
     "title": "What I made smaller",
-    "note": "Before, then after. Measured at Lifesight, on a data-heavy analytics product. Open one to see how.",
+    "note": "Before, then after, measured at Lifesight. Open one to see how.",
     "how": "How I did it",
     "was": "Before",
     "now": "After",
@@ -367,24 +366,24 @@
   },
   "results": {
     "ci": {
-      "title": "Checks on every pull request",
+      "title": "Pull request checks",
       "before": "26 min",
       "after": "under 8 min",
       "replay": "Replay both runs, 300 times faster"
     },
     "bundle": {
-      "title": "Script sent before the first screen",
+      "title": "Script before the first screen",
       "before": "540 kB",
       "after": "287 kB",
       "replay": "Replay both downloads on slow 4G"
     },
     "cls": {
-      "title": "Layout shift on the worst phone page",
+      "title": "Layout shift, worst phone page",
       "before": "0.136",
       "after": "0.004"
     },
     "session": {
-      "title": "Wait after opening a deleted link",
+      "title": "Wait after a deleted link",
       "before": "26 s",
       "after": "6.6 s",
       "replay": "Replay both waits, 5 times faster"
@@ -395,15 +394,15 @@
       "after": "2,100 lines"
     },
     "blocks": {
-      "title": "Date pickers to keep in step",
+      "title": "Date pickers to maintain",
       "before": "4",
       "after": "1"
     }
   },
   "open": {
     "title": "Open these today",
-    "casebook": "interactive cases on the bugs people hit at work. Each has a demo you can play with.",
-    "book": "chapters of code that runs, in an open book on frontend system design.",
+    "casebook": "interactive cases on bugs people hit at work, each with a demo.",
+    "book": "chapters of runnable code: an open book on frontend system design.",
     "marks": "One mark per case, one column per topic.",
     "coverCasebook": "A Casebook case on a phone: Empty States With One Clear Action",
     "coverBook": "Cover of Frontend Design Mastery",
@@ -414,10 +413,10 @@
   "live": {
     "title": "This page, on your device",
     "wait": "Measuring.",
-    "lcp": "The headline was drawn {n} s after you arrived.",
-    "inp": "Your slowest tap got an answer in {n} ms.",
+    "lcp": "Headline drawn {n} s after you arrived.",
+    "inp": "Slowest tap answered in {n} ms.",
     "cls": "Layout shift so far: {n}.",
-    "kb": "{n} kB came over the network.",
+    "kb": "{n} kB over the network.",
     "run": "Try all seven on this screen",
     "row": "{w} px too wide, {c} cut off, {ms} ms",
     "pass": "All seven held at {n} px wide.",

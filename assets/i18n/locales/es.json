@@ -27,11 +27,11 @@
   "sections": {
     "skills": {
       "title": "Habilidades, con pruebas",
-      "intro": "Cada una abre su prueba: un caso que escribí, un proyecto más abajo o código que puedes leer."
+      "intro": "Abre una para ver su prueba."
     },
     "writing": {
       "pipeline": "En preparación",
-      "pipelineNote": "Ensayos en progreso, sobre temas de ingeniería frontend en producción.",
+      "pipelineNote": "Borradores en curso.",
       "pipelineFooter": "Comparto borradores con ingenieros que trabajan en problemas parecidos. <a href=\"#contact\">Salúdame</a> si quieres uno.",
       "title": "Escritos"
     },
@@ -49,9 +49,8 @@
     }
   },
   "about": {
-    "p1": "Soy ingeniero frontend sénior en Bangalore, India. Llevo más de 7 años construyendo frontends SaaS para analítica de marketing, retail automotriz y datos hídricos del gobierno.",
-    "p2": "En Lifesight construyo el frontend de un producto de analítica con muchos datos: trabajos que duran minutos, importación de datos e informes, y el trabajo de velocidad y fiabilidad que mantiene rápida una app grande de React. Antes pasé más de 4 años en Tekion escalando sistemas frontend para retail automotriz.",
-    "p3": "Cómo trabajo: encuentro la pantalla lenta o rota con datos reales, escribo la prueba que falla y luego la arreglo. Las barras al pie de esta página son ese hábito aplicado a mi propio sitio.",
+    "p1": "En Lifesight construyo el frontend de un producto de analítica con muchos datos. Antes, más de 4 años en Tekion, en retail automotriz.",
+    "p2": "Cómo trabajo: encuentro la pantalla rota con datos reales, escribo la prueba que falla y luego la arreglo.",
     "photo": "Animesh Pandey"
   },
   "experience": {
@@ -65,12 +64,12 @@
     "lifesight": {
       "role": "Ingeniero de software sénior",
       "desc": "Frontend de un producto de analítica con muchos datos, tanto en su app anterior con React y Redux como en la reescritura con Vite y TanStack. Construyo las pantallas donde la gente configura trabajos que duran minutos y lee lo que devuelven: configuración en varios pasos, un progreso que dice la verdad y se recupera cuando un trabajo falla, importación de datos e informes imprimibles. También cuido la salud de la app: presupuestos de build que impiden publicar una página lenta y un framework de errores que mantiene la sesión cuando falla una llamada al servidor.",
-      "outcome": "Hice que una app grande de React se publique más rápido y se use con más estabilidad: las comprobaciones de cada cambio vuelven en menos de 8 minutos en lugar de 26, y el layout shift de su peor página en móvil bajó de 0,136 a 0,004."
+      "outcome": "Hice que una app grande de React se publique más rápido y sea más estable: comprobaciones en menos de 8 minutos en lugar de 26, y el layout shift de la peor página móvil bajó de 0,136 a 0,004."
     },
     "tekion": {
       "role": "Ingeniero de software",
       "desc": "Diseñé arquitectura de microfrontends con Webpack Module Federation y bibliotecas de componentes documentadas en Storybook. Carga diferida, code splitting y auditorías de Lighthouse redujeron los tiempos de carga hasta un 30%.",
-      "outcome": "Fui responsable de más de 10 módulos de una plataforma de retail automotriz que usan más de 50 mil personas al día."
+      "outcome": "Responsable de más de 10 módulos de una plataforma de retail automotriz con más de 50 mil usuarios al día."
     },
     "tekionAssociate": {
       "role": "Ingeniero de software asociado",
@@ -79,7 +78,7 @@
     "vassar": {
       "role": "Ingeniero de desarrollo de software",
       "desc": "Construí sistemas de visualización geoespacial para clientes del gobierno.",
-      "outcome": "Lideré el frontend de Kerala-WRIS, que ofrece datos de recursos hídricos en tiempo real a millones de residentes."
+      "outcome": "Lideré el frontend de Kerala-WRIS: datos hídricos en tiempo real para millones de residentes."
     },
     "vassarIntern": {
       "role": "Becario de desarrollo de software",
@@ -90,17 +89,17 @@
     "article": {
       "functionalJs": {
         "title": "Fundamentos de JavaScript Funcional",
-        "excerpt": "Qué es una función, por qué los procedimientos no son funciones, código declarativo frente a imperativo, y cómo las funciones reciben entradas y devuelven salidas."
+        "excerpt": "Qué hace a una función, y código declarativo frente a imperativo."
       },
       "knowThis": {
-        "excerpt": "El this de JavaScript se fija en tiempo de ejecución según el sitio de llamada, y lo deciden cuatro reglas: new, explícita, implícita y por defecto, en ese orden de precedencia."
+        "excerpt": "Las cuatro reglas que deciden a qué apunta el this de JavaScript."
       },
       "streamingAgent": {
         "title": "UI de Agente de Streaming Sin el Chatbot de Clip Art",
-        "excerpt": "Cómo construir una UI de agente IA de streaming que se sienta nativa en tu producto. Ciclo de vida SSE, paneles de tool-calls, AbortController y estados UX para pensar/transmitir/error."
+        "excerpt": "UI de agente en streaming dentro del producto, sin burbuja de chat."
       },
       "hackerNoonThis": {
-        "excerpt": "La palabra clave más incomprendida de JavaScript, con ejemplos reales de enlace implícito, explícito y new."
+        "excerpt": "La palabra clave más incomprendida de JavaScript."
       }
     },
     "pipeline": {
@@ -120,9 +119,9 @@
       }
     },
     "alsoOn": "También en",
-    "minRead": "min de lectura",
+    "minRead": "min",
     "findMeOn": "Encuéntrame en",
-    "casebookNote": "Lo nuevo y extenso lo publico en <a href=\"https://frontendcasebook.com/\">The Frontend Casebook</a>."
+    "casebookNote": "Lo nuevo lo publico en <a href=\"https://frontendcasebook.com/\">The Frontend Casebook</a>."
   },
   "education": {
     "degree": "Ingeniería en Ciencias de la Computación (B.Tech)",
@@ -169,7 +168,7 @@
       "code": "código",
       "article": "artículo"
     },
-    "moreCases": "más como este",
+    "moreCases": "más",
     "bookChapter": "libro, capítulo"
   },
   "footer": {
@@ -244,7 +243,7 @@
     "empty": "nada en absoluto",
     "own": "Construyo frontends para",
     "type": "lo que quieras",
-    "lead": "Soy Animesh, ingeniero frontend sénior en Bangalore. Llevo más de 7 años haciendo pantallas que aguantan cuando los datos son largos, llegan tarde, faltan o están en otro alfabeto. Las barras de colores de abajo son siete formas de romper esta.",
+    "lead": "Soy Animesh, ingeniero frontend sénior en Bangalore. Llevo más de 7 años haciendo pantallas que aguantan cuando los datos son largos, llegan tarde, faltan o están en otro alfabeto. Abajo, siete formas de romper esta.",
     "title": "<span style=\"--n:21.222;--nw:105;--m:14.172;--mw:82.5;--l:12.897;--lw:75\">Construyo </span><br class=\"bn\"><span style=\"--n:21.116;--nw:76.8;--m:14.172;--mw:82.5;--l:12.897;--lw:75\">frontends </span><br class=\"bm\"><span style=\"--n:21.116;--nw:76.8;--m:14.182;--mw:113.5;--l:12.897;--lw:75\">para </span><br class=\"bn bl\"><span style=\"--n:21.131;--nw:85.1;--m:14.182;--mw:113.5;--l:12.547;--lw:75\">los datos </span><br class=\"bm\"><span style=\"--n:21.131;--nw:85.1;--m:14.178;--mw:98.8;--l:12.547;--lw:75\">que </span><br class=\"bn\"><span style=\"--n:21.154;--nw:89.6;--m:14.178;--mw:98.8;--l:12.547;--lw:75\">nadie previó</span>"
   },
   "projects": {
@@ -267,32 +266,32 @@
       "desc": "Las tablas, los formularios y los campos de fecha se habían construido de varias maneras. Escribí una tabla configurable sobre TanStack Table y Virtual, un generador de formularios guiado por configuración y Zod, y uní cuatro selectores de fecha en uno, lo que además destapó un bug de locale en su etiqueta. Una tabla que había crecido hasta 900 filas y 44.000 píxeles ahora solo dibuja lo que está en pantalla."
     },
     "jobs": {
-      "title": "Progreso honesto para trabajos que tardan minutos",
-      "metric": "Nunca marca 100% antes de tiempo, pregunta antes de descartar cambios",
+      "title": "Progreso honesto para trabajos largos",
+      "metric": "Nunca 100% antes de tiempo; pregunta antes de descartar cambios",
       "desc": "Una ejecución de optimización tarda de segundos a minutos, y el servidor solo informa \"en curso\" o \"terminado\". Estimo la duración con una tabla de ejecuciones anteriores y dibujo una curva que se frena a medida que avanza y se detiene en el 92% hasta que el servidor confirma. Los valores que llegan tarde tienen sus propios indicadores de carga. Los escenarios guardados se abren con sus resultados, y la app pregunta antes de descartar cambios sin guardar."
     },
     "firstload": {
-      "title": "Páginas con sesión iniciada que pintan un segundo antes",
+      "title": "Páginas con sesión que pintan antes",
       "metric": "LCP de 1,1 a 1,6 s antes en 4 rutas, de 41 a 57 peticiones menos",
       "desc": "Cada página esperaba a un provider de 77 kB que la mayoría de pantallas no usaba, y cargaba unos cien archivos de script pequeños. Retrasé el provider hasta después del primer pintado, uní los chunks de menos de 10 kB a sus vecinos y lancé a la vez las peticiones que no dependían entre sí."
     },
     "honest": {
-      "title": "Pantallas que dicen qué ha fallado",
+      "title": "Pantallas que dicen qué falló",
       "metric": "Los errores ya no parecen datos vacíos",
       "desc": "Hice fallar por turnos cada petición de una pantalla (error del servidor, no encontrado, sin acceso, sin conexión) y anoté lo que vería una persona. Algunos fallos parecían datos vacíos, un formulario mostraba éxito tras un temporizador sin servidor detrás y un diálogo bloqueado por el navegador dejaba un botón sin hacer nada. Ahora las pantallas comprueban carga, error, filtro vacío y vacío, en ese orden, y ofrecen reintentar."
     },
     "deploys": {
-      "title": "Pestañas abiertas que detectan una nueva versión",
-      "metric": "Sin recarga forzada tras publicar",
+      "title": "Pestañas que detectan una versión nueva",
+      "metric": "Sin recarga forzada",
       "desc": "Tras una publicación, las pestañas abiertas seguían ejecutando código antiguo y pedían archivos que ya no existían. Ahora la app busca una nueva build cada cinco minutos y cada vez que la ventana recupera el foco, ofrece recargar en un aviso y se recupera sola una vez si un chunk de código no carga."
     },
     "graph": {
-      "title": "Un grafo de causa y efecto que se lee de izquierda a derecha",
+      "title": "Un grafo de causa y efecto, de izquierda a derecha",
       "metric": "Flechas en un solo sentido, disposición recordada",
       "desc": "El primer layout ponía las tarjetas en tres columnas fijas, así que las cadenas largas se amontonaban en una columna y las flechas iban hacia atrás. Lo sustituí por un layering de camino más largo: entradas a la izquierda, resultados a la derecha y cada paso una columna después de su última causa. Catorce formas de grafo tienen fixtures de test, y la disposición de cada persona se guarda por grafo y se restablece con un botón."
     },
     "report": {
-      "title": "Un módulo de importación de datos e informes, de principio a fin",
+      "title": "Un módulo de importación de datos e informes",
       "metric": "Tus datos dentro, vista de impresión en 5 kB",
       "desc": "Construí un módulo desde su primera pantalla hasta un resultado imprimible. La gente configura un análisis, trae sus propios datos desde archivos CSV o sus buckets de Amazon S3 y Google Cloud Storage, sigue los resultados día a día e imprime el informe final. La vista de impresión es un chunk de 5 kB que se carga bajo demanda, sin un servicio de PDF detrás."
     },
@@ -357,7 +356,7 @@
   },
   "work": {
     "title": "Lo que hice más pequeño",
-    "note": "Antes y después. Medido en Lifesight, en un producto de analítica con muchos datos. Abre uno para ver cómo.",
+    "note": "Antes y después, medido en Lifesight. Abre uno para ver cómo.",
     "how": "Cómo lo hice",
     "was": "Antes",
     "now": "Después",
@@ -367,24 +366,24 @@
   },
   "results": {
     "ci": {
-      "title": "Comprobaciones en cada pull request",
+      "title": "Comprobaciones de pull requests",
       "before": "26 min",
       "after": "menos de 8 min",
       "replay": "Ver ambas ejecuciones, 300 veces más rápido"
     },
     "bundle": {
-      "title": "Código enviado antes de la primera pantalla",
+      "title": "Código antes de la primera pantalla",
       "before": "540 kB",
       "after": "287 kB",
       "replay": "Ver ambas descargas en 4G lento"
     },
     "cls": {
-      "title": "Saltos de diseño en la peor página móvil",
+      "title": "Saltos en la peor página móvil",
       "before": "0,136",
       "after": "0,004"
     },
     "session": {
-      "title": "Espera al abrir un enlace borrado",
+      "title": "Espera tras un enlace borrado",
       "before": "26 s",
       "after": "6,6 s",
       "replay": "Ver ambas esperas, 5 veces más rápido"
@@ -402,8 +401,8 @@
   },
   "open": {
     "title": "Ábrelos hoy",
-    "casebook": "casos interactivos sobre los fallos que la gente encuentra en el trabajo. Cada uno trae una demo para jugar.",
-    "book": "capítulos de código que se ejecuta, en un libro abierto sobre diseño de sistemas frontend.",
+    "casebook": "casos interactivos sobre fallos que la gente encuentra en el trabajo, cada uno con una demo.",
+    "book": "capítulos de código ejecutable: un libro abierto sobre diseño de sistemas frontend.",
     "marks": "Una marca por caso, una columna por tema.",
     "coverCasebook": "Un caso del Casebook en un móvil: Empty States With One Clear Action",
     "coverBook": "Portada de Frontend Design Mastery",
@@ -414,10 +413,10 @@
   "live": {
     "title": "Esta página, en tu dispositivo",
     "wait": "Midiendo.",
-    "lcp": "El titular se dibujó {n} s después de que llegaras.",
-    "inp": "Tu toque más lento tuvo respuesta en {n} ms.",
+    "lcp": "Titular dibujado {n} s después de que llegaras.",
+    "inp": "Tu toque más lento respondió en {n} ms.",
     "cls": "Saltos de diseño hasta ahora: {n}.",
-    "kb": "Llegaron {n} kB por la red.",
+    "kb": "{n} kB por la red.",
     "run": "Probar los siete en esta pantalla",
     "row": "{w} px de más, {c} cortados, {ms} ms",
     "pass": "Los siete aguantaron a {n} px de ancho.",
