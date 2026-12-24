@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { layoutAudit } from '../lib/layout-audit.js';
 
-const PAGES = ['/', '/es/', '/hi/', '/how-well-do-you-know-this/', '/streaming-agent-ui-without-chatbot-clipart/', '/fundamentals-of-functional-javascript/', '/contrast-audit/', '/review-desk/', '/agent-console/', '/break-any-page/', '/redesign-2026/', '/404.html'];
+const PAGES = ['/', '/es/', '/hi/', '/how-well-do-you-know-this/', '/streaming-agent-ui-without-chatbot-clipart/', '/fundamentals-of-functional-javascript/', '/contrast-audit/', '/review-desk/', '/agent-console/', '/break-any-page/', '/privacy/', '/redesign-2026/', '/404.html'];
 const STATES = ['long', 'missing', 'arabic', 'huge', 'rows', 'slow', 'empty'];
 const SIZES = [[280, 653], [320, 568], [375, 812], [430, 932], [667, 375], [768, 1024], [1024, 768], [1440, 900], [2560, 1440]];
 

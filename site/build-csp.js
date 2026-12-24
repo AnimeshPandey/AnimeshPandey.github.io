@@ -36,3 +36,4 @@ module.exports = (out) => {
 
 module.exports.inlineScripts = inlineScripts;
 module.exports.hash = hash;
+module.exports.POLICY = POLICY;

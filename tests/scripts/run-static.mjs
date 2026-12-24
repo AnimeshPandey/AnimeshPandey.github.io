@@ -25,6 +25,7 @@ const scripts = [
   'assert-no-raw-colours.mjs',
   'assert-csp.mjs',
   'assert-no-contact-in-jsonld.mjs',
+  'assert-privacy-names-origins.mjs',
 ];
 
 let failed = 0;
