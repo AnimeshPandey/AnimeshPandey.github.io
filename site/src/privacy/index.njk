@@ -1,0 +1,45 @@
+---
+layout: layouts/article.njk
+permalink: /privacy/index.html
+title: 'Privacy'
+titleHtml: 'Privacy'
+description: 'What anmshpndy.com sends, stores and sets: Cloudflare Web Analytics on page loads, the contact form when you send it, and a few settings kept in your browser. No cookies, no ads, no accounts.'
+canonical: https://anmshpndy.com/privacy/
+---
+<p class="lead">This site sets no cookies, shows no ads and has no accounts. Three things do leave your browser: page-load statistics, a message you choose to send, and a request for my other site's latest cases.</p>
+
+<h2>Page-load statistics</h2>
+<p>Every page here, apart from the Frontend Design Mastery book, loads Cloudflare Web Analytics from <code>static.cloudflareinsights.com</code>. When a page loads, it sends Cloudflare the page's address, the address of the page that linked you here, if any, how long the page took to load and draw, and how much memory its scripts used. Like any web request, it also carries your IP address and your browser's name. Cloudflare shows me totals, such as page views, top pages and countries, so I can see which pages are read and how fast they load for real visitors.</p>
+<p>Cloudflare says Web Analytics uses no cookies or local storage and does not track visitors across sites. Its <a href="https://www.cloudflare.com/web-analytics/">Web Analytics page</a> says more.</p>
+
+<h2>The contact form</h2>
+<p>The form on the <a href="/#contact">home page</a> sends your name, email address and message to <a href="https://web3forms.com/">Web3Forms</a>, which emails them to me. Nothing is sent until you press Send message.</p>
+<p>While you type, the draft is kept in this tab's session storage, so a reload doesn't lose it. It is cleared when the message is sent or the tab is closed. If you'd rather not use Web3Forms, email me instead.</p>
+
+<h2>My other site's latest cases</h2>
+<p>When you scroll to the Frontend Casebook on the home page, your browser fetches the number of live cases and the latest case titles from <code>frontendcasebook.com</code>, so the count stays current between updates to this site. That request carries no personal data.</p>
+
+<h2>Hosting</h2>
+<p>This site and the Casebook are hosted on GitHub Pages. GitHub logs every visitor's IP address for security, whether or not they are signed in to GitHub. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub's note on data collection</a> explains it.</p>
+
+<h2>What stays on your device</h2>
+<p>A few settings are saved in your browser's local storage, which keeps them until you clear it. They are never sent anywhere.</p>
+<ul>
+  <li><code>theme</code>: the colour theme you picked, if you picked one</li>
+  <li><code>themev</code>: a version number for that setting</li>
+  <li><code>locale</code>: the language you picked</li>
+  <li><code>keys</code>: set only if you turn keyboard shortcuts off</li>
+  <li><code>ap-asset-build</code>: the version of the site you last loaded, so an update can clear old files</li>
+</ul>
+<p>Session storage lasts until you close the tab, and holds:</p>
+<ul>
+  <li><code>cf_fname</code>, <code>cf_femail</code> and <code>cf_fmsg</code>: the contact form draft</li>
+  <li><code>ap-sw-migrate-reload</code>: a note that stops the page reloading twice after an update</li>
+</ul>
+<p>The site also registers a service worker. It only clears old caches and stores nothing.</p>
+
+<h2>Cookies</h2>
+<p>None. On 24 December 2026 I loaded every page in this site's sitemap and scrolled to the end of each. No page set a cookie, and no response carried a <code>Set-Cookie</code> header. Your browser's site settings can clear everything above.</p>
+
+<h2>Questions</h2>
+<p>Ask through the <a href="/#contact">contact form</a> or by email. This page was last checked against the site's code on 24 December 2026.</p>

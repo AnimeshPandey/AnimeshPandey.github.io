@@ -4,7 +4,7 @@ import { readFileSync } from 'fs';
 const axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const THEMES = ['light', 'dark', 'pocket', 'blueprint', 'thermal', 'high-contrast'];
 const STATES = ['', 'long', 'missing', 'arabic', 'huge', 'rows', 'slow', 'empty'];
-const PAGES = ['/', '/es/', '/hi/', '/how-well-do-you-know-this/', '/streaming-agent-ui-without-chatbot-clipart/', '/fundamentals-of-functional-javascript/', '/contrast-audit/', '/review-desk/', '/agent-console/', '/break-any-page/', '/redesign-2026/', '/404.html'];
+const PAGES = ['/', '/es/', '/hi/', '/how-well-do-you-know-this/', '/streaming-agent-ui-without-chatbot-clipart/', '/fundamentals-of-functional-javascript/', '/contrast-audit/', '/review-desk/', '/agent-console/', '/break-any-page/', '/privacy/', '/redesign-2026/', '/404.html'];
 
 test.describe('Accessibility', () => {
   // axe goes in as an inline script, which the page's own policy rightly blocks.
