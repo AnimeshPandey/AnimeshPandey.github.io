@@ -58,13 +58,15 @@
 <div class="tc strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 {%- endif %}
 <main id="article-content" class="wrap" lang="en">
-  {%- if publishedAt %}
-  {% set stats = content | wordStats %}
+  {%- if publishedAt or project %}
   <header class="piece"><div class="seam">
     <span class="snip"></span><span class="snip"></span><span class="snip"></span>
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Animesh Pandey</a> <a href="/#writing">Writing</a></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Animesh Pandey</a> {% if publishedAt %}<a href="/#writing">Writing</a>{% else %}<a href="/#work">Work</a>{% endif %}</nav>
     <h1 class="title">{{ (titleHtml or title) | safe }}</h1>
+    {%- if publishedAt %}
+    {% set stats = content | wordStats %}
     <p class="note">By Animesh Pandey, <time datetime="{{ publishedAt | isoDate }}">{{ publishedAt | longDate }}</time>{% if updatedAt %}, updated <time datetime="{{ updatedAt | isoDate }}">{{ updatedAt | longDate }}</time>{% endif %}. <span title="{{ stats.words }} words, measured from this article's actual prose">{{ stats.minutes }} min read</span></p>
+    {%- endif %}
     </div><div class="fan" aria-hidden="true">{% for i in range(8) %}<i></i>{% endfor %}</div>
   </header>
   {%- else %}
