@@ -6,7 +6,7 @@
   var sh = document.createElement('canvas'), sx = sh.getContext('2d'), SQ = .25;
   var rm = matchMedia('(prefers-reduced-motion: reduce)');
   var N = 10, PROF = [.1, .127, .137, .136, .127, .112, .094, .073, .053, .038], FAT = [.13, .168, .186, .184, .168, .145, .118, .088, .06, .04], PF = PROF, BEND = .32, TAU = 6.2832, PI = 3.1416;
-  var W = 0, H = 0, fish = [], pads = [], sky = [], rings = [], food = [], bubbles = [], C = {}, want = !rm.matches, seen = false, raf = 0, last = 0, ema = 1 / 60, slow = 0;
+  var W = 0, H = 0, fish = [], pads = [], sky = [], rings = [], food = [], bubbles = [], C = {}, want = !rm.matches, seen = false, raf = 0, last = 0, ema = 1 / 60, slow = 0, PX = 3e6;
   var down = false, lastRing = 0, lastLook = 0, pp = null, lastGold = 0, form = null, clock = 0;
   var gen = 0, DPR = 1, cau = null, hearts = [], drops = [], RC = {}, floor = null;
   var lotus = [], weed = [], plants = [], petals = [], fry = [], dash = [], shoal = {}, cur = [0, 0], fl = [0, 0], gust = null, gt = 0, nextG = 20 + Math.random() * 15, pt = 0, nextP = 14 + Math.random() * 10;
@@ -987,7 +987,8 @@
     var dt = Math.min(.05, (now - last) / 1000 || 0);
     last = now;
     ema += (dt - ema) * .05;
-    if (ema > .028 && fish.length > 4) { if (++slow > 90) { fish.pop(); fry.length = Math.max(0, fry.length - 4); weed.length = weed.length * .7 | 0; slow = 0; } } else slow = 0;
+    // Long frames: first fewer pixels, then fewer fish.
+    if (ema > .028) { if (++slow > 90) { slow = 0; if (PX > 1e6) { PX /= 2; size(); } else if (fish.length > 4) { fish.pop(); fry.length = Math.max(0, fry.length - 4); weed.length = weed.length * .7 | 0; } } } else slow = 0;
     step(dt, now); draw(now);
     tick();
   }
@@ -1007,7 +1008,7 @@
   }
 
   function size() {
-    var r = box.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(3e6 / Math.max(1, r.width * r.height)));
+    var r = box.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(PX / Math.max(1, r.width * r.height)));
     if (!r.width) return;
     var fresh = !W;
     W = r.width; H = r.height;
