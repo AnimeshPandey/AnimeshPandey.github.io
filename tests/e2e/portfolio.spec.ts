@@ -322,6 +322,17 @@ test.describe('Contact', () => {
     await expect(page.locator('#dock')).toHaveClass(/away/);
   });
 
+  test('pointing at the thin bars lifts them and shows their names', async ({ page }) => {
+    await page.goto('/');
+    const dock = page.locator('#dock'), name = dock.locator('.keys b').first();
+    await page.evaluate(() => window.scrollTo({ top: 2400, behavior: 'instant' }));
+    await expect(dock).toHaveClass(/thin/);
+    await expect(name).toHaveCSS('opacity', '0');
+    await dock.locator('.keys button').first().hover();
+    await expect(name).toHaveCSS('opacity', '1');
+    await expect(dock).toHaveCSS('transform', 'none');
+  });
+
   test('Copy email says it was copied', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/');
