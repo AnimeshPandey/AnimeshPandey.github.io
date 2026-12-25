@@ -3,9 +3,9 @@
   --spring: linear(0, .36 12%, .83 24%, 1.06 35%, 1.08 42%, 1.01 60%, 1);
   --z-grip: 4; --z-dock: 5; --z-sheet: 20; --z-skip: 30;
   --dock: 6rem;
-  --f-body: Anek, 'Anek Fallback', system-ui, sans-serif;
-  --f-tight: Anek, 'Anek Tight Fallback', system-ui, sans-serif;
-  --f-hi: Anek, 'Anek Hindi', 'Anek Fallback', 'Kohinoor Devanagari', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --f-body: Anek, 'Anek Fallback', 'Anek Wide Fallback', system-ui, sans-serif;
+  --f-tight: Anek, 'Anek Tight Fallback', 'Anek Tight Wide Fallback', system-ui, sans-serif;
+  --f-hi: Anek, 'Anek Hindi', 'Anek Fallback', 'Anek Wide Fallback', 'Kohinoor Devanagari', 'Noto Sans Devanagari', system-ui, sans-serif;
   --f-deva: 'Kohinoor Devanagari', 'Noto Sans Devanagari', system-ui, sans-serif;
   --f-sys: system-ui, sans-serif;
   --f-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
