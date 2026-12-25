@@ -81,6 +81,16 @@ test.describe('Portfolio home', () => {
     expect(errors).toEqual([]);
   });
 
+  test('a tap on the pond drops a pellet that a koi swims over and eats', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/');
+    const koi = page.locator('#koi');
+    await koi.evaluate((c) => c.scrollIntoView({ block: 'center' }));
+    await expect(page.locator('#koi-pause')).toHaveClass(/ready/);
+    await koi.click();
+    await expect(koi).toHaveAttribute('data-fed', '1', { timeout: 9000 });
+  });
+
   test('the missing page has koi behind its text that a button pauses', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));

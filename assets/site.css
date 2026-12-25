@@ -406,7 +406,7 @@ kbd { display: inline-block; min-width: 1.7em; padding: .1em .4em; border: 1.5px
 .shoal canvas { display: block; width: 100%; height: 100%; }
 :is([data-theme="blueprint"], [data-theme="thermal"]) .shoal { opacity: .25; }
 .pond > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.caustic { color: var(--ink); opacity: .08; }
+.caustic { color: var(--ink); opacity: .07; }
 .caustic rect { fill: currentColor; }
 #koi { touch-action: pan-y; }
 #koi-pause:not(.ready) { visibility: hidden; }
