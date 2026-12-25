@@ -94,6 +94,32 @@ test.describe('Portfolio home', () => {
     await expect(koi).toHaveAttribute('data-fed', /^[1-9]/, { timeout: 15000 });
   });
 
+  test('the pond still loads and swims when a slow phone reports visibility late, in one batch', async ({ page }) => {
+    await page.addInitScript(() => {
+      const IO = window.IntersectionObserver;
+      window.IntersectionObserver = class extends IO {
+        constructor(cb: IntersectionObserverCallback, o?: IntersectionObserverInit) {
+          let buf: IntersectionObserverEntry[] = [], t = 0;
+          super((es, io) => { buf.push(...es); if (!t) t = window.setTimeout(() => { const b = buf; buf = []; t = 0; cb(b, io); }, 800); }, o);
+        }
+      };
+    });
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/');
+    const koi = page.locator('#koi');
+    await koi.evaluate((c) => c.scrollIntoView({ block: 'center' }));
+    await expect(page.locator('#koi-pause')).toHaveClass(/ready/);
+    await page.waitForTimeout(1000);
+    await koi.evaluate((c) => new Promise<void>((done) => {
+      scrollTo(0, 0);
+      requestAnimationFrame(() => requestAnimationFrame(() => { c.scrollIntoView({ block: 'center' }); done(); }));
+    }));
+    await page.waitForTimeout(1200);
+    const frame = () => koi.evaluate((c: HTMLCanvasElement) => c.toDataURL());
+    const first = await frame();
+    await expect.poll(frame, { timeout: 5000 }).not.toBe(first);
+  });
+
   test('the missing page has koi behind its text that a button pauses', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));

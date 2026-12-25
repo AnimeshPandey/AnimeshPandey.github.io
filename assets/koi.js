@@ -1325,7 +1325,7 @@
   btn.addEventListener('click', function () { want = !want; label(); tick(); });
   document.addEventListener('localechange', label);
   document.addEventListener('visibilitychange', tick);
-  new IntersectionObserver(function (es) { seen = es[0].isIntersecting; tick(); egg(); }).observe(box);
+  new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; tick(); egg(); }).observe(box);
   new ResizeObserver(size).observe(box);
   new MutationObserver(function () { colours(); redraw(); }).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-break', 'class'] });
   if (feed) {

@@ -372,8 +372,8 @@
   addEventListener('resize', function () { if (innerWidth !== lastInner) { lastInner = innerWidth; width(innerWidth); } });
 
   /* Out of the way while reading or writing */
-  new IntersectionObserver(function (es) { dock.classList.toggle('thin', !es[0].isIntersecting); }, { rootMargin: '-60px 0px 0px' }).observe(h1);
-  new IntersectionObserver(function (es) { dock.classList.toggle('away', es[0].isIntersecting); }, { rootMargin: '0px 0px -20% 0px' }).observe($('contactForm'));
+  new IntersectionObserver(function (es) { dock.classList.toggle('thin', !es[es.length - 1].isIntersecting); }, { rootMargin: '-60px 0px 0px' }).observe(h1);
+  new IntersectionObserver(function (es) { dock.classList.toggle('away', es[es.length - 1].isIntersecting); }, { rootMargin: '0px 0px -20% 0px' }).observe($('contactForm'));
 
   var shape = function () { var w = h1.parentNode.clientWidth; return w < 448 ? 0 : w < 768 ? 1 : 2; }, last = shape();
   new ResizeObserver(function () { if (shape() !== last) { last = shape(); if (kind !== 'real' || !fixed) { turn++; title(kind); } } }).observe(h1.parentNode);

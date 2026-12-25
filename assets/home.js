@@ -59,7 +59,7 @@
     }));
   }
   new IntersectionObserver(function (es, io) {
-    if (!es[0].isIntersecting) return;
+    if (!es[es.length - 1].isIntersecting) return;
     io.disconnect();
     fetch('https://frontendcasebook.com/casebook-stats.json').then(function (r) { return r.json(); }).then(function (s) {
       if (!s.liveCases || String(s.liveCases) === $('case-count').textContent) return;
@@ -92,7 +92,8 @@
   var pond = $('koi');
   if (pond && 'IntersectionObserver' in window) {
     var near = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return;
+      // Entries can arrive batched on a slow phone; the newest one is current.
+      if (!es[es.length - 1].isIntersecting) return;
       near.disconnect();
       var s = document.createElement('script');
       s.src = '/assets/koi.js';

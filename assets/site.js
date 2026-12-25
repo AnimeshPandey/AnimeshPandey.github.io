@@ -159,7 +159,7 @@
     cue.classList.remove('fed'); void cue.offsetWidth; cue.classList.add('fed');
     clearTimeout(cue.t); cue.t = setTimeout(function () { cue.classList.remove('fed'); }, 1800);
     var io = new IntersectionObserver(function (en) {
-      if (!en[0].isIntersecting) return;
+      if (!en[en.length - 1].isIntersecting) return;
       io.disconnect(); window.koiEgg = 'feed'; document.dispatchEvent(new Event('koiegg'));
       var k = $('koi');
       if (key && k) { if (!k.hasAttribute('tabindex')) k.tabIndex = -1; k.focus({ preventScroll: true }); }
