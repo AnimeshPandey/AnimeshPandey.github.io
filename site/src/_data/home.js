@@ -106,7 +106,7 @@ module.exports = {
       },
       { '@type': 'WebSite', '@id': 'https://frontendcasebook.com/#website', url: 'https://frontendcasebook.com/', name: 'The Frontend Casebook', description: 'Interactive cases on the frontend bugs people hit at work, each with a working demo.', author: { '@id': PERSON }, inLanguage: 'en' },
       { '@type': 'Book', '@id': SITE + '/frontend-design-mastery/#book', name: 'Frontend Design Mastery', url: SITE + '/frontend-design-mastery/', description: 'An open book on frontend system design with TypeScript demos, challenges and interview mocks.', author: { '@id': PERSON }, inLanguage: 'en', sameAs: 'https://github.com/AnimeshPandey/frontend-design-mastery' },
-      { '@type': 'FAQPage', '@id': SITE + '/#faq', about: { '@id': PERSON }, inLanguage: 'en', mainEntity: en.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.aHtml) } })) },
+      { '@type': 'FAQPage', '@id': SITE + '/#faq', about: { '@id': PERSON }, inLanguage: 'en', mainEntity: en.faq.items.filter((f) => !f.aHtml.includes('mailto:')).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.aHtml) } })) },
       ...[
         ['/streaming-agent-ui-without-chatbot-clipart/', en.writing.article.streamingAgent, '2026-05-31', '2026-05-31'],
         ['/fundamentals-of-functional-javascript/', en.writing.article.functionalJs, '2021-03-06', '2026-12-11'],
