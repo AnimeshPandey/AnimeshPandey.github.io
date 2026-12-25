@@ -26,6 +26,7 @@
   }
   function result(text, failed) {
     out.textContent = text + ' ';
+    if (!failed) out.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12l5 5 9-10"/></svg>');
     if (failed) {
       var a = document.createElement('a');
       a.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Hello from ' + value(0)) + '&body=' + encodeURIComponent(value(2) + '\n\n' + value(0) + '\n' + value(1));

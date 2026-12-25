@@ -2,7 +2,6 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var t = function (key, n) { return (window.AP_I18N && window.AP_I18N.t(key, n)) || ''; };
-  var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var EMAIL = 'animeshpandey1909@gmail.com';
 
   window.toast = function (msg) {
@@ -29,11 +28,12 @@
     d.addEventListener('pointerdown', function (e) { began = outside(e); });
     d.addEventListener('click', function (e) { if ((began && outside(e)) || e.target.closest('[data-close], a[href^="#"]')) d.close(); });
   });
-  function openDialog(id) { var d = $(id); if (d && !document.querySelector('dialog[open]')) d.showModal(); }
+  // Keyboard-opened sheets skip the entrance animation.
+  function openDialog(id, kb) { var d = $(id); if (d && !document.querySelector('dialog[open]')) { d.classList.toggle('kb', !!kb); d.showModal(); } }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-dialog]');
     // Safari never focuses a tapped button, so the dialog would hand focus back to the page.
-    if (b) { b.focus({ preventScroll: true }); return openDialog(b.dataset.dialog); }
+    if (b) { b.focus({ preventScroll: true }); return openDialog(b.dataset.dialog, e.detail === 0); }
     var r = e.target.closest('[data-resume]'), box = $('resume-preview');
     if (!r || e.metaKey || e.ctrlKey || e.shiftKey || matchMedia('(pointer: coarse)').matches || navigator.pdfViewerEnabled === false) return;
     e.preventDefault();
@@ -95,13 +95,13 @@
     var all = [].slice.call(document.querySelectorAll('main > section')), at = 0;
     if (!all.length) return false;
     all.forEach(function (s, i) { if (s.getBoundingClientRect().top <= innerHeight * 0.4) at = i; });
-    all[Math.max(0, Math.min(all.length - 1, at + dir))].scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth' });
+    all[Math.max(0, Math.min(all.length - 1, at + dir))].scrollIntoView({ behavior: 'instant' });
     return true;
   }
   document.addEventListener('keydown', function (e) {
     if (off || e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input, textarea, select, [role="slider"], [contenteditable]') || document.querySelector('dialog[open]')) return;
     if (e.key === 'Escape' && panel) return stats();
-    if (e.key === '?') { e.preventDefault(); return openDialog('shortcuts'); }
+    if (e.key === '?') { e.preventDefault(); return openDialog('shortcuts', true); }
     if (e.shiftKey && e.key === 'P') { e.preventDefault(); return stats(); }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (jump(e.key === 'ArrowRight' ? 1 : -1)) e.preventDefault(); return; }
     if (e.key.length !== 1) return;

@@ -187,6 +187,29 @@ test.describe('Dialogs', () => {
   });
 });
 
+test.describe('Keyboard moves without motion', () => {
+  test.beforeEach(async ({ page }) => { await page.emulateMedia({ reducedMotion: 'no-preference' }); });
+
+  test('? opens the shortcuts sheet with no entrance; a click still animates it', async ({ page }) => {
+    await page.goto('/');
+    await page.keyboard.press('?');
+    await expect(page.locator('#shortcuts')).toBeVisible();
+    expect(await page.locator('#shortcuts').evaluate((d) => d.getAnimations().length)).toBe(0);
+    await page.keyboard.press('Escape');
+    await page.locator('[data-dialog="shortcuts"]').first().click();
+    expect(await page.locator('#shortcuts').evaluate((d) => d.getAnimations().length)).toBeGreaterThan(0);
+  });
+
+  test('the arrow keys jump between sections at once', async ({ page }) => {
+    await page.goto('/');
+    await page.keyboard.press('ArrowRight');
+    const now = await page.evaluate(() => scrollY);
+    await page.waitForTimeout(600);
+    expect(now).toBeGreaterThan(0);
+    expect(await page.evaluate(() => scrollY)).toBe(now);
+  });
+});
+
 test.describe('Contact', () => {
   test('an empty submit points at the first field; a sent message says so', async ({ page }) => {
     await page.route('https://api.web3forms.com/submit', (r) => r.fulfill({ json: { success: true }, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' } }));
@@ -201,6 +224,7 @@ test.describe('Contact', () => {
     await page.locator('#fmsg').fill('Hello');
     await page.locator('#contactForm [type="submit"]').click();
     await expect(page.locator('#formSuccess')).toContainText('Message sent');
+    await expect(page.locator('#formSuccess svg')).toHaveCount(1);
   });
 
   test('a draft restores all three fields after a reload', async ({ page }) => {
