@@ -3,16 +3,23 @@
   --spring: linear(0, .36 12%, .83 24%, 1.06 35%, 1.08 42%, 1.01 60%, 1);
   --z-grip: 4; --z-dock: 5; --z-sheet: 20; --z-skip: 30;
   --dock: 6rem;
+  --f-body: Anek, 'Anek Fallback', system-ui, sans-serif;
+  --f-tight: Anek, 'Anek Tight Fallback', system-ui, sans-serif;
+  --f-hi: Anek, 'Anek Hindi', 'Anek Fallback', 'Kohinoor Devanagari', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --f-deva: 'Kohinoor Devanagari', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --f-sys: system-ui, sans-serif;
+  --f-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 *, ::before, ::after { box-sizing: border-box; min-width: 0; }
+html, body { overflow-x: clip; }
 html { overflow-anchor: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); scroll-padding: 1.25rem 0 8rem; }
 html:has(#dock) { scroll-padding-bottom: calc(var(--dock) + 4rem); }
 body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset, blockquote, pre { margin: 0; padding: 0; }
-body { color: var(--ink); font: 400 1.125rem/1.45 Anek, 'Anek Fallback', system-ui, sans-serif; overflow-wrap: break-word; }
-:lang(hi) { font-family: Anek, 'Anek Hindi', 'Anek Fallback', 'Kohinoor Devanagari', 'Noto Sans Devanagari', system-ui, sans-serif; line-height: 1.6; }
+body { color: var(--ink); font: 400 1.125rem/1.45 var(--f-body); overflow-wrap: break-word; }
+:lang(hi) { font-family: var(--f-hi); line-height: 1.6; }
 /* One word in the language list is not worth a 105 kB font. */
-html:not([lang="hi"]) .langs :lang(hi) { font-family: 'Kohinoor Devanagari', 'Noto Sans Devanagari', system-ui, sans-serif; }
-.sys { font-family: system-ui, sans-serif; }
+html:not([lang="hi"]) .langs :lang(hi) { font-family: var(--f-deva); }
+.sys { font-family: var(--f-sys); }
 ul, ol { list-style: none; }
 p, li, dd { text-wrap: pretty; }
 fieldset { border: 0; }
@@ -21,7 +28,7 @@ button, input, textarea { font: inherit; color: inherit; border-radius: 2px; }
 button, summary, label:has(input) { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 button { user-select: none; -webkit-user-select: none; }
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .16em; }
-code, pre, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; }
+code, pre, kbd { font-family: var(--f-mono); font-size: .86em; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 ::selection { background: var(--ink); color: var(--bg); }
 :root { accent-color: var(--ink); scrollbar-color: var(--soft) var(--bg); }
@@ -68,7 +75,7 @@ html[data-see="achromatopsia"] { filter: url(#see-achromatopsia); }
   .big { height: 24cqi; }
   .big > span { font-size: calc(var(--l) * 1cqi); font-stretch: calc(var(--lw) * 1%); }
   /* Arial cannot condense, so before Anek arrives the 75% lines use a stand-in shrunk to Anek's width. */
-  .big:not(:lang(hi)) { font-family: Anek, 'Anek Tight Fallback', system-ui, sans-serif; }
+  .big:not(:lang(hi)) { font-family: var(--f-tight); }
   .big .bn, .big .bm { display: none; }
   .big .bl { display: inline; }
 }
@@ -86,11 +93,13 @@ h3 a::after { content: ''; position: absolute; inset: -.6rem 0; }
 .small { font-size: 1rem; color: var(--soft); }
 .btn { max-width: 100%; overflow-wrap: anywhere; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 2.75rem; padding: .5rem .9rem; border: 2px solid var(--ink); border-radius: 2px; background: var(--ink); color: var(--bg); font-weight: 600; line-height: 1.1; text-decoration: none; transition: transform .12s var(--out); }
 .btn.line { background: none; color: inherit; }
-.btn:active { transform: scale(.97); }
+.btn:active:not(:disabled) { transform: scale(.97); }
+.btn:disabled { background: var(--bg); color: var(--ink); border-style: dashed; cursor: progress; }
 @media (hover: hover) {
   .btn:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 }
 .btn svg { width: 1em; height: 1em; flex: none; fill: currentColor; }
+.heart svg { width: .85em; height: .85em; fill: currentColor; vertical-align: -.05em; }
 .acts { display: flex; flex-wrap: wrap; gap: .75rem .5rem; margin-top: 1.25rem; }
 .tags { margin-top: .9rem; font-size: 1rem; color: var(--soft); }
 
@@ -409,7 +418,7 @@ html:not(.js) .js-only, .js .nojs { display: none; }
 .diff li, .ln { display: grid; grid-template-columns: 2.5ch minmax(0, 1fr); column-gap: 1ch; }
 .diff li { padding: .2rem .5rem; }
 .js .diff li { padding: 0; }
-.diff :is(.n, code) { font: .9rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.diff :is(.n, code) { font: .9rem/1.5 var(--f-mono); }
 .prose .diff code { background: none; color: inherit; padding: 0; padding-inline-start: min(calc(var(--i, 0) * 2ch), 40%); }
 .diff code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .diff .n { color: var(--soft); text-align: end; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
@@ -484,7 +493,7 @@ html.js body:has(.desk-bar) { padding-bottom: 9rem; }
 .faults > p { padding-block: .5rem; }
 :is(.events, .snippet) summary { display: flex; align-items: center; min-height: 2.75rem; list-style: none; font-variant-numeric: tabular-nums; }
 :is(.events, .snippet) .more { font-size: 1.125rem; font-weight: 600; color: inherit; }
-.prose .ev { max-height: 20rem; overflow: auto; padding: 0; list-style: none; border-top: 2px solid var(--ink); font: .9rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.prose .ev { max-height: 20rem; overflow: auto; padding: 0; list-style: none; border-top: 2px solid var(--ink); font: .9rem/1.5 var(--f-mono); overflow-wrap: anywhere; }
 .prose .ev li { margin: 0; padding-block: .15rem; border-bottom: 1px solid var(--tint); }
 .ev .dup { color: var(--soft); text-decoration: line-through; }
 .faults-how > div { padding-block: 1rem; border-top: 2px solid var(--ink); }
@@ -571,7 +580,7 @@ html.js body:has(.desk-bar) { padding-bottom: 9rem; }
 }
 @container sec (min-width: 78rem) { .bars > span { --t: 460px; } }
 @media (max-width: 413px) { .bar { font-stretch: 88%; } }
-@media (max-width: 359px) { .own { font-size: 1.0625rem; } .own input { font-size: 1.0625rem; } .brand { font-stretch: 75%; } .brand:not(:lang(hi)) { font-family: Anek, 'Anek Tight Fallback', system-ui, sans-serif; } .card { font-size: .9375rem; font-stretch: 75%; } .langs { column-gap: 1rem; } .langs legend { margin-inline-end: .5rem; } }
+@media (max-width: 359px) { .own { font-size: 1.0625rem; } .own input { font-size: 1.0625rem; } .brand { font-stretch: 75%; } .brand:not(:lang(hi)) { font-family: var(--f-tight); } .card { font-size: .9375rem; font-stretch: 75%; } .langs { column-gap: 1rem; } .langs legend { margin-inline-end: .5rem; } }
 @media (min-width: 40rem) {
   :root { --dock: 3rem; }
   .keys b { writing-mode: horizontal-tb; transform: none; padding: 0; font-size: .9375rem; }

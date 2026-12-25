@@ -126,7 +126,7 @@ Auto follows the system, including a request for more contrast.
 - **Body** (400, 18 px, 1.45).
 - **Small** (400, 16 px): dates, captions and tags, in `--soft`.
 
-Article pages use a fixed `.title`, and code uses the system monospace.
+Article pages use a fixed `.title`, and code uses the system monospace. Every stack is a token at the top of `site.css` (`--f-body`, `--f-tight`, `--f-hi`, `--f-deva`, `--f-sys`, `--f-mono`); rules use the token, never a list of fonts.
 
 ### Named rules
 
@@ -181,7 +181,7 @@ Two things worth opening. The Casebook shows its live case count over one mark p
 Logo, company, then roles with dates. The one-line outcome is always visible.
 
 ### Buttons
-Ink fill, or the same in outline, 2 px corners. 2.75rem tall. Pressing scales to 0.97. One solid button per group.
+Ink fill, or the same in outline, 2 px corners. 2.75rem tall. Pressing scales to 0.97. One solid button per group. While a button is busy (running the seven states, sending a message) it is disabled and drawn as a dashed outline on the page ground.
 
 ### Inputs
 A 2 px ink border, the label above, at least 16 px so iOS does not zoom. Errors thicken the border and add a sentence.
