@@ -74,6 +74,21 @@
     <div><dt><kbd>?</kbd></dt>{% t "dd", "shortcuts.help" %}</div>
   </dl>
   <label class="tick"><input type="checkbox" id="keys-on" checked />{% t "span", "shortcuts.on" %}</label>
+  {% t "h3", "eggs.title", 'class="eggs-h"' %}
+  <dl class="facts eggs">
+    {%- if isHome %}
+    <div><dt>{% t "span", "eggs.feedKey" %}</dt>{% t "dd", "eggs.feed" %}</div>
+    <div><dt><kbd>koi</kbd></dt><dd>{% t "span", "eggs.koi" %} {% t "button", "eggs.koiGo", 'type="button" class="btn line egg-go" data-egg="koi"' %}</dd></div>
+    <div><dt>{% t "span", "eggs.goldKey" %}</dt><dd>{% t "span", "eggs.gold" %} {% t "button", "eggs.goldGo", 'type="button" class="btn line egg-go" data-egg="gold"' %}</dd></div>
+    <div><dt>{% t "span", "eggs.waitKey" %}</dt>{% t "dd", "eggs.wait" %}</div>
+    {%- endif %}
+    <div><dt><kbd>casey</kbd></dt><dd>{% t "span", "eggs.casey" %} {% t "button", "footer.paw", 'type="button" class="btn line egg-go" data-egg="casey"' %}</dd></div>
+    <div><dt><kbd>xray</kbd> {% t "span", "eggs.or" %} <kbd>↑ ↑ ↓ ↓ ← → ← → B A</kbd></dt><dd>{% t "span", "eggs.xrayDo" %} {% t "button", "eggs.xrayGo", 'type="button" class="btn line egg-go" data-egg="xray"' %}</dd></div>
+    <div><dt>{% t "span", "eggs.printKey" %}</dt>{% t "dd", "eggs.print" %}</div>
+    <div><dt>{% t "span", "eggs.sourceKey" %}</dt>{% t "dd", "eggs.source" %}</div>
+    <div><dt>{% t "span", "eggs.consoleKey" %}</dt>{% t "dd", "eggs.console" %}</div>
+    <div><dt>{% t "span", "eggs.awayKey" %}</dt>{% t "dd", "eggs.awayDo" %}</div>
+  </dl>
 </dialog>
 <dialog id="resume-preview" class="sheet sheet-wide" aria-labelledby="resume-h">
   <div class="sheet-head">{% t "h2", "resume.modalTitle", 'id="resume-h"' %}{% t "a", "resume.downloadPdf", 'href="/resume.pdf" download="Animesh_Pandey_Resume.pdf" class="btn line"' %}<button type="button" class="x" data-close {% ta "aria-label", "resume.closePreview" %}><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>

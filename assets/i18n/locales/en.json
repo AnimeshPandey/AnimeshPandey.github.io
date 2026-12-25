@@ -460,6 +460,28 @@
   },
   "eggs": {
     "away": "The koi miss you",
-    "xray": "X-ray on. Press Esc or type xray to leave."
+    "xray": "X-ray on. Press Esc or type xray to leave.",
+    "title": "Easter eggs",
+    "feedKey": "Tap the water, or F",
+    "feed": "Feed the koi. The nearest ones race for it.",
+    "koi": "The koi spell AP.",
+    "koiGo": "Spell it",
+    "goldKey": "One visit in 30",
+    "gold": "One koi is gold. Tap it.",
+    "goldGo": "Show me",
+    "waitKey": "Wait by the pond",
+    "wait": "Paper boats drift by, a dragonfly lands on a pad, and Casey goes fishing.",
+    "casey": "Casey walks by.",
+    "or": "or",
+    "xrayDo": "X-ray the layout. Esc leaves.",
+    "xrayGo": "X-ray",
+    "printKey": "Print a page",
+    "print": "The koi sign the bottom.",
+    "sourceKey": "View source",
+    "source": "A note waits at the top.",
+    "consoleKey": "Open the console",
+    "console": "Casey says hi.",
+    "awayKey": "Leave the tab",
+    "awayDo": "The title misses you."
   }
 }
