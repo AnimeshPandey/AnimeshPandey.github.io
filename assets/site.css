@@ -473,15 +473,20 @@ kbd { display: inline-block; min-width: 1.7em; padding: .1em .4em; border: 1.5px
 @keyframes peek-l { 0%, 100% { transform: translateX(-110%); } 22%, 34% { transform: translateX(-36%) rotate(3deg); } 41% { transform: translateX(-14%) rotate(14deg); } 50%, 80% { transform: translateX(-34%) rotate(4deg); } }
 @media (prefers-reduced-motion: reduce) { .casey-fish { display: none; } }
 #koi { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; -webkit-mask-image: linear-gradient(transparent, var(--ink) 14%, var(--ink) 80%, transparent); mask-image: linear-gradient(transparent, var(--ink) 14%, var(--ink) 80%, transparent); }
-.pond-bar { position: relative; width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; pointer-events: none; }
+.pond-bar { position: relative; width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; pointer-events: none; }
 .pond-bar p { color: var(--soft); }
 .pond-bar .btn { pointer-events: auto; }
 #koi-pause:not(.ready) { visibility: hidden; }
-#koi-pause { position: relative; min-height: 2rem; padding: .25rem .8rem .25rem .7rem; gap: .5rem; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 1rem; background: color-mix(in srgb, var(--bg) 72%, transparent); color: var(--soft); font-size: .875rem; font-weight: 500; transition: color .2s, border-color .2s; }
-#koi-pause::before { content: ''; flex: none; width: .5rem; height: .625rem; box-sizing: border-box; border-inline: 2px solid currentColor; }
-#koi-pause.play::before { width: 0; height: 0; border: .3125rem solid transparent; border-inline: .5rem solid currentColor; border-inline-end-width: 0; }
-#koi-pause::after { content: ''; position: absolute; inset: 50% 0 auto; height: 2.75rem; translate: 0 -50%; }
-#koi-pause:hover { color: var(--ink); border-color: color-mix(in srgb, var(--ink) 50%, transparent); }
+@property --notch { syntax: '<angle>'; inherits: false; initial-value: 20deg; }
+@property --bud { syntax: '<length>'; inherits: false; initial-value: 0px; }
+#koi-pause { position: relative; min-height: 0; padding: .75rem 0; margin-block: -.75rem; gap: .45rem; border: 0; background: none; color: var(--soft); font-size: .8125rem; font-weight: 500; transition: color .2s; }
+/* A lily pad holds the glyph; paused, it drifts and a bud opens. */
+#koi-pause::before { content: ''; flex: none; font-size: 1.25rem; width: 1em; height: 1em; border-radius: 50%; --g: var(--arabic-i); background: radial-gradient(circle at 27.5% 72.5%, var(--huge) 0 var(--bud), transparent calc(var(--bud) * 1.25)), linear-gradient(var(--g) 0 0) calc(50% - .1em) 50% / .1em .35em no-repeat, linear-gradient(var(--g) 0 0) calc(50% + .1em) 50% / .1em .35em no-repeat, var(--arabic); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent); -webkit-mask: radial-gradient(circle, var(--ink) 0 .33em, transparent .35em), conic-gradient(from var(--notch), transparent 0 24deg, var(--ink) 0); mask: radial-gradient(circle, var(--ink) 0 .33em, transparent .35em), conic-gradient(from var(--notch), transparent 0 24deg, var(--ink) 0); transition: --notch .7s cubic-bezier(.23, 1, .32, 1), --bud .4s cubic-bezier(.23, 1, .32, 1) .15s, scale .16s cubic-bezier(.23, 1, .32, 1), translate .25s cubic-bezier(.23, 1, .32, 1); }
+#koi-pause.play::before { --notch: -34deg; --bud: .09em; background: radial-gradient(circle at 27.5% 72.5%, var(--huge) 0 var(--bud), transparent calc(var(--bud) * 1.25)), conic-gradient(from 240deg at 100% 50%, var(--g) 0 60deg, transparent 0) calc(50% + .05em) 50% / .35em .4em no-repeat, var(--arabic); }
+#koi-pause:active::before { scale: .88; }
+:is([data-theme="high-contrast"], [data-theme="blueprint"]) #koi-pause::before { box-shadow: inset 0 0 0 1.5px var(--ink); }
+@media (hover: hover) and (pointer: fine) { #koi-pause:hover { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .2em; } #koi-pause:hover::before { translate: 0 -1px; } }
+@media (prefers-reduced-motion: reduce) { #koi-pause::before { transition: none; } }
 .drawers { max-width: 34rem; margin-top: 2.5rem; --hairline-plate: var(--bg); --hairline-hi: var(--ink); --hairline-edge: color-mix(in srgb, var(--ink) 62%, var(--bg)); --hairline-mid: color-mix(in srgb, var(--ink) 40%, var(--bg)); --hairline-lo: var(--tint); --hairline-stroke: 1.1; }
 #drawers { aspect-ratio: 5 / 4; touch-action: pan-y; }
 /* Lifts the read-out into the frame's empty bottom. */
