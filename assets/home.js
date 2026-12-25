@@ -89,6 +89,18 @@
     });
   });
 
+  var pond = $('koi');
+  if (pond && 'IntersectionObserver' in window) {
+    var near = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      near.disconnect();
+      var s = document.createElement('script');
+      s.src = '/assets/koi.js';
+      document.head.appendChild(s);
+    }, { rootMargin: '600px 0px' });
+    near.observe(pond);
+  }
+
   /* This visit, measured */
   // The seven-state test swaps the page on purpose, so stop counting once it starts.
   var ran = false;

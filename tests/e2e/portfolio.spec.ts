@@ -61,6 +61,37 @@ test.describe('Portfolio home', () => {
     await expect(page.locator('#drawers-read')).toHaveText('Pull a drawer');
     expect(errors).toEqual([]);
   });
+
+  test('the pond swims, and Pause stops it', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto('/');
+    const koi = page.locator('#koi'), btn = page.locator('#koi-pause');
+    await koi.scrollIntoViewIfNeeded();
+    await expect(btn).toHaveClass(/ready/);
+    await expect(btn).toHaveText('Pause');
+    const frame = () => koi.evaluate((c: HTMLCanvasElement) => c.toDataURL());
+    const first = await frame();
+    await expect.poll(frame).not.toBe(first);
+    await btn.click();
+    await expect(btn).toHaveText('Play');
+    const held = await frame();
+    await page.waitForTimeout(300);
+    expect(await frame()).toBe(held);
+    expect(errors).toEqual([]);
+  });
+
+  test('the pond starts still under reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const koi = page.locator('#koi'), btn = page.locator('#koi-pause');
+    await koi.scrollIntoViewIfNeeded();
+    await expect(btn).toHaveClass(/ready/);
+    await expect(btn).toHaveText('Play');
+    const held = await koi.evaluate((c: HTMLCanvasElement) => c.toDataURL());
+    await page.waitForTimeout(300);
+    expect(await koi.evaluate((c: HTMLCanvasElement) => c.toDataURL())).toBe(held);
+  });
 });
 
 test.describe('Themes', () => {

@@ -235,6 +235,16 @@ isHome: true
   </div>
 </section>
 
+<section id="pond" class="wrap sec" aria-labelledby="pond-h">
+  {% t "h2", "pond.title", 'id="pond-h"' %}
+  {% t "p", "pond.lead", 'class="lead"' %}
+  <div class="pond">
+    <svg class="caustic" aria-hidden="true" focusable="false"><filter id="caustic" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".007 .012" numOctaves="2" seed="7"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer><feComposite in="SourceGraphic" operator="in"/></filter><rect width="100%" height="100%" filter="url(#caustic)"/></svg>
+    <canvas id="koi" {% ta "aria-label", "pond.alt" %} role="img"></canvas>
+  </div>
+  <p class="acts">{% t "button", "pond.pause", 'type="button" class="btn line" id="koi-pause"' %}</p>
+</section>
+
 <section id="live" class="wrap sec" aria-labelledby="live-h">
   {% t "h2", "live.title", 'id="live-h"' %}
   {% t "p", "live.wait", 'class="lead live" id="vitals"' %}
