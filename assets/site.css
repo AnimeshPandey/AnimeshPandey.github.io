@@ -460,6 +460,7 @@ kbd { display: inline-block; min-width: 1.7em; padding: .1em .4em; border: 1.5px
 :is([data-theme="blueprint"], [data-theme="thermal"]) .shoal { opacity: .25; }
 /* The water fades out at the top and bottom instead of a frame. */
 #pond .pond { overflow: hidden; }
+@media (max-width: 63.99rem) { #pond .pond { min-height: calc(100svh - var(--dock) - env(safe-area-inset-bottom, 0px)); } }
 #pond .pond::before { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 46%, color-mix(in srgb, var(--fly) 20%, var(--bg)), color-mix(in srgb, var(--fly) 9%, var(--bg))); -webkit-mask-image: linear-gradient(transparent, var(--ink) 14%, var(--ink) 80%, transparent); mask-image: linear-gradient(transparent, var(--ink) 14%, var(--ink) 80%, transparent); pointer-events: none; }
 .pond:has(#koi:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
 #koi:focus-visible { outline: none; }
