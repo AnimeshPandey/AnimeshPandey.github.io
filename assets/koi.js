@@ -984,22 +984,33 @@
     cau = cx.createPattern(c, 'repeat');
   }
 
-  // A few beds of stones on the floor, seen through tinted water; drawn once.
+  // A floor of rounded stones with dark seams and algae, sinking away toward the deep middle; baked once at half size.
   function pebbles() {
     floor = null;
     if (!C.p || !W) return;
-    var c = document.createElement('canvas'), g = c.getContext('2d'), sd = 5, k, m, r = function () { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
-    var tw = C.fly !== C.i ? C.fly : C.p, lt = C.shade;
+    var c = document.createElement('canvas'), g = c.getContext('2d'), sd = 5, x, y, row = 0, r = function () { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    var tw = C.fly !== C.i ? C.fly : C.p, lt = lum(C.g) >= lum(C.i), cell = W < 600 ? 22 : 30, k, gr;
+    var base = lt ? mix(C.g, mix(tw, C.e, .3), .11) : mix(C.g, mix(C.i, tw, .3), .11), hi = lt ? [255, 255, 255] : mix(C.g, C.i, .3), sh = lt ? mix(C.g, C.e, .24) : mix(C.g, [0, 0, 0], .5);
+    var warm = lt ? mix(base, [196, 176, 146], .22) : mix(base, [120, 108, 92], .25), UL = -2.36;
     c.width = Math.ceil(W / 2); c.height = Math.ceil(H / 2); g.scale(.5, .5);
-    for (m = 0; m < 5; m++) {
-      var bx = m % 2 ? W * (.9 + r() * .1) : W * r() * .12, by = H * (.15 + m * .18 + r() * .1), n = 7 + r() * 9 | 0;
-      if (m === 4) { bx = W * (.35 + r() * .3); by = H * (.95); }
-      for (k = 0; k < n; k++) {
-        var a = r() * TAU, d = Math.sqrt(r()) * 40, z = 3 + r() * r() * 10, x = bx + Math.cos(a) * d * 1.4, y = by + Math.sin(a) * d;
-        g.fillStyle = css(mix(C.g, mix(tw, C.e, lt ? .3 : 0), lt ? .06 + r() * .06 : .07 + r() * .07));
-        g.beginPath(); g.ellipse(x, y, z, z * (.65 + r() * .3), r() * PI, 0, TAU); g.fill();
-      }
+    g.fillStyle = css(sh, lt ? .4 : .55); g.fillRect(0, 0, W, H);
+    for (y = -cell / 2; y < H + cell; y += cell * .86, row++) for (x = -cell / 2 + (row % 2) * cell / 2; x < W + cell; x += cell) {
+      var sx = x + (r() - .5) * cell * .5, sy = y + (r() - .5) * cell * .5, rr = cell * (.32 + r() * .26) * (r() < .1 ? 1.5 : 1), e = .6 + r() * .35, a = r() * PI;
+      g.fillStyle = css(sh, .55); g.beginPath(); g.ellipse(sx + 1.2, sy + 1.8, rr, rr * e, a, 0, TAU); g.fill();
+      g.fillStyle = css(mix(r() < .35 ? warm : base, r() < .5 ? C.g : sh, r() * .4)); g.beginPath(); g.ellipse(sx, sy, rr, rr * e, a, 0, TAU); g.fill();
+      g.lineWidth = 1.3; g.strokeStyle = css(hi, lt ? .4 : .3); g.beginPath(); g.ellipse(sx, sy, rr * .86, rr * e * .86, a, UL - a - .75, UL - a + .75); g.stroke();
+      g.lineWidth = 1.6; g.strokeStyle = css(sh, .45); g.beginPath(); g.ellipse(sx, sy, rr * .9, rr * e * .9, a, UL + PI - a - .8, UL + PI - a + .8); g.stroke();
     }
+    for (k = 0; k < 7; k++) {
+      x = k % 2 ? W * (.85 + r() * .15) : W * r() * .2; y = H * (.1 + r() * .85);
+      gr = g.createRadialGradient(x, y, 0, x, y, 60 + r() * 90); gr.addColorStop(0, css(mix(C.p, tw, .4), lt ? .22 : .18)); gr.addColorStop(1, css(C.p, 0));
+      g.fillStyle = gr; g.fillRect(x - 160, y - 160, 320, 320);
+    }
+    // Deep water in the middle hides the floor; it shows near the banks.
+    g.globalCompositeOperation = 'destination-out';
+    gr = g.createRadialGradient(W / 2, H * .55, 0, W / 2, H * .55, Math.max(W, H) * .62);
+    gr.addColorStop(0, 'rgba(0,0,0,.82)'); gr.addColorStop(.55, 'rgba(0,0,0,.6)'); gr.addColorStop(1, 'rgba(0,0,0,.15)');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
     floor = c;
   }
 
