@@ -1,6 +1,6 @@
 // kernel.js is Hairline by Lucas Marques, MIT (LICENSE.txt), unchanged.
 window.hairline = function (f) {
-  var stage = document.getElementById('drawers'), out = document.querySelector('#drawers-read code');
+  var stage = document.getElementById('drawers'), out = document.getElementById('drawers-read');
   if (!stage) return;
   HL.inject(document);
   var svg = HL.mk('svg', { viewBox: '0 0 400 320', 'aria-hidden': 'true' }, stage);
