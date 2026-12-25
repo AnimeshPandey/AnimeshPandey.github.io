@@ -101,6 +101,54 @@ h3 a::after { content: ''; position: absolute; inset: -.6rem 0; }
 .btn svg { width: 1em; height: 1em; flex: none; fill: currentColor; }
 .heart svg { width: .85em; height: .85em; fill: currentColor; vertical-align: -.05em; }
 .acts { display: flex; flex-wrap: wrap; gap: .75rem .5rem; margin-top: 1.25rem; }
+/* Two koi circle for under five seconds, then rest until pointed at or fed. */
+.to-pond { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; margin-top: .875rem; padding-inline-end: 1rem; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); border-radius: 99rem; color: var(--soft); font-weight: 600; line-height: 1.2; text-decoration: none; text-wrap: balance; -webkit-tap-highlight-color: transparent; transition: transform .16s cubic-bezier(.23, 1, .32, 1), color .2s, border-color .2s; }
+.to-pond::after { content: ''; flex: none; width: .4em; height: .4em; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -.15em; transition: translate .2s cubic-bezier(.23, 1, .32, 1); }
+.to-pond:active { transform: scale(.97); }
+.puddle { flex: none; width: 2.75rem; height: 2.75rem; margin: -1px 0; margin-inline-start: -1px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--missing) 12%, var(--bg)), color-mix(in srgb, var(--missing) 32%, var(--bg))); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent); }
+.puddle svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.puddle :is(.body, .fin, .tail) { fill: var(--bg); stroke: var(--ink); stroke-width: .6; stroke-linejoin: round; }
+.puddle .gold { fill: color-mix(in srgb, var(--long) 70%, var(--rows)); }
+.puddle :is(.fin, .tail) { stroke-opacity: .55; }
+.puddle .dot { fill: var(--rows); }
+.puddle .eye { fill: var(--ink); }
+.puddle .pebs { fill: color-mix(in srgb, var(--ink) 12%, transparent); }
+.puddle .pad path { fill: var(--arabic); stroke: color-mix(in srgb, var(--ink) 35%, transparent); stroke-width: .45; }
+.puddle .bloom { fill: var(--huge); stroke: color-mix(in srgb, var(--ink) 35%, transparent); stroke-width: .4; }
+.puddle .food circle { fill: color-mix(in srgb, var(--long) 45%, var(--rows)); stroke: color-mix(in srgb, var(--ink) 45%, transparent); stroke-width: .4; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.puddle .ring { fill: none; stroke: var(--ink); stroke-width: .6; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.puddle .heart { fill: var(--huge); stroke: var(--ink); stroke-width: .5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.puddle :is(.lap, .hov, .swirl) { transform-box: view-box; transform-origin: 24px 24px; }
+.puddle .lap { animation: koi-lap 4.8s cubic-bezier(.37, 0, .63, 1); }
+.puddle .hov { animation: koi-lap 4.8s linear infinite paused; }
+.puddle .ka { transform-box: view-box; transform-origin: 24px 11.5px; }
+.puddle .kb { transform-box: view-box; transform-origin: 24px 36.5px; }
+.puddle :is(.tail, .tw) { transform-box: fill-box; transform-origin: 100% 50%; }
+.puddle .tail { animation: koi-wag .8s ease-in-out 6; }
+.puddle .tw { animation: koi-wag .5s ease-in-out infinite paused; }
+.to-pond:focus-visible :is(.hov, .tw), .fed :is(.hov, .tw) { animation-play-state: running; }
+.fed .swirl { animation: koi-swirl 1.2s cubic-bezier(.65, 0, .35, 1); }
+.fed .ka { animation: koi-in 1.2s cubic-bezier(.65, 0, .35, 1); --in: 6px; }
+.fed .kb { animation: koi-in 1.2s cubic-bezier(.65, 0, .35, 1); --in: -6px; }
+.fed .food circle { animation: koi-fall .3s cubic-bezier(.55, 0, 1, .45) var(--d, 0s) both, koi-eat .2s cubic-bezier(.23, 1, .32, 1) calc(.6s + var(--d, 0s)) forwards; }
+.fed .food circle:nth-child(2) { --d: .06s; }
+.fed .food circle:nth-child(3) { --d: .13s; }
+.fed .ring { animation: koi-ring .7s cubic-bezier(.23, 1, .32, 1) .3s; }
+.fed .heart { animation: koi-heart .9s cubic-bezier(.23, 1, .32, 1) .68s; }
+@media (hover: hover) and (pointer: fine) {
+  .to-pond:hover { color: var(--ink); border-color: color-mix(in srgb, var(--ink) 45%, transparent); }
+  .to-pond:hover::after { translate: 0 .05em; }
+  .to-pond:hover :is(.hov, .tw) { animation-play-state: running; }
+}
+@keyframes koi-lap { to { rotate: 720deg; } }
+@keyframes koi-wag { 0%, 100% { rotate: 0deg; } 25% { rotate: -18deg; } 75% { rotate: 18deg; } }
+@keyframes koi-swirl { to { rotate: 330deg; } }
+@keyframes koi-in { 45%, 62% { translate: 0 var(--in); rotate: 42deg; } }
+@keyframes koi-fall { from { opacity: 0; translate: 0 -18px; scale: 1.9; } to { opacity: 1; } }
+@keyframes koi-eat { to { opacity: 0; scale: .3; } }
+@keyframes koi-ring { from { opacity: .55; scale: .3; } to { opacity: 0; scale: 1.7; } }
+@keyframes koi-heart { 0% { opacity: 0; scale: .5; } 25% { opacity: 1; scale: 1.1; } 40% { scale: 1; } 100% { opacity: 0; translate: 0 -30px; } }
+@media (prefers-reduced-motion: reduce) { .puddle * { animation: none !important; } }
 .tags { margin-top: .9rem; font-size: 1rem; color: var(--soft); }
 
 .own { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .35em; margin-block: 1.4rem; border-bottom: 2px solid var(--ink); font-size: 1.1875rem; }
@@ -676,7 +724,7 @@ html.js body:has(.desk-bar) { padding-bottom: 9rem; }
 @media print {
   :root { --bg: Canvas; --ink: CanvasText; }
   #page { margin: 0; background: none; }
-  .skip-link, .dock, .grip, .end, .own, .acts, .form, .bar nav, .site-footer, .btn, .flip-btn, .face.back, .marks-cap, .more, .role summary, #live { display: none !important; }
+  .skip-link, .dock, .grip, .end, .own, .acts, .to-pond, .form, .bar nav, .site-footer, .btn, .flip-btn, .face.back, .marks-cap, .more, .role summary, #live { display: none !important; }
   .fit { margin-bottom: 2rem; }
   .bars i, .marks i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   details::details-content { content-visibility: visible; block-size: auto; }

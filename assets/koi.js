@@ -1106,6 +1106,7 @@
     if (!e || !fish.length || !feed || (e === 'gather' && !seen)) return;
     window.koiEgg = null;
     if (e === 'gather') gather(); else if (e === 'gold') gold();
+    else if (e === 'feed') { var x = W * (.3 + Math.random() * .4), y = H * (.3 + Math.random() * .3); ring(x, y, 48, 1600, performance.now(), .8); drop(x, y); }
   }
   document.addEventListener('koiegg', egg);
   api.gather = function () { window.koiEgg = 'gather'; egg(); };

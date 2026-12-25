@@ -124,6 +124,29 @@ test.describe('Portfolio home', () => {
     await page.waitForTimeout(300);
     expect(await koi.evaluate((c: HTMLCanvasElement) => c.toDataURL())).toBe(held);
   });
+
+  test('feeding the koi from the hero feeds the pair, then the pond', async ({ page }) => {
+    await page.goto('/');
+    const cue = page.locator('#hero .to-pond'), koi = page.locator('#koi');
+    await expect(cue).toHaveText('Feed the koi');
+    await expect(cue).toHaveAttribute('href', '#pond');
+    await cue.click();
+    await expect(cue).toHaveClass(/fed/);
+    await expect(page.locator('#pond')).toBeInViewport({ ratio: .6 });
+    await expect(koi).toHaveAttribute('data-fed', /^[1-9]/, { timeout: 15000 });
+    await expect(cue).not.toHaveClass(/fed/);
+  });
+
+  test('from the keyboard, the hero cue jumps to the pond and focuses it, with no motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const cue = page.locator('#hero .to-pond');
+    await expect(cue.locator('.lap')).toHaveCSS('animation-name', 'none');
+    await cue.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#pond')).toBeInViewport({ ratio: .6 });
+    await expect(page.locator('#koi')).toBeFocused();
+  });
 });
 
 test.describe('Themes', () => {

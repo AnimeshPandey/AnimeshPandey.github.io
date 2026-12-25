@@ -234,6 +234,7 @@
   "hero": {
     "ctaBrief": "Lee el resumen de 60 segundos",
     "ctaEmail": "Escríbeme",
+    "pond": "Alimenta a las koi",
     "pattern": "Construyo frontends para {x}",
     "real": "los datos que nadie previó",
     "missing": "datos que nunca llegaron",
