@@ -197,6 +197,9 @@ A 2 px ink border, the label above, at least 16 px so iOS does not zoom. Errors 
 ### Colour cards and languages
 Radio buttons. Each card is a working miniature of its theme. The choice is marked by inverted text, not by colour.
 
+### Easter eggs
+Listed openly in the `?` dialog, never hidden behind a riddle. Pond eggs: feeding, the koi spelling AP, a rare gold koi, paper boats, a dragonfly and Casey fishing. Site eggs: Casey walking along the bottom of the screen (176 px WebP poses, about 8 KB each), an x-ray of the layout with the column grid and box sizes, a hello in the console, a note at the top of the source, a koi on printed pages, and a tab title that misses you. Word eggs share the keyboard guard of the other shortcuts, so they never fire in a field or a dialog, and the single-key switch turns them off. The code that moves things loads on first use; the pond's Pause also stops its eggs.
+
 ### Dialogs
 Native `<dialog>`: the brief, shortcuts, resume preview and skills globe. Ink background.
 
