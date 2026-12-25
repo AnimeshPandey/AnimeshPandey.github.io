@@ -180,6 +180,8 @@
     "contrast": "Contrast audit",
     "privacy": "Privacy",
     "source": "Source",
+    "paw": "Call Casey",
+    "printed": "Printed a website? Let's talk.",
     "role": "Senior Frontend Engineer in Bangalore, India.",
     "redesign": "Redesign 2026: before and after.",
     "build": "Build",
@@ -455,5 +457,9 @@
     "deuteranopia": "Deuteranopia (green-blind)",
     "tritanopia": "Tritanopia (blue-blind)",
     "achromatopsia": "Achromatopsia (no colour)"
+  },
+  "eggs": {
+    "away": "The koi miss you",
+    "xray": "X-ray on. Press Esc or type xray to leave."
   }
 }
