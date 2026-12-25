@@ -134,7 +134,11 @@
     else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
   }
 
-  function label() { btn.dataset.i18n = want ? 'pond.pause' : 'pond.play'; btn.textContent = t(btn.dataset.i18n, want ? 'Pause' : 'Play'); }
+  function label() {
+    var own = want ? btn.dataset.pause : btn.dataset.play;
+    if (own) return void (btn.textContent = own);
+    btn.dataset.i18n = want ? 'pond.pause' : 'pond.play'; btn.textContent = t(btn.dataset.i18n, want ? 'Pause' : 'Play');
+  }
 
   function size() {
     var r = box.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -144,7 +148,7 @@
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     cx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (fresh) {
-      var n = Math.max(6, Math.min(9, Math.round(W * H / 40000)));
+      var n = +cv.dataset.fish || Math.max(6, Math.min(9, Math.round(W * H / 40000)));
       for (var i = 0; i < n; i++) fish.push(make(i));
       for (i = 0; i < 120; i++) step(1 / 30);
     }

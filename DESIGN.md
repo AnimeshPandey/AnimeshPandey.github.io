@@ -165,6 +165,8 @@ Dated articles and the three project pages open on a smaller piece: the breadcru
 ### The 404 catalogue
 The missing page draws one figure under its links (beside them from 56rem): a card catalogue of nine drawers in thin lines, a few left ajar. Hover or tap pulls a drawer out, its neighbours follow a little, and every drawer is empty; the read-out under it names the drawer. It is a Hairline figure (`assets/hairline/`, MIT kernel unchanged), drawn in the page's own ink and ground, loaded on this page only, about 12 KB gzipped. Its box is reserved in CSS so nothing moves when it draws, it jumps straight to each pose under reduced motion, and it is hidden without JavaScript.
 
+Three koi from the home pond's script swim behind the text in the first screen of the missing page, at 40% opacity (25% on Blueprint and Thermal), so text over a spot keeps 4.5:1. They take no input. **Pause the koi** under the links stops them, and under reduced motion they start still.
+
 ### The pond
 Low on the home page, between About and the live measures: koi swimming in a box with a hairline border, drawn on a canvas in the page's own ink and ground, with spots in the rows red (in ink on blueprint, high contrast and the rows state). Each fish is a chain of joints that bends only so far, with spots that ride the spine. Tap or drag across the water and a ring spreads out while the three nearest fish turn to look. The water is a soft gradient with a still SVG ripple pattern. `assets/koi.js` (about 3.5 KB gzipped) loads only when the pond comes near the screen. It stops when the pond is off screen or the tab is hidden, has a visible Pause button, starts paused on one still frame under reduced motion, caps the pixel ratio at 2, and drops fish when frames run long.
 
