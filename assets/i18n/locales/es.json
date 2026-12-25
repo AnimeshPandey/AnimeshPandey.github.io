@@ -427,6 +427,8 @@
     "title": "Estanque de koi",
     "lead": "Toca el agua para dar de comer a los koi.",
     "alt": "Carpas koi nadando entre nenúfares.",
+    "keys": "Pulsa Intro o F para echar comida a los koi.",
+    "gold": "Encontraste el koi dorado. Aparece más o menos en una de cada 30 visitas.",
     "pause": "Pausar",
     "play": "Reanudar"
   },
