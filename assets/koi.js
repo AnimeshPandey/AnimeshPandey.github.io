@@ -8,7 +8,7 @@
   var N = 10, PROF = [.1, .127, .137, .136, .127, .112, .094, .073, .053, .038], FAT = [.13, .168, .186, .184, .168, .145, .118, .088, .06, .04], PF = PROF, BEND = .32, TAU = 6.2832, PI = 3.1416;
   var W = 0, H = 0, fish = [], pads = [], sky = [], rings = [], food = [], bubbles = [], C = {}, want = !rm.matches, seen = false, raf = 0, last = 0, ema = 1 / 60, slow = 0, PX = 3e6;
   var down = false, lastRing = 0, lastLook = 0, pp = null, lastGold = 0, form = null, clock = 0;
-  var gen = 0, DPR = 1, cau = null, hearts = [], drops = [], RC = {}, floor = null;
+  var gen = 0, DPR = 1, cau = null, hearts = [], drops = [], glints = [], hov = null, slosh = 0, sy = scrollY, PETAL = 1800, RC = {}, floor = null;
   var rocks = [], rk = {}, fdt = 0, top = cx, gc = null, wv = null, uc = null, ux = null, wl = 0, wasGl = false;
   var lotus = [], weed = [], plants = [], petals = [], fry = [], dash = [], shoal = {}, cur = [0, 0], fl = [0, 0], gust = null, gt = 0, nextG = 20 + Math.random() * 15, pt = 0, nextP = 14 + Math.random() * 10;
   var boats = [], bt = 0, nextB = 9 + Math.random() * 6, fly = null, ft = 0, nextF = 16 + Math.random() * 10, ct = 0, nextC = 28 + Math.random() * 10, casey = null;
@@ -76,6 +76,7 @@
     for (var k = 0; k < N; k++) j.push([x - Math.cos(a) * s * k, y - Math.sin(a) * s * k]);
     var f = { j: j, s: s, L: L, z: z, a: a, ta: a, tv: 0, v: 0, cruise: (16 + rnd() * 12) * L / 90, w: rnd() * 100, spots: i === 3 || i === 7 ? [] : i === 5 ? ASAGI : KINDS[i % KINDS.length], long: i === 2, gf: i === 3 || i === 7, asagi: i === 5,
       look: 0, lx: 0, ly: 0, flee: 0, fx: 0, fy: 0, mode: 0, mt: rnd() * 4, tp: rnd() * TAU, fp: rnd() * TAU, joy: 0, full: 0, nib: 0, bub: 0, near: false, kiss: 3 + rnd() * 9 };
+    f.bold = i % 3 !== 2;
     f.P = f.gf ? FAT : PROF;
     if (C.g) tint(f);
     return f;
@@ -160,7 +161,12 @@
   }
 
   function life(dt, now) {
-    fl[0] = cur[0]; fl[1] = cur[1];
+    fl[0] = cur[0]; fl[1] = cur[1] + slosh; slosh -= slosh * Math.min(1, dt * 1.4);
+    // A still mouse draws the bold koi over to look.
+    if (hov && !down && now && now - hov.t > 700 && now - (hov.lure || 0) > 2500) {
+      hov.lure = now;
+      fish.forEach(function (f) { if (f.bold && f.flee <= 0 && Math.hypot(f.j[0][0] - hov.x, f.j[0][1] - hov.y) < Math.max(W, H) * .5) { f.look = 2.6; f.lx = hov.x + (Math.random() - .5) * f.L * .6; f.ly = hov.y + (Math.random() - .5) * f.L * .6; } });
+    }
     if ((gt += dt) > nextG && now) {
       var ga = Math.atan2(cur[1], cur[0]) + (Math.random() - .5) * .6, R0 = Math.min(W, H) * .35;
       gust = { t: now, a: ga, x: W / 2 - Math.cos(ga) * (W / 2 + R0), y: H * (.25 + Math.random() * .35) };
@@ -179,7 +185,7 @@
     plants.forEach(function (o) { float(o, dt); o.a += o.vx * .002; });
     petals.forEach(function (o) {
       float(o, dt); o.a += o.spin * dt;
-      if (o.t > 0 && !o.land && now - o.t > 900) { o.land = 1; ring(o.x, o.y, 10, 900, now, .4); }
+      if (o.t > 0 && !o.land && now - o.t > PETAL) { o.land = 1; ring(o.x, o.y, 10, 900, now, .4); }
     });
     food.forEach(function (o) {
       if (!o.on) return float(o, dt, 1);
@@ -215,7 +221,7 @@
       rocks.forEach(function (k) { var ex = o.x - k.x, ey = o.y - k.y, d = Math.hypot(ex, ey) || 1, R = k.r + 14; if (d < R) { ax += ex / d * (R - d) * 40; ay += ey / d * (R - d) * 40; } });
       if (o.x < 24) ax += (24 - o.x) * 9; else if (o.x > W - 24) ax -= (o.x - W + 24) * 9;
       if (o.y < H * .12) ay += (H * .12 - o.y) * 9; else if (o.y > H * .72) ay -= (o.y - H * .72) * 9;
-      o.vx += ax * dt; o.vy += ay * dt; o.dart -= dt;
+      o.vx += ax * dt; o.vy += (ay + slosh * 2) * dt; o.dart -= dt;
       var sp = Math.hypot(o.vx, o.vy) || 1, top = o.dart > 0 ? 170 : 42;
       if (sp > top) { o.vx *= top / sp; o.vy *= top / sp; sp = top; } else if (sp < 12) { o.vx *= 12 / sp; o.vy *= 12 / sp; sp = 12; }
       o.x += o.vx * dt; o.y += o.vy * dt; o.ph += dt * (7 + sp * .2);
@@ -314,7 +320,7 @@
     });
     sky.forEach(function (g) { g.x += g.v * dt; if (g.x - g.r > W) g.x = -g.r; });
     pads.forEach(function (p) {
-      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.spin * dt; clear(p, p.r * .9);
+      p.vy += slosh * dt * .6; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.spin * dt; clear(p, p.r * .9);
       fish.forEach(function (f) {
         if (f.z > .5) return;
         var m = f.j[2], dx = p.x - m[0], dy = p.y - m[1], d = Math.hypot(dx, dy) || 1, R = p.r + f.L * .25;
@@ -922,8 +928,11 @@
   function drawPetals(now) {
     var mono = C.f === C.b;
     petals.forEach(function (o) {
-      var age = o.t > 0 ? now - o.t : 1e4, fall = Math.max(0, 1 - age / 900), s = o.s * (1 + fall * .9);
-      cx.save(); cx.translate(o.x, o.y - fall * 16); cx.rotate(o.a);
+      var age = o.t > 0 ? now - o.t : 1e4, fall = Math.max(0, 1 - age / PETAL), s = o.s * (1 + fall * .6), hy = fall * 70;
+      if (fall > 0) {
+        cx.fillStyle = css(C.i, (1 - fall) * .18 + .04); cx.beginPath(); cx.ellipse(o.x + hy * .22, o.y + hy * .12, o.s * (1 + fall), o.s * .6 * (1 + fall), o.a, 0, TAU); cx.fill();
+      }
+      cx.save(); cx.translate(o.x + Math.sin(age * .005 + o.spin * 9) * 10 * fall, o.y - hy); cx.rotate(o.a + Math.sin(age * .007) * .8 * fall);
       cx.globalAlpha = Math.min(1, age / 400) * .92; cx.fillStyle = css(mix(C.f, mono ? C.g : [255, 255, 255], mono ? 0 : .25));
       cx.beginPath(); cx.moveTo(-s, 0); cx.bezierCurveTo(-s * .4, -s * .75, s * .6, -s * .6, s, 0); cx.bezierCurveTo(s * .6, s * .6, -s * .4, s * .75, -s, 0); cx.fill();
       cx.globalAlpha *= .5; cx.strokeStyle = css(mix(C.f, C.e, .45)); cx.lineWidth = .6; cx.stroke();
@@ -1113,6 +1122,10 @@
       cx.globalAlpha = (1 - p) * .8; cx.strokeStyle = RC.lo; cx.beginPath(); cx.arc(x, y, z, 0, TAU); cx.stroke();
       cx.fillStyle = RC.hi; cx.globalAlpha = (1 - p) * RC.ha; cx.beginPath(); cx.arc(x - z * .35, y - z * .35, z * .3, 0, TAU); cx.fill();
     });
+    glints = glints.filter(function (g) { return now - g.t < 650; });
+    cx.fillStyle = RC.hi;
+    glints.forEach(function (g) { var p = (now - g.t) / 650; cx.globalAlpha = Math.sin(p * PI) * Math.min(1, RC.ha * 2); cx.beginPath(); cx.arc(g.x + g.vx * p * .65, g.y + g.vy * p * .65, 1.1 * (1 - p * .4), 0, TAU); cx.fill(); });
+    cx.globalAlpha = 1;
     drops = drops.filter(function (d) { return now - d.t < 420; });
     cx.fillStyle = RC.lo;
     drops.forEach(function (d) {
@@ -1220,12 +1233,7 @@
   });
   cv.addEventListener('pointermove', function (e) {
     var p = spot(e), now = performance.now();
-    if (!down) {
-      if (e.pointerType !== 'mouse' || now - lastLook < 500) return;
-      lastLook = now;
-      nearest(p[0], p[1], 1).forEach(function (f) { if (Math.hypot(f.j[0][0] - p[0], f.j[0][1] - p[1]) < f.L * 2.5) { f.look = 1; f.lx = p[0]; f.ly = p[1]; } });
-      return;
-    }
+    if (!down) { if (e.pointerType === 'mouse') hover(p[0], p[1], now); return; }
     if (pp && now - pp[2] > 16) {
       var v = Math.hypot(p[0] - pp[0], p[1] - pp[1]) / (now - pp[2]);
       // A fast swipe startles the koi near it.
@@ -1234,6 +1242,27 @@
     }
     if (now - lastRing > 200) { lastRing = now; ring(p[0], p[1], 16, 800, now, .4); redraw(); }
   });
+  cv.addEventListener('pointerleave', function () { hov = null; });
+  addEventListener('scroll', function () { var d = scrollY - sy; sy = scrollY; if (seen && feed) slosh = Math.max(-60, Math.min(60, slosh + d * .35)); }, { passive: true });
+
+  // A mouse gliding over the water leaves small rings with glints peeling off; shy koi flee a fast one.
+  function hover(x, y, now) {
+    var q = hov, v = q ? Math.hypot(x - q.x, y - q.y) / Math.max(16, now - q.t) : 0, d = q ? q.d + Math.hypot(x - q.x, y - q.y) : 0;
+    if (q && feed && d > 46) {
+      var k = Math.min(1, v * 1.5), mx = x - q.x, my = y - q.y, m = Math.hypot(mx, my) || 1;
+      d = 0; ring(x, y, 8, 700, now, .15 + k * .2);
+      [1, -1].forEach(function (sg) { glints.push({ x: x, y: y, vx: (-my * sg * (18 + k * 24) - mx * 6) / m, vy: (mx * sg * (18 + k * 24) - my * 6) / m, t: now }); });
+      if (glints.length > 40) glints.splice(0, glints.length - 40);
+      redraw();
+    }
+    if (feed && v > 1.4) fish.forEach(function (f) { if (!f.bold && Math.hypot(f.j[0][0] - x, f.j[0][1] - y) < f.L * 2.2) { f.flee = .9; f.fx = x; f.fy = y; } });
+    if (now - lastLook > 500) {
+      lastLook = now;
+      nearest(x, y, 1).forEach(function (f) { if (f.bold && Math.hypot(f.j[0][0] - x, f.j[0][1] - y) < f.L * 2.5) { f.look = 1; f.lx = x; f.ly = y; } });
+    }
+    hov = { x: x, y: y, t: now, d: d, lure: q ? q.lure : 0 };
+  }
+
   // A tap (not a drag or a scroll) drops a pellet for the nearest koi.
   cv.addEventListener('click', function (e) {
     if (!feed) return;
