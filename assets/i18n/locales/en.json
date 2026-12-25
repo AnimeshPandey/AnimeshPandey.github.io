@@ -424,9 +424,9 @@
     "fail": "Something broke at {n} px wide. Please tell me."
   },
   "pond": {
-    "title": "Pond",
-    "lead": "Koi in the page’s own ink. Tap or drag across the water, and the nearest ones come to look.",
-    "alt": "Koi swimming in a pond.",
+    "title": "Koi pond",
+    "lead": "Tap the water to feed the koi.",
+    "alt": "Koi swimming among lily pads.",
     "pause": "Pause",
     "play": "Play"
   },
