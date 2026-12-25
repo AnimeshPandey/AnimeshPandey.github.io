@@ -267,11 +267,6 @@ summary::-webkit-details-marker { display: none; }
 .snip { position: absolute; top: -2px; inset-inline-start: 40%; border: 6px solid transparent; border-top-color: var(--ink); }
 .snip + .snip { inset-inline-start: calc(40% + 12px); }
 .snip + .snip + .snip { top: 45%; inset-inline: auto -2px; border-top-color: transparent; border-inline-end-color: var(--ink); }
-.mark { order: -1; display: flex; flex-direction: column; margin-bottom: .75rem; font-size: 1rem; line-height: 1.5rem; color: var(--soft); }
-.mark span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.grain { display: flex; align-items: center; gap: .5rem; margin-top: 1.25rem; font-size: 1rem; color: var(--soft); }
-.grain svg { flex: 1; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; overflow: visible; }
-.grain path { vector-effect: non-scaling-stroke; }
 /* Article cut lines in CSS, so reading pages load no script. */
 .fan { position: absolute; inset: 0; pointer-events: none; }
 .fan i { --u: calc(var(--s) * 1px); --o: calc((1 + var(--gap) + (var(--n) - 1) * (var(--s) + var(--gap))) * 1px); position: absolute; top: 0; left: 0; width: calc(100% + var(--o) + var(--u)); height: calc(100% + var(--o) + var(--u)); background: repeating-linear-gradient(90deg, var(--d)) 0 100% / 100% var(--u) no-repeat, repeating-linear-gradient(0deg, var(--d)) 100% 0 / var(--u) 100% no-repeat; }
@@ -291,7 +286,7 @@ header.piece .title { font-size: clamp(1.75rem, 15cqi, 6.5rem); }
 .seam .crumbs { padding-top: 0; }
 /* em follows the reader's text size: large text gets a slimmer fan. */
 @media (max-width: 22em) { .piece { --fan: 30px; --s: 2; --gap: 2; } .seam { padding-inline: 8px; } }
-@media (max-width: 17em) { .piece { margin: .25rem 0 .5rem; } .seam { border: 0; padding: 0; } :is(.snip, .grade, .fan, .mark, .grain) { display: none; } }
+@media (max-width: 17em) { .piece { margin: .25rem 0 .5rem; } .seam { border: 0; padding: 0; } :is(.snip, .grade, .fan) { display: none; } }
 .grade { position: absolute; top: 0; inset-inline-start: 0; overflow: visible; pointer-events: none; fill: none; }
 [dir="rtl"] .grade { transform: scaleX(-1); }
 .cut { stroke: var(--c); transition: opacity .25s; }
@@ -606,7 +601,6 @@ html.js body:has(.desk-bar) { padding-bottom: 9rem; }
   :root { --dock: 4rem; }
   .keys b { font-size: 1.0625rem; }
   .piece { --fan: 80px; --s: 6; --gap: 5; }
-  .mark { flex-direction: row; justify-content: space-between; gap: 1rem; }
   .seam { padding: 1.5rem 2rem 1.75rem; }
   .say > div { width: 100%; max-width: 82rem; margin-inline: auto; }
   .js .grip { position: fixed; top: 0; bottom: 4rem; inset-inline-start: calc(var(--pw, 100%) - 20px); z-index: var(--z-grip); display: flex; align-items: center; justify-content: center; width: 20px; padding: 0; border: 0; background: none; cursor: ew-resize; touch-action: none; }
