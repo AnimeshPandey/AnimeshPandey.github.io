@@ -440,7 +440,10 @@ test.describe('Search engines and agents', () => {
   });
 
   test('robots, llms.txt and the share image are served', async ({ request }) => {
-    expect(await (await request.get('/robots.txt')).text()).toContain('Content-Signal: search=yes, ai-input=yes, ai-train=yes');
+    const robots = await (await request.get('/robots.txt')).text();
+    expect(robots).toContain('Content-Signal: search=yes, ai-input=yes, ai-train=no');
+    expect(robots).toMatch(/User-agent: Applebot-Extended\nDisallow: \/\n/);
+    expect(robots).not.toMatch(/User-agent: \*\n(?:.+\n)*Disallow/);
     expect(await (await request.get('/llms.txt')).text()).toContain('## When to use this');
     expect((await request.get('/assets/og-image.png')).headers()['content-type']).toBe('image/png');
   });
