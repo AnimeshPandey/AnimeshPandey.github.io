@@ -424,9 +424,9 @@
     "fail": "Algo se rompió a {n} px de ancho. Cuéntamelo, por favor."
   },
   "pond": {
-    "title": "Estanque",
-    "lead": "Carpas koi con la tinta de la propia página. Toca o arrastra el dedo sobre el agua y las más cercanas se acercan a mirar.",
-    "alt": "Carpas koi nadando en un estanque.",
+    "title": "Estanque de koi",
+    "lead": "Toca el agua para dar de comer a los koi.",
+    "alt": "Carpas koi nadando entre nenúfares.",
     "pause": "Pausar",
     "play": "Reanudar"
   },

@@ -393,20 +393,20 @@ kbd { display: inline-block; min-width: 1.7em; padding: .1em .4em; border: 1.5px
 .crumbs a { padding-block: .7rem; }
 .go a { display: inline-block; padding-block: .6rem; font-weight: 600; overflow-wrap: anywhere; }
 .lost { display: grid; column-gap: 4rem; }
-.pond { position: relative; aspect-ratio: 4 / 3; margin-top: 1.5rem; border: 2px solid var(--ink); background: linear-gradient(var(--bg), color-mix(in srgb, var(--ink) 10%, var(--bg))); --koi: var(--rows); }
+#pond { padding-top: clamp(1.5rem, 4vw, 3rem); }
+.pond { position: relative; height: clamp(26rem, 46vw, 38rem); --koi: var(--rows); --pad: var(--arabic); --bloom: var(--huge); --stamen: var(--long); }
 :is([data-theme="blueprint"], [data-theme="high-contrast"], [data-break="rows"]) :is(.pond, .shoal) { --koi: var(--ink); }
 .nf { position: relative; isolation: isolate; }
 /* Faint enough that text over a spot keeps 4.5:1 in every theme. */
 .shoal { position: absolute; inset: 0 0 auto; height: min(100%, 100svh); z-index: -1; opacity: .4; pointer-events: none; --koi: var(--rows); }
 .shoal canvas { display: block; width: 100%; height: 100%; }
 :is([data-theme="blueprint"], [data-theme="thermal"]) .shoal { opacity: .25; }
-.pond > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.caustic { color: var(--ink); opacity: .07; }
-.caustic rect { fill: currentColor; }
-#koi { touch-action: pan-y; }
+/* The water fades out at the top and bottom instead of a frame. */
+#koi { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; -webkit-mask-image: linear-gradient(transparent, var(--ink) 14%, var(--ink) 80%, transparent); mask-image: linear-gradient(transparent, var(--ink) 14%, var(--ink) 80%, transparent); }
+.pond-bar { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; pointer-events: none; }
+.pond-bar p { color: var(--soft); }
+.pond-bar .btn { pointer-events: auto; }
 #koi-pause:not(.ready) { visibility: hidden; }
-@media (min-width: 40rem) { .pond { aspect-ratio: 16 / 9; } }
-@media (min-width: 56rem) { .pond { aspect-ratio: 5 / 2; } }
 .drawers { max-width: 34rem; margin-top: 2.5rem; --hairline-plate: var(--bg); --hairline-hi: var(--ink); --hairline-edge: color-mix(in srgb, var(--ink) 62%, var(--bg)); --hairline-mid: color-mix(in srgb, var(--ink) 40%, var(--bg)); --hairline-lo: var(--tint); --hairline-stroke: 1.1; }
 #drawers { aspect-ratio: 5 / 4; touch-action: pan-y; }
 /* Lifts the read-out into the frame's empty bottom. */
