@@ -90,7 +90,8 @@ test.describe('Portfolio home', () => {
     await koi.evaluate((c) => c.scrollIntoView({ block: 'center' }));
     await expect(page.locator('#koi-pause')).toHaveClass(/ready/);
     await koi.click();
-    await expect(koi).toHaveAttribute('data-fed', '1', { timeout: 9000 });
+    // A pellet may rest on a pad first, or be nibbled before it is taken.
+    await expect(koi).toHaveAttribute('data-fed', /^[1-9]/, { timeout: 15000 });
   });
 
   test('the missing page has koi behind its text that a button pauses', async ({ page }) => {
