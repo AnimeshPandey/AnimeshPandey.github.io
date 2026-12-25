@@ -112,6 +112,7 @@
     // A space would scroll the page away from the test it is about to start.
     if (e.key === ' ' && /npm $/.test(typed)) e.preventDefault();
     if (typed === 'npm test' && $('run')) { typed = ''; $('run').scrollIntoView({ block: 'center' }); $('run').click(); }
+    if (/koi$/.test(typed) && $('pond')) { typed = ''; window.koiEgg = 'gather'; $('pond').scrollIntoView({ block: 'center' }); document.dispatchEvent(new Event('koiegg')); }
     if (/hire$/.test(typed) && $('fname')) { typed = ''; e.preventDefault(); $('contact').scrollIntoView(); $('fname').focus({ preventScroll: true }); }
   });
 })();

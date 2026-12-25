@@ -427,6 +427,8 @@
     "title": "Koi pond",
     "lead": "Tap the water to feed the koi.",
     "alt": "Koi swimming among lily pads.",
+    "keys": "Press Enter or F to drop food for the koi.",
+    "gold": "You found the golden koi. It swims here on about one visit in 30.",
     "pause": "Pause",
     "play": "Play"
   },
