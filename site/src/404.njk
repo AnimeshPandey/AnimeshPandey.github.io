@@ -32,7 +32,7 @@ eleventyExcludeFromCollections: true
     </div>
     <div class="drawers">
       <div id="drawers" data-hairline="catalogue" role="img" aria-label="A card catalogue drawn in thin lines. Every drawer you pull out is empty."></div>
-      <p id="drawers-read" aria-hidden="true"><code>Pull a drawer</code></p>
+      <p id="drawers-read" aria-hidden="true">Pull a drawer</p>
     </div>
   </div>
 </main>
@@ -40,11 +40,16 @@ eleventyExcludeFromCollections: true
 <script src="/assets/fit.js?v=__AP_BUILD_ID__" defer></script>
 <script src="/assets/hairline/kernel.js?v=__AP_BUILD_ID__" defer></script>
 <script src="/assets/hairline/drawers.js?v=__AP_BUILD_ID__" defer></script>
-<script src="/assets/koi.js?v=__AP_BUILD_ID__" defer></script>
 <script>
 (function () {
   var moved = { '/fundamentals-of-functional-javascript': 1, '/how-well-do-you-know-this': 1 }, path = location.pathname.replace(/\/$/, '');
   if (moved[path]) return location.replace(path + '/' + location.search);
+  // After load, so the koi never hold up the headline.
+  addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.src = '/assets/koi.js';
+    document.head.appendChild(s);
+  });
   var name = path;
   try { name = decodeURIComponent(path); } catch (e) {}
   document.addEventListener('DOMContentLoaded', function () {
