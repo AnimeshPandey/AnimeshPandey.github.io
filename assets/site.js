@@ -115,4 +115,19 @@
     if (/koi$/.test(typed) && $('pond')) { typed = ''; window.koiEgg = 'gather'; $('pond').scrollIntoView({ block: 'center' }); document.dispatchEvent(new Event('koiegg')); }
     if (/hire$/.test(typed) && $('fname')) { typed = ''; e.preventDefault(); $('contact').scrollIntoView(); $('fname').focus({ preventScroll: true }); }
   });
+  // Feed the koi: the hero's pair eat first, then the pond gets a pinch.
+  var cue = document.querySelector('.to-pond');
+  if (cue && $('pond')) cue.addEventListener('click', function (e) {
+    e.preventDefault();
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches, key = !e.detail, wait = still ? 0 : 700;
+    cue.classList.remove('fed'); void cue.offsetWidth; cue.classList.add('fed');
+    clearTimeout(cue.t); cue.t = setTimeout(function () { cue.classList.remove('fed'); }, 1800);
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      io.disconnect(); window.koiEgg = 'feed'; document.dispatchEvent(new Event('koiegg'));
+      var k = $('koi');
+      if (key && k) { if (!k.hasAttribute('tabindex')) k.tabIndex = -1; k.focus({ preventScroll: true }); }
+    }, { threshold: .6 });
+    setTimeout(function () { $('pond').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); io.observe($('pond')); }, wait);
+  });
 })();
