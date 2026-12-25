@@ -405,6 +405,7 @@ kbd { display: inline-block; min-width: 1.7em; padding: .1em .4em; border: 1.5px
 :is([data-theme="blueprint"], [data-theme="thermal"]) .shoal { opacity: .25; }
 /* The water fades out at the top and bottom instead of a frame. */
 #pond .pond { overflow: hidden; }
+#pond .pond::before { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 46%, color-mix(in srgb, var(--fly) 20%, var(--bg)), color-mix(in srgb, var(--fly) 9%, var(--bg))); -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent); pointer-events: none; }
 .pond:has(#koi:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
 #koi:focus-visible { outline: none; }
 .casey-fish { position: absolute; top: 30%; right: 0; width: clamp(5.5rem, 20vw, 7.5rem); transform: translateX(110%); transform-origin: 50% 100%; pointer-events: none; }
@@ -421,6 +422,11 @@ kbd { display: inline-block; min-width: 1.7em; padding: .1em .4em; border: 1.5px
 .pond-bar p { color: var(--soft); }
 .pond-bar .btn { pointer-events: auto; }
 #koi-pause:not(.ready) { visibility: hidden; }
+#koi-pause { position: relative; min-height: 2rem; padding: .25rem .8rem .25rem .7rem; gap: .5rem; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 1rem; background: color-mix(in srgb, var(--bg) 72%, transparent); color: var(--soft); font-size: .875rem; font-weight: 500; transition: color .2s, border-color .2s; }
+#koi-pause::before { content: ''; flex: none; width: .5rem; height: .625rem; box-sizing: border-box; border-inline: 2px solid currentColor; }
+#koi-pause.play::before { width: 0; height: 0; border: .3125rem solid transparent; border-inline: .5rem solid currentColor; border-inline-end-width: 0; }
+#koi-pause::after { content: ''; position: absolute; inset: 50% 0 auto; height: 2.75rem; translate: 0 -50%; }
+#koi-pause:hover { color: var(--ink); border-color: color-mix(in srgb, var(--ink) 50%, transparent); }
 .drawers { max-width: 34rem; margin-top: 2.5rem; --hairline-plate: var(--bg); --hairline-hi: var(--ink); --hairline-edge: color-mix(in srgb, var(--ink) 62%, var(--bg)); --hairline-mid: color-mix(in srgb, var(--ink) 40%, var(--bg)); --hairline-lo: var(--tint); --hairline-stroke: 1.1; }
 #drawers { aspect-ratio: 5 / 4; touch-action: pan-y; }
 /* Lifts the read-out into the frame's empty bottom. */

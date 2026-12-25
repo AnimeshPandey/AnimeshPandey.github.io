@@ -8,9 +8,10 @@
   var N = 10, PROF = [.1, .127, .137, .136, .127, .112, .094, .073, .053, .038], FAT = [.13, .168, .186, .184, .168, .145, .118, .088, .06, .04], PF = PROF, BEND = .32, TAU = 6.2832, PI = 3.1416;
   var W = 0, H = 0, fish = [], pads = [], sky = [], rings = [], food = [], bubbles = [], C = {}, want = !rm.matches, seen = false, raf = 0, last = 0, ema = 1 / 60, slow = 0;
   var down = false, lastRing = 0, lastLook = 0, pp = null, lastGold = 0, form = null, clock = 0;
-  var gen = 0, DPR = 1, cau = null, hearts = [];
+  var gen = 0, DPR = 1, cau = null, hearts = [], drops = [], RC = {}, floor = null;
   var lotus = [], weed = [], plants = [], petals = [], fry = [], dash = [], shoal = {}, cur = [0, 0], fl = [0, 0], gust = null, gt = 0, nextG = 20 + Math.random() * 15, pt = 0, nextP = 14 + Math.random() * 10;
   var boats = [], bt = 0, nextB = 9 + Math.random() * 6, fly = null, ft = 0, nextF = 16 + Math.random() * 10, ct = 0, nextC = 28 + Math.random() * 10, casey = null;
+  var FALL = 240;
   var t = function (k, d) { return (window.AP_I18N && window.AP_I18N.t(k)) || d; };
   var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   var wrap = function (a) { return Math.atan2(Math.sin(a), Math.cos(a)); };
@@ -35,13 +36,15 @@
     C.p = far(P, G, 40) ? P : null;
     C.f = far(F, C.p || G, 30) ? F : C.b;
     C.y = far(Y, C.f, 30) ? Y : C.e;
-    C.food = far(Y, G, 70) ? Y : far(A, G, 70) ? mix(A, [110, 60, 25], .45) : I;
+    C.food = far(Y, G, 70) ? Y : far(mix(A, [200, 130, 60], .5), G, 70) ? mix(A, [200, 130, 60], .5) : far(A, G, 70) ? mix(A, [110, 60, 25], .45) : I;
     C.shade = feed && light && lum(G) > 90;
     C.gold = far(Y, G, 60) ? mix(Y, A, .2) : far(mix(Y, A, .45), G, 40) ? mix(Y, A, .45) : C.b;
     var Fy = g('--fly'); C.fly = far(Fy, G, 50) ? Fy : I;
+    var lt = lum(G) >= lum(I), tw = C.fly !== C.i ? mix(C.fly, C.e, .45) : C.i;
+    RC = lt ? { hi: css([255, 255, 255]), ha: .9, lo: css(tw), la: C.fly !== C.i ? .4 : .22 } : { hi: css(mix(G, I, .55)), ha: .55, lo: css(mix(G, [0, 0, 0], .55)), la: .5 };
     fish.forEach(tint);
     gen++;
-    if (feed) caustic();
+    if (feed) { caustic(); pebbles(); }
   }
 
   // Deeper koi sink into the ground colour.
@@ -109,10 +112,15 @@
 
   // Duckweed, petals and food ride the current and part around koi at the surface.
   function float(o, dt, food) {
-    for (var i = 0; !food && i < fish.length; i++) {
-      var f = fish[i]; if (f.z > .45) continue;
+    for (var i = 0; i < fish.length; i++) {
+      var f = fish[i]; if (f.z > .45 || (food && f.near)) continue;
       var h = f.j[1], dx = o.x - h[0], dy = o.y - h[1], d = Math.hypot(dx, dy), R = f.L * .42;
-      if (d < R && d > 0) { var k = (R - d) / R * 140 * dt; o.vx += dx / d * k; o.vy += dy / d * k; }
+      if (d < R && d > 0) { var k = (R - d) / R * (food ? 50 : 140) * dt; o.vx += dx / d * k; o.vy += dy / d * k; }
+    }
+    // A passing ripple front shoves what floats outward.
+    for (i = 0; i < rings.length; i++) {
+      var r = rings[i], age = clock - r.t, rad = age > 0 ? ripple(r, age) : 0, rx = o.x - r.x, ry = o.y - r.y, rd = Math.hypot(rx, ry) || 1;
+      if (r.pr < rd && rd <= rad) { var w = 26 * r.k * (1 - age / r.life) * Math.min(1, r.r / 50); o.vx += rx / rd * w; o.vy += ry / rd * w; }
     }
     var drag = Math.min(1, dt * 1.6);
     o.vx -= o.vx * drag; o.vy -= o.vy * drag;
@@ -141,9 +149,16 @@
     plants.forEach(function (o) { float(o, dt); o.a += o.vx * .002; });
     petals.forEach(function (o) {
       float(o, dt); o.a += o.spin * dt;
-      if (o.t > 0 && !o.land && now - o.t > 900) { o.land = 1; ring(o.x, o.y, 16, 1000, now); }
+      if (o.t > 0 && !o.land && now - o.t > 900) { o.land = 1; ring(o.x, o.y, 10, 900, now, .4); }
     });
-    food.forEach(function (o) { float(o, dt, 1); });
+    food.forEach(function (o) {
+      if (!o.on) return float(o, dt, 1);
+      // A pellet on a pad slides to the rim as the pad sways, then drops in.
+      var q = o.on, d = Math.hypot(o.ox, o.oy);
+      if (d < 1) { var ra = Math.random() * TAU; o.ox = Math.cos(ra); o.oy = Math.sin(ra); d = 1; }
+      o.ox += o.ox / d * 8 * dt; o.oy += o.oy / d * 8 * dt; o.x = q.x + o.ox; o.y = q.y + o.oy - q.b * 1.5;
+      if (d > q.r * .92) { o.on = null; o.t = now - FALL; o.vx = o.ox / d * 16; o.vy = o.oy / d * 16; q.bv += 1.2; ring(o.x, o.y, 8, 700, now, .35); splash(o.x, o.y, now); }
+    });
     swim(dt);
   }
 
@@ -155,7 +170,7 @@
     cxm /= n; cym /= n; avx /= n; avy /= n;
     if ((shoal.t -= dt) <= 0) { shoal.x = W * (.15 + Math.random() * .7); shoal.y = H * (.18 + Math.random() * .46); shoal.t = 6 + Math.random() * 7; }
     var gx = shoal.x, gy = shoal.y, best = 1e9;
-    food.forEach(function (p) { var d = Math.hypot(p.x - cxm, p.y - cym); if (d < best) { best = d; gx = p.x; gy = p.y; } });
+    food.forEach(function (p) { if (p.on) return; var d = Math.hypot(p.x - cxm, p.y - cym); if (d < best) { best = d; gx = p.x; gy = p.y; } });
     fry.forEach(function (o) {
       var ax = (cxm - o.x) * .7 + (avx - o.vx) * .9 + (gx - cxm) * .3, ay = (cym - o.y) * .7 + (avy - o.vy) * .9 + (gy - cym) * .3;
       fry.forEach(function (p) {
@@ -189,7 +204,7 @@
 
   function nose(f) { var n = f.P[0] * f.L * .9; return [f.j[0][0] + Math.cos(f.a) * n, f.j[0][1] + Math.sin(f.a) * n]; }
 
-  function ring(x, y, r, life, t0) { rings.push({ x: x, y: y, r: r, life: life, t: t0, pr: 0 }); if (rings.length > 40) rings.shift(); }
+  function ring(x, y, r, life, t0, k) { rings.push({ x: x, y: y, r: r, life: life, t: t0, pr: 0, k: k || 1, ph: Math.random() * TAU }); if (rings.length > 24) rings.shift(); }
 
   function step(dt, now) {
     var mx = Math.min(W, H) * .14, my = H * .13, mb = feed ? H * .3 : my;
@@ -210,7 +225,9 @@
       if (h[0] < mx) dx += (mx - h[0]) / mx * 2; else if (h[0] > W - mx) dx -= (h[0] - W + mx) / mx * 2;
       if (h[1] < my) dy += (my - h[1]) / my * 2; else if (h[1] > H - mb) dy -= (h[1] - H + mb) / mb * 2;
       f.full -= dt; f.joy -= dt; f.look -= dt; f.flee -= dt;
+      f.gape -= dt;
       if (f.full <= 0) food.forEach(function (p) {
+        if (p.on) return;
         if (!go || Math.hypot(p.x - h[0], p.y - h[1]) < Math.hypot(tx - h[0], ty - h[1])) { tx = p.x; ty = p.y; go = true; }
       });
       var eat = go;
@@ -250,17 +267,30 @@
         f.nib += dt;
         if (f.nib - f.bub > .55 && bubbles.length < 30) { f.bub = f.nib; var n0 = nose(f); bubbles.push({ x: n0[0], y: n0[1], t: now }); }
       }
-      if (feed && f.z < .3 && (f.kiss -= dt) <= 0) { var n1 = nose(f); ring(n1[0], n1[1], f.L * .22, 1400, now); f.kiss = 7 + rnd() * 11; }
+      if (feed && f.z < .3 && (f.kiss -= dt) <= 0) { var n1 = nose(f); ring(n1[0], n1[1], f.L * .18, 1300, now, .45); f.kiss = 14 + rnd() * 20; }
       if (f.full <= 0) for (k = food.length - 1; k >= 0; k--) {
-        if (Math.hypot(food[k].x - h[0], food[k].y - h[1]) < f.L * .24) {
-          ring(food[k].x, food[k].y, f.L * .25, 1100, now);
-          bubbles.push({ x: food[k].x, y: food[k].y, t: now }); food.splice(k, 1); f.full = 3; f.joy = .9; hearts.push({ x: h[0], y: h[1], t: now }); if (hearts.length > 8) hearts.shift(); cv.dataset.fed = (+cv.dataset.fed || 0) + 1; break;
+        if (now - food[k].t > FALL && !food[k].on && Math.hypot(food[k].x - h[0], food[k].y - h[1]) < f.L * .24) {
+          var o = food[k];
+          // Koi mouth a pellet a few times, knocking it about, before they take it.
+          if (o.n == null) o.n = rnd() * 3 | 0;
+          if (o.n-- > 0) { o.vx += Math.cos(f.a) * 24 + (rnd() - .5) * 22; o.vy += Math.sin(f.a) * 24 + (rnd() - .5) * 22; o.s *= .84; f.full = .3 + rnd() * .3; f.gape = .22; ring(o.x, o.y, f.L * .1, 600, now, .3); break; }
+          f.gape = .3;
+          ring(food[k].x, food[k].y, f.L * .2, 1000, now, .6);
+          for (var q = 0; q < 3; q++) bubbles.push({ x: food[k].x + (q - 1) * 2.5, y: food[k].y + (q % 2) * 2, t: now + q * 90, r: .8 + q * .4 }); food.splice(k, 1); f.full = 3; f.joy = .9; hearts.push({ x: h[0], y: h[1], t: now }); if (hearts.length > 8) hearts.shift(); cv.dataset.fed = (+cv.dataset.fed || 0) + 1; break;
         }
       }
     });
     sky.forEach(function (g) { g.x += g.v * dt; if (g.x - g.r > W) g.x = -g.r; });
     pads.forEach(function (p) {
       p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.spin * dt;
+      fish.forEach(function (f) {
+        if (f.z > .5) return;
+        var m = f.j[2], dx = p.x - m[0], dy = p.y - m[1], d = Math.hypot(dx, dy) || 1, R = p.r + f.L * .25;
+        if (d < R) { var k = (1 - d / R) * Math.min(1.5, f.v / f.cruise) * (1 - f.z); p.vx += (dx / d * 6 + Math.cos(f.a) * 8) * k * dt; p.vy += (dy / d * 6 + Math.sin(f.a) * 8) * k * dt; p.bv += k * 4 * dt; p.spin += (Math.random() - .5) * k * .4 * dt; }
+      });
+      var pv = Math.hypot(p.vx, p.vy);
+      if (pv > 4) { p.vx *= 1 - dt * .4; p.vy *= 1 - dt * .4; }
+      p.spin *= 1 - dt * .05;
       if (p.x < p.r || p.x > W - p.r) p.vx = Math.abs(p.vx) * (p.x < p.r ? 1 : -1);
       if (p.y < H * .15 + p.r || p.y > H * .7 - p.r) p.vy = Math.abs(p.vy) * (p.y < H * .15 + p.r ? 1 : -1);
       rings.forEach(function (r) {
@@ -333,43 +363,44 @@
     var v = (W + 200) / 34;
     boats.forEach(function (b) {
       b.w += dt; b.vx -= b.vx * Math.min(1, dt); b.vy -= b.vy * Math.min(1, dt);
+      rings.forEach(function (r) {
+        var age = now - r.t, rad = age > 0 ? ripple(r, age) : 0, rx = b.x - r.x, ry = b.y - r.y, rd = Math.hypot(rx, ry) || 1;
+        if (r.pr < rd && rd <= rad) { var w = 30 * r.k * (1 - age / r.life) * Math.min(1, r.r / 50); b.vx += rx / rd * w; b.vy += ry / rd * w; b.w += .3 * r.k; }
+      });
       b.x += (b.d * v + b.vx) * dt; b.y += b.vy * dt;
       fish.forEach(function (f) {
-        var dx = b.x - f.j[0][0], dy = b.y + b.s * .3 - f.j[0][1], d = Math.hypot(dx, dy) || 1;
-        if (d < f.L * 2 && f.look <= 0 && f.flee <= 0 && Math.random() < dt * .2) { f.look = 1.8; f.lx = b.x; f.ly = b.y + b.s * .4; }
+        var dx = b.x - f.j[0][0], dy = b.y - f.j[0][1], d = Math.hypot(dx, dy) || 1;
+        if (d < f.L * 2 && f.look <= 0 && f.flee <= 0 && Math.random() < dt * .2) { f.look = 1.8; f.lx = b.x; f.ly = b.y; }
         if (d < b.s) { b.vx += dx / d * 120 * dt; b.vy += dy / d * 60 * dt; }
       });
     });
     boats = boats.filter(function (b) { return b.d > 0 ? b.x - b.s * 2 < W : b.x + b.s * 2 > 0; });
   }
 
-  // An origami boat in pastel paper, side on, with its reflection and a soft wake.
+  // An origami boat from just above: hull below, sail standing up, its shadow on the water.
   function boat(b) {
-    var s = b.s, mono = !C.p, P = mono ? C.b : mix([C.f, C.y, C.fly][b.c], [255, 255, 255], .5), dk = [30, 28, 40];
-    var tone = function (k) { return css(k < 0 ? mix(P, [255, 255, 255], -k) : mix(P, dk, k)); }, wl = s * .38, back = -b.d, g;
-    cx.save(); cx.translate(b.x, b.y);
-    cx.lineCap = 'round';
-    [-1, 1].forEach(function (sg) {
-      g = cx.createLinearGradient(back * s * .6, 0, back * s * 2.8, 0);
-      g.addColorStop(0, css(C.i, C.shade ? .16 : .22)); g.addColorStop(1, css(C.i, 0));
-      cx.strokeStyle = g; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(back * s * .6, wl);
-      cx.quadraticCurveTo(back * s * 1.6, wl + sg * s * .06, back * s * 2.8, wl + sg * s * .26); cx.stroke();
-    });
-    cx.save(); cx.translate(0, wl); cx.scale(1, -.5); cx.translate(0, -wl);
-    cx.fillStyle = css(C.i, C.shade ? .07 : .1); cx.beginPath();
-    cx.moveTo(-s, 0); cx.lineTo(-s * .56, 0); cx.lineTo(0, -s * .95); cx.lineTo(s * .56, 0); cx.lineTo(s, 0); cx.lineTo(s * .62, wl); cx.lineTo(-s * .62, wl); cx.closePath(); cx.fill();
+    var s = b.s, P = C.p ? mix([C.f, C.y, C.fly][b.c], [255, 255, 255], .45) : C.b, dk = C.p ? mix(P, C.e, .5) : C.e, L = s * 1.1, B = s * .3, h = s * .95;
+    var yaw = Math.sin(b.w * .9) * .06 + b.vy * .004, c = Math.cos(yaw), sn = Math.sin(yaw), back = -b.d, g;
+    var pt = function (u, v) { return [u * c - v * sn, u * sn + v * c]; };
+    var poly = function (Q) { cx.beginPath(); cx.moveTo(Q[0][0], Q[0][1]); for (var k = 1; k < Q.length; k++) cx.lineTo(Q[k][0], Q[k][1]); cx.closePath(); };
+    var hull = [pt(-L, 0), pt(-L * .6, -B), pt(L * .6, -B), pt(L, 0), pt(L * .6, B), pt(-L * .6, B)], m0 = pt(-L * .5, 0), m1 = pt(L * .5, 0), top = [0, -h];
+    cx.save(); cx.translate(b.x, b.y + Math.sin(b.w * 2.1) * .8); cx.lineJoin = cx.lineCap = 'round';
+    if (C.shade) {
+      cx.fillStyle = css(C.i, .1); cx.save(); cx.translate(s * .14, s * .24); poly(hull); cx.fill(); cx.restore();
+      poly([m0, m1, [s * .55, s * .7]]); cx.fill();
+    }
+    g = cx.createLinearGradient(back * L, 0, back * L * 2, 0); g.addColorStop(0, RC.lo); g.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.strokeStyle = g; cx.globalAlpha = RC.la * .8; cx.lineWidth = 1; cx.beginPath();
+    cx.moveTo(back * L * .9, -B * .3); cx.quadraticCurveTo(back * L * 1.5, -B * .5, back * L * 2, -B * 1.3);
+    cx.moveTo(back * L * .9, B * .5); cx.quadraticCurveTo(back * L * 1.5, B * .8, back * L * 2, B * 1.6); cx.stroke();
+    cx.globalAlpha = 1; cx.lineWidth = Math.max(.9, s * .04); cx.strokeStyle = css(dk);
+    g = cx.createLinearGradient(0, -B, 0, B); g.addColorStop(0, css(mix(P, dk, .2))); g.addColorStop(1, css(mix(P, [255, 255, 255], .2)));
+    cx.fillStyle = g; poly(hull); cx.fill(); cx.stroke();
+    cx.globalAlpha = .45; poly([pt(-L * .6, -B), pt(-L * .3, 0), pt(-L * .6, B)]); cx.stroke(); poly([pt(L * .6, -B), pt(L * .3, 0), pt(L * .6, B)]); cx.stroke();
+    cx.globalAlpha = 1;
+    cx.fillStyle = css(mix(P, [255, 255, 255], .5)); poly([m0, top, [0, 0]]); cx.fill(); cx.stroke();
+    cx.fillStyle = css(mix(P, dk, .22)); poly([[0, 0], top, m1]); cx.fill(); cx.stroke();
     cx.restore();
-    cx.rotate(Math.sin(b.w * 1.6) * .05);
-    cx.lineJoin = 'round'; cx.strokeStyle = css(mix(P, dk, .62)); cx.lineWidth = Math.max(1, s * .045);
-    g = cx.createLinearGradient(0, -s * .95, 0, 0); g.addColorStop(0, tone(-.35)); g.addColorStop(1, tone(.02));
-    cx.fillStyle = g; cx.beginPath(); cx.moveTo(-s * .56, 0); cx.lineTo(0, -s * .95); cx.lineTo(0, 0); cx.closePath(); cx.fill(); cx.stroke();
-    g = cx.createLinearGradient(0, -s * .95, 0, 0); g.addColorStop(0, tone(.1)); g.addColorStop(1, tone(.22));
-    cx.fillStyle = g; cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(0, -s * .95); cx.lineTo(s * .56, 0); cx.closePath(); cx.fill(); cx.stroke();
-    g = cx.createLinearGradient(0, 0, 0, wl); g.addColorStop(0, tone(-.15)); g.addColorStop(1, tone(.16));
-    cx.fillStyle = g; cx.beginPath(); cx.moveTo(-s, 0); cx.lineTo(s, 0); cx.lineTo(s * .62, wl); cx.lineTo(-s * .62, wl); cx.closePath(); cx.fill(); cx.stroke();
-    cx.globalAlpha = .4; cx.lineWidth = .8; cx.beginPath();
-    cx.moveTo(-s * .78, s * .1); cx.lineTo(s * .78, s * .1); cx.moveTo(-s, 0); cx.lineTo(-s * .3, wl); cx.moveTo(s, 0); cx.lineTo(s * .3, wl); cx.stroke();
-    cx.restore(); cx.globalAlpha = 1;
   }
 
   // A dragonfly: in, a few hovers, a rest on a pad, and off when a finger comes near.
@@ -403,25 +434,25 @@
   }
 
   function dragonfly(d) {
-    var s = Math.max(24, Math.min(34, W * .034)), rest = d.st === 2, col = C.fly, k, f;
+    var s = Math.max(30, Math.min(42, W * .042)), rest = d.st === 2, col = C.fly, k, f;
     if (C.shade) { cx.fillStyle = css(C.i, .1); cx.beginPath(); cx.ellipse(d.x + (rest ? 3 : 18), d.y + (rest ? 5 : 30), s * .7, s * .16, d.a, 0, TAU); cx.fill(); }
     cx.save(); cx.translate(d.x, d.y); cx.rotate(d.a);
-    cx.fillStyle = css(mix(C.b, col, .2)); cx.strokeStyle = css(C.e, .3); cx.lineWidth = .5;
+    cx.fillStyle = C.shade ? 'rgb(255,255,255)' : css(C.i); cx.strokeStyle = css(mix(col, C.e, C.shade ? .5 : 0)); cx.lineWidth = .8;
     for (k = 0; k < 4; k++) {
       var sg = k % 2 ? 1 : -1, fore = k < 2, flap = rest ? 0 : Math.sin(d.wing * 70 + (fore ? 0 : 1.6)) * .35;
       for (f = 0; f < (rest ? 1 : 2); f++) {
         cx.save(); cx.translate(fore ? s * .16 : s * .02, 0); cx.rotate(sg * (PI / 2 + (fore ? -.12 : .18) + flap * (f ? -1 : 1)));
-        cx.globalAlpha = rest ? .5 : .22; cx.beginPath(); cx.ellipse(s * .46, 0, s * .48, s * (fore ? .09 : .11), 0, 0, TAU); cx.fill(); cx.stroke();
+        cx.globalAlpha = (rest ? .8 : .45) * (C.shade ? 1 : .4); cx.beginPath(); cx.ellipse(s * .46, 0, s * .48, s * (fore ? .09 : .11), 0, 0, TAU); cx.fill(); cx.stroke();
         cx.restore();
       }
     }
     cx.globalAlpha = 1; cx.strokeStyle = css(col); cx.lineCap = 'round';
-    for (k = 0; k < 6; k++) { cx.lineWidth = s * (.11 - k * .01); cx.beginPath(); cx.moveTo(-s * .04 - k * s * .18, 0); cx.lineTo(-s * .2 - k * s * .18, 0); cx.stroke(); }
-    cx.fillStyle = css(col); cx.beginPath(); cx.ellipse(s * .1, 0, s * .15, s * .09, 0, 0, TAU); cx.fill();
+    for (k = 0; k < 6; k++) { cx.lineWidth = s * (.14 - k * .012); cx.beginPath(); cx.moveTo(-s * .04 - k * s * .18, 0); cx.lineTo(-s * .2 - k * s * .18, 0); cx.stroke(); }
+    cx.fillStyle = css(col); cx.beginPath(); cx.ellipse(s * .1, 0, s * .16, s * .11, 0, 0, TAU); cx.fill();
     cx.fillStyle = css(mix(col, C.e, .35));
-    [1, -1].forEach(function (sg) { cx.beginPath(); cx.arc(s * .3, sg * s * .065, s * .075, 0, TAU); cx.fill(); });
+    [1, -1].forEach(function (sg) { cx.beginPath(); cx.arc(s * .3, sg * s * .075, s * .095, 0, TAU); cx.fill(); });
     cx.fillStyle = css([255, 255, 255], .9);
-    [1, -1].forEach(function (sg) { cx.beginPath(); cx.arc(s * .32, sg * s * .075, s * .025, 0, TAU); cx.fill(); });
+    [1, -1].forEach(function (sg) { cx.beginPath(); cx.arc(s * .33, sg * s * .09, s * .034, 0, TAU); cx.fill(); });
     cx.restore();
   }
 
@@ -448,7 +479,12 @@
     var r = casey.getBoundingClientRect(), b = box.getBoundingClientRect(), left = casey.classList.contains('left');
     var x = (left ? r.right - r.width * .12 : r.left + r.width * .12) - b.left, y = r.top + r.height * .8 - b.top;
     ring(x, y, 64, 1800, performance.now()); scare(x, y, 220);
-    fish.forEach(function (f) { if (Math.hypot(f.j[0][0] - x, f.j[0][1] - y) < Math.max(W, H) * .45) { f.flee = 1.3; f.fx = x; f.fy = y; } });
+    fish.forEach(function (f) { if (Math.hypot(f.j[0][0] - x, f.j[0][1] - y) < Math.max(W, H) * .45) { startle(f, performance.now()); f.flee = 1.3; f.fx = x; f.fy = y; } });
+  }
+
+  function startle(f, now) {
+    if (f.flee > 0 || f.z > .3) return;
+    var tp = f.j[N - 2]; ring(tp[0], tp[1], f.L * .3, 1100, now, .7); splash(tp[0], tp[1], now);
   }
 
   function gold() {
@@ -461,7 +497,7 @@
   function found(f, x, y) {
     var now = performance.now();
     if (now - lastGold < 4000) return;
-    lastGold = now; f.joy = 1.4; ring(x, y, 90, 2000, now);
+    lastGold = now; f.joy = 1.4;
     if (window.toast) window.toast(t('pond.gold', 'You found the golden koi. It swims here on about one visit in 30.'));
   }
 
@@ -607,9 +643,10 @@
       cx.quadraticCurveTo(mx + ca * L * .04 - sa * L * .015 * sg, my + sa * L * .04 + ca * L * .015 * sg, mx + ca * L * .025 - sa * reach * sg, my + sa * L * .025 + ca * reach * sg);
       cx.stroke(); cx.globalAlpha = 1;
     });
-    if (f.near) {
-      cx.strokeStyle = f.ce; cx.lineWidth = .9; cx.beginPath();
-      cx.arc(h[0] + ca * nl * .9, h[1] + sa * nl * .9, L * .016 * (.45 + .55 * Math.abs(Math.sin(f.nib * 9))), 0, TAU); cx.stroke();
+    if (f.near || f.gape > 0) {
+      var gp = f.gape > 0, mr = L * (gp ? .024 : .016) * (gp ? 1 : .45 + .55 * Math.abs(Math.sin(f.nib * 9)));
+      cx.strokeStyle = cx.fillStyle = f.ce; cx.lineWidth = .9; cx.beginPath();
+      cx.ellipse(h[0] + ca * nl * .9, h[1] + sa * nl * .9, mr * .8, mr, h[2], 0, TAU); if (gp) cx.fill(); else cx.stroke();
     }
   }
 
@@ -781,7 +818,7 @@
 
   // Light through rippled water: a tileable net, drawn twice drifting apart.
   function caustic() {
-    var col = C.shade ? (C.fly !== C.i ? mix(C.fly, C.e, .2) : null) : C.p ? C.i : null;
+    var col = C.shade ? (C.fly !== C.i ? [255, 255, 255] : null) : C.p ? C.i : null;
     cau = null;
     if (!col) return;
     var n = 160, c = document.createElement('canvas'), g, im, Pt = [], k, x, y, sd = 11;
@@ -801,12 +838,49 @@
     cau = cx.createPattern(c, 'repeat');
   }
 
+  // A few beds of stones on the floor, seen through tinted water; drawn once.
+  function pebbles() {
+    floor = null;
+    if (!C.p || !W) return;
+    var c = document.createElement('canvas'), g = c.getContext('2d'), sd = 5, k, m, r = function () { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    var tw = C.fly !== C.i ? C.fly : C.p, lt = C.shade;
+    c.width = Math.ceil(W / 2); c.height = Math.ceil(H / 2); g.scale(.5, .5);
+    for (m = 0; m < 5; m++) {
+      var bx = m % 2 ? W * (.9 + r() * .1) : W * r() * .12, by = H * (.15 + m * .18 + r() * .1), n = 7 + r() * 9 | 0;
+      if (m === 4) { bx = W * (.35 + r() * .3); by = H * (.95); }
+      for (k = 0; k < n; k++) {
+        var a = r() * TAU, d = Math.sqrt(r()) * 40, z = 3 + r() * r() * 10, x = bx + Math.cos(a) * d * 1.4, y = by + Math.sin(a) * d;
+        g.fillStyle = css(mix(C.g, mix(tw, C.e, lt ? .3 : 0), lt ? .06 + r() * .06 : .07 + r() * .07));
+        g.beginPath(); g.ellipse(x, y, z, z * (.65 + r() * .3), r() * PI, 0, TAU); g.fill();
+      }
+    }
+    floor = c;
+  }
+
   function water(now) {
+    if (floor) cx.drawImage(floor, 0, 0, W, H);
     if (!cau || !cau.setTransform) return;
     var t = now / 1000, M = new DOMMatrix();
-    cx.globalAlpha = C.shade ? .075 : .045; cx.fillStyle = cau;
+    cx.globalAlpha = C.shade ? .5 : .05; cx.fillStyle = cau;
     cau.setTransform(M.translate(t * 5, t * 3).scale(2)); cx.fillRect(0, 0, W, H);
     cau.setTransform(M.translate(-t * 4, t * 4.5).rotate(35).scale(2.6)); cx.fillRect(0, 0, W, H);
+    cx.globalAlpha = 1;
+  }
+
+  // Koi near the top push a faint V of water from the nose.
+  function wakes() {
+    cx.strokeStyle = RC.hi; cx.lineWidth = 1.2;
+    fish.forEach(function (f) {
+      var sp = f.v / f.cruise, k = Math.min(1, (sp - .5) / 1.5) * (1 - f.z / .35);
+      if (k <= 0 || f.T) return;
+      var n = nose(f), a = f.a, L = f.L * (.5 + .4 * Math.min(1, sp / 3)), wob = Math.sin(clock / 160 + f.L) * .03;
+      cx.globalAlpha = k * RC.ha * .5; cx.beginPath();
+      [-1, 1].forEach(function (sg) {
+        var b = a + PI + sg * (.36 + wob), mx = n[0] + Math.cos(b) * L * .5 + Math.cos(a + sg * PI / 2) * L * .04, my = n[1] + Math.sin(b) * L * .5 + Math.sin(a + sg * PI / 2) * L * .04;
+        cx.moveTo(n[0], n[1]); cx.quadraticCurveTo(mx, my, n[0] + Math.cos(b - sg * .08) * L, n[1] + Math.sin(b - sg * .08) * L);
+      });
+      cx.stroke();
+    });
     cx.globalAlpha = 1;
   }
 
@@ -829,6 +903,7 @@
     if (C.shade) shadows();
     drawFry();
     fish.slice().sort(function (a, b) { return b.z - a.z; }).forEach(koi);
+    if (feed) wakes();
     // Faint sky on dark water says surface; light grounds get floor shadows instead.
     if (!C.shade) sky.forEach(function (g) {
       cx.save(); cx.translate(g.x, g.y); cx.scale(1, .32);
@@ -843,16 +918,19 @@
     drawPetals(now);
     boats.forEach(boat);
     if (fly) dragonfly(fly);
-    food = food.filter(function (p) { return now - p.t < 12000; });
+    food = food.filter(function (p) { return p.on || now - p.t < 12000; });
     food.forEach(function (p) {
       var age = now - p.t;
       if (age < 0) return;
       // Pellets float a while, then soak and sink out of sight.
-      var sink = Math.max(0, (age - 7000) / 5000), r = p.s * (1 - sink * .45), y = p.y + Math.sin(now / 400 + p.x) * .6;
-      if (C.shade) { cx.globalAlpha = .16 * (1 - sink); cx.fillStyle = css(C.i); cx.beginPath(); cx.arc(p.x + 1.6, y + 2.6, r, 0, TAU); cx.fill(); }
-      cx.globalAlpha = Math.min(1, age / 120) * (1 - sink * .9); cx.fillStyle = css(mix(C.food, C.g, sink * .5));
+      // Thrown from above: big and apart from its shadow, then it lands and splashes.
+      var fall = Math.max(0, 1 - age / FALL), sink = p.on ? 0 : Math.max(0, (age - 7000) / 5000), r = p.s * (1 - sink * .45) * (1 + fall * 1.5), y = p.y + Math.sin(now / 400 + p.x) * .6 - fall * 10, al = 1 - sink * .9;
+      if (!fall && !p.land) land(p, now);
+      if (C.shade) { cx.globalAlpha = .18 * al; cx.fillStyle = css(C.i); cx.beginPath(); cx.arc(p.x + 1.4 + fall * 9, p.y + 2.4 + fall * 16, p.s * (1 - sink * .45), 0, TAU); cx.fill(); }
+      cx.globalAlpha = al; cx.fillStyle = css(mix(C.food, C.g, sink * .5));
       cx.beginPath(); cx.arc(p.x, y, r, 0, TAU); cx.fill();
-      cx.globalAlpha *= .6; cx.strokeStyle = css(mix(C.food, C.e, .5)); cx.lineWidth = .6; cx.stroke();
+      cx.globalAlpha = al * .7; cx.strokeStyle = css(mix(C.food, C.e, .55)); cx.lineWidth = .7; cx.stroke();
+      cx.globalAlpha = al * (1 - sink) * .85; cx.fillStyle = css([255, 255, 255]); cx.beginPath(); cx.arc(p.x - r * .35, y - r * .38, r * .32, 0, TAU); cx.fill();
     });
     hearts = hearts.filter(function (o) { return now - o.t < 1300; });
     cx.fillStyle = css(C.f !== C.b ? C.f : C.a);
@@ -863,23 +941,41 @@
       cx.bezierCurveTo(x + z * .5, y - z * 1.1, x + z * 1.2, y - z * .3, x, y + z * .4); cx.fill();
     });
     cx.globalAlpha = 1;
-    bubbles = bubbles.filter(function (b) { return now - b.t < 1100; });
-    cx.strokeStyle = css(C.i); cx.lineWidth = 1;
+    bubbles = bubbles.filter(function (b) { return now - b.t < 1000; });
+    cx.lineWidth = .8;
     bubbles.forEach(function (b) {
-      var p = (now - b.t) / 1100;
-      cx.globalAlpha = (1 - p) * .6;
-      cx.beginPath(); cx.arc(b.x + Math.sin(p * 6 + b.x) * 1.5, b.y - p * 6, 1.2 + p * 2.6, 0, TAU); cx.stroke();
+      var p = (now - b.t) / 1000, x, y, z;
+      if (p < 0) return;
+      x = b.x + Math.sin(p * 6 + b.x) * 1.5; y = b.y - p * 7; z = (b.r || 1.2) * (1 + p * 1.4);
+      cx.globalAlpha = (1 - p) * .8; cx.strokeStyle = RC.lo; cx.beginPath(); cx.arc(x, y, z, 0, TAU); cx.stroke();
+      cx.fillStyle = RC.hi; cx.globalAlpha = (1 - p) * RC.ha; cx.beginPath(); cx.arc(x - z * .35, y - z * .35, z * .3, 0, TAU); cx.fill();
+    });
+    drops = drops.filter(function (d) { return now - d.t < 420; });
+    cx.fillStyle = RC.lo;
+    drops.forEach(function (d) {
+      var p = (now - d.t) / 420, o = d.v * Math.sqrt(p);
+      cx.globalAlpha = (1 - p) * RC.la * 1.8; cx.beginPath(); cx.arc(d.x + Math.cos(d.a) * o, d.y + Math.sin(d.a) * o - Math.sin(p * PI) * 4, 1.3 * (1 - p * .5), 0, TAU); cx.fill();
     });
     rings = rings.filter(function (r) { return now - r.t < r.life; });
-    // Ripples are soft bands of shade, not drawn circles.
+    // A lit crest over a shaded trough, breaking into arcs as it spreads.
+    cx.lineCap = 'round';
     rings.forEach(function (r) {
       var age = now - r.t;
       if (age < 0) return;
-      var p = age / r.life, rad = ripple(r, age), a = Math.pow(1 - p, 2) * Math.min(1, r.r / 60) * (C.shade ? .14 : .18), w = 2 + rad * .12;
-      if (rad < 4 || a < .005) return;
-      var g = cx.createRadialGradient(r.x, r.y, rad - w, r.x, r.y, rad + w * .5);
-      g.addColorStop(0, css(C.i, 0)); g.addColorStop(.6, css(C.i, a * .45)); g.addColorStop(.8, css(C.i, a)); g.addColorStop(1, css(C.i, 0));
-      cx.fillStyle = g; cx.beginPath(); cx.arc(r.x, r.y, rad + w * .5, 0, TAU); cx.arc(r.x, r.y, rad - w, 0, TAU, true); cx.fill();
+      var p = age / r.life, rad = ripple(r, age), a = Math.pow(1 - p, 1.6) * Math.min(1, r.r / 40) * r.k, gap = .2 + p * .8, c, q;
+      if (rad < 3 || a < .01) return;
+      cx.lineWidth = Math.max(.7, 1.7 * (1 - p));
+      for (c = 0; c < 2; c++) {
+        var rr = rad * (1 - c * .24), aa = a * (c ? .45 : 1);
+        [[RC.hi, RC.ha, -.6, -1, 0], [RC.lo, RC.la, .6, 1, 1.3]].forEach(function (L) {
+          cx.strokeStyle = L[0]; cx.globalAlpha = aa * L[1]; cx.beginPath();
+          for (q = 0; q < 4; q++) {
+            var a0 = r.ph + q * TAU / 4 + gap * .5 + Math.sin(r.ph * 3 + q) * .2, a1 = r.ph + (q + 1) * TAU / 4 - gap * .5, R = rr + L[4], x = r.x + L[2], y = r.y + L[3];
+            cx.moveTo(x + Math.cos(a0) * R, y + Math.sin(a0) * R); cx.arc(x, y, R, a0, a1);
+          }
+          cx.stroke();
+        });
+      }
     });
     cx.globalAlpha = 1;
   }
@@ -905,6 +1001,7 @@
 
   function label() {
     var own = want ? btn.dataset.pause : btn.dataset.play;
+    btn.classList.toggle('play', !want);
     if (own) return void (btn.textContent = own);
     btn.dataset.i18n = want ? 'pond.pause' : 'pond.play'; btn.textContent = t(btn.dataset.i18n, want ? 'Pause' : 'Play');
   }
@@ -915,7 +1012,7 @@
     var fresh = !W;
     W = r.width; H = r.height;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0); DPR = dpr; gen++;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); DPR = dpr; gen++; if (feed && C.g) pebbles();
     sh.width = Math.ceil(W * SQ); sh.height = Math.ceil(H * SQ);
     if (fresh) {
       var n = +cv.dataset.fish || Math.max(5, Math.min(10, Math.round(W * H / 60000)));
@@ -947,7 +1044,7 @@
     var p = spot(e), now = performance.now();
     down = true; pp = [p[0], p[1], now];
     fish.forEach(function (f) { if (f.gold && f.j.some(function (q) { return Math.hypot(q[0] - p[0], q[1] - p[1]) < f.L * .18; })) found(f, p[0], p[1]); });
-    for (var k = 0; k < 2; k++) ring(p[0], p[1], 64 - k * 24, 1900, now + k * 220);
+    ring(p[0], p[1], 56, 1800, now);
     nearest(p[0], p[1], 3).forEach(function (f) { f.look = 1.4; f.lx = p[0]; f.ly = p[1]; });
     if (fly && fly.st !== 3 && Math.hypot(fly.x - p[0], fly.y - p[1]) < 120) leave(fly);
     scare(p[0], p[1], 130);
@@ -964,10 +1061,10 @@
     if (pp && now - pp[2] > 16) {
       var v = Math.hypot(p[0] - pp[0], p[1] - pp[1]) / (now - pp[2]);
       // A fast swipe startles the koi near it.
-      if (v > 1.1) fish.forEach(function (f) { if (Math.hypot(f.j[0][0] - p[0], f.j[0][1] - p[1]) < f.L * 1.8) { f.flee = 1.1; f.fx = p[0]; f.fy = p[1]; } });
+      if (v > 1.1) fish.forEach(function (f) { if (Math.hypot(f.j[0][0] - p[0], f.j[0][1] - p[1]) < f.L * 1.8) { startle(f, now); f.flee = 1.1; f.fx = p[0]; f.fy = p[1]; } });
       pp = [p[0], p[1], now];
     }
-    if (now - lastRing > 160) { lastRing = now; ring(p[0], p[1], 20, 800, now); redraw(); }
+    if (now - lastRing > 200) { lastRing = now; ring(p[0], p[1], 16, 800, now, .4); redraw(); }
   });
   // A tap (not a drag or a scroll) drops a pellet for the nearest koi.
   cv.addEventListener('click', function (e) {
@@ -975,12 +1072,23 @@
     var p = spot(e);
     drop(p[0], p[1]);
   });
+  function splash(x, y, now) { for (var q = 0; q < 4; q++) drops.push({ x: x, y: y, a: q * TAU / 4 + Math.random(), v: 5 + Math.random() * 4, t: now }); }
+
+  // Where a pellet comes down: on a pad it rests and the pad dips; off a boat it bounces and the boat rocks.
+  function land(p, now) {
+    p.land = 1;
+    var q = pads.filter(function (o) { return Math.hypot(p.x - o.x, p.y - o.y) < o.r * .82; })[0];
+    var b = !p.hop && boats.filter(function (o) { return Math.abs(p.x - o.x) < o.s * 1.1 && Math.abs(p.y - o.y) < o.s * .9; })[0];
+    if (q) { p.on = q; p.ox = p.x - q.x; p.oy = p.y - q.y; q.bv -= 2.4; cv.dataset.rested = (+cv.dataset.rested || 0) + 1; return; }
+    if (b) { var sg = p.x < b.x ? -1 : 1; p.hop = 1; p.land = 0; p.t = now - FALL * .45; p.vx = sg * 70; p.vy = (p.y < b.y ? -1 : 1) * 20; b.vy += (p.y < b.y ? 1 : -1) * 16; b.w += .8; return; }
+    splash(p.x, p.y, now); ring(p.x, p.y, 9, 700, now, .35);
+  }
+
   function drop(x, y) {
     var now = performance.now();
     for (var i = 0; i < 3; i++) {
       var a = Math.random() * TAU, v = 12 + Math.random() * 20;
-      food.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, m: .5, s: 2 + Math.random(), t: now + i * 70 });
-      ring(x, y, 9 + i * 3, 800, now + i * 70);
+      food.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, m: .5, s: 2.6 + Math.random(), t: now + i * 70 });
     }
     while (food.length > 12) food.shift();
     redraw();
@@ -990,7 +1098,7 @@
     if (e.metaKey || e.ctrlKey || e.altKey || !/^(Enter| |f|F)$/.test(e.key)) return;
     e.preventDefault();
     var x = W * (.25 + Math.random() * .5), y = H * (.25 + Math.random() * .35);
-    ring(x, y, 60, 1800, performance.now()); drop(x, y);
+    ring(x, y, 48, 1600, performance.now(), .8); drop(x, y);
   });
   function egg() {
     var e = window.koiEgg;
