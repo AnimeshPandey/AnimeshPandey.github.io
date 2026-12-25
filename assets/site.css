@@ -396,10 +396,15 @@ kbd { display: inline-block; min-width: 1.7em; padding: .1em .4em; border: 1.5px
 .audit small { font-size: .875rem; font-weight: 400; color: var(--soft); }
 .crumbs { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-size: 1rem; padding-top: 1rem; }
 .crumbs a { padding-block: .7rem; }
-.go a { display: inline-block; padding-block: .6rem; font-weight: 600; }
+.go a { display: inline-block; padding-block: .6rem; font-weight: 600; overflow-wrap: anywhere; }
 .lost { display: grid; column-gap: 4rem; }
 .pond { position: relative; aspect-ratio: 4 / 3; margin-top: 1.5rem; border: 2px solid var(--ink); background: linear-gradient(var(--bg), color-mix(in srgb, var(--ink) 10%, var(--bg))); --koi: var(--rows); }
-:is([data-theme="blueprint"], [data-theme="high-contrast"], [data-break="rows"]) .pond { --koi: var(--ink); }
+:is([data-theme="blueprint"], [data-theme="high-contrast"], [data-break="rows"]) :is(.pond, .shoal) { --koi: var(--ink); }
+.nf { position: relative; isolation: isolate; }
+/* Faint enough that text over a spot keeps 4.5:1 in every theme. */
+.shoal { position: absolute; inset: 0 0 auto; height: min(100%, 100svh); z-index: -1; opacity: .4; pointer-events: none; --koi: var(--rows); }
+.shoal canvas { display: block; width: 100%; height: 100%; }
+:is([data-theme="blueprint"], [data-theme="thermal"]) .shoal { opacity: .25; }
 .pond > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .caustic { color: var(--ink); opacity: .08; }
 .caustic rect { fill: currentColor; }
@@ -412,7 +417,7 @@ kbd { display: inline-block; min-width: 1.7em; padding: .1em .4em; border: 1.5px
 /* Lifts the read-out into the frame's empty bottom. */
 #drawers-read { margin-top: -8%; text-align: center; color: var(--soft); }
 @media (min-width: 56rem) { .lost { grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); } }
-@media (scripting: none) { .drawers, #pond { display: none; } }
+@media (scripting: none) { .drawers, #pond, .shoal, #koi-pause { display: none; } }
 .title { margin: 1rem 0 1rem; font-size: clamp(2.5rem, 11cqi, 6.5rem); line-height: .9; font-weight: 640; letter-spacing: -.015em; max-width: 16ch; text-wrap: balance; }
 .title code { font-size: .92em; }
 /* Review desk */

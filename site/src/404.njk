@@ -15,7 +15,8 @@ eleventyExcludeFromCollections: true
 </head>
 <body id="top">
 {% include "partials/chrome.njk" %}
-<main id="main-content" class="wrap" lang="en">
+<main id="main-content" class="wrap nf" lang="en">
+  <div class="shoal" aria-hidden="true"><canvas id="koi" data-fish="3"></canvas></div>
   <div class="fit"><h1 id="h1" class="big"><span style="--n:19;--nw:80;--m:15;--mw:100;--l:12;--lw:100">Page not found</span></h1></div>
   <div class="lost">
     <div class="prose">
@@ -27,6 +28,7 @@ eleventyExcludeFromCollections: true
         <li><a href="https://frontendcasebook.com/">The Frontend Casebook</a></li>
         <li><a href="https://frontendcasebook.com/search/">Search the Casebook</a></li>
       </ul>
+      <p><button type="button" class="btn line" id="koi-pause" data-pause="Pause the koi" data-play="Play the koi">Pause the koi</button></p>
     </div>
     <div class="drawers">
       <div id="drawers" data-hairline="catalogue" role="img" aria-label="A card catalogue drawn in thin lines. Every drawer you pull out is empty."></div>
@@ -38,6 +40,7 @@ eleventyExcludeFromCollections: true
 <script src="/assets/fit.js?v=__AP_BUILD_ID__" defer></script>
 <script src="/assets/hairline/kernel.js?v=__AP_BUILD_ID__" defer></script>
 <script src="/assets/hairline/drawers.js?v=__AP_BUILD_ID__" defer></script>
+<script src="/assets/koi.js?v=__AP_BUILD_ID__" defer></script>
 <script>
 (function () {
   var moved = { '/fundamentals-of-functional-javascript': 1, '/how-well-do-you-know-this': 1 }, path = location.pathname.replace(/\/$/, '');
