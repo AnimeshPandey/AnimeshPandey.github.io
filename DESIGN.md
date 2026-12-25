@@ -159,6 +159,9 @@ Square, with 2 px corners on buttons and inputs; company logos keep their own so
 ### The pattern piece
 The headline, the field for the visitor's own words, the lead and the two buttons sit on one piece with a 2 px seam. A mark across its top reads "Front, cut 1" and "Graded for eight kinds of data", and a grainline runs along its foot. Seven cut lines fan from its corner, drawn by `break.js` to the piece's real size. With **My fixes** off they disappear, leaving the ungraded piece.
 
+### Article and project pieces
+Dated articles and the three project pages open on a smaller piece: the breadcrumb, the title and, for articles, the byline. It is as wide as the prose column, and the title is sized to the piece so its longest word stays whole. Its seven cut lines are drawn in CSS from the same dashes, so a reading page loads no extra script. Privacy and Contrast audit keep a plain title.
+
 ### The size key
 Eight equal buttons in one `nav`, each its state's colour with its dash drawn on it. Press, drag across, or use keys 1 to 8. The pressed key gets a notch, and the strip above says what happened and links to the Casebook case about it. The strip holds the **My fixes** switch.
 
