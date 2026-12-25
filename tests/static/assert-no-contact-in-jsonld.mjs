@@ -14,6 +14,7 @@ const walk = (v, at, file) => {
     if (KEYS.has(k)) hits.push(`${file}: ${at}.${k}`);
     walk(x, `${at}.${k}`, file);
   }
+  else if (typeof v === 'string' && /[\w.+-]+@[\w-]+\.[\w.]+|mailto:|tel:/.test(v)) hits.push(`${file}: ${at}`);
 };
 for (const file of pages) {
   const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
