@@ -49,7 +49,7 @@ flowchart TB
 |-------|------|
 | **Pages** | Eleventy [`site/`](site/): home, 404, articles and the review desk (`site/src/review-desk/`, a made-up pull request to review; its script is `assets/review.js`). After the build, `build-locales.js` writes `/es/` and `/hi/`, and `build-markdown.js` writes an `index.md` next to every page, then `build-csp.js` adds each page's Content-Security-Policy |
 | **Styles** | `assets/theme.css` (fonts, six palettes, eight states) → `assets/site.css` (everything else), both inlined into each page's `<style>` so the first paint waits on no request |
-| **Scripts** | `theme.js`, `i18n/i18n.js`, `site.js` on every page; `fit.js`, `break.js`, `home.js`, `contact.js` on the home page; `constellation.js` only when the skills globe is opened |
+| **Scripts** | `theme.js`, `i18n/i18n.js`, `site.js` on every page; `fit.js`, `break.js`, `home.js`, `contact.js` on the home page; `constellation.js` only when the skills globe is opened; `hairline/kernel.js` and `hairline/drawers.js` on the 404 |
 | **Type** | Anek, self-hosted and subset. Its width axis is what lets the headline fit any data |
 | **SW** | `sw.js` is a pass-through (no fetch handler); `sw-migrate.js` clears old caches |
 | **CI** | [`static-pages.yml`](.github/workflows/static-pages.yml) deploys, [`test.yml`](.github/workflows/test.yml) tests |

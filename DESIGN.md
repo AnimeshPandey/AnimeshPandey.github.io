@@ -162,6 +162,9 @@ The headline, the field for the visitor's own words, the lead and the two button
 ### Article and project pieces
 Dated articles and the three project pages open on a smaller piece: the breadcrumb, the title and, for articles, the byline. It is as wide as the prose column, and the title is sized to the piece so its longest word stays whole. Its seven cut lines are drawn in CSS from the same dashes, so a reading page loads no extra script. Privacy and Contrast audit keep a plain title.
 
+### The 404 catalogue
+The missing page draws one figure under its links (beside them from 56rem): a card catalogue of nine drawers in thin lines, a few left ajar. Hover or tap pulls a drawer out, its neighbours follow a little, and every drawer is empty; the read-out under it names the drawer. It is a Hairline figure (`assets/hairline/`, MIT kernel unchanged), drawn in the page's own ink and ground, loaded on this page only, about 12 KB gzipped. Its box is reserved in CSS so nothing moves when it draws, it jumps straight to each pose under reduced motion, and it is hidden without JavaScript.
+
 ### The size key
 Eight equal buttons in one `nav`, each its state's colour with its dash drawn on it. Press, drag across, or use keys 1 to 8. The pressed key gets a notch, and the strip above says what happened and links to the Casebook case about it. The strip holds the **My fixes** switch.
 

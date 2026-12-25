@@ -388,6 +388,13 @@ kbd { display: inline-block; min-width: 1.7em; padding: .1em .4em; border: 1.5px
 .crumbs { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-size: 1rem; padding-top: 1rem; }
 .crumbs a { padding-block: .7rem; }
 .go a { display: inline-block; padding-block: .6rem; font-weight: 600; }
+.lost { display: grid; column-gap: 4rem; }
+.drawers { max-width: 34rem; margin-top: 2.5rem; --hairline-plate: var(--bg); --hairline-hi: var(--ink); --hairline-edge: color-mix(in srgb, var(--ink) 62%, var(--bg)); --hairline-mid: color-mix(in srgb, var(--ink) 40%, var(--bg)); --hairline-lo: var(--tint); --hairline-stroke: 1.1; }
+#drawers { aspect-ratio: 5 / 4; touch-action: pan-y; }
+/* Lifts the read-out into the frame's empty bottom. */
+#drawers-read { margin-top: -8%; text-align: center; color: var(--soft); }
+@media (min-width: 56rem) { .lost { grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); } }
+@media (scripting: none) { .drawers { display: none; } }
 .title { margin: 1rem 0 1rem; font-size: clamp(2.5rem, 11cqi, 6.5rem); line-height: .9; font-weight: 640; letter-spacing: -.015em; max-width: 16ch; text-wrap: balance; }
 .title code { font-size: .92em; }
 /* Review desk */
