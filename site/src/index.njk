@@ -59,7 +59,10 @@ isHome: true
 {% include "partials/chrome.njk" %}
 <main id="main-content">
 <section id="hero" class="wrap" aria-labelledby="h1">
-  <div class="fit">{% t "h1", "hero.title", 'id="h1" class="big"' %}</div>
+  <div class="piece" id="piece"><div class="seam">
+    <span class="snip"></span><span class="snip"></span><span class="snip"></span>
+    <div class="fit">{% t "h1", "hero.title", 'id="h1" class="big"' %}</div>
+    <p class="mark" aria-hidden="true">{% t "span", "hero.cut" %} {% t "span", "hero.graded" %}</p>
   <div class="top">
     <div class="own">{% t "label", "hero.own", 'for="own"' %}<input id="own" type="search" maxlength="70" {% ta "placeholder", "hero.type" %} autocomplete="off" spellcheck="false" enterkeyhint="done" /></div>
     <div>
@@ -70,11 +73,13 @@ isHome: true
       </div>
     </div>
   </div>
+  <p class="grain" aria-hidden="true">{% t "span", "hero.grain" %}<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M6 6h188M6 6l8-5M6 6l8 5M194 6l-8-5M194 6l-8 5" /></svg></p>
+  </div><svg class="grade" id="grade" aria-hidden="true"></svg></div>
 </section>
 
 <div class="dock" id="dock" dir="ltr" role="region" {% ta "aria-label", "bars.label" %}>
   <div class="say"><div>
-    <p><output id="out"></output> {% t "a", "bars.why", 'id="why" hidden' %}</p>
+    <p><output id="out">{% t "span", "bars.cut" %}</output> {% t "a", "bars.why", 'id="why" hidden' %}</p>
     <button type="button" class="sw" id="sw" role="switch" aria-checked="true">{% t "span", "bars.fixes" %}<i aria-hidden="true"></i></button>
   </div></div>
   <div class="keys" id="keys">

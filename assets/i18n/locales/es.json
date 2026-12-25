@@ -244,7 +244,10 @@
     "own": "Construyo frontends para",
     "type": "lo que quieras",
     "lead": "Soy Animesh, ingeniero frontend sénior en Bangalore. Llevo más de 7 años haciendo pantallas que aguantan cuando los datos son largos, llegan tarde, faltan o están en otro alfabeto. Abajo, siete formas de romper esta.",
-    "title": "<span style=\"--n:21.222;--nw:105;--m:14.172;--mw:82.5;--l:12.897;--lw:75\">Construyo </span><br class=\"bn\"><span style=\"--n:21.116;--nw:76.8;--m:14.172;--mw:82.5;--l:12.897;--lw:75\">frontends </span><br class=\"bm\"><span style=\"--n:21.116;--nw:76.8;--m:14.182;--mw:113.5;--l:12.897;--lw:75\">para </span><br class=\"bn bl\"><span style=\"--n:21.131;--nw:85.1;--m:14.182;--mw:113.5;--l:12.547;--lw:75\">los datos </span><br class=\"bm\"><span style=\"--n:21.131;--nw:85.1;--m:14.178;--mw:98.8;--l:12.547;--lw:75\">que </span><br class=\"bn\"><span style=\"--n:21.154;--nw:89.6;--m:14.178;--mw:98.8;--l:12.547;--lw:75\">nadie previó</span>"
+    "title": "<span style=\"--n:21.222;--nw:105;--m:14.172;--mw:82.5;--l:12.897;--lw:75\">Construyo </span><br class=\"bn\"><span style=\"--n:21.116;--nw:76.8;--m:14.172;--mw:82.5;--l:12.897;--lw:75\">frontends </span><br class=\"bm\"><span style=\"--n:21.116;--nw:76.8;--m:14.182;--mw:113.5;--l:12.897;--lw:75\">para </span><br class=\"bn bl\"><span style=\"--n:21.131;--nw:85.1;--m:14.182;--mw:113.5;--l:12.547;--lw:75\">los datos </span><br class=\"bm\"><span style=\"--n:21.131;--nw:85.1;--m:14.178;--mw:98.8;--l:12.547;--lw:75\">que </span><br class=\"bn\"><span style=\"--n:21.154;--nw:89.6;--m:14.178;--mw:98.8;--l:12.547;--lw:75\">nadie previó</span>",
+    "cut": "Delantero, corte 1",
+    "graded": "Escalado para ocho tipos de datos",
+    "grain": "Hilo"
   },
   "projects": {
     "ci": {
@@ -323,7 +326,8 @@
     "empty": "Vacío",
     "fixes": "Mis arreglos",
     "why": "¿Por qué?",
-    "width": "Ancho de la página"
+    "width": "Ancho de la página",
+    "cut": "Corta esta página a otra talla"
   },
   "say": {
     "off": "Sin arreglos. Elige un color.",

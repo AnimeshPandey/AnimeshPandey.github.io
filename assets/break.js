@@ -46,6 +46,26 @@
   var nf = function (n, o) { return new Intl.NumberFormat(window.AP_I18N.getLocale(), o).format(n); };
   var kind = 'real', fixed = true, own = '', turn = 0, offline = false, busy = false, snap = null;
 
+  /* Each state's key and cut line carry its own dash, so colour is never the only signal. */
+  var DASH = { long: [6, 2], missing: [1, 2], arabic: [4, 1.5, 1, 1.5], huge: [2, 1.5, 2, 1.5, 2, 4], rows: [2, 1.5], slow: [9, 2], empty: [1, 1.5, 1, 4] };
+  var dash = function (k, s) { return (DASH[k] || []).map(function (x) { return x * s; }).join(' '); };
+  var piece = $('piece'), seam = piece.firstElementChild, grade = $('grade');
+  [].forEach.call(keys.children, function (b) {
+    var d = dash(b.dataset.key, 3);
+    b.insertAdjacentHTML('afterbegin', '<svg class="dash" aria-hidden="true"><line class="v" x1="1.5" y1="0" x2="1.5" y2="100%" stroke-dasharray="' + d + '"/><line class="h" x1="0" y1="1.5" x2="100%" y2="1.5" stroke-dasharray="' + d + '"/></svg>');
+  });
+  function cut() {
+    var cs = getComputedStyle(piece), s = parseFloat(cs.getPropertyValue('--s')), gap = parseFloat(cs.getPropertyValue('--gap')), fan = parseFloat(cs.getPropertyValue('--fan'));
+    var w = seam.offsetWidth, h = seam.offsetHeight;
+    grade.setAttribute('width', w + fan); grade.setAttribute('height', h + fan);
+    // The seam is cut 1, so real data draws no line of its own.
+    grade.innerHTML = KEYS.map(function (k, i) {
+      var o = 1 + gap + s / 2 + (i - 1) * (s + gap);
+      return '<path class="cut' + (k === kind ? ' on' : '') + '"' + (i ? ' d="M0 ' + (h + o) + 'H' + (w + o) + 'V0" stroke-width="' + s + '" stroke-dasharray="' + dash(k, s) + '"' : '') + '/>';
+    }).join('');
+  }
+  new ResizeObserver(cut).observe(seam);
+
   /* The page as it was, so every state starts from the real one */
   function save() {
     if (snap) return snap;
@@ -193,6 +213,7 @@
     page.dir = k === 'arabic' && fixed ? 'rtl' : 'ltr';
     dock.classList.toggle('on', k !== 'real' || !fixed);
     [].forEach.call(keys.children, function (b) { b.setAttribute('aria-pressed', b.dataset.key === k); });
+    cut();
     $('why').hidden = !CASES[k];
     if (CASES[k]) { $('why').href = 'https://frontendcasebook.com/' + CASES[k][0] + '/'; $('why').setAttribute('aria-label', t('bars.why') + ' ' + CASES[k][1]); }
     if (FILL[k]) { FILL[k](s); s.dirty = true; }
@@ -218,7 +239,7 @@
         list.hidden = false;
         if (!offline) say(t('say.slow' + off, nf(Math.round(top() - from))));
       }, 2200);
-    } else if (k === 'real') say(fixed ? '' : t('say.off'));
+    } else if (k === 'real') say(fixed ? t('bars.cut') : t('say.off'));
     else say(t('say.' + k + off) || t('say.wide', nf(wide())));
   }
 
@@ -288,7 +309,7 @@
   function audit() {
     var edge = page.getBoundingClientRect(), over = 0, cut = 0;
     page.querySelectorAll('*').forEach(function (el) {
-      if (el.closest('.list, .dock, .vh, .ruler, .back, .defs')) return;
+      if (el.closest('.list, .dock, .vh, .ruler, .back, .defs, .mark')) return;
       var r = el.getBoundingClientRect();
       if (!r.width || !r.height) return;
       over = Math.max(over, r.right - edge.right, edge.left - r.left);
