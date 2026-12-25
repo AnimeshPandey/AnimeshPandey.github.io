@@ -38,7 +38,7 @@ The headline is "I build frontends for the data nobody planned for", and the pag
 ## Brand Commitments
 
 - Voice: plain, first person, specific. No em dashes in site copy.
-- The eight colour bars, and one typeface (Anek) whose width changes to fit.
+- Eight graded cut lines, each in its state's colour and dash; one typeface, Anek, whose width changes to fit.
 - The Casebook keeps its own paper-and-ink look. The two sites link to each other and do not have to match.
 
 ## Evidence on Hand
