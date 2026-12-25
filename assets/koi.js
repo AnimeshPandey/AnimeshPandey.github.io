@@ -491,7 +491,7 @@
     var f = fish.filter(function (q) { return q.z < .3; })[0] || fish[0];
     if (!f || f.gold) return;
     fish.forEach(function (q) { if (q.gold) { q.gold = false; tint(q); } });
-    f.gold = true; f.spots = []; tint(f); redraw();
+    f.gold = true; f.spots = []; tint(f); redraw(); cv.dataset.gold = '1';
   }
 
   function found(f, x, y) {

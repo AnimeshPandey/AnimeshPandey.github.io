@@ -460,6 +460,28 @@
   },
   "eggs": {
     "away": "Las koi te extrañan",
-    "xray": "Rayos X activados. Pulsa Esc o escribe xray para salir."
+    "xray": "Rayos X activados. Pulsa Esc o escribe xray para salir.",
+    "title": "Huevos de pascua",
+    "feedKey": "Toca el agua, o F",
+    "feed": "Da de comer a las koi. Las más cercanas corren a por ello.",
+    "koi": "Las koi escriben AP.",
+    "koiGo": "Escríbelo",
+    "goldKey": "Una visita de cada 30",
+    "gold": "Una koi es dorada. Tócala.",
+    "goldGo": "Enséñamela",
+    "waitKey": "Espera junto al estanque",
+    "wait": "Pasan barcos de papel, una libélula se posa en una hoja y Casey sale a pescar.",
+    "casey": "Casey pasa caminando.",
+    "or": "o",
+    "xrayDo": "Rayos X sobre el diseño. Esc para salir.",
+    "xrayGo": "Rayos X",
+    "printKey": "Imprime una página",
+    "print": "Las koi firman abajo.",
+    "sourceKey": "Mira el código fuente",
+    "source": "Arriba espera una nota.",
+    "consoleKey": "Abre la consola",
+    "console": "Casey te saluda.",
+    "awayKey": "Cambia de pestaña",
+    "awayDo": "El título te echa de menos."
   }
 }

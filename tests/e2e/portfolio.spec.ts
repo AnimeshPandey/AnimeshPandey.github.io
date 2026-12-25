@@ -470,6 +470,27 @@ test.describe('Easter eggs', () => {
     await expect(page.locator('.printed')).toBeVisible();
   });
 
+  test('the shortcuts list every egg, and their buttons run them', async ({ page }) => {
+    await page.goto('/');
+    await page.keyboard.press('?');
+    const list = page.locator('#shortcuts .eggs');
+    await expect(list.locator('dt')).toHaveCount(10);
+    await expect(list).toContainText('casey');
+    await list.getByRole('button', { name: 'X-ray' }).click();
+    await expect(page.locator('#shortcuts')).not.toHaveAttribute('open');
+    await expect(page.locator('html')).toHaveClass(/xray/);
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('?');
+    await list.getByRole('button', { name: 'Show me' }).click();
+    await expect(page.locator('#koi')).toHaveAttribute('data-gold', '1');
+  });
+
+  test('away from home the list keeps only the site-wide eggs', async ({ page }) => {
+    await page.goto('/how-well-do-you-know-this/');
+    await page.keyboard.press('?');
+    await expect(page.locator('#shortcuts .eggs dt')).toHaveCount(6);
+  });
+
   test('the footer paw calls Casey', async ({ page }) => {
     await page.goto('/');
     await page.locator('.paw').dispatchEvent('click');

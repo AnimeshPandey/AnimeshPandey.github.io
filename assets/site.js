@@ -100,6 +100,12 @@
   }
   // Easter eggs load on first use.
   function egg(name) {
+    if (name === 'koi' || name === 'gold') {
+      if (!$('pond')) return;
+      window.koiEgg = name === 'koi' ? 'gather' : 'gold';
+      $('pond').scrollIntoView({ block: 'center' });
+      return document.dispatchEvent(new Event('koiegg'));
+    }
     if (window.APEggs) return window.APEggs[name]();
     var s = document.createElement('script');
     s.src = '/assets/eggs.js';
@@ -107,7 +113,12 @@
     document.head.appendChild(s);
   }
   window.apEgg = egg;
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-egg]'); if (b) egg(b.dataset.egg); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-egg]');
+    if (!b) return;
+    if (b.closest('dialog')) b.closest('dialog').close();
+    egg(b.dataset.egg);
+  });
   var KONAMI = 'arrowup arrowup arrowdown arrowdown arrowleft arrowright arrowleft arrowright b a', kon = [];
   document.addEventListener('keydown', function (e) {
     if (off || e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input, textarea, select, [role="slider"], [contenteditable]') || document.querySelector('dialog[open]')) return;
@@ -126,7 +137,7 @@
     // A space would scroll the page away from the test it is about to start.
     if (e.key === ' ' && /npm $/.test(typed)) e.preventDefault();
     if (typed === 'npm test' && $('run')) { typed = ''; $('run').scrollIntoView({ block: 'center' }); $('run').click(); }
-    if (/koi$/.test(typed) && $('pond')) { typed = ''; window.koiEgg = 'gather'; $('pond').scrollIntoView({ block: 'center' }); document.dispatchEvent(new Event('koiegg')); }
+    if (/koi$/.test(typed) && $('pond')) { typed = ''; egg('koi'); }
     if (/hire$/.test(typed) && $('fname')) { typed = ''; e.preventDefault(); $('contact').scrollIntoView(); $('fname').focus({ preventScroll: true }); }
     if (/casey$/.test(typed)) { typed = ''; egg('casey'); }
     if (/xray$/.test(typed)) { typed = ''; egg('xray'); }
