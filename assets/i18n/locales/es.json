@@ -180,6 +180,8 @@
     "contrast": "Auditoría de contraste",
     "privacy": "Privacidad",
     "source": "Código fuente",
+    "paw": "Llama a Casey",
+    "printed": "¿Imprimiste una web? Hablemos.",
     "role": "Ingeniero frontend sénior en Bangalore, India.",
     "redesign": "Rediseño 2026: antes y después.",
     "build": "Compilación",
@@ -455,5 +457,9 @@
     "deuteranopia": "Deuteranopía (sin verde)",
     "tritanopia": "Tritanopía (sin azul)",
     "achromatopsia": "Acromatopsia (sin color)"
+  },
+  "eggs": {
+    "away": "Las koi te extrañan",
+    "xray": "Rayos X activados. Pulsa Esc o escribe xray para salir."
   }
 }

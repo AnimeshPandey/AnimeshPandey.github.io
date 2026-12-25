@@ -419,3 +419,60 @@ test.describe('Search engines and agents', () => {
     expect((await request.get('/assets/og-image.png')).headers()['content-type']).toBe('image/png');
   });
 });
+
+test.describe('Easter eggs', () => {
+  test('typing casey walks Casey along the bottom, then off again', async ({ page }) => {
+    await page.goto('/');
+    await page.keyboard.type('casey');
+    await expect(page.locator('.walk img')).toBeVisible();
+    await expect(page.locator('.walk')).toHaveCount(0, { timeout: 9000 });
+  });
+
+  test('x-ray outlines and labels the boxes; Esc and the Konami code toggle it', async ({ page }) => {
+    await page.goto('/');
+    const root = page.locator('html');
+    await page.keyboard.type('xray');
+    await expect(root).toHaveClass(/xray/);
+    await expect(page.locator('.xray-tag').first()).toHaveText(/^\w+(#[\w-]+)? \d+ × \d+$/);
+    await page.keyboard.press('Escape');
+    await expect(root).not.toHaveClass(/xray/);
+    await expect(page.locator('.xray-tag')).toHaveCount(0);
+    for (const k of ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']) await page.keyboard.press(k);
+    await expect(root).toHaveClass(/xray/);
+  });
+
+  test('the title misses you while the tab is hidden', async ({ page }) => {
+    await page.goto('/');
+    const real = await page.title();
+    const hide = (h: boolean) => page.evaluate(v => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => v }); document.dispatchEvent(new Event('visibilitychange')); }, h);
+    await hide(true);
+    await expect(page).toHaveTitle('The koi miss you');
+    await hide(false);
+    await expect(page).toHaveTitle(real);
+  });
+
+  test('Casey says hi in the console once, and the source starts with a note', async ({ page }) => {
+    const said: string[] = [];
+    page.on('console', m => { if (m.text().includes('Hi, I am Casey')) said.push(m.text()); });
+    await page.goto('/');
+    await expect.poll(() => said.length).toBe(1);
+    expect(said[0]).toContain('https://github.com/AnimeshPandey/AnimeshPandey.github.io');
+    const html = await (await page.request.get('/')).text();
+    const note = html.match(/<!--[\s\S]*?-->/)![0];
+    expect(note).toContain('Press ? on the page');
+    expect(note.length).toBeLessThan(1024);
+  });
+
+  test('printing adds the koi and a line to the footer', async ({ page }) => {
+    await page.goto('/how-well-do-you-know-this/');
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('.printed')).toHaveText("Printed a website? Let's talk.");
+    await expect(page.locator('.printed')).toBeVisible();
+  });
+
+  test('the footer paw calls Casey', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('.paw').dispatchEvent('click');
+    await expect(page.locator('.walk')).toHaveCount(1);
+  });
+});

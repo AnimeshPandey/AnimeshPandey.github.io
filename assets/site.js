@@ -98,9 +98,23 @@
     all[Math.max(0, Math.min(all.length - 1, at + dir))].scrollIntoView({ behavior: 'instant' });
     return true;
   }
+  // Easter eggs load on first use.
+  function egg(name) {
+    if (window.APEggs) return window.APEggs[name]();
+    var s = document.createElement('script');
+    s.src = '/assets/eggs.js';
+    s.onload = function () { window.APEggs[name](); };
+    document.head.appendChild(s);
+  }
+  window.apEgg = egg;
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-egg]'); if (b) egg(b.dataset.egg); });
+  var KONAMI = 'arrowup arrowup arrowdown arrowdown arrowleft arrowright arrowleft arrowright b a', kon = [];
   document.addEventListener('keydown', function (e) {
     if (off || e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input, textarea, select, [role="slider"], [contenteditable]') || document.querySelector('dialog[open]')) return;
     if (e.key === 'Escape' && panel) return stats();
+    if (e.key === 'Escape' && document.documentElement.classList.contains('xray')) return egg('xray');
+    kon = kon.concat(e.key.toLowerCase()).slice(-10);
+    if (kon.join(' ') === KONAMI) { kon = []; egg('xray'); }
     if (e.key === '?') { e.preventDefault(); return openDialog('shortcuts', true); }
     if (e.shiftKey && e.key === 'P') { e.preventDefault(); return stats(); }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (jump(e.key === 'ArrowRight' ? 1 : -1)) e.preventDefault(); return; }
@@ -114,6 +128,17 @@
     if (typed === 'npm test' && $('run')) { typed = ''; $('run').scrollIntoView({ block: 'center' }); $('run').click(); }
     if (/koi$/.test(typed) && $('pond')) { typed = ''; window.koiEgg = 'gather'; $('pond').scrollIntoView({ block: 'center' }); document.dispatchEvent(new Event('koiegg')); }
     if (/hire$/.test(typed) && $('fname')) { typed = ''; e.preventDefault(); $('contact').scrollIntoView(); $('fname').focus({ preventScroll: true }); }
+    if (/casey$/.test(typed)) { typed = ''; egg('casey'); }
+    if (/xray$/.test(typed)) { typed = ''; egg('xray'); }
+  });
+
+  var away = '';
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { away = document.title; document.title = t('eggs.away') || 'The koi miss you'; }
+    else if (away) { document.title = away; away = ''; }
+  });
+  (window.requestIdleCallback || setTimeout)(function () {
+    console.log('%c  /\\_/\\\n ( o.o )  Hi, I am Casey.\n  > ^ <   Press ? on the page for the shortcuts and the easter eggs.\n\nSource: https://github.com/AnimeshPandey/AnimeshPandey.github.io', 'font-family: monospace');
   });
   // Feed the koi: the hero's pair eat first, then the pond gets a pinch.
   var cue = document.querySelector('.to-pond');
