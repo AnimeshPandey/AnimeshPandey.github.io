@@ -44,6 +44,23 @@ test.describe('Portfolio home', () => {
     await page.goto('/how-well-do-you-know-this');
     await expect(page).toHaveURL(/\/how-well-do-you-know-this\/$/);
   });
+
+  test('the missing page draws a catalogue whose drawers come out empty', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto('/404.html');
+    const stage = page.locator('#drawers');
+    await expect(stage.locator('svg')).toBeAttached();
+    await expect(stage).toHaveAttribute('role', 'img');
+    await expect(page.locator('#drawers-read')).toHaveText('Pull a drawer');
+    await stage.scrollIntoViewIfNeeded();
+    const box = (await stage.boundingBox())!;
+    await page.mouse.move(box.x + box.width * 192 / 400, box.y + box.height * 174 / 320);
+    await expect(page.locator('#drawers-read')).toHaveText('drawer 2·2 · empty');
+    await page.mouse.move(1, 1);
+    await expect(page.locator('#drawers-read')).toHaveText('Pull a drawer');
+    expect(errors).toEqual([]);
+  });
 });
 
 test.describe('Themes', () => {
