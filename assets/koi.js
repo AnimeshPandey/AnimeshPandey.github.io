@@ -104,11 +104,11 @@
       }
       f.near = eat && gd < f.L * .5;
       if ((f.mt -= dt) <= 0) { var q = rnd(); f.mode = q < .3 ? 1 : q < .42 ? 2 : 0; f.mt = f.mode === 2 ? .6 : f.mode === 1 ? 1.5 + rnd() * 2 : 3 + rnd() * 4; }
-      goal = f.flee > 0 ? 3.4 : go ? Math.max(eat ? .8 : .2, Math.min(eat ? 3 : 2, gd / f.L)) : f.mode === 1 ? .18 : f.mode === 2 ? 2.2 : 1;
+      goal = f.flee > 0 ? 3.4 : go ? Math.max(eat ? .8 : .2, Math.min(eat ? 6 : 2, gd / f.L * (eat ? 2 : 1))) : f.mode === 1 ? .18 : f.mode === 2 ? 2.2 : 1;
       f.w += dt;
-      var turn = wrap(Math.atan2(dy, dx) - f.a), max = (f.flee > 0 ? 3.4 : 1.7) * dt;
+      var turn = wrap(Math.atan2(dy, dx) - f.a), max = (f.flee > 0 || eat ? 3.4 : 1.7) * dt;
       f.a = wrap(f.a + Math.max(-max, Math.min(max, turn)) + Math.sin(f.w * .9 + f.L) * .35 * dt);
-      f.v += (goal * f.cruise - f.v) * Math.min(1, dt * (f.mode === 2 || f.flee > 0 ? 3 : 1.2));
+      f.v += (goal * f.cruise - f.v) * Math.min(1, dt * (f.mode === 2 || f.flee > 0 || eat ? 3 : 1.2));
       h[0] += Math.cos(f.a) * f.v * dt; h[1] += Math.sin(f.a) * f.v * dt;
       var prev = f.a;
       for (k = 1; k < N; k++) {
@@ -125,10 +125,10 @@
         f.nib += dt;
         if (f.nib - f.bub > .55 && bubbles.length < 30) { f.bub = f.nib; var n0 = nose(f); bubbles.push({ x: n0[0], y: n0[1], t: now }); }
       }
-      if (feed && f.z < .3 && (f.kiss -= dt) <= 0) { var n1 = nose(f); ring(n1[0], n1[1], f.L * .28, 1500, now); f.kiss = 7 + rnd() * 11; }
+      if (feed && f.z < .3 && (f.kiss -= dt) <= 0) { var n1 = nose(f); ring(n1[0], n1[1], f.L * .22, 1400, now); f.kiss = 7 + rnd() * 11; }
       if (f.full <= 0) for (k = food.length - 1; k >= 0; k--) {
         if (Math.hypot(food[k].x - h[0], food[k].y - h[1]) < f.L * .24) {
-          ring(food[k].x, food[k].y, f.L * .35, 1300, now);
+          ring(food[k].x, food[k].y, f.L * .25, 1100, now);
           bubbles.push({ x: food[k].x, y: food[k].y, t: now }); food.splice(k, 1); f.full = 3; f.joy = .9; cv.dataset.fed = (+cv.dataset.fed || 0) + 1; break;
         }
       }
@@ -319,10 +319,10 @@
       cx.fillStyle = gr; cx.fillRect(-g.r, -g.r, g.r * 2, g.r * 2); cx.restore();
     });
     pads.forEach(pad);
-    food = food.filter(function (p) { return now - p.t < 9000; });
+    food = food.filter(function (p) { return now - p.t < 12000; });
     cx.fillStyle = css(C.food);
     food.forEach(function (p) {
-      cx.globalAlpha = Math.min(1, (9000 - (now - p.t)) / 1500) * .9;
+      cx.globalAlpha = Math.min(1, (12000 - (now - p.t)) / 1500) * .9;
       cx.beginPath(); cx.arc(p.x, p.y + Math.sin(now / 400 + p.x) * .6, 2.4, 0, TAU); cx.fill();
     });
     bubbles = bubbles.filter(function (b) { return now - b.t < 1100; });
@@ -333,12 +333,15 @@
       cx.beginPath(); cx.arc(b.x + Math.sin(p * 6 + b.x) * 1.5, b.y - p * 6, 1.2 + p * 2.6, 0, TAU); cx.stroke();
     });
     rings = rings.filter(function (r) { return now - r.t < r.life; });
+    // Ripples are soft bands of shade, not drawn circles.
     rings.forEach(function (r) {
       var age = now - r.t;
       if (age < 0) return;
-      var p = age / r.life, rad = ripple(r, age), a = Math.pow(1 - p, 1.6) * Math.min(1, r.r / 50) * .6;
-      cx.lineWidth = 1.4; cx.globalAlpha = a; cx.beginPath(); cx.arc(r.x, r.y, rad, 0, TAU); cx.stroke();
-      cx.lineWidth = 2.5; cx.globalAlpha = a * .25; cx.beginPath(); cx.arc(r.x, r.y, rad * .93, 0, TAU); cx.stroke();
+      var p = age / r.life, rad = ripple(r, age), a = Math.pow(1 - p, 2) * Math.min(1, r.r / 60) * (C.shade ? .14 : .18), w = 2 + rad * .12;
+      if (rad < 4 || a < .005) return;
+      var g = cx.createRadialGradient(r.x, r.y, rad - w, r.x, r.y, rad + w * .5);
+      g.addColorStop(0, css(C.i, 0)); g.addColorStop(.6, css(C.i, a * .45)); g.addColorStop(.8, css(C.i, a)); g.addColorStop(1, css(C.i, 0));
+      cx.fillStyle = g; cx.beginPath(); cx.arc(r.x, r.y, rad + w * .5, 0, TAU); cx.arc(r.x, r.y, rad - w, 0, TAU, true); cx.fill();
     });
     cx.globalAlpha = 1;
   }
@@ -396,7 +399,7 @@
   cv.addEventListener('pointerdown', function (e) {
     var p = spot(e), now = performance.now();
     down = true; pp = [p[0], p[1], now];
-    for (var k = 0; k < 2; k++) ring(p[0], p[1], 72 - k * 20, 2200, now + k * 240);
+    for (var k = 0; k < 2; k++) ring(p[0], p[1], 64 - k * 24, 1900, now + k * 220);
     nearest(p[0], p[1], 3).forEach(function (f) { f.look = 1.4; f.lx = p[0]; f.ly = p[1]; });
     redraw();
   });
@@ -414,7 +417,7 @@
       if (v > 1.1) fish.forEach(function (f) { if (Math.hypot(f.j[0][0] - p[0], f.j[0][1] - p[1]) < f.L * 1.8) { f.flee = 1.1; f.fx = p[0]; f.fy = p[1]; } });
       pp = [p[0], p[1], now];
     }
-    if (now - lastRing > 90) { lastRing = now; ring(p[0], p[1], 26, 900, now); redraw(); }
+    if (now - lastRing > 160) { lastRing = now; ring(p[0], p[1], 20, 800, now); redraw(); }
   });
   // A tap (not a drag or a scroll) drops a pellet for the nearest koi.
   cv.addEventListener('click', function (e) {
