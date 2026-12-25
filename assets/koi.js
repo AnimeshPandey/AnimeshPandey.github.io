@@ -9,6 +9,7 @@
   var W = 0, H = 0, fish = [], pads = [], sky = [], rings = [], food = [], bubbles = [], C = {}, want = !rm.matches, seen = false, raf = 0, last = 0, ema = 1 / 60, slow = 0, PX = 3e6;
   var down = false, lastRing = 0, lastLook = 0, pp = null, lastGold = 0, form = null, clock = 0;
   var gen = 0, DPR = 1, cau = null, hearts = [], drops = [], RC = {}, floor = null;
+  var fdt = 0, top = cx, gc = null, wv = null, uc = null, ux = null, wl = 0, wasGl = false;
   var lotus = [], weed = [], plants = [], petals = [], fry = [], dash = [], shoal = {}, cur = [0, 0], fl = [0, 0], gust = null, gt = 0, nextG = 20 + Math.random() * 15, pt = 0, nextP = 14 + Math.random() * 10;
   var boats = [], bt = 0, nextB = 9 + Math.random() * 6, fly = null, ft = 0, nextF = 16 + Math.random() * 10, ct = 0, nextC = 28 + Math.random() * 10, casey = null;
   var FALL = 240;
@@ -41,7 +42,9 @@
     C.gold = far(Y, G, 60) ? mix(Y, A, .2) : far(mix(Y, A, .45), G, 40) ? mix(Y, A, .45) : C.b;
     var Fy = g('--fly'); C.fly = far(Fy, G, 50) ? Fy : I;
     var lt = lum(G) >= lum(I), tw = C.fly !== C.i ? mix(C.fly, C.e, .45) : C.i;
-    RC = lt ? { hi: css([255, 255, 255]), ha: .9, lo: css(tw), la: C.fly !== C.i ? .4 : .22 } : { hi: css(mix(G, I, .55)), ha: .55, lo: css(mix(G, [0, 0, 0], .55)), la: .5 };
+    RC = lt ? { H: [255, 255, 255], ha: .9, L: tw, la: C.fly !== C.i ? .4 : .22 } : { H: mix(G, I, .55), ha: .55, L: mix(G, [0, 0, 0], .55), la: .5 };
+    RC.hi = css(RC.H); RC.lo = css(RC.L);
+    if (wv) wv.colours(RC.H, RC.ha, RC.L, RC.la);
     fish.forEach(tint);
     gen++;
     if (feed) { caustic(); pebbles(); }
@@ -204,7 +207,7 @@
 
   function nose(f) { var n = f.P[0] * f.L * .9; return [f.j[0][0] + Math.cos(f.a) * n, f.j[0][1] + Math.sin(f.a) * n]; }
 
-  function ring(x, y, r, life, t0, k) { rings.push({ x: x, y: y, r: r, life: life, t: t0, pr: 0, k: k || 1, ph: Math.random() * TAU }); if (rings.length > 24) rings.shift(); }
+  function ring(x, y, r, life, t0, k) { if (wet()) wv.drop(x, y, r, k || 1); rings.push({ x: x, y: y, r: r, life: life, t: t0, pr: 0, k: k || 1, ph: Math.random() * TAU }); if (rings.length > 24) rings.shift(); }
 
   function step(dt, now) {
     var mx = Math.min(W, H) * .14, my = H * .13, mb = feed ? H * .3 : my;
@@ -893,9 +896,31 @@
     cx.globalAlpha = .13; cx.drawImage(sh, 0, 0, W, H); cx.globalAlpha = 1;
   }
 
+  // GPU water where it runs: the colour themes, with motion allowed, until frames run long.
+  function wet() { return !!(wv && !wv.lost && !wv.off && C.p && !rm.matches); }
+  function wetLoad() {
+    if (wl || !feed || rm.matches || !window.WebGL2RenderingContext) return;
+    wl = 1;
+    var s = document.createElement('script');
+    s.src = '/assets/koi-water.js';
+    s.onload = function () {
+      var g = document.createElement('canvas'), w;
+      g.id = 'koi-water'; g.setAttribute('aria-hidden', 'true'); g.style.visibility = 'hidden';
+      box.insertBefore(g, cv);
+      w = window.koiWater && window.koiWater(g);
+      if (!w) return void g.remove();
+      gc = g; wv = w; uc = document.createElement('canvas'); ux = uc.getContext('2d');
+      colours(); size();
+    };
+    document.head.appendChild(s);
+  }
+
   function draw(now) {
     clock = now;
-    cx.clearRect(0, 0, W, H);
+    var gl = wet(), rl = [];
+    if (gc && gl !== wasGl) { wasGl = gl; gc.style.visibility = gl ? '' : 'hidden'; }
+    cx = top; cx.clearRect(0, 0, W, H);
+    if (gl) { cx = ux; cx.clearRect(0, 0, W, H); }
     cx.lineJoin = cx.lineCap = 'round';
     fish.forEach(function (f) { f.Q = pose(f); f.B = outline(f, f.Q); });
     pads.forEach(function (p) { p.P = padPath(p); });
@@ -903,7 +928,8 @@
     if (C.shade) shadows();
     drawFry();
     fish.slice().sort(function (a, b) { return b.z - a.z; }).forEach(koi);
-    if (feed) wakes();
+    if (gl && wv.sim) fish.forEach(function (f) { var k = Math.min(1, (f.v / f.cruise - .5) / 1.5) * (1 - f.z / .35), n; if (k > 0 && !f.T) { n = nose(f); wv.wake(n[0], n[1], k); } });
+    else if (feed) wakes();
     // Faint sky on dark water says surface; light grounds get floor shadows instead.
     if (!C.shade) sky.forEach(function (g) {
       cx.save(); cx.translate(g.x, g.y); cx.scale(1, .32);
@@ -911,6 +937,7 @@
       gr.addColorStop(0, css(C.i, .04)); gr.addColorStop(1, css(C.i, 0));
       cx.fillStyle = gr; cx.fillRect(-g.r, -g.r, g.r * 2, g.r * 2); cx.restore();
     });
+    if (gl) { cx = top; cx.lineJoin = cx.lineCap = 'round'; }
     drawWeed();
     pads.forEach(pad);
     drawPlants();
@@ -963,6 +990,7 @@
       var age = now - r.t;
       if (age < 0) return;
       var p = age / r.life, rad = ripple(r, age), a = Math.pow(1 - p, 1.6) * Math.min(1, r.r / 40) * r.k, gap = .2 + p * .8, c, q;
+      if (gl) return void rl.push([r.x, r.y, rad, a * .4]);
       if (rad < 3 || a < .01) return;
       cx.lineWidth = Math.max(.7, 1.7 * (1 - p));
       for (c = 0; c < 2; c++) {
@@ -978,6 +1006,7 @@
       }
     });
     cx.globalAlpha = 1;
+    if (gl) wv.frame(uc, rl, fdt);
   }
 
   function frame(now) {
@@ -988,14 +1017,15 @@
     last = now;
     ema += (dt - ema) * .05;
     // Long frames: first fewer pixels, then fewer fish.
-    if (ema > .028) { if (++slow > 90) { slow = 0; if (PX > 1e6) { PX /= 2; size(); } else if (fish.length > 4) { fish.pop(); fry.length = Math.max(0, fry.length - 4); weed.length = weed.length * .7 | 0; } } } else slow = 0;
-    step(dt, now); draw(now);
+    if (ema > .028) { if (++slow > 90) { slow = 0; if (wet()) wv.off = 1; else if (PX > 1e6) { PX /= 2; size(); } else if (fish.length > 4) { fish.pop(); fry.length = Math.max(0, fry.length - 4); weed.length = weed.length * .7 | 0; } } } else slow = 0;
+    step(dt, now); fdt = dt; draw(now);
     tick();
   }
 
   function tick() {
     var go = want && seen && !document.hidden;
     if (!go && casey) { casey.classList.remove('go'); clearTimeout(swat); }
+    if (go) wetLoad();
     if (go && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
     else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
   }
@@ -1013,7 +1043,8 @@
     var fresh = !W;
     W = r.width; H = r.height;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0); DPR = dpr; gen++; if (feed && C.g) pebbles();
+    top.setTransform(dpr, 0, 0, dpr, 0, 0); DPR = dpr; gen++; if (feed && C.g) pebbles();
+    if (wv) { uc.width = cv.width; uc.height = cv.height; ux.setTransform(dpr, 0, 0, dpr, 0, 0); wv.size(W, H, dpr); }
     sh.width = Math.ceil(W * SQ); sh.height = Math.ceil(H * SQ);
     if (fresh) {
       var n = +cv.dataset.fish || Math.max(5, Math.min(10, Math.round(W * H / 60000)));
