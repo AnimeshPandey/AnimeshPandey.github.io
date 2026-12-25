@@ -9,7 +9,7 @@
   var W = 0, H = 0, fish = [], pads = [], sky = [], rings = [], food = [], bubbles = [], C = {}, want = !rm.matches, seen = false, raf = 0, last = 0, ema = 1 / 60, slow = 0, PX = 3e6;
   var down = false, lastRing = 0, lastLook = 0, pp = null, lastGold = 0, form = null, clock = 0;
   var gen = 0, DPR = 1, cau = null, hearts = [], drops = [], RC = {}, floor = null;
-  var fdt = 0, top = cx, gc = null, wv = null, uc = null, ux = null, wl = 0, wasGl = false;
+  var rocks = [], rk = {}, fdt = 0, top = cx, gc = null, wv = null, uc = null, ux = null, wl = 0, wasGl = false;
   var lotus = [], weed = [], plants = [], petals = [], fry = [], dash = [], shoal = {}, cur = [0, 0], fl = [0, 0], gust = null, gt = 0, nextG = 20 + Math.random() * 15, pt = 0, nextP = 14 + Math.random() * 10;
   var boats = [], bt = 0, nextB = 9 + Math.random() * 6, fly = null, ft = 0, nextF = 16 + Math.random() * 10, ct = 0, nextC = 28 + Math.random() * 10, casey = null;
   var FALL = 240;
@@ -104,11 +104,28 @@
       for (var q = 0; q < wn; q++) { var wa = rnd() * TAU, wd = Math.sqrt(rnd()) * wr; weed.push({ x: wx + Math.cos(wa) * wd, y: wy + Math.sin(wa) * wd * .7, r: 1.4 + rnd() * 1.5, a: rnd() * TAU, vx: 0, vy: 0, m: 1 }); }
       for (q = 0; q < (W < 600 ? 3 : 4); q++) { wa = rnd() * TAU; wd = wr * (.5 + rnd() * .9); plants.push({ x: wx + Math.cos(wa) * wd, y: wy + Math.sin(wa) * wd * .7, r: 5 + rnd() * 4, a: rnd() * TAU, n: 5 + (rnd() * 3 | 0), c: rnd() < .4, vx: 0, vy: 0, m: .8 }); }
     }
+    makeRocks(u);
     for (q = 0; q < (W < 600 ? 4 : 7); q++) petals.push(petal(rnd() * W, H * (.15 + rnd() * .55), -1));
     for (q = 0; q < 46; q++) { var da = rnd() * TAU, dr = Math.sqrt(rnd()); dash.push([Math.cos(da) * dr, Math.sin(da) * dr, 3 + rnd() * 5]); }
     var fx0 = W * (.25 + rnd() * .5), fy0 = H * (.3 + rnd() * .25);
     shoal = { x: fx0, y: fy0, t: 4 };
     for (q = 0; q < (W < 600 ? 9 : 14); q++) { var fa = rnd() * TAU; fry.push({ x: fx0 + (rnd() - .5) * 60, y: fy0 + (rnd() - .5) * 36, vx: Math.cos(fa) * 20, vy: Math.sin(fa) * 20, L: 9 + rnd() * 5, ph: rnd() * TAU, dart: 0 }); }
+  }
+
+  // One cluster of stones at the right bank, half out of the water.
+  function makeRocks(u) {
+    var rr = Math.max(30, Math.min(68, u * .13)), x0 = W - rr * .5, y0 = H * .6;
+    rocks = [[0, 0, 1, .74, -.35], [-1.02, .5, .6, .68, .45], [-.3, 1.02, .46, .78, -.15], [.55, .98, .4, .72, .9], [-1.55, -.05, .2, .82, .2]].map(function (s) {
+      var k = { x: x0 + s[0] * rr, y: y0 + s[1] * rr * .9, r: rr * s[2], e: s[3], a: s[4], n: [rnd() * TAU, rnd() * TAU, rnd() * TAU] }, o = k.r * (1 - k.e);
+      k.cs = [-o, o].map(function (u) { return { x: k.x + Math.cos(k.a) * u, y: k.y + Math.sin(k.a) * u, r: k.r * k.e }; });
+      return k;
+    });
+    rk = { x: x0 - rr * .4, y: y0 + rr * .5, R: rr * 2.4, sg: -1 };
+    pads.forEach(function (p) { clear(p, p.r); });
+  }
+  // Push something that floats or swims out of the stones.
+  function clear(o, r) {
+    rocks.forEach(function (k) { k.cs.forEach(function (c) { var ex = o.x - c.x, ey = o.y - c.y, d = Math.hypot(ex, ey) || 1, R = c.r + r; if (d < R) { o.x = c.x + ex / d * R; o.y = c.y + ey / d * R; } }); });
   }
 
   function petal(x, y, t) { return { x: x, y: y, s: 4 + rnd() * 3.5, a: rnd() * TAU, spin: (rnd() - .5) * .6, vx: 0, vy: 0, m: 1.3, t: t }; }
@@ -125,6 +142,16 @@
       var r = rings[i], age = clock - r.t, rad = age > 0 ? ripple(r, age) : 0, rx = o.x - r.x, ry = o.y - r.y, rd = Math.hypot(rx, ry) || 1;
       if (r.pr < rd && rd <= rad) { var w = 26 * r.k * (1 - age / r.life) * Math.min(1, r.r / 50); o.vx += rx / rd * w; o.vy += ry / rd * w; }
     }
+    for (i = 0; i < boats.length; i++) {
+      var B = boats[i];
+      B.h.forEach(function (h) {
+        var dx = o.x - h[0], dy = o.y - h[1], d = Math.hypot(dx, dy), R = B.s * .4, vn;
+        if (d >= R || !d) return;
+        o.x = h[0] + dx / d * R; o.y = h[1] + dy / d * R; vn = B.vx * dx / d + B.vy * dy / d;
+        if (vn > 0) { o.vx += dx / d * vn * .8; o.vy += dy / d * vn * .8; }
+      });
+    }
+    clear(o, 3);
     var drag = Math.min(1, dt * 1.6);
     o.vx -= o.vx * drag; o.vy -= o.vy * drag;
     o.x += (fl[0] * o.m + o.vx) * dt; o.y += (fl[1] * o.m + o.vy) * dt;
@@ -185,6 +212,7 @@
         var dx = o.x - f.j[0][0], dy = o.y - f.j[0][1], d = Math.hypot(dx, dy) || 1, R = f.L * .8;
         if (d < R) { ax += dx / d * 1400 * (R - d) / R; ay += dy / d * 1400 * (R - d) / R; o.dart = .5; }
       });
+      rocks.forEach(function (k) { var ex = o.x - k.x, ey = o.y - k.y, d = Math.hypot(ex, ey) || 1, R = k.r + 14; if (d < R) { ax += ex / d * (R - d) * 40; ay += ey / d * (R - d) * 40; } });
       if (o.x < 24) ax += (24 - o.x) * 9; else if (o.x > W - 24) ax -= (o.x - W + 24) * 9;
       if (o.y < H * .12) ay += (H * .12 - o.y) * 9; else if (o.y > H * .72) ay -= (o.y - H * .72) * 9;
       o.vx += ax * dt; o.vy += ay * dt; o.dart -= dt;
@@ -227,6 +255,7 @@
       if (f.Lr) { f.L += (f.Lr - f.L) * Math.min(1, dt * 2); if (Math.abs(f.L - f.Lr) < .3) { f.L = f.Lr; f.Lr = 0; } }
       if (h[0] < mx) dx += (mx - h[0]) / mx * 2; else if (h[0] > W - mx) dx -= (h[0] - W + mx) / mx * 2;
       if (h[1] < my) dy += (my - h[1]) / my * 2; else if (h[1] > H - mb) dy -= (h[1] - H + mb) / mb * 2;
+      rocks.forEach(function (o) { var ex = h[0] - o.x, ey = h[1] - o.y, d = Math.hypot(ex, ey) || 1, R = (o.r + f.L * .45) * 1.5; if (d < R) { dx += ex / d * (R - d) / R * 3; dy += ey / d * (R - d) / R * 3; } });
       f.full -= dt; f.joy -= dt; f.look -= dt; f.flee -= dt;
       f.gape -= dt;
       if (f.full <= 0) food.forEach(function (p) {
@@ -285,7 +314,7 @@
     });
     sky.forEach(function (g) { g.x += g.v * dt; if (g.x - g.r > W) g.x = -g.r; });
     pads.forEach(function (p) {
-      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.spin * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.spin * dt; clear(p, p.r * .9);
       fish.forEach(function (f) {
         if (f.z > .5) return;
         var m = f.j[2], dx = p.x - m[0], dy = p.y - m[1], d = Math.hypot(dx, dy) || 1, R = p.r + f.L * .25;
@@ -357,45 +386,86 @@
   }
 
   function launch() {
-    var z = Math.max(20, Math.min(30, W * .04)), d = Math.random() < .5 ? 1 : -1;
-    boats.push({ x: d > 0 ? -z * 2 : W + z * 2, y: H * (.22 + Math.random() * .34), s: z, d: d, w: Math.random() * TAU, vx: 0, vy: 0, c: Math.random() * 3 | 0 });
+    var z = Math.max(20, Math.min(30, W * .04)), d = Math.random() < .5 ? 1 : -1, b;
+    boats.push(b = { x: d > 0 ? -z * 2 : W + z * 2, y: H * (.22 + Math.random() * .34), s: z, d: d, w: Math.random() * TAU, vx: d * (W + 200) / 34, vy: 0, a: d > 0 ? 0 : PI, av: 0, rk: 0, age: 0, c: Math.random() * 3 | 0 });
+    b.h = hull(b);
   }
 
-  // Paper boats drift across; koi come up to nose them.
+  // Bow, middle and stern as three circles: [x, y, offset x, offset y].
+  function hull(b) { var c = Math.cos(b.a), n = Math.sin(b.a), L = b.s * .62; return [-L, 0, L].map(function (u) { return [b.x + c * u, b.y + n * u, c * u, n * u]; }); }
+
+  // One hull circle against a round body; io is the body's inverse mass against the boat's 1, 0 for stone.
+  function bump(b, h, o, r, io, e) {
+    var dx = h[0] - o.x, dy = h[1] - o.y, d = Math.hypot(dx, dy), R = b.s * .34 + r;
+    if (d >= R || !d) return 0;
+    var nx = dx / d, ny = dy / d, sh = (R - d) / (1 + io), I = b.s * b.s * .25, rn = h[2] * ny - h[3] * nx;
+    b.x += nx * sh; b.y += ny * sh; o.x -= nx * sh * io; o.y -= ny * sh * io;
+    var vn = (b.vx - b.av * h[3] - (o.vx || 0)) * nx + (b.vy + b.av * h[2] - (o.vy || 0)) * ny;
+    if (vn >= 0) return 0;
+    var J = -(1 + e) * vn / (1 + io + rn * rn / I);
+    b.vx += J * nx; b.vy += J * ny; b.av += rn * J / I; b.rk = Math.min(1, b.rk + J * .012);
+    if (io) { o.vx -= J * nx * io; o.vy -= J * ny * io; }
+    return J;
+  }
+
+  // Paper boats: breeze in the sail, current and gusts under it, a keel against sliding sideways, and bumps.
   function sail(dt, now) {
-    var v = (W + 200) / 34;
+    var v = (W + 200) / 34, I;
     boats.forEach(function (b) {
-      b.w += dt; b.vx -= b.vx * Math.min(1, dt); b.vy -= b.vy * Math.min(1, dt);
+      var c = Math.cos(b.a), n = Math.sin(b.a), k = Math.min(1, dt * .7), sp, lat, t;
+      I = b.s * b.s * .25; b.age += dt;
+      b.vx += (b.d * v + fl[0] * 2.2 - b.vx) * k; b.vy += (fl[1] * 2.2 - b.vy) * k;
+      lat = -(b.vx - fl[0]) * n + (b.vy - fl[1]) * c; lat *= Math.min(1, dt * 2.5);
+      b.vx += n * lat; b.vy -= c * lat;
+      sp = Math.hypot(b.vx, b.vy);
+      if (sp > 5) { t = Math.atan2(b.vy, b.vx) - b.a; t = Math.atan2(Math.sin(t * 2), Math.cos(t * 2)) / 2; b.av += t * 3 * Math.min(1, sp / 40) * dt; }
+      b.av -= b.av * Math.min(1, dt * 2.4);
+      if (b.y < H * .1) b.vy += (H * .1 - b.y) * 3 * dt; else if (b.y > H * .85) b.vy -= (b.y - H * .85) * 3 * dt;
+      b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.av * dt;
+      b.h = hull(b);
       rings.forEach(function (r) {
-        var age = now - r.t, rad = age > 0 ? ripple(r, age) : 0, rx = b.x - r.x, ry = b.y - r.y, rd = Math.hypot(rx, ry) || 1;
-        if (r.pr < rd && rd <= rad) { var w = 30 * r.k * (1 - age / r.life) * Math.min(1, r.r / 50); b.vx += rx / rd * w; b.vy += ry / rd * w; b.w += .3 * r.k; }
+        var age = now - r.t, rad = age > 0 ? ripple(r, age) : 0;
+        b.h.forEach(function (h) {
+          var rx = h[0] - r.x, ry = h[1] - r.y, rd = Math.hypot(rx, ry) || 1, w;
+          if (r.pr >= rd || rd > rad) return;
+          w = 12 * r.k * (1 - age / r.life) * Math.min(1, r.r / 50); rx /= rd; ry /= rd;
+          b.vx += rx * w; b.vy += ry * w; b.av += (h[2] * ry - h[3] * rx) * w * .5 / I; b.rk = Math.min(1, b.rk + .08 * r.k);
+        });
       });
-      b.x += (b.d * v + b.vx) * dt; b.y += b.vy * dt;
+      pads.forEach(function (p) { b.h.forEach(function (h) { var J = bump(b, h, p, p.r * .92, .4, .25); if (J) { p.bv += J * .015; p.spin += (Math.random() - .5) * J * .003; } }); });
+      rocks.forEach(function (o) { o.cs.forEach(function (q) { b.h.forEach(function (h) { bump(b, h, q, q.r, 0, .35); }); }); });
       fish.forEach(function (f) {
-        var dx = b.x - f.j[0][0], dy = b.y - f.j[0][1], d = Math.hypot(dx, dy) || 1;
+        var hd = f.j[0], dx = b.x - hd[0], dy = b.y - hd[1], d = Math.hypot(dx, dy) || 1;
         if (d < f.L * 2 && f.look <= 0 && f.flee <= 0 && Math.random() < dt * .2) { f.look = 1.8; f.lx = b.x; f.ly = b.y; }
-        if (d < b.s) { b.vx += dx / d * 120 * dt; b.vy += dy / d * 60 * dt; }
+        if (f.z < .5) b.h.forEach(function (h) { bump(b, h, { x: hd[0], y: hd[1], vx: Math.cos(f.a) * f.v, vy: Math.sin(f.a) * f.v }, f.L * .12, .5, .3); });
       });
+      b.av = Math.max(-2.5, Math.min(2.5, b.av));
+      b.rk -= b.rk * Math.min(1, dt * 1.2); b.w += dt * (1 + b.rk * 3);
+      b.h = hull(b);
+      if (b.x > 0 && b.x < W) b.in = 1;
     });
-    boats = boats.filter(function (b) { return b.d > 0 ? b.x - b.s * 2 < W : b.x + b.s * 2 > 0; });
+    // ponytail: boats don't collide with each other; two rarely share the pond.
+    boats = boats.filter(function (b) { var off = b.x < -b.s * 3 || b.x > W + b.s * 3; return b.age < 120 && !(off && b.in); });
   }
 
   // An origami boat from just above: hull below, sail standing up, its shadow on the water.
   function boat(b) {
     var s = b.s, P = C.p ? mix([C.f, C.y, C.fly][b.c], [255, 255, 255], .45) : C.b, dk = C.p ? mix(P, C.e, .5) : C.e, L = s * 1.1, B = s * .3, h = s * .95;
-    var yaw = Math.sin(b.w * .9) * .06 + b.vy * .004, c = Math.cos(yaw), sn = Math.sin(yaw), back = -b.d, g;
+    var yaw = b.a + Math.sin(b.w * .9) * (.04 + b.rk * .22), c = Math.cos(yaw), sn = Math.sin(yaw), sp = Math.hypot(b.vx, b.vy), bx = -b.vx / (sp || 1), by = -b.vy / (sp || 1), g;
     var pt = function (u, v) { return [u * c - v * sn, u * sn + v * c]; };
     var poly = function (Q) { cx.beginPath(); cx.moveTo(Q[0][0], Q[0][1]); for (var k = 1; k < Q.length; k++) cx.lineTo(Q[k][0], Q[k][1]); cx.closePath(); };
-    var hull = [pt(-L, 0), pt(-L * .6, -B), pt(L * .6, -B), pt(L, 0), pt(L * .6, B), pt(-L * .6, B)], m0 = pt(-L * .5, 0), m1 = pt(L * .5, 0), top = [0, -h];
-    cx.save(); cx.translate(b.x, b.y + Math.sin(b.w * 2.1) * .8); cx.lineJoin = cx.lineCap = 'round';
+    var hull = [pt(-L, 0), pt(-L * .6, -B), pt(L * .6, -B), pt(L, 0), pt(L * .6, B), pt(-L * .6, B)], m0 = pt(-L * .5, 0), m1 = pt(L * .5, 0), top = [Math.sin(b.w * 3.1) * b.rk * s * .2, -h];
+    var wk = function (u, v) { return [bx * u - by * v, by * u + bx * v]; };
+    cx.save(); cx.translate(b.x, b.y + Math.sin(b.w * 2.1) * (.8 + b.rk * 2.5)); cx.lineJoin = cx.lineCap = 'round';
     if (C.shade) {
       cx.fillStyle = css(C.i, .1); cx.save(); cx.translate(s * .14, s * .24); poly(hull); cx.fill(); cx.restore();
       poly([m0, m1, [s * .55, s * .7]]); cx.fill();
     }
-    g = cx.createLinearGradient(back * L, 0, back * L * 2, 0); g.addColorStop(0, RC.lo); g.addColorStop(1, 'rgba(0,0,0,0)');
-    cx.strokeStyle = g; cx.globalAlpha = RC.la * .8; cx.lineWidth = 1; cx.beginPath();
-    cx.moveTo(back * L * .9, -B * .3); cx.quadraticCurveTo(back * L * 1.5, -B * .5, back * L * 2, -B * 1.3);
-    cx.moveTo(back * L * .9, B * .5); cx.quadraticCurveTo(back * L * 1.5, B * .8, back * L * 2, B * 1.6); cx.stroke();
+    var q = Math.min(1, sp / 50), e = 1.6 + q * .8, w0 = wk(L * .85, -B * .3), w1 = wk(L * 1.5, -B * .5), w2 = wk(L * e, -B * 1.3), w3 = wk(L * .85, B * .4), w4 = wk(L * 1.5, B * .7), w5 = wk(L * e, B * 1.5);
+    g = cx.createLinearGradient(bx * L, by * L, bx * L * e, by * L * e); g.addColorStop(0, RC.lo); g.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.strokeStyle = g; cx.globalAlpha = RC.la * .8 * q; cx.lineWidth = 1; cx.beginPath();
+    cx.moveTo(w0[0], w0[1]); cx.quadraticCurveTo(w1[0], w1[1], w2[0], w2[1]);
+    cx.moveTo(w3[0], w3[1]); cx.quadraticCurveTo(w4[0], w4[1], w5[0], w5[1]); cx.stroke();
     cx.globalAlpha = 1; cx.lineWidth = Math.max(.9, s * .04); cx.strokeStyle = css(dk);
     g = cx.createLinearGradient(0, -B, 0, B); g.addColorStop(0, css(mix(P, dk, .2))); g.addColorStop(1, css(mix(P, [255, 255, 255], .2)));
     cx.fillStyle = g; poly(hull); cx.fill(); cx.stroke();
@@ -602,8 +672,8 @@
       gr.addColorStop(0, col); gr.addColorStop(.68, col); gr.addColorStop(1, col.replace(/[\d.]+\)$/, '0)'));
       cx.fillStyle = gr; cx.beginPath(); cx.arc(0, 0, r, 0, TAU); cx.fill(); cx.restore();
     });
-    if (f.asagi) {
-      cx.strokeStyle = f.ce; cx.globalAlpha = .2; cx.lineWidth = .7; cx.beginPath();
+    if (L > 30) {
+      cx.strokeStyle = f.ce; cx.globalAlpha = f.asagi ? .2 : .055; cx.lineWidth = .7; cx.beginPath();
       for (var u = .12; u < .84; u += .065) for (var c = -.66; c <= .67; c += .33) {
         var sc = at(Q, L, u + (Math.round(c * 3) % 2 ? .032 : 0), c), sr = sc[3] * .3;
         cx.moveTo(sc[0] + Math.cos(sc[2] + PI * .5) * sr, sc[1] + Math.sin(sc[2] + PI * .5) * sr); cx.arc(sc[0], sc[1], sr, sc[2] + PI * .5, sc[2] + PI * 1.5);
@@ -617,7 +687,11 @@
     cx.globalAlpha = .14; cx.lineWidth = L * .05; cx.stroke(b);
     cx.globalAlpha = .2; cx.strokeStyle = f.cb; cx.lineWidth = L * .035; cx.beginPath();
     for (k = 0; k <= 8; k++) { var d = at(Q, L, .06 + k * .08, 0); if (k) cx.lineTo(d[0], d[1]); else cx.moveTo(d[0], d[1]); }
-    cx.stroke(); cx.restore(); cx.globalAlpha = 1;
+    cx.stroke();
+    var hg = at(Q, L, .12, 0), gx = hg[0] - hg[3] * .35, gy = hg[1] - hg[3] * .45, gg = cx.createRadialGradient(gx, gy, 0, gx, gy, hg[3] * .8);
+    gg.addColorStop(0, css([255, 255, 255], .3)); gg.addColorStop(1, css([255, 255, 255], 0));
+    cx.globalAlpha = 1; cx.fillStyle = gg; cx.fillRect(gx - hg[3], gy - hg[3], hg[3] * 2, hg[3] * 2);
+    cx.restore(); cx.globalAlpha = 1;
     if (C.shade) { cx.globalAlpha = .3; cx.strokeStyle = f.ce; cx.lineWidth = .8; cx.stroke(b); }
     if (f.gold) for (k = 0; k < 3; k++) {
       var g0 = at(Q, L, .15 + k * .24, (k - 1) * .4), sz = L * .035 * (.5 + .5 * Math.sin(clock / 260 + k * 2.1));
@@ -683,8 +757,17 @@
   function padPath(p) { var s = 1 + p.b * .04; return shape(p, p.x, p.y, p.r * s, p.rot + p.b * .04); }
 
   function pad(p) {
-    var R = p.r * 1.1 + 4;
+    var R = p.r * 1.1 + 4, r = p.r, lit = lum(C.g) >= lum(C.i), Lt = lit ? C.g : C.i, Dk = lit ? C.i : C.g, g;
+    if (C.p) { cx.save(); cx.translate(.9, 1.4); cx.fillStyle = css(mix(C.p, Dk, .45), .5); cx.fill(p.P); cx.restore(); }
     stamp(sprite(p, R, function () { padArt(p); }), R, p.x, p.y, p.rot + p.b * .04, 1 + p.b * .04);
+    if (!C.p) return;
+    // Light stays at the upper left while the pad turns.
+    g = cx.createLinearGradient(p.x - r * .8, p.y - r * .8, p.x + r * .8, p.y + r * .8);
+    g.addColorStop(0, css(Lt, .2)); g.addColorStop(.45, css(Lt, 0)); g.addColorStop(1, css(Dk, .12));
+    cx.fillStyle = g; cx.fill(p.P);
+    g = cx.createLinearGradient(p.x - r, p.y - r, p.x + r, p.y + r);
+    g.addColorStop(0, css(mix(C.p, Lt, .55), .9)); g.addColorStop(.5, css(mix(C.p, Lt, .2), .4)); g.addColorStop(1, css(mix(C.p, Dk, .4), .6));
+    cx.strokeStyle = g; cx.lineWidth = 1.3; cx.stroke(p.P);
   }
 
   function padArt(p0) {
@@ -694,11 +777,13 @@
     gr.addColorStop(0, css(mix(fill, C.b, .12))); gr.addColorStop(.7, css(fill)); gr.addColorStop(1, css(mix(fill, C.e, .18)));
     cx.fillStyle = C.p ? gr : css(fill); cx.fill(P);
     cx.strokeStyle = css(rim); cx.globalAlpha = C.p ? .55 : .7; cx.lineWidth = 1.2; cx.stroke(P);
-    cx.strokeStyle = css(C.p ? mix(fill, C.e, .25) : C.i); cx.globalAlpha = C.p ? .5 : .35; cx.lineWidth = .7; cx.beginPath();
+    var vg = cx.createRadialGradient(0, 0, r * .1, 0, 0, r * .95);
+    vg.addColorStop(0, css(mix(fill, C.e, .3), .6)); vg.addColorStop(1, css(mix(fill, C.e, .3), .05));
+    cx.strokeStyle = C.p ? vg : css(C.i); cx.globalAlpha = C.p ? 1 : .35; cx.lineWidth = .8; cx.beginPath();
     if (p.lotus) {
       for (k = 0; k < 15; k++) { var v = a + k * TAU / 15; cx.moveTo(p.x + Math.cos(v) * r * .14, p.y + Math.sin(v) * r * .14); cx.lineTo(p.x + Math.cos(v) * r * .92, p.y + Math.sin(v) * r * .92); }
       cx.moveTo(p.x + r * .14, p.y); cx.arc(p.x, p.y, r * .14, 0, TAU);
-    } else for (k = 1; k < 12; k++) { var q = a + .13 + k * (TAU - .26) / 12; cx.moveTo(p.x, p.y); cx.lineTo(p.x + Math.cos(q) * r * .9, p.y + Math.sin(q) * r * .9); }
+    } else for (k = 1; k < 12; k++) { var q = a + .13 + k * (TAU - .26) / 12, bw = (k % 2 ? .07 : -.05); cx.moveTo(p.x, p.y); cx.quadraticCurveTo(p.x + Math.cos(q + bw) * r * .5, p.y + Math.sin(q + bw) * r * .5, p.x + Math.cos(q) * r * .9, p.y + Math.sin(q) * r * .9); }
     cx.stroke(); cx.globalAlpha = 1;
     if (p.dew) {
       // A bead of water with a glint.
@@ -717,6 +802,55 @@
     cx.globalAlpha = .9; cx.fillStyle = css(C.y); cx.beginPath(); cx.arc(0, 0, r * .08, 0, TAU); cx.fill();
     cx.restore(); cx.globalAlpha = 1;
   }
+
+  function rockPath(k, x, y) {
+    var P = new Path2D(), i, a, r, ca = Math.cos(k.a), sa = Math.sin(k.a), u, v;
+    for (i = 0; i <= 48; i++) {
+      a = i * TAU / 48; r = k.r * (1 + .05 * Math.sin(2 * a + k.n[0]) + .035 * Math.sin(3 * a + k.n[1]) + .015 * Math.sin(5 * a + k.n[2]));
+      u = Math.cos(a) * r; v = Math.sin(a) * r * k.e; P[i ? 'lineTo' : 'moveTo'](x + u * ca - v * sa, y + u * sa + v * ca);
+    }
+    P.closePath(); return P;
+  }
+  function blob(x, y, r, col, a) {
+    var g = cx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, css(col, a)); g.addColorStop(1, css(col, 0));
+    cx.fillStyle = g; cx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  // River stones lit from the upper left: wet at the waterline, moss on top, light thrown back by the water.
+  function rocksArt() {
+    var lit = lum(C.g) >= lum(C.i), Lt = lit ? C.g : C.i, Dk = lit ? C.i : C.g, st = mix(C.g, C.i, lit ? .34 : .4), hl = mix(st, Lt, .38), dk = mix(st, Dk, .42);
+    var mo = C.p ? mix(mix(C.p, st, .45), Dk, .2) : st, rs = rocks.slice().sort(function (a, b) { return a.y - b.y; });
+    rs.forEach(function (k) {
+      var P = rockPath(k, k.x - rk.x, k.y - rk.y);
+      [[7, .12], [4.5, .2], [2, .32]].forEach(function (q) { cx.strokeStyle = css(Lt, q[1] * (lit ? 1 : .35)); cx.lineWidth = q[0]; cx.stroke(P); });
+    });
+    rs.forEach(function (k) {
+      var x = k.x - rk.x, y = k.y - rk.y, r = k.r, P = rockPath(k, x, y), i, g;
+      cx.save(); cx.shadowColor = css(Dk, lit ? .28 : .6); cx.shadowBlur = 10 * DPR; cx.shadowOffsetX = 4 * DPR; cx.shadowOffsetY = 8 * DPR;
+      cx.fillStyle = css(C.p ? st : C.g); cx.fill(P); cx.restore();
+      if (!C.p) { cx.strokeStyle = css(C.i); cx.lineWidth = 1.2; cx.stroke(P); return; }
+      cx.save(); cx.clip(P);
+      g = cx.createRadialGradient(x - r * .35, y - r * .4 * k.e, r * .05, x + r * .1, y + r * .1, r * 1.2);
+      g.addColorStop(0, css(hl)); g.addColorStop(.5, css(st)); g.addColorStop(1, css(dk));
+      cx.fillStyle = g; cx.fill(P);
+      for (i = 0; i < 7; i++) blob(x + (Math.random() - .5) * r * 1.4, y + (Math.random() - .5) * r * k.e * 1.4, r * (.25 + Math.random() * .3), Math.random() < .5 ? hl : dk, .16);
+      blob(x + r * .55, y + r * .5 * k.e, r * .55, Lt, lit ? .2 : .08);
+      g = cx.createLinearGradient(x, y + r * .15, x, y + r);
+      g.addColorStop(0, css(Dk, 0)); g.addColorStop(1, css(Dk, lit ? .28 : .4)); cx.fillStyle = g; cx.fill(P);
+      for (i = 0; i < r * 1.2; i++) { var a = Math.random() * TAU, d = Math.sqrt(Math.random()) * r * .9; cx.fillStyle = css(Math.random() < .5 ? dk : hl, .22); cx.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d * k.e, .8, .8); }
+      if (C.p && r > 14) {
+        // Moss as a cushion along the top edge: the stone less a copy of itself shifted down.
+        var cap = new Path2D(P); cap.addPath(rockPath(k, x - r * .06, y + r * .26 * k.e));
+        cx.clip(cap, 'evenodd');
+        g = cx.createLinearGradient(x, y - r * k.e, x, y - r * .4 * k.e);
+        g.addColorStop(0, css(mix(mo, Lt, .22), .85)); g.addColorStop(1, css(mo, .7)); cx.fillStyle = g; cx.fill(P);
+        for (i = 0; i < r * 3; i++) { var ma = Math.random() * TAU, md = r * (.6 + Math.random() * .45); cx.fillStyle = css(Math.random() < .5 ? mix(mo, Lt, .35) : mix(mo, Dk, .35), .55); cx.beginPath(); cx.arc(x + Math.cos(ma) * md, y + Math.sin(ma) * md * k.e, .5 + Math.random() * .9, 0, TAU); cx.fill(); }
+      }
+      cx.restore();
+      cx.save(); cx.clip(P); blob(x - r * .38, y - r * .44 * k.e, r * .22, Lt, lit ? .4 : .16); cx.restore();
+      cx.strokeStyle = css(dk, .45); cx.lineWidth = .7; cx.stroke(P);
+    });
+  }
+  function drawRocks() { if (rocks.length) stamp(sprite(rk, rk.R, rocksArt), rk.R, rk.x, rk.y, 0, 1); }
 
   function where(o) { var p = o.p; return [p.x + o.dx, p.y + o.dy - p.b * 1.5]; }
 
@@ -928,6 +1062,7 @@
     if (C.shade) shadows();
     drawFry();
     fish.slice().sort(function (a, b) { return b.z - a.z; }).forEach(koi);
+    if (gl && wv.sim) boats.forEach(function (b) { var sp = Math.hypot(b.vx, b.vy); if (sp > 15) wv.wake(b.x - b.vx / sp * b.s * .7, b.y - b.vy / sp * b.s * .7, Math.min(1, sp / 80) * .6); });
     if (gl && wv.sim) fish.forEach(function (f) { var k = Math.min(1, (f.v / f.cruise - .5) / 1.5) * (1 - f.z / .35), n; if (k > 0 && !f.T) { n = nose(f); wv.wake(n[0], n[1], k); } });
     else if (feed) wakes();
     // Faint sky on dark water says surface; light grounds get floor shadows instead.
@@ -938,6 +1073,7 @@
       cx.fillStyle = gr; cx.fillRect(-g.r, -g.r, g.r * 2, g.r * 2); cx.restore();
     });
     if (gl) { cx = top; cx.lineJoin = cx.lineCap = 'round'; }
+    drawRocks();
     drawWeed();
     pads.forEach(pad);
     drawPlants();
@@ -1054,7 +1190,7 @@
       rings = []; boats = []; fly = null;
       if (feed && Math.random() < 1 / 30) gold();
       if (feed && !want) {
-        launch(); boats[0].x = W * .62;
+        launch(); boats[0].x = W * .62; boats[0].h = hull(boats[0]);
         buzz(); fly.pad = pads[0]; fly.ox = fly.oy = 0; fly.st = 2; fly.x = pads[0].x; fly.y = pads[0].y; fly.a = -.6;
       }
       setTimeout(egg);
@@ -1110,14 +1246,15 @@
   function land(p, now) {
     p.land = 1;
     var q = pads.filter(function (o) { return Math.hypot(p.x - o.x, p.y - o.y) < o.r * .82; })[0];
-    var b = !p.hop && boats.filter(function (o) { return Math.abs(p.x - o.x) < o.s * 1.1 && Math.abs(p.y - o.y) < o.s * .9; })[0];
+    var b = !p.hop && boats.filter(function (o) { return o.h.some(function (h) { return Math.hypot(p.x - h[0], p.y - h[1]) < o.s * .45; }); })[0];
     if (q) { p.on = q; p.ox = p.x - q.x; p.oy = p.y - q.y; q.bv -= 2.4; cv.dataset.rested = (+cv.dataset.rested || 0) + 1; return; }
-    if (b) { var sg = p.x < b.x ? -1 : 1; p.hop = 1; p.land = 0; p.t = now - FALL * .45; p.vx = sg * 70; p.vy = (p.y < b.y ? -1 : 1) * 20; b.vy += (p.y < b.y ? 1 : -1) * 16; b.w += .8; return; }
+    if (b) { var sg = p.x < b.x ? -1 : 1; p.hop = 1; p.land = 0; p.t = now - FALL * .45; p.vx = sg * 70; p.vy = (p.y < b.y ? -1 : 1) * 20; b.vy += (p.y < b.y ? 1 : -1) * 16; b.rk = Math.min(1, b.rk + .5); b.av += ((p.x - b.x) * Math.sin(b.a) > (p.y - b.y) * Math.cos(b.a) ? 1 : -1) * .4; return; }
     splash(p.x, p.y, now); ring(p.x, p.y, 9, 700, now, .35);
   }
 
   function drop(x, y) {
-    var now = performance.now();
+    var now = performance.now(), o = { x: x, y: y };
+    clear(o, 6); x = o.x; y = o.y;
     for (var i = 0; i < 3; i++) {
       var a = Math.random() * TAU, v = 12 + Math.random() * 20;
       food.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, m: .5, s: 2.6 + Math.random(), t: now + i * 70 });
