@@ -9,10 +9,12 @@ test.describe('Portfolio home', () => {
     expect(await page.evaluate(() => document.querySelector('main')!.textContent!.trim().startsWith('I build frontends'))).toBe(true);
   });
 
-  test('links to the Casebook and the book', async ({ page }) => {
+  test('links to the Casebook, the book and the open source tools', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#open h3 a')).toHaveText(['The Frontend Casebook', 'Frontend Design Mastery']);
+    await expect(page.locator('#open h3 a')).toHaveText(['The Frontend Casebook', 'Frontend Design Mastery', 'Open source tools']);
     await expect(page.locator('#open h3 a').first()).toHaveAttribute('href', 'https://frontendcasebook.com/');
+    await expect(page.locator('#open .tools h3 a')).toHaveAttribute('href', 'https://frontendcasebook.com/open-source/');
+    await expect(page.locator('#open .pkgs li')).toHaveCount(6);
   });
 
   test('old /cases/ URLs redirect to frontendcasebook.com', async ({ page }) => {

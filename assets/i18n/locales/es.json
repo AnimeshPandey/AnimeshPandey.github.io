@@ -409,7 +409,17 @@
     "coverBook": "Portada de Frontend Design Mastery",
     "contents": "Contenido",
     "cover": "Volver a la portada",
-    "all": "Leerlo en línea"
+    "all": "Leerlo en línea",
+    "toolsTitle": "Herramientas de código abierto",
+    "tools": "herramientas que detectan los fallos que cubren los casos: tres paquetes de npm con licencia MIT y sin dependencias en tiempo de ejecución, y tres plugins de Claude Code. Cada hallazgo enlaza a su caso.",
+    "tool": {
+      "lint": "Reglas de ESLint y Stylelint para los fallos que cubren los casos, con una CLI y anotaciones en los PR.",
+      "explain": "Explica JSON de Lighthouse, resultados de axe, archivos HAR, cabeceras, estadísticas de bundles, trazas de Chrome y logs, y hace fallar el build cuando mocks o devtools llegan a producción.",
+      "vitest": "Encuentra los archivos de Vitest que pasan sin jsdom y los fija a node.",
+      "review": "En el directorio de plugins de Claude: una skill de revisión para 20 fallos, un coach de depuración y un buscador de síntomas.",
+      "interview": "38 rondas simuladas de diseño de sistemas.",
+      "guard": "Revisa con lint cada archivo que Claude edita."
+    }
   },
   "live": {
     "title": "Esta página, en tu dispositivo",

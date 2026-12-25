@@ -409,7 +409,17 @@
     "coverBook": "Cover of Frontend Design Mastery",
     "contents": "Contents",
     "cover": "Back to the cover",
-    "all": "Read it online"
+    "all": "Read it online",
+    "toolsTitle": "Open source tools",
+    "tools": "tools that catch the faults the cases cover: three npm packages under MIT with no runtime dependencies, and three Claude Code plugins. Every finding links its case.",
+    "tool": {
+      "lint": "ESLint and Stylelint rules for the faults the cases cover, with a CLI and PR annotations.",
+      "explain": "Explains Lighthouse JSON, axe results, HAR files, headers, bundle stats, Chrome traces and logs, and fails a build when mocks or devtools reach production.",
+      "vitest": "Finds the Vitest files that pass without jsdom and pins them to node.",
+      "review": "In Claude’s plugin directory: a review skill for 20 faults, a debug coach and a symptom finder.",
+      "interview": "38 mock system design rounds.",
+      "guard": "Lints each file Claude edits."
+    }
   },
   "live": {
     "title": "This page, on your device",

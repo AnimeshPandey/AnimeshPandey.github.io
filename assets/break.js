@@ -25,6 +25,7 @@
     'Date pickers, time pickers, date and time pickers, and one picker that nobody will admit to',
     'The Frontend Casebook of Every Bug Anybody Ever Hit at Work, Including the Ones Nobody Admits To',
     'Frontend Design Mastery, Third Edition, Revised, Expanded, Re-revised and Re-expanded',
+    'Open Source Tools, Plugins, Packages, Linters, Explainers and Audits for Every Fault in the Casebook',
     'Lifesight, formerly a name that did not fit in this column either',
     'Tekion­automobil­handels­software­entwicklungs­gesellschaft',
     'Vassar Labs IT Solutions Private Limited, Hyderabad, Telangana, India',
@@ -38,7 +39,7 @@
     'Button, BigButton, BigButton2, BigButtonNew, BigButtonNewFinal and 15 other components',
     'Kerala Water Resources Information System, State Data Centre, Government of Kerala, India'];
   var AR = ['أنيميش باندي', 'فحوصات كل طلب دمج', 'الشيفرة المرسلة قبل أول شاشة', 'اهتزاز أسوأ صفحة على الهاتف', 'الانتظار بعد فتح رابط محذوف', 'شيفرة معالجة الأخطاء', 'منتقيات التاريخ',
-    'دفتر قضايا الواجهات', 'إتقان تصميم الواجهات', 'لايف سايت', 'تيكيون', 'فاسار لابز',
+    'دفتر قضايا الواجهات', 'إتقان تصميم الواجهات', 'أدوات مفتوحة المصدر', 'لايف سايت', 'تيكيون', 'فاسار لابز',
     'تقدم صادق لمهام تستغرق دقائق', 'صفحات تظهر أسرع بثانية', 'شاشات تقول ما الذي تعطل', 'ألسنة مفتوحة تلاحظ الإصدار الجديد', 'رسم سبب ونتيجة يُقرأ بالترتيب', 'وحدة استيراد البيانات والتقارير', 'واجهات مصغرة مستقلة', 'مكتبة مكونات مشتركة', 'منصة معلومات المياه في كيرالا'];
   var AR_VALUES = [['26 دقيقة', 'أقل من 8 دقائق'], ['540 كيلوبايت', '287 كيلوبايت'], ['0.136', '0.004'], ['26 ثانية', '6.6 ثانية'], ['6500 سطر', '2100 سطر'], ['4', '1']];
 
