@@ -777,7 +777,18 @@ html.js body:has(.desk-bar) #page { padding-bottom: 14rem; }
 .bed .mist { width: 200%; animation: drift 140s linear infinite paused; }
 .bed .m2 { animation-duration: 95s; }
 .bed .kite { width: clamp(14px, 1.7vw, 22px); height: auto; aspect-ratio: 24 / 9; offset-rotate: auto 90deg; animation: soar 56s linear infinite paused; }
-.bed.awake .mist, .bed.awake .kite { animation-play-state: running; }
+.bed .k2 { width: clamp(10px, 1.2vw, 16px); animation-duration: 43s; animation-delay: -17s; }
+.bed .fly { width: clamp(8px, .8vw, 11px); height: auto; aspect-ratio: 6 / 5; offset-rotate: 0deg; animation: soar 29s linear infinite paused; }
+.bed .b1 { width: clamp(7px, .65vw, 9px); animation-duration: 37s; animation-delay: -11s; }
+.bed .fly .w { animation: flap .2s ease-in-out infinite alternate paused; }
+.bed .life .sw { animation: sway 9s ease-in-out infinite paused; }
+.bed .life .rs { animation: rustle 3.4s ease-in-out infinite alternate paused; }
+.bed .life .tail { animation: swish 8s ease-in-out infinite paused; }
+.bed .life .chew { animation: chew 2.6s ease-in-out infinite paused; }
+.bed .life .flick { animation: flick 6.5s ease-in-out infinite paused; }
+.bed .life .peck { animation: peck 3.8s ease-in-out infinite paused; }
+.bed.px .life { shape-rendering: crispEdges; }
+.bed.awake .mist, .bed.awake .kite, .bed.awake .fly, .bed.awake .fly .w, .bed.awake .life [class] { animation-play-state: running; }
 .bed.ink .mist { display: none; }
 .bed.px canvas { image-rendering: pixelated; }
 .bed .petal { width: clamp(6px, .7vw, 9px); height: auto; aspect-ratio: 3 / 5; offset-rotate: auto 90deg; animation: fall 26s linear infinite paused, flutter 1.8s ease-in-out infinite alternate paused; }
@@ -789,7 +800,14 @@ html.js body:has(.desk-bar) #page { padding-bottom: 14rem; }
 @keyframes flutter { to { scale: .3 1; rotate: 40deg; } }
 @keyframes drift { to { transform: translateX(-50%); } }
 @keyframes soar { to { offset-distance: 100%; } }
-@media (prefers-reduced-motion: reduce) { .bed .mist { animation: none; } .bed .kite, .bed .petal { display: none; } }
+@keyframes flap { to { transform: scaleX(.3); } }
+@keyframes sway { 0%, 100% { rotate: -.7deg; } 35% { rotate: 1.5deg; } 60% { rotate: .3deg; } 80% { rotate: 1deg; } }
+@keyframes rustle { to { rotate: 6deg; } }
+@keyframes swish { 0%, 70%, 100% { rotate: 0deg; } 76% { rotate: 28deg; } 82% { rotate: -8deg; } 88% { rotate: 16deg; } }
+@keyframes chew { 50% { rotate: 3deg; } }
+@keyframes flick { 0%, 88%, 100% { rotate: 0deg; } 92% { rotate: -28deg; } 96% { rotate: 8deg; } }
+@keyframes peck { 0%, 40%, 100% { rotate: 0deg; } 46% { rotate: 34deg; } 52% { rotate: 0deg; } 58% { rotate: 30deg; } 64% { rotate: 0deg; } }
+@media (prefers-reduced-motion: reduce) { .bed .mist { animation: none; } .bed .kite, .bed .petal, .bed .fly { display: none; } .bed .life [class] { animation: none; } }
 .komorebi { position: absolute; inset: 0; pointer-events: none; }
 .komorebi canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .komorebi .near { filter: blur(1.2px); }
