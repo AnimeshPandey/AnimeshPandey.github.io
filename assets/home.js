@@ -102,6 +102,11 @@
     near.observe(pond);
   }
 
+  // The garden is decoration, so it waits for an idle moment after load.
+  addEventListener('load', function () {
+    (window.requestIdleCallback || setTimeout)(function () { var z = document.createElement('script'); z.src = '/assets/zen.js'; document.head.appendChild(z); }, { timeout: 2500 });
+  });
+
   /* This visit, measured */
   // The seven-state test swaps the page on purpose, so stop counting once it starts.
   var ran = false;

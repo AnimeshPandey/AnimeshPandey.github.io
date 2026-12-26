@@ -83,6 +83,30 @@ test.describe('Portfolio home', () => {
     expect(errors).toEqual([]);
   });
 
+  test('the Tian Tan band draws the figure, drifts its mist, and holds still under reduced motion', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto('/');
+    const bed = page.locator('.bed.rest');
+    await expect(bed).toHaveAttribute('aria-label', /Tian Tan Buddha/);
+    await bed.scrollIntoViewIfNeeded();
+    await expect(bed).toHaveClass(/\bon\b/);
+    const inked = await bed.locator('canvas.land').evaluate((c: HTMLCanvasElement) => {
+      const d = c.getContext('2d')!.getImageData(0, c.height * 0.45 | 0, c.width, 1).data;
+      let n = 0;
+      for (let i = 3; i < d.length; i += 4) if (d[i]) n++;
+      return n;
+    });
+    expect(inked).toBeGreaterThan(20);
+    const shift = () => bed.locator('.m1').evaluate((m) => getComputedStyle(m).transform);
+    const first = await shift();
+    await expect.poll(shift).not.toBe(first);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    expect(await shift()).toBe('none');
+    await expect(bed.locator('.kite')).toBeHidden();
+    expect(errors).toEqual([]);
+  });
+
   test('a tap on the pond drops a pellet that a koi swims over and eats', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/');

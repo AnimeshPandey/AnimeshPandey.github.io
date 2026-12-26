@@ -39,6 +39,12 @@
   </nav>
   <p><button type="button" class="paw" data-egg="casey"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><ellipse cx="5.6" cy="10.4" rx="2.1" ry="2.7"/><ellipse cx="9.6" cy="6.4" rx="2.1" ry="2.8"/><ellipse cx="14.4" cy="6.4" rx="2.1" ry="2.8"/><ellipse cx="18.4" cy="10.4" rx="2.1" ry="2.7"/></svg>{% t "span", "footer.paw" %}</button></p>
   <p class="fine small">Animesh Pandey<a href="https://anmshpndy.com/happy-anniversary/" class="plain heart" aria-hidden="true" tabindex="-1"><svg><use href="#i-heart"/></svg></a>, {% t "span", "footer.role" %} {% t "span", "footer.stack" %} {% t "a", "footer.redesign", 'href="/redesign-2026/"' %} {% t "button", "shortcuts.open", 'type="button" data-dialog="shortcuts" aria-haspopup="dialog"' %}. <span class="build">{% t "span", "footer.build" %} <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/commit/__AP_BUILD_ID__">__AP_BUILD_ID__</a>, {% t "span", "footer.deployed" %} <time datetime="__AP_BUILD_TIME__">__AP_BUILD_TIME__</time>.</span></p>
+  {%- if isHome %}
+  {% t "p", "footer.colophon", 'class="fine small"' %}
+  {%- endif %}
+  {%- if isHome %}
+  <div class="rest-band"><div class="bed rest" role="img" {% ta "aria-label", "footer.buddha" %}></div></div>
+  {%- endif %}
 </footer>
 <p class="printed" aria-hidden="true"><svg viewBox="0 0 32 16"><path d="M30 8 C30 4 22 2.5 15 4.5 L6 8 L15 11.5 C22 13.5 30 12 30 8 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M6 8 L1 4.5 Q2.5 8 1 11.5 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="8" r="2.2" fill="currentColor"/><circle cx="26.5" cy="6.6" r=".9" fill="currentColor"/></svg>{% t "span", "footer.printed" %}</p>
 </div>

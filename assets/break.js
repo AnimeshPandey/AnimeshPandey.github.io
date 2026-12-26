@@ -310,7 +310,7 @@
   function audit() {
     var edge = page.getBoundingClientRect(), over = 0, cut = 0;
     page.querySelectorAll('*').forEach(function (el) {
-      if (el.closest('.list, .dock, .vh, .ruler, .back, .defs')) return;
+      if (el.closest('.list, .dock, .vh, .ruler, .back, .defs, .bed')) return;
       var r = el.getBoundingClientRect();
       if (!r.width || !r.height) return;
       over = Math.max(over, r.right - edge.right, edge.left - r.left);
