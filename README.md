@@ -116,7 +116,7 @@ Repo identity and commit author: **[`.github/REPO_IDENTITY.md`](.github/REPO_IDE
 |--------|--------|
 | Page text | `assets/i18n/locales/en.json`, then the same key in `es.json` and `hi.json` |
 | The headline | The locale files, then `cd tests && node scripts/fit-headline.mjs` to solve its sizes again |
-| Hindi text | Also `python3 site/subset-hindi.py`, which cuts the font to the letters in use |
+| Hindi text | Also `python3 site/subset-hindi.py <AnekDevanagari[wdth,wght].ttf>` (the font from google/fonts `ofl/anekdevanagari`; needs `pip install 'fonttools[woff]' uharfbuzz`), which cuts the font to the letters in use, then `fit-headline.mjs` |
 | Jobs, results, projects, skills, brief facts | `site/src/_data/home.js` |
 | Colours | `assets/theme.css` |
 | New article | `site/src/<slug>/index.njk`, plus `posts` in `home.js`, `sitemap.xml` and `llms.txt` |
