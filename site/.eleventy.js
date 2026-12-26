@@ -37,6 +37,7 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({ '../assets': 'assets' });
   eleventyConfig.addPassthroughCopy({ '../favicon.svg': 'favicon.svg' });
+  eleventyConfig.addPassthroughCopy({ '../favicon.ico': 'favicon.ico' });
   eleventyConfig.addPassthroughCopy({ '../apple-touch-icon.png': 'apple-touch-icon.png' });
   eleventyConfig.addPassthroughCopy({ '../resume.pdf': 'resume.pdf' });
   eleventyConfig.addPassthroughCopy({ '../site.webmanifest': 'site.webmanifest' });

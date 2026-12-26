@@ -17,6 +17,7 @@ const PORTFOLIO = [
   'assets/contact.js',
   'assets/og-image.png',
   'apple-touch-icon.png',
+  'favicon.ico',
   'index.md',
 ];
 
