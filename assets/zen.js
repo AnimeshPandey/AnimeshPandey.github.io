@@ -227,9 +227,9 @@
         for (; y >= t.ch && y2 < t.ch && performance.now() - t0 < 8; y2 = Math.min(t.ch, y2 + 24)) gravel(t, y2, Math.min(t.ch, y2 + 24));
         if (y2 < t.ch) return setTimeout(step, 0);
         t.fg.setTransform(t.d, 0, 0, t.d, 0, 0); altar(t); nature(t); if (art) statue(t); t.fg.setTransform(1, 0, 0, 1, 0, 0);
-        [b.back, b.front].forEach(function (c) { c.width = t.cw; c.height = t.ch; });
-        t.bg = b.back.getContext('2d'); t.bg.setTransform(t.d, 0, 0, t.d, 0, 0); back(t);
-        b.front.getContext('2d').drawImage(fc, 0, 0);
+        [b.sky, b.land].forEach(function (c) { c.width = t.cw; c.height = t.ch; });
+        t.bg = b.sky.getContext('2d'); t.bg.setTransform(t.d, 0, 0, t.d, 0, 0); back(t);
+        b.land.getContext('2d').drawImage(fc, 0, 0);
         mist(t, b.m1, f.yG - t.H * .16, t.H * .34, lit(.85, .5), 1); mist(t, b.m2, f.yG + t.H * .02, t.H * .14, lit(.7, .4), 4);
         b.kite.style.offsetPath = 'path("M ' + [f.cx - t.W * .3, t.H * .16, 'A', t.W * .3, t.H * .05, 0, 1, 1, f.cx + t.W * .3, t.H * .16, 'A', t.W * .3, t.H * .05, 0, 1, 1, f.cx - t.W * .3, t.H * .16].join(' ') + '")';
         b.kite.style.color = css(lit(.32, .7));
@@ -243,7 +243,7 @@
       palette();
       document.querySelectorAll('.bed.rest').forEach(function (el) {
         var b = { el: el, gen: 0, w: 0 }, ns = 'http://www.w3.org/2000/svg';
-        ['back', 'm1', 'kite', 'front', 'm2', 'p0', 'p1', 'p2'].forEach(function (n) {
+        ['sky', 'm1', 'kite', 'land', 'm2', 'p0', 'p1', 'p2'].forEach(function (n) {
           var c = n === 'kite' || n[0] === 'p' ? document.createElementNS(ns, 'svg') : document.createElement('canvas');
           c.setAttribute('class', n === 'm1' || n === 'm2' ? 'mist ' + n : n[0] === 'p' ? 'petal ' + n : n); b[n] = el.appendChild(c);
           if (n[0] === 'p') { c.setAttribute('viewBox', '-3 -5 6 10'); c.innerHTML = '<path fill="currentColor" d="M0 4.6C-1.6 3-2.8.6-2.6-1.6-2.4-3.6-1-4.6 0-3.6 1-4.6 2.4-3.6 2.6-1.6 2.8.6 1.6 3 0 4.6Z"/>'; }
@@ -252,7 +252,7 @@
         b.kite.innerHTML = '<path fill="currentColor" d="M0-3.2C.7-3.2 1-2.4 1.1-1.7 2.6-1.6 4.6-2 6.6-2.9L11.6-2.4 8.4-.9 4.8.3 1.3 1.1 1.8 4.3 0 3.4-1.8 4.3-1.3 1.1-4.8.3-8.4-.9-11.6-2.4-6.6-2.9C-4.6-2-2.6-1.6-1.1-1.7-1-2.4-.7-3.2 0-3.2Z"/>';
         bands.push(b);
         seen(el, function () { b.live = true; load().then(function () { want(b); }); }, '400px 0px');
-        new IntersectionObserver(function (en) { el.classList.toggle('go', en[en.length - 1].isIntersecting); }).observe(el);
+        new IntersectionObserver(function (en) { el.classList.toggle('awake', en[en.length - 1].isIntersecting); }).observe(el);
         new ResizeObserver(function () { var w = el.clientWidth; if (w === b.w) return; b.w = w; if (b.live) want(b); }).observe(el);
       });
       onTheme(function () { palette(); bands.forEach(function (b) { if (b.live) want(b); }); });
