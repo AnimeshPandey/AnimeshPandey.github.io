@@ -23,7 +23,7 @@ test('each bar changes the headline, the page and the message, and pressing it a
   await bar(page, 'empty').click();
   await expect(html(page)).not.toHaveAttribute('data-break');
   await expect(page.locator('#h1')).toHaveText(real!);
-  await expect(page.locator('#rows .row')).toHaveCount(6);
+  await expect(page.locator('#rows .row')).toHaveCount(3);
 });
 
 test('with the fixes off the page really breaks, and turning them on repairs it', async ({ page }) => {

@@ -16,13 +16,11 @@
   var TAIL = 'Donaudampf­schifffahrts­elektrizitäten­hauptbetriebs­werk';
   var ARABIC = 'أبني واجهات للبيانات التي لم يخطط لها أحد';
   // One entry per [data-odd] element, in page order.
-  var LONG = ['Animesh Wolfe\u00ADschlegel\u00ADstein\u00ADhausen\u00ADberger\u00ADdorff Pandey',
+  var LONG = [
+    'Animesh Wolfe\u00ADschlegel\u00ADstein\u00ADhausen\u00ADberger\u00ADdorff Pandey',
     'Checks on every pull request opened by Wolfe­schlegel­stein­hausen­berger­dorff at 4:59 pm on the last Friday before a long weekend',
     'Donau­dampf­schifffahrts­elektrizitäten­haupt­betriebswerk­bau­unter­beamten­gesellschaft',
     'Layout shift on the worst phone page, in landscape, on hotel wifi, with the keyboard open',
-    'https://example.com/r/​7f3a9c2e-41d8-4b0e-​9a77-c1d2e3f4a5b6/​deleted/​and/​still/​shared/​by/​everyone',
-    'Q4_errors_FINAL_final_v2_​USE_THIS_ONE_​really_final (copy) (copy).xlsx',
-    'Date pickers, time pickers, date and time pickers, and one picker that nobody will admit to',
     'The Frontend Casebook of Every Bug Anybody Ever Hit at Work, Including the Ones Nobody Admits To',
     'Frontend Design Mastery, Third Edition, Revised, Expanded, Re-revised and Re-expanded',
     'Open Source Tools, Plugins, Packages, Linters, Explainers and Audits for Every Fault in the Casebook',
@@ -35,13 +33,16 @@
     'Taumata­whakatangi­hanga­koauau­otamatea­turi­pukaka­piki­maunga­horo­nuku­pokai­whenua­kitana­tahu',
     'Krung Thep Mahanakhon Amon Rattanakosin Mahinthara Ayuthaya Mahadilok Phop Noppharat Ratchathani Burirom',
     'A report about the reports that report on the reporting of reports, exported twice',
+    'https://example.com/r/​7f3a9c2e-41d8-4b0e-​9a77-c1d2e3f4a5b6/​deleted/​and/​still/​shared/​by/​everyone',
+    'Q4_errors_FINAL_final_v2_​USE_THIS_ONE_​really_final (copy) (copy).xlsx',
+    'Date pickers, time pickers, date and time pickers, and one picker that nobody will admit to',
     'Pneumono­ultra­microscopic­silico­volcano­coniosis',
     'Button, BigButton, BigButton2, BigButtonNew, BigButtonNewFinal and 15 other components',
-    'Kerala Water Resources Information System, State Data Centre, Government of Kerala, India'];
-  var AR = ['أنيميش باندي', 'فحوصات كل طلب دمج', 'الشيفرة المرسلة قبل أول شاشة', 'اهتزاز أسوأ صفحة على الهاتف', 'الانتظار بعد فتح رابط محذوف', 'شيفرة معالجة الأخطاء', 'منتقيات التاريخ',
-    'دفتر قضايا الواجهات', 'إتقان تصميم الواجهات', 'أدوات مفتوحة المصدر', 'لايف سايت', 'تيكيون', 'فاسار لابز',
-    'تقدم صادق لمهام تستغرق دقائق', 'صفحات تظهر أسرع بثانية', 'شاشات تقول ما الذي تعطل', 'ألسنة مفتوحة تلاحظ الإصدار الجديد', 'رسم سبب ونتيجة يُقرأ بالترتيب', 'وحدة استيراد البيانات والتقارير', 'واجهات مصغرة مستقلة', 'مكتبة مكونات مشتركة', 'منصة معلومات المياه في كيرالا'];
-  var AR_VALUES = [['26 دقيقة', 'أقل من 8 دقائق'], ['540 كيلوبايت', '287 كيلوبايت'], ['0.136', '0.004'], ['26 ثانية', '6.6 ثانية'], ['6500 سطر', '2100 سطر'], ['4', '1']];
+    'Kerala Water Resources Information System, State Data Centre, Government of Kerala, India'
+  ];
+  var AR = ['أنيميش باندي', 'فحوصات كل طلب دمج', 'الشيفرة المرسلة قبل أول شاشة', 'اهتزاز أسوأ صفحة على الهاتف', 'دفتر قضايا الواجهات', 'إتقان تصميم الواجهات', 'أدوات مفتوحة المصدر', 'لايف سايت', 'تيكيون', 'فاسار لابز',
+    'تقدم صادق لمهام تستغرق دقائق', 'صفحات تظهر أسرع بثانية', 'شاشات تقول ما الذي تعطل', 'ألسنة مفتوحة تلاحظ الإصدار الجديد', 'رسم سبب ونتيجة يُقرأ بالترتيب', 'وحدة استيراد البيانات والتقارير', 'الجلسات والتعافي', 'معالجة الأخطاء', 'أجزاء مشتركة', 'واجهات مصغرة مستقلة', 'مكتبة مكونات مشتركة', 'منصة معلومات المياه في كيرالا'];
+  var AR_VALUES = [['25 دقيقة', 'حوالي 8 دقائق'], ['540 كيلوبايت', '287 كيلوبايت'], ['0.136', '0.004']];
 
   var t = function (key, n) { return window.AP_I18N.t(key, n) || ''; };
   var nf = function (n, o) { return new Intl.NumberFormat(window.AP_I18N.getLocale(), o).format(n); };
@@ -181,7 +182,7 @@
       var first = Math.max(0, Math.floor(box.scrollTop / H) - 3), end = Math.min(n, first + Math.ceil(box.clientHeight / H) + 6);
       box.querySelectorAll('div').forEach(function (d) { d.remove(); });
       for (var i = first; i < end; i++) {
-        var r = s.rows[i % 6], d = document.createElement('div');
+        var r = s.rows[i % s.rows.length], d = document.createElement('div');
         d.style.top = i * H + 'px';
         [['span', nf(i + 1)], ['span', s.odd[i % 6 + 1].text], ['b', r.after]].forEach(function (x) { d.appendChild(document.createElement(x[0])).textContent = x[1]; });
         box.appendChild(d);
