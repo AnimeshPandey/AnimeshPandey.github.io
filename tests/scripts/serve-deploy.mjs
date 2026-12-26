@@ -34,6 +34,9 @@ function safeJoin(root, reqPath) {
   return abs;
 }
 
+// Local runs stay out of the site's analytics.
+const page = (f) => fs.readFileSync(f, 'utf8').replace(/<script[^>]*static\.cloudflareinsights\.com[^>]*><\/script>/g, '');
+
 const server = http.createServer((req, res) => {
   const file = safeJoin(DEPLOY, req.url || '/');
   if (!file) {
@@ -52,10 +55,15 @@ const server = http.createServer((req, res) => {
   }
   if (!fs.existsSync(target)) {
     res.writeHead(404, { 'Content-Type': MIME['.html'] });
-    fs.createReadStream(path.join(DEPLOY, '404.html')).pipe(res);
+    res.end(page(path.join(DEPLOY, '404.html')));
     return;
   }
   const ext = path.extname(target);
+  if (ext === '.html') {
+    res.writeHead(200, { 'Content-Type': MIME[ext] });
+    res.end(page(target));
+    return;
+  }
   res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
   fs.createReadStream(target).pipe(res);
 });

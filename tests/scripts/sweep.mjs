@@ -20,6 +20,7 @@ for (const touch of [true, false]) {
   for (const theme of list('themes', '')) {
     const context = await browser.newContext({ viewport: { width: mine[0][0], height: mine[0][1] }, isMobile: touch, hasTouch: touch, reducedMotion: 'reduce' });
     if (theme) await context.addInitScript(([k, v]) => localStorage.setItem(k, v), [themeKey, theme]);
+    await context.route(/cloudflareinsights\.com/, (r) => r.abort());
     const page = await context.newPage();
     // The browser's own text size setting, so media queries in rem follow it too.
     if (text !== 100) await (await context.newCDPSession(page)).send('Page.setFontSizes', { fontSizes: { standard: Math.round(0.16 * text), fixed: Math.round(0.13 * text) } });
