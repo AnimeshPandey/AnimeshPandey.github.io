@@ -103,7 +103,8 @@ test.describe('Portfolio home', () => {
     await expect.poll(shift).not.toBe(first);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     expect(await shift()).toBe('none');
-    await expect(bed.locator('.kite')).toBeHidden();
+    for (const el of await bed.locator('.kite, .petal, .fly').all()) await expect(el).toBeHidden();
+    expect(await bed.locator('.life .sw').first().evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
     expect(errors).toEqual([]);
   });
 
