@@ -300,6 +300,8 @@ summary::-webkit-details-marker { display: none; }
 .langs label { position: relative; padding-block: .6rem; }
 .foot { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 3rem; border-top: 2px solid var(--ink); padding-top: 1rem; }
 .foot a { display: inline-block; padding-block: .6rem; }
+.foot + .foot { margin-top: 0; border-top: 0; padding-top: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 0 1.5rem; max-width: none; }
 .fine { margin-top: 1rem; max-width: 44em; }
 .fine .plain { text-decoration: none; }
 .fine button { border: 0; padding: 0; background: none; text-decoration: underline 2px; text-underline-offset: .16em; }
@@ -656,7 +658,8 @@ html.js body:has(.desk-bar) { padding-bottom: 9rem; }
   .post > :not(h3) { grid-column: 2; }
   .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem; align-items: start; }
   .split .form { margin-top: 0; }
-  .me img { float: none; width: 8rem; height: 8rem; margin: 0; }
+  #about .split { grid-template-columns: 11rem minmax(0, 1fr); gap: 2.5rem; }
+  .me img { float: none; width: 11rem; height: 11rem; margin: .35rem 0 0; }
   .cards { grid-template-columns: repeat(7, 1fr); }
   .card { font-size: 1.125rem; font-stretch: 100%; }
   .swatch { min-height: 9rem; }

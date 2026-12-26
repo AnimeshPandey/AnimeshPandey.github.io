@@ -3,6 +3,9 @@ name: Deploy static site to GitHub Pages
 on:
   push:
     branches: ["main"]
+  # Daily, so new Casebook posts and finished drafts show up without a commit.
+  schedule:
+    - cron: "17 1 * * *"
   workflow_dispatch:
 
 permissions:

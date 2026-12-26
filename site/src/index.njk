@@ -216,6 +216,13 @@ isHome: true
 <section id="writing" class="wrap sec" aria-labelledby="writing-h">
   {% t "h2", "sections.writing.title", 'id="writing-h"' %}
   {% t "p", "writing.casebookNote", 'class="note"' %}
+  {%- for p in writing.posts %}
+  <article class="post">
+    <h3 lang="en"><a href="{{ p.url }}">{{ p.title }}</a></h3>
+    <p lang="en">{{ p.summary }}</p>
+    <p class="small"><time datetime="{{ p.date }}">{{ p.month }}</time>, {{ p.min }} {% t "span", "writing.minRead" %}, <span lang="en">The Frontend Casebook</span></p>
+  </article>
+  {%- endfor %}
   {%- for p in home.posts %}
   <article class="post">
     <h3>{% if p.title %}<a href="{{ p.url }}">{{ p.title | safe }}</a>{% else %}{% t "a", "writing.article." + p.key + ".title", 'href="' + p.url + '"' %}{% endif %}</h3>
@@ -224,22 +231,24 @@ isHome: true
       {% t "span", "writing.minRead" %}{% if p.on %}, {{ p.on }}{% endif %}{% if p.also %}. {% t "span", "writing.alsoOn" %} {% for a in p.also %}<a href="{{ a[1] }}">{{ a[0] }}<span class="vh">, </span>{% if p.title %}<span class="vh">{{ p.title | striptags }}</span>{% else %}{% t "span", "writing.article." + p.key + ".title", 'class="vh"' %}{% endif %}</a>{{ ", " if not loop.last }}{% endfor %}{% endif %}</p>
   </article>
   {%- endfor %}
+  {%- if writing.pipeline.length %}
   <details class="fold">
-    <summary>{% t "h3", "sections.writing.pipeline" %}{% t "span", "sections.writing.pipelineNote", 'class="small"' %}</summary>
+    <summary>{% t "h3", "sections.writing.pipeline" %}{% t "span", "sections.writing.pipelineNote", 'class="small more"' %}</summary>
     <div class="how copy">
-      {%- for w in [["perfBudgets", "draft"], ["mfeProduction", "outline"]] %}
-      <div>{% t "h4", "writing.pipeline." + w[0] + ".title" %}{% t "p", "writing.pipeline." + w[0] + ".excerpt" %}<p class="small">{% t "span", "writing.pipeline.status." + w[1] %}</p></div>
+      {%- for w in writing.pipeline %}
+      <div><h4 lang="en">{{ w.title }}</h4><p lang="en">{{ w.excerpt }}</p><p class="small">{% t "span", "writing.pipeline.status." + w.status %}</p></div>
       {%- endfor %}
       {% t "p", "sections.writing.pipelineFooter" %}
     </div>
   </details>
+  {%- endif %}
   <p class="small">{% t "span", "writing.findMeOn" %} <a href="https://hackernoon.com/u/anmshpndy">HackerNoon</a>, <a href="https://anmshpndy.medium.com/">Medium</a>, <a href="https://dev.to/anmshpndy">Dev.to</a>, <a href="https://app.daily.dev/anmshpndy">Daily.dev</a></p>
 </section>
 
 <section id="about" class="wrap sec" aria-labelledby="about-h">
   {% t "h2", "sections.about.title", 'id="about-h"' %}
   <div class="split">
-    <div class="me"><img src="/assets/img/portrait-240.webp" width="240" height="240" loading="lazy" decoding="async" {% ta "alt", "about.photo" %} /></div>
+    <div class="me"><img src="/assets/img/portrait-240.webp" srcset="/assets/img/portrait-240.webp 240w, /assets/img/portrait-420.webp 420w" sizes="(min-width: 54rem) 11rem, 6.5rem" width="240" height="240" loading="lazy" decoding="async" {% ta "alt", "about.photo" %} /></div>
     <div class="copy">
       {% t "p", "about.p1" %}
       {% t "p", "about.p2" %}

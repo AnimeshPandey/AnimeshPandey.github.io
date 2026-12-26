@@ -1,0 +1,7 @@
+[
+ { "slug": "stale-tabs", "status": "draft", "title": "Your users are running last week's frontend", "excerpt": "A tab opened before a deploy keeps running the old code and asks for files the deploy removed. How to notice, tell the user, and reload once." },
+ { "slug": "layout-shift", "status": "outline", "title": "Stop the page jumping: layout shift in a data-heavy dashboard", "excerpt": "Measuring layout shift the way a user on a phone feels it, and the placeholder patterns that took the worst page under Google's line." },
+ { "slug": "failure-sweeps", "status": "outline", "title": "Failure sweeps: make every request fail and watch what people see", "excerpt": "Failing each request on a screen in turn, and writing down what a person would see instead of what the console says." },
+ { "slug": "csv-attack-surface", "status": "outline", "title": "Your CSV export is an attack surface", "excerpt": "What formula injection is, why negative numbers need an exemption, and one shared helper for escaping." },
+ { "slug": "review-rules", "status": "outline", "title": "Turning 124 critical review comments into rules a machine checks", "excerpt": "Review comments that came back round after round, written down as lint rules and repo checks." }
+]
