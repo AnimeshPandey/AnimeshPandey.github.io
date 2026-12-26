@@ -11,3 +11,4 @@ User-agent: Applebot-Extended
 Disallow: /
 
 Sitemap: https://anmshpndy.com/sitemap.xml
+Sitemap: https://anmshpndy.com/frontend-design-mastery/sitemap.xml
