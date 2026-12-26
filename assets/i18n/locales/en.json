@@ -108,14 +108,6 @@
         "outline": "Outline",
         "research": "Research",
         "idea": "Idea"
-      },
-      "perfBudgets": {
-        "title": "Building Performance Budgets at Scale",
-        "excerpt": "How we wired Lighthouse CI, bundle budgets, and PR comments so 10+ microfrontends couldn't regress Core Web Vitals silently."
-      },
-      "mfeProduction": {
-        "title": "Microfrontends: Lessons from Three Years in Production",
-        "excerpt": "Module Federation worked until it didn't: versioning, shared dependencies, and the debugging stories nobody puts in the sales deck."
       }
     },
     "alsoOn": "Also on",
@@ -176,18 +168,19 @@
     "copied": "Copied",
     "emailCopied": "Email copied",
     "elsewhere": "Elsewhere",
-    "stack": "Built with Eleventy into static HTML, CSS and plain JavaScript.",
+    "thisSite": "This site",
+    "stack": "Static HTML, CSS and plain JavaScript, built with Eleventy.",
     "contrast": "Contrast audit",
     "privacy": "Privacy",
     "source": "Source",
     "paw": "Call Casey",
     "printed": "Printed a website? Let's talk.",
     "role": "Senior Frontend Engineer in Bangalore, India.",
-    "redesign": "Redesign 2026: before and after.",
+    "redesign": "Before and after the 2026 redesign",
     "build": "Build",
     "deployed": "deployed",
     "buddha": "The Tian Tan Buddha on Lantau Island, Hong Kong: bronze, seated on a lotus above a three-tier altar, right hand raised",
-    "colophon": "The figure below is the Tian Tan Buddha at Ngong Ping on Lantau Island, drawn from the 3D scan <a href=\"https://sketchfab.com/3d-models/tian-tan-buddha-e98a9498fc6e4b5baede7d5b2de99104\">“Tian Tan Buddha” by 3Dystopia</a> under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. The scan was cropped, smoothed and relit. It is placed there with respect."
+    "colophon": "Below: the Tian Tan Buddha at Ngong Ping on Lantau Island, from the 3D scan <a href=\"https://sketchfab.com/3d-models/tian-tan-buddha-e98a9498fc6e4b5baede7d5b2de99104\">“Tian Tan Buddha” by 3Dystopia</a> (<a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>), cropped, smoothed and relit."
   },
   "resume": {
     "modalTitle": "Animesh Pandey's resume",

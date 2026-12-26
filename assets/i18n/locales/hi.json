@@ -108,14 +108,6 @@
         "outline": "रूपरेखा",
         "research": "शोध",
         "idea": "आइडिया"
-      },
-      "perfBudgets": {
-        "title": "स्केल पर परफॉर्मेंस बजट बनाना",
-        "excerpt": "हमने Lighthouse CI, बंडल बजट और PR कमेंट कैसे वायर किए ताकि 10+ माइक्रोफ्रंटएंड चुपचाप Core Web Vitals रिग्रेस न कर सकें।"
-      },
-      "mfeProduction": {
-        "title": "माइक्रोफ्रंटएंड: प्रोडक्शन के तीन साल के सबक",
-        "excerpt": "Module Federation तब तक काम करता रहा जब तक नहीं किया: वर्शनिंग, शेयर्ड डिपेंडेंसी और डिबगिंग की कहानियाँ।"
       }
     },
     "alsoOn": "यहाँ भी",
@@ -176,6 +168,7 @@
     "copied": "कॉपी हो गया",
     "emailCopied": "ईमेल कॉपी हो गया",
     "elsewhere": "और जगहें",
+    "thisSite": "यह साइट",
     "stack": "Eleventy से बना: स्टैटिक HTML, CSS और सादा JavaScript।",
     "contrast": "कंट्रास्ट ऑडिट",
     "privacy": "गोपनीयता",
@@ -183,11 +176,11 @@
     "paw": "Casey को बुलाएँ",
     "printed": "वेबसाइट प्रिंट कर ली? चलिए बात करते हैं।",
     "role": "बेंगलुरु, भारत में सीनियर फ्रंटएंड इंजीनियर।",
-    "redesign": "रीडिज़ाइन 2026: पहले और बाद।",
+    "redesign": "2026 का रीडिज़ाइन: पहले और बाद",
     "build": "बिल्ड",
     "deployed": "डिप्लॉय",
     "buddha": "हांगकांग के लांताउ द्वीप पर तियान तान बुद्ध: कांसे की मूर्ति, तीन स्तरों वाली वेदी के ऊपर कमल पर बैठी, दाहिना हाथ उठा हुआ",
-    "colophon": "नीचे की आकृति लांताउ द्वीप के न्गोंग पिंग में तियान तान बुद्ध की है। यह 3Dystopia के 3D स्कैन <a href=\"https://sketchfab.com/3d-models/tian-tan-buddha-e98a9498fc6e4b5baede7d5b2de99104\">“Tian Tan Buddha”</a> से बनी है, जिसका लाइसेंस <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> है। स्कैन को काटा, चिकना किया और नई रोशनी दी गई। इसे सम्मान के साथ रखा गया है।"
+    "colophon": "नीचे: लांताउ द्वीप के न्गोंग पिंग में तियान तान बुद्ध, 3Dystopia के 3D स्कैन <a href=\"https://sketchfab.com/3d-models/tian-tan-buddha-e98a9498fc6e4b5baede7d5b2de99104\">“Tian Tan Buddha”</a> (<a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>) से, जिसे काटा, चिकना किया और नई रोशनी दी गई।"
   },
   "resume": {
     "modalTitle": "अनिमेश पाण्डेय का रेज़्यूमे",

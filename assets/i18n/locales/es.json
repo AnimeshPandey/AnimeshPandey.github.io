@@ -108,14 +108,6 @@
         "outline": "Esquema",
         "research": "Investigación",
         "idea": "Idea"
-      },
-      "perfBudgets": {
-        "title": "Construyendo Presupuestos de Rendimiento a Escala",
-        "excerpt": "Cómo conectamos Lighthouse CI, presupuestos de bundle y comentarios de PR para que 10+ microfrontends no pudieran regresar Core Web Vitals silenciosamente."
-      },
-      "mfeProduction": {
-        "title": "Microfrontends: Lecciones de Tres Años en Producción",
-        "excerpt": "Module Federation funcionó hasta que dejó de hacerlo: versionado, dependencias compartidas y las historias de depuración que nadie pone en el discurso de ventas."
       }
     },
     "alsoOn": "También en",
@@ -176,6 +168,7 @@
     "copied": "Copiado",
     "emailCopied": "Correo copiado",
     "elsewhere": "En otros sitios",
+    "thisSite": "Este sitio",
     "stack": "Hecho con Eleventy: HTML estático, CSS y JavaScript simple.",
     "contrast": "Auditoría de contraste",
     "privacy": "Privacidad",
@@ -183,11 +176,11 @@
     "paw": "Llama a Casey",
     "printed": "¿Imprimiste una web? Hablemos.",
     "role": "Ingeniero frontend sénior en Bangalore, India.",
-    "redesign": "Rediseño 2026: antes y después.",
+    "redesign": "Antes y después del rediseño de 2026",
     "build": "Compilación",
     "deployed": "publicada",
     "buddha": "El Buda de Tian Tan en la isla de Lantau, Hong Kong: de bronce, sentado sobre un loto encima de un altar de tres niveles, con la mano derecha alzada",
-    "colophon": "La figura de abajo es el Buda de Tian Tan, en Ngong Ping, isla de Lantau, dibujada a partir del escaneo 3D <a href=\"https://sketchfab.com/3d-models/tian-tan-buddha-e98a9498fc6e4b5baede7d5b2de99104\">«Tian Tan Buddha» de 3Dystopia</a>, con licencia <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. El escaneo se recortó, se suavizó y se volvió a iluminar. Está colocada con respeto."
+    "colophon": "Abajo: el Buda de Tian Tan, en Ngong Ping, isla de Lantau, a partir del escaneo 3D <a href=\"https://sketchfab.com/3d-models/tian-tan-buddha-e98a9498fc6e4b5baede7d5b2de99104\">«Tian Tan Buddha» de 3Dystopia</a> (<a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>), recortado, suavizado y vuelto a iluminar."
   },
   "resume": {
     "modalTitle": "Currículum de Animesh Pandey",

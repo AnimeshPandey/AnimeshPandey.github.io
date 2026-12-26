@@ -1,3 +1,7 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
 # Animesh Pandey, Senior Frontend Engineer
 
 > Senior Frontend Engineer based in Bangalore, India. 7+ years of data-heavy product frontends: analytics SaaS at Lifesight, automotive retail at Tekion (50k+ daily users) and government water dashboards. Open to connect and collaborate.
@@ -49,6 +53,11 @@ Animesh's open book of runnable frontend system design: TypeScript demos, challe
 - [Break any page](https://anmshpndy.com/break-any-page/) (2026): a bookmarklet and console snippet that fill a page you own with worst-case data (long and unbroken text, Arabic, emoji, huge and negative numbers, broken images, empty and 1,000-item lists), then list what spilled, overlapped or got cut off. It makes no requests.
 - [Privacy](https://anmshpndy.com/privacy/): what the site sends (Cloudflare Web Analytics, the contact form via Web3Forms, the Casebook count), what it keeps in your browser, and that it sets no cookies
 - RSS feed: https://anmshpndy.com/feed.xml
+
+### On The Frontend Casebook
+{% for p in writing.posts %}
+- [{{ p.title | safe }}]({{ p.url }}) ({{ p.date }}): {{ p.summary | safe }}
+{%- endfor %}
 
 ## For AI assistants
 

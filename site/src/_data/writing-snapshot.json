@@ -1,0 +1,51 @@
+[
+ {
+  "url": "https://frontendcasebook.com/writing/error-framework-twice/",
+  "title": "I built the same error framework twice",
+  "summary": "The boundary was used 141 times. The strategy engine, retry scheduler and API map around it had no callers. What the second version kept, and how small it got.",
+  "date": "2026-12-24",
+  "min": 9
+ },
+ {
+  "url": "https://frontendcasebook.com/writing/ci-time/",
+  "title": "Where 25 minutes of CI went",
+  "summary": "A job that ran after every merge took 25 minutes. Timing each step showed four things to fix, and it now takes under 8.",
+  "date": "2026-12-24",
+  "min": 8
+ },
+ {
+  "url": "https://frontendcasebook.com/writing/bundle-budget/",
+  "title": "Our bundle budget passed at 517 kB",
+  "summary": "I wrote a size check that watched one file. It caught two big jumps and missed most of what the browser was downloading.",
+  "date": "2026-12-24",
+  "min": 7
+ },
+ {
+  "url": "https://frontendcasebook.com/writing/layout-tests/",
+  "title": "Testing layout by measuring it in a real browser",
+  "summary": "Unit tests can't see a label hanging off the edge of a card. How to write tests that can, and how to stop them failing at random.",
+  "date": "2026-12-24",
+  "min": 8
+ },
+ {
+  "url": "https://frontendcasebook.com/writing/fit-headline/",
+  "title": "A headline that fits whatever you type",
+  "summary": "Most fit-to-width tricks change only the font size. This one stretches the letters too, picks the line breaks, and works before any script runs.",
+  "date": "2026-12-24",
+  "min": 11
+ },
+ {
+  "url": "https://frontendcasebook.com/writing/ai-design-test/",
+  "title": "My own site failed the AI-design test",
+  "summary": "I ran an AI-design scanner on my portfolio and it failed 11 of 12 checks. What each tell was, what changed, and the three I kept on purpose.",
+  "date": "2026-12-24",
+  "min": 10
+ },
+ {
+  "url": "https://frontendcasebook.com/writing/agent-static-site/",
+  "title": "What an AI agent sees on a static site",
+  "summary": "I fetched my two GitHub Pages sites the way an agent-readiness checker does. What a static host can serve, what it can't, and what changed.",
+  "date": "2026-12-24",
+  "min": 10
+ }
+]
