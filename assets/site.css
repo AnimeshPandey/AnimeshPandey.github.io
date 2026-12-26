@@ -301,7 +301,8 @@ summary::-webkit-details-marker { display: none; }
 .foot { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 3rem; border-top: 2px solid var(--ink); padding-top: 1rem; }
 .foot a { display: inline-block; padding-block: .6rem; }
 .foot + .foot { margin-top: 0; border-top: 0; padding-top: 0; }
-.meta { display: flex; flex-wrap: wrap; gap: 0 1.5rem; max-width: none; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; max-width: none; margin-top: .25rem; }
+.meta > :is(a, button) { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .fine { margin-top: 1rem; max-width: 44em; }
 .fine .plain { text-decoration: none; }
 .fine button { border: 0; padding: 0; background: none; text-decoration: underline 2px; text-underline-offset: .16em; }
