@@ -108,6 +108,21 @@ test.describe('Portfolio home', () => {
     expect(errors).toEqual([]);
   });
 
+  test('the band draws the statue from the toned photo, and Save-Data keeps the trace', async ({ page }) => {
+    const photo = async (p: typeof page, saveData: boolean) => {
+      let asked = 0;
+      p.on('request', (r) => { if (r.url().includes('/assets/buddha-photo.webp')) asked++; });
+      if (saveData) await p.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }));
+      await p.goto('/');
+      const bed = p.locator('.bed.rest');
+      await bed.scrollIntoViewIfNeeded();
+      await expect(bed).toHaveClass(/\bon\b/);
+      return asked;
+    };
+    expect(await photo(page, true)).toBe(0);
+    expect(await photo(await page.context().newPage(), false)).toBe(1);
+  });
+
   test('a tap on the pond drops a pellet that a koi swims over and eats', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/');
