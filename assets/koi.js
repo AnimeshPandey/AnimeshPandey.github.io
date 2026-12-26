@@ -121,7 +121,7 @@
       k.cs = [-o, o].map(function (u) { return { x: k.x + Math.cos(k.a) * u, y: k.y + Math.sin(k.a) * u, r: k.r * k.e }; });
       return k;
     });
-    rk = { x: x0 - rr * .4, y: y0 + rr * .5, R: rr * 2.4, sg: -1 };
+    rk = { x: x0 - rr * .4, y: y0 + rr * .5, R: rr * 2.4, sg: -1 }; casey = null;
     pads.forEach(function (p) { clear(p, p.r); });
   }
   // Push something that floats or swims out of the stones.
@@ -251,7 +251,7 @@
       bt += dt; ft += dt; ct += dt;
       if (bt > nextB && now) { launch(); nextB = bt + 120 + Math.random() * 90; }
       if (ft > nextF && now && !fly) { buzz(); nextF = ft + 70 + Math.random() * 40; }
-      if (ct > nextC && now) { peek(); nextC = ct + 55 + Math.random() * 15; }
+      if (ct > nextC && now) nextC = ct + (peek() ? 55 + Math.random() * 15 : 2);
       sail(dt, now); flyStep(dt, now);
     }
     fish.forEach(function (f) {
@@ -535,30 +535,35 @@
     cx.restore();
   }
 
-  var swat = 0;
-  // Casey leans in from a side, swats at the water, and the koi scatter.
+  // Casey peeks over the stones at the bank, dabs the water once, and ducks back.
+  var cimg = null, CK = [[0, 0, 0, 0], [1.1, .62, 0, 0], [1.6, .62, .1, 0], [2.3, .62, .1, 0], [2.6, .86, .02, -.08], [3, .78, 0, -.03], [3.9, .78, -.05, 0], [4.8, 0, 0, 0]];
   function peek() {
-    if (!casey) {
-      casey = document.createElement('a'); casey.className = 'casey-fish'; casey.href = 'https://frontendcasebook.com/';
-      casey.tabIndex = -1; casey.setAttribute('aria-hidden', 'true');
-      casey.innerHTML = '<img src="/assets/casey-peek.webp" alt="" width="224" height="224" decoding="async">';
-      casey.addEventListener('animationend', function (e) { if (e.target === casey) casey.classList.remove('go'); });
-      box.insertBefore(casey, cv.nextSibling);
-    }
-    var img = casey.firstChild;
-    if (!img.complete) return void (img.onload = peek);
-    img.onload = null;
-    casey.classList.toggle('left', Math.random() < .5); casey.style.top = (14 + Math.random() * 30) + '%';
-    casey.classList.remove('go'); void casey.offsetWidth; casey.classList.add('go');
-    clearTimeout(swat); swat = setTimeout(swipe, 1900);
+    if (!cimg) { cimg = new Image(); cimg.src = '/assets/casey/sit.webp'; }
+    if (rm.matches || !C.p) return true;
+    if (!rocks.length || !cimg.complete || !cimg.naturalWidth) return false;
+    casey = { t: clock, dab: false };
+    return true;
   }
-
-  function swipe() {
-    if (!casey.classList.contains('go')) return;
-    var r = casey.getBoundingClientRect(), b = box.getBoundingClientRect(), left = casey.classList.contains('left');
-    var x = (left ? r.right - r.width * .12 : r.left + r.width * .12) - b.left, y = r.top + r.height * .8 - b.top;
-    ring(x, y, 64, 1800, performance.now()); scare(x, y, 220);
-    fish.forEach(function (f) { if (Math.hypot(f.j[0][0] - x, f.j[0][1] - y) < Math.max(W, H) * .45) { startle(f, performance.now()); f.flee = 1.3; f.fx = x; f.fy = y; } });
+  function drawCasey(now) {
+    var e = (now - casey.t) / 1000, i = 1, k = rocks[0], S = k.r * 1.25, u, q, p, h, a, dx;
+    if (e >= CK[CK.length - 1][0]) return void (casey = null);
+    while (CK[i][0] < e) i++;
+    q = CK[i - 1]; p = CK[i]; u = (e - q[0]) / (p[0] - q[0]); u = u * u * (3 - 2 * u);
+    h = q[1] + (p[1] - q[1]) * u; a = q[2] + (p[2] - q[2]) * u; dx = q[3] + (p[3] - q[3]) * u;
+    var x = k.x - k.r * .3 + dx * S, pts = casey.pts || (casey.pts = rockPts(k, k.x, k.y)), ry = rim(pts, x, k.y), y = ry + S * (.08 - h * .85), j;
+    if (!casey.dab && e > 2.55) {
+      casey.dab = true;
+      var wx = x - S * .55, wy = ry + k.r * .45;
+      ring(wx, wy, 40, 1500, now); scare(wx, wy, 160);
+      fish.forEach(function (f) { if (Math.hypot(f.j[0][0] - wx, f.j[0][1] - wy) < Math.max(W, H) * .3) { startle(f, now); f.flee = 1.1; f.fx = wx; f.fy = wy; } });
+    }
+    cx.save();
+    cx.beginPath(); cx.moveTo(x - S * .55, ry - S * 1.2); cx.lineTo(x + S * .55, ry - S * 1.2);
+    for (j = 0; j <= 16; j++) { var X = x + S * (.55 - j * .0688); cx.lineTo(X, rim(pts, X, k.y)); }
+    cx.closePath(); cx.clip();
+    cx.translate(x, y + S * .55); cx.rotate(a);
+    cx.drawImage(cimg, -S / 2, -S * .55, S, S);
+    cx.restore();
   }
 
   function startle(f, now) {
@@ -809,13 +814,24 @@
     cx.restore(); cx.globalAlpha = 1;
   }
 
-  function rockPath(k, x, y) {
-    var P = new Path2D(), i, a, r, ca = Math.cos(k.a), sa = Math.sin(k.a), u, v;
+  function rockPts(k, x, y) {
+    var out = [], i, a, r, ca = Math.cos(k.a), sa = Math.sin(k.a), u, v;
     for (i = 0; i <= 48; i++) {
       a = i * TAU / 48; r = k.r * (1 + .05 * Math.sin(2 * a + k.n[0]) + .035 * Math.sin(3 * a + k.n[1]) + .015 * Math.sin(5 * a + k.n[2]));
-      u = Math.cos(a) * r; v = Math.sin(a) * r * k.e; P[i ? 'lineTo' : 'moveTo'](x + u * ca - v * sa, y + u * sa + v * ca);
+      u = Math.cos(a) * r; v = Math.sin(a) * r * k.e; out.push([x + u * ca - v * sa, y + u * sa + v * ca]);
     }
+    return out;
+  }
+  function rockPath(k, x, y) {
+    var P = new Path2D();
+    rockPts(k, x, y).forEach(function (q, i) { P[i ? 'lineTo' : 'moveTo'](q[0], q[1]); });
     P.closePath(); return P;
+  }
+  // The stone's upper edge at x: what sits behind it shows only above this line.
+  function rim(pts, x, y0) {
+    var y = y0, i, a, b;
+    for (i = 1; i < pts.length; i++) { a = pts[i - 1]; b = pts[i]; if ((x - a[0]) * (x - b[0]) <= 0 && a[0] !== b[0]) y = Math.min(y, a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])); }
+    return y;
   }
   function blob(x, y, r, col, a) {
     var g = cx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, css(col, a)); g.addColorStop(1, css(col, 0));
@@ -1097,6 +1113,7 @@
     drawWeed();
     pads.forEach(pad);
     drawPlants();
+    if (casey) drawCasey(now);
     lotus.forEach(function (o) { flower(o, now); });
     drawPetals(now);
     boats.forEach(boat);
@@ -1184,7 +1201,7 @@
 
   function tick() {
     var go = want && seen && !document.hidden;
-    if (!go && casey) { casey.classList.remove('go'); clearTimeout(swat); }
+    if (!go) casey = null;
     if (go) wetLoad();
     if (go && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
     else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
