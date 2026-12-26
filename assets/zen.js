@@ -99,18 +99,16 @@
       }
       t.fg.putImageData(img, 0, y0);
     }
-    function pines(t) {
-      var g = t.fg, f = t.f, H = t.H, hw = (f.tiers[2].x1 - f.tiers[2].x0) / 2, lw = t.lw;
-      [-1, 1].forEach(function (sd, j) {
-        var x = f.cx + sd * hw * (.88 + .07 * j), y0 = f.yG + H * .03, h = H * (.5 - .06 * j), n = 12, k, u, y, w, th, dr, P;
-        g.strokeStyle = V.ink ? Z.css(C.i) : css(lit(.5, .12)); g.lineWidth = Math.max(lw, h * .014); g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y0 - h); g.stroke();
-        for (k = 0; k < n; k++) {
-          u = k / n; y = y0 - h * (.2 + .78 * u); w = h * .16 * Math.pow(1 - u, .85) + h * .012; th = h * .02 * (1 - u * .4); dr = w * .14 * (1 - u);
-          P = new Path2D(); P.moveTo(x - w, y + dr); P.quadraticCurveTo(x - w * .45, y - th * 1.3, x, y - th * 1.5); P.quadraticCurveTo(x + w * .45, y - th * 1.3, x + w, y + dr);
-          P.quadraticCurveTo(x + w * .45, y + th * .5, x, y + th * .4); P.quadraticCurveTo(x - w * .45, y + th * .5, x - w, y + dr);
-          if (V.ink) { g.fillStyle = Z.css(C.g); g.fill(P); g.lineWidth = lw; g.stroke(P); continue; }
-          g.fillStyle = css(lit(.64, .17)); g.fill(P); g.save(); g.clip(P); g.fillStyle = css(lit(.72, .22)); g.fillRect(x - w, y - th * 2, w, th * 1.9); g.restore();
-        }
+    // One traced pine, mirrored and scaled; the near pair stands in front.
+    function pines(t, front) {
+      if (!window.TTB) return;
+      var f = t.f, H = t.H, hw = (f.tiers[2].x1 - f.tiers[2].x0) / 2;
+      [[.62, .3, 0, 1], [.9, .52, .05, 0], [1.05, .36, .1, 0]].forEach(function (p, k) {
+        if ((k === 2) !== !!front) return;
+        [-1, 1].forEach(function (sd, j) {
+          window.TTB.tree(t.fg, { x: f.cx + sd * hw * (p[0] + .05 * j), y: f.yG + H * p[2], h: H * (p[1] - .04 * j), flip: (sd > 0) !== (k === 1),
+            T: p[3] ? lit([.66, .73, .8, .87], [.05, .07, .09, .12]) : lit([.36, .46, .57, .7], [.06, .1, .14, .2]), ink: V.ink, css: css, inkC: Z.css(C.i), paperC: Z.css(C.g) });
+        });
       });
     }
     function altar(t) {
@@ -123,8 +121,19 @@
         g.fillStyle = css(lit(.68, .13)); g.fillRect(f.cx - hw, ya, hw * 2, (yb - ya) * .45);
         if (V.ink) { g.strokeStyle = Z.css(C.i); g.lineWidth = lw; g.strokeRect(f.cx - hw, ya, hw * 2, yb - ya); }
       }
-      f.tiers.slice().reverse().forEach(function (r, i) {
-        var w = r.x1 - r.x0, h = r.y1 - r.y0, sag = Math.min(h * .45, w * .02), P = new Path2D(), x, j;
+      var mb = V.ink ? Z.css(C.g) : css(lit(.97, .42)), sl = V.ink ? Z.css(C.i) : css(lit(.5, .1)), pw;
+      function post(x, y, ph) { g.fillStyle = mb; g.fillRect(x - pw / 2, y - ph, pw, ph); g.beginPath(); g.arc(x, y - ph, pw * .7, 0, TAU); g.fill(); if (V.ink) { g.lineWidth = lw; g.strokeStyle = sl; g.strokeRect(x - pw / 2, y - ph, pw, ph); g.stroke(); } else { g.fillStyle = sl; g.fillRect(x + pw / 2 - lw, y - ph, lw, ph); } }
+      // Marble balustrades climb both sides of the stair.
+      [-1, 1].forEach(function (sd) {
+        var pts = [], u;
+        for (k = 0; k <= n; k++) { u = Math.pow(k / n, 1.4); y = sb + (t.H - sb) * u; pts.push([f.cx + sd * (f.sh * (1 + .9 * (y - f.base) / (f.fh * .4)) + 1), y, t.H * (.03 + .04 * u)]); }
+        g.lineWidth = Math.max(lw, t.H * .006); g.strokeStyle = mb; g.beginPath(); pts.forEach(function (q) { g.lineTo(q[0], q[1] - q[2] * .85); }); g.stroke();
+        g.lineWidth = lw; g.strokeStyle = sl; g.beginPath(); pts.forEach(function (q) { g.lineTo(q[0], q[1] - q[2] * .85 + t.H * .005); }); g.stroke();
+        pts.forEach(function (q) { pw = Math.max(lw * 1.5, q[2] * .2); post(q[0], q[1], q[2]); });
+      });
+      // Back to front: each lip's balustrade covers the tier behind.
+      f.tiers.forEach(function (r, i) {
+        var w = r.x1 - r.x0, h = r.y1 - r.y0, sag = Math.min(h * .45, w * .02), P = new Path2D(), j;
         P.moveTo(r.x0, r.y1); P.quadraticCurveTo(f.cx, r.y1 - sag * 2, r.x1, r.y1); P.lineTo(r.x1, r.y0); P.quadraticCurveTo(f.cx, r.y0 - sag * 2, r.x0, r.y0); P.closePath();
         if (V.ink) { g.fillStyle = Z.css(C.g); g.fill(P); g.strokeStyle = Z.css(C.i); g.lineWidth = lw; g.stroke(P); }
         else {
@@ -133,54 +142,30 @@
           g.fillStyle = gr; g.fill(P);
           g.save(); g.clip(P); g.fillStyle = css(lit(.45, .04), .35); g.fillRect(r.x0, r.y0 - sag, w, h * .2 + sag); g.restore();
         }
-        // Coping, rail and balusters with lotus-bud posts.
-        g.strokeStyle = V.ink ? Z.css(C.i) : css(lit(.42, .3)); g.lineWidth = Math.max(lw, h * .05);
-        g.beginPath(); g.moveTo(r.x0, r.y0 + h * .14); g.quadraticCurveTo(f.cx, r.y0 + h * .14 - sag * 2, r.x1, r.y0 + h * .14); g.stroke();
-        for (j = 1, n = Math.max(6, Math.round(w / Math.max(9, h * .55))); j < n; j++) {
-          x = r.x0 + w * j / n; var yt = r.y0 - sag * 2 * (1 - Math.pow(2 * j / n - 1, 2)), big = j % 4 === 0;
-          g.lineWidth = Math.max(lw, h * (big ? .07 : .035)); g.beginPath(); g.moveTo(x, yt - (big ? h * .1 : 0)); g.lineTo(x, yt + h * .38); g.stroke();
-        }
-        if (i === 0) {
+        // White marble balustrade: balusters, top rail, lotus-bud posts.
+        var bh = h * .36, m = 24, yt = function (u) { return r.y0 - sag * 4 * u * (1 - u); };
+        function lip(dy) { g.beginPath(); for (j = 0; j <= m; j++) g.lineTo(r.x0 + w * j / m, yt(j / m) - dy); }
+        if (!V.ink) { lip(bh); for (j = m; j >= 0; j--) g.lineTo(r.x0 + w * j / m, yt(j / m)); g.closePath(); g.globalAlpha = .45; g.fillStyle = mb; g.fill(); g.globalAlpha = 1; }
+        lip(bh); g.lineWidth = Math.max(lw, h * .08); g.strokeStyle = V.ink ? sl : mb; g.stroke();
+        if (!V.ink) { lip(bh - h * .06); g.lineWidth = lw; g.strokeStyle = sl; g.stroke(); }
+        pw = Math.max(lw * 1.5, h * .065);
+        for (j = 0, n = Math.max(6, Math.round(w / Math.max(10, h * .6))); j <= n; j++) post(r.x0 + w * j / n, yt(j / n), bh * 1.1);
+        if (i === 2) {
           var dw = h * .34, dh = h * .62, dx = f.cx - dw / 2, dy = r.y1 - dh - sag * 1.6, D = new Path2D();
           D.moveTo(dx, dy + dh); D.lineTo(dx, dy + dw / 2); D.arc(f.cx, dy + dw / 2, dw / 2, Math.PI, 0); D.lineTo(dx + dw, dy + dh); D.closePath();
           if (V.ink) { g.lineWidth = lw; g.stroke(D); } else { g.fillStyle = css(lit(.3, .05)); g.fill(D); }
         }
       });
     }
-    // Trees on the hill beside the altar, a far tree line, and grass at the stair.
+    // A far tree line along the horizon.
     function nature(t) {
-      var g = t.fg, f = t.f, W = t.W, H = t.H, r = Z.rng(5), lw = t.lw, bt = f.tiers[2], x, k;
-      function crown(cx, cy, R, base) {
-        var c = [], i;
-        for (i = 0; i < 14; i++) { var a = r() * TAU, d = R * .62 * Math.sqrt(r()); c.push([cx + Math.cos(a) * d * 1.45, cy + Math.sin(a) * d * .7, R * (.26 + r() * .26)]); }
-        c.sort(function (p, q) { return q[1] - p[1]; });
-        if (V.ink) {
-          g.fillStyle = Z.css(C.i); c.forEach(function (o) { g.beginPath(); g.arc(o[0], o[1], o[2] + lw, 0, TAU); g.fill(); });
-          g.fillStyle = Z.css(C.g); c.forEach(function (o) { g.beginPath(); g.arc(o[0], o[1], o[2], 0, TAU); g.fill(); });
-          return;
-        }
-        c.forEach(function (o) { g.fillStyle = css(base + lit(.1, .06) * Math.max(-1, Math.min(1, ((cx - o[0]) * .6 + (cy - o[1]) * 1.4) / R))); g.beginPath(); g.arc(o[0], o[1], o[2], 0, TAU); g.fill(); });
-      }
+      var g = t.fg, f = t.f, W = t.W, r = Z.rng(5), lw = t.lw, bt = f.tiers[2], x;
       for (x = 3; x < W; x += 6 + r() * 5) {
         if (Math.abs(x - f.cx) < (bt.x1 - bt.x0) / 2 + 6) continue;
         var rr = 3 + r() * 4;
         g.beginPath(); g.arc(x, f.yG + 1 - rr * .4, rr, Math.PI, 0); if (V.ink) { g.strokeStyle = Z.css(C.i); g.lineWidth = lw; g.stroke(); } else { g.fillStyle = css(lit(.8, .12)); g.fill(); }
       }
       if (V.ink) { g.strokeStyle = Z.css(C.i); g.lineWidth = lw; g.beginPath(); g.moveTo(0, f.yG + 1); g.lineTo(W, f.yG + 1); g.stroke(); }
-      [-1, 1].forEach(function (sd) {
-        var x0 = sd < 0 ? bt.x0 : bt.x1, R = H * .075;
-        [[-1.3, .7], [1.2, .62], [0, 1]].forEach(function (o) {
-          var tx = x0 + o[0] * R * sd * -1, ty = bt.y1 - 1, s2 = R * o[1];
-          g.strokeStyle = css(lit(.35, .07)); g.lineWidth = Math.max(lw, s2 * .09); g.beginPath(); g.moveTo(tx, ty); g.lineTo(tx + sd * s2 * .04, ty - s2 * .5); g.stroke();
-          crown(tx, ty - s2 * .82, s2, lit(.56, .2));
-        });
-      });
-      g.strokeStyle = css(lit(.42, .32)); g.lineWidth = lw; g.lineCap = 'round';
-      for (k = 0; k < 16; k++) {
-        var sd2 = k % 2 ? 1 : -1, yy = f.base + (H - f.base) * (k / 16), hw = f.sh * (1 + .9 * (yy - f.base) / (f.fh * .4)), gx = f.cx + sd2 * (hw + 2 + r() * 3), gh = 3 + r() * 4 * (yy - f.yG) / (H - f.yG);
-        for (var bl = 0; bl < 4; bl++) { var lean = (r() - .5) * gh * .9; g.beginPath(); g.moveTo(gx + bl * .8 - 1.2, yy); g.quadraticCurveTo(gx + bl * .8 - 1.2, yy - gh * .6, gx + bl * .8 - 1.2 + lean, yy - gh); g.stroke(); }
-      }
-      g.lineCap = 'butt';
     }
     function statue(t) {
       var f = t.f;
@@ -286,7 +271,7 @@
         }
         for (; y >= t.ch && y2 < t.ch && performance.now() - t0 < 8; y2 = Math.min(t.ch, y2 + 24)) gravel(t, y2, Math.min(t.ch, y2 + 24));
         if (y2 < t.ch) return setTimeout(step, 0);
-        t.fg.setTransform(t.d, 0, 0, t.d, 0, 0); pines(t); altar(t); nature(t); if (window.TTB) statue(t); t.fg.setTransform(1, 0, 0, 1, 0, 0);
+        t.fg.setTransform(t.d, 0, 0, t.d, 0, 0); nature(t); pines(t); altar(t); pines(t, 1); if (window.TTB) statue(t); t.fg.setTransform(1, 0, 0, 1, 0, 0);
         [b.sky, b.land].forEach(function (c) { c.width = t.cw; c.height = t.ch; });
         t.bg = b.sky.getContext('2d'); t.bg.setTransform(t.d, 0, 0, t.d, 0, 0); back(t);
         b.land.getContext('2d').drawImage(fc, 0, 0);
