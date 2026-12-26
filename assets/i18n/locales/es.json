@@ -409,7 +409,7 @@
     "cover": "Volver a la portada",
     "all": "Leerlo en línea",
     "toolsTitle": "Herramientas de código abierto",
-    "tools": "herramientas que detectan los fallos que cubren los casos: tres paquetes de npm con licencia MIT y sin dependencias en tiempo de ejecución, y tres plugins de Claude Code. Cada hallazgo enlaza a su caso.",
+    "tools": "herramientas que detectan los fallos que cubren los casos: siete paquetes de npm con licencia MIT y sin dependencias en tiempo de ejecución, y plugins de Claude Code, siete de ellos en el directorio de plugins de Claude. Cada hallazgo enlaza a su caso.",
     "tool": {
       "lint": "Reglas de ESLint y Stylelint para los fallos que cubren los casos, con una CLI y anotaciones en los PR.",
       "explain": "Explica JSON de Lighthouse, resultados de axe, archivos HAR, cabeceras, estadísticas de bundles, trazas de Chrome y logs, y hace fallar el build cuando mocks o devtools llegan a producción.",
