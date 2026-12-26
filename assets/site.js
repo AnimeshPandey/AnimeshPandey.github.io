@@ -151,6 +151,16 @@
   (window.requestIdleCallback || setTimeout)(function () {
     console.log('%c  /\\_/\\\n ( o.o )  Hi, I am Casey.\n  > ^ <   Press ? on the page for the shortcuts and the easter eggs.\n\nSource: https://github.com/AnimeshPandey/AnimeshPandey.github.io', 'font-family: monospace');
   });
+  var cf = $('cf-beacon');
+  // Automated browsers (our own test runs) are not counted.
+  if (cf && !navigator.webdriver) {
+    var cfs = document.createElement('script');
+    cfs.defer = true;
+    cfs.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    cfs.dataset.cfBeacon = JSON.stringify({ token: cf.dataset.token });
+    document.body.appendChild(cfs);
+  }
+
   // Feed the koi: the hero's pair eat first, then the pond gets a pinch.
   var cue = document.querySelector('.to-pond');
   if (cue && $('pond')) cue.addEventListener('click', function (e) {
