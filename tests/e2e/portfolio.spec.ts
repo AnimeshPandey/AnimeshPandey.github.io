@@ -300,19 +300,19 @@ test.describe('Detail on demand', () => {
   test('results and projects open in place', async ({ page }) => {
     await page.goto('/');
     const row = page.locator('#proj-ci');
-    await expect(row.locator('.v')).toHaveText(['26 min', 'under 8 min']);
+    await expect(row.locator('.v')).toHaveText(['25 min', 'about 8 min']);
     await expect(row.locator('.how')).toBeHidden();
     await row.locator('summary').click();
     await expect(row.locator('.how')).toBeVisible();
-    await expect(page.locator('#projects > details')).toHaveCount(9);
+    await expect(page.locator('#projects > details')).toHaveCount(12);
   });
 
   test('a replay runs at the real ratio and ends on the real figure', async ({ page }) => {
     await page.goto('/#proj-ci');
     const row = page.locator('#proj-ci');
     await row.locator('[data-replay]').click();
-    await expect(row.locator('.v').first()).not.toHaveText('26 min');
-    await expect(row.locator('.v')).toHaveText(['26 min', 'under 8 min'], { timeout: 15_000 });
+    await expect(row.locator('.v').first()).not.toHaveText('25 min');
+    await expect(row.locator('.v')).toHaveText(['25 min', 'about 8 min'], { timeout: 15_000 });
   });
 
   test('every skill links to its proof', async ({ page }) => {
@@ -504,7 +504,7 @@ test.describe('Search engines and agents', () => {
     const page = await ctx.newPage();
     await page.goto('/');
     await expect(page.locator('h1')).toBeVisible();
-    for (const text of ['26-minute median', 'Lifesight', 'Kerala-WRIS', 'IIITDM Jabalpur', 'How do I reach you?']) await expect(page.locator('main')).toContainText(text);
+    for (const text of ['Pull request checks', 'Lifesight', 'Kerala-WRIS', 'IIITDM Jabalpur', 'How do I reach you?']) await expect(page.locator('main')).toContainText(text);
     await expect(page.locator('.dock')).toBeHidden();
     await page.locator('#proj-ci summary').click();
     await expect(page.locator('#proj-ci .how')).toBeVisible();

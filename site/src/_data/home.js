@@ -6,12 +6,9 @@ const plain = (html) => html.replace(/<[^>]+>/g, '');
 
 module.exports = {
   results: [
-    { id: 'ci', b: 26, a: 8, replay: 300, tags: ['GitHub Actions', 'ESLint', 'Vitest'] },
+    { id: 'ci', b: 25, a: 8, replay: 300, tags: ['GitHub Actions', 'ESLint', 'Vitest'] },
     { id: 'bundle', b: 540, a: 287, replay: 1, tags: ['Vite', 'Rollup', 'GitHub Actions'] },
     { id: 'cls', b: 0.136, a: 0.004, tags: ['React', 'Playwright', 'Web Vitals'] },
-    { id: 'session', b: 26, a: 6.6, replay: 5, tags: ['TanStack Query', 'TanStack Router', 'React'] },
-    { id: 'errors', b: 6500, a: 2100, tags: ['React', 'Redux-saga', 'TanStack Query'] },
-    { id: 'blocks', b: 4, a: 1, tags: ['TanStack Table', 'Zod', 'React'] },
   ],
   projects: [
     { id: 'jobs', tags: ['React', 'TanStack Query', 'Zustand'] },
@@ -20,6 +17,9 @@ module.exports = {
     { id: 'deploys', tags: ['Vite', 'React'] },
     { id: 'graph', tags: ['React', 'TypeScript', 'Vitest'] },
     { id: 'report', tags: ['React', 'TypeScript', 'Zod'] },
+    { id: 'session', tags: ['TanStack Query', 'TanStack Router', 'React'] },
+    { id: 'errors', tags: ['React', 'Redux-saga', 'TanStack Query'] },
+    { id: 'blocks', tags: ['TanStack Table', 'Zod', 'React'] },
     { id: 'microfrontend', tags: ['Webpack Module Federation', 'React', 'TypeScript', 'Redux', 'Lighthouse'] },
     { id: 'components', key: 'componentLib', tags: ['React', 'TypeScript', 'Storybook', 'Design systems'] },
     { id: 'wris', tags: ['Angular 8', 'Highcharts', 'Leaflet'] },
@@ -68,7 +68,7 @@ module.exports = {
   brief: {
     summary: [
       'Senior frontend engineer with 7+ years of data-heavy product frontends: analytics SaaS at Lifesight, automotive retail at Tekion (50k+ daily users), and government water dashboards at Vassar Labs.',
-      'At Lifesight, builds the screens for jobs that run for minutes, data imports and reports, and owns platform health: checks on every change down from a 26-minute median to under 8, layout shift on the worst phone page from 0.136 to 0.004, and server errors that no longer sign people out.',
+      'At Lifesight, part of the team building a new AI-native, analytics-heavy platform: planning, attribution and data screens, shared UI layers, browser-side data collection and Java APIs. Checks on every change went from about 25 to 8 minutes, and layout shift on the worst phone page from 0.136 to 0.004 in lab tests.',
       'At Tekion, owned 10+ automotive retail modules, designed microfrontends on Webpack Module Federation, and built a Storybook component library; load times dropped by up to 30%.',
     ],
     facts: [

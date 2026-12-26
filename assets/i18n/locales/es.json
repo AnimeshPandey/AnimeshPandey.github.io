@@ -63,8 +63,8 @@
     },
     "lifesight": {
       "role": "Ingeniero de software sénior",
-      "desc": "Frontend de un producto de analítica con muchos datos, tanto en su app anterior con React y Redux como en la reescritura con Vite y TanStack. Construyo las pantallas donde la gente configura trabajos que duran minutos y lee lo que devuelven: configuración en varios pasos, un progreso que dice la verdad y se recupera cuando un trabajo falla, importación de datos e informes imprimibles. También cuido la salud de la app: presupuestos de build que impiden publicar una página lenta y un framework de errores que mantiene la sesión cuando falla una llamada al servidor.",
-      "outcome": "Hice que una app grande de React se publique más rápido y sea más estable: comprobaciones en menos de 8 minutos en lugar de 26, y el layout shift de la peor página móvil bajó de 0,136 a 0,004."
+      "desc": "Formo parte del equipo que construye una nueva plataforma nativa de IA con mucha analítica, y también trabajo en la app anterior con React y Redux. Trabajo en pantallas de planificación, atribución y datos, capas de interfaz compartidas, recogida de datos en el navegador y algunas API en Java, además de la velocidad y la gestión de errores.",
+      "outcome": "Ayudé a que una app grande de React se publique más rápido y sea más estable: comprobaciones en unos 8 minutos en lugar de 25, y el layout shift de la peor página móvil bajó de 0,136 a 0,004."
     },
     "tekion": {
       "role": "Ingeniero de software",
@@ -246,52 +246,58 @@
   },
   "projects": {
     "ci": {
-      "desc": "Las comprobaciones de cada pull request tenían una mediana de 26 minutos, y nadie había medido por qué. Cronometré cada paso: los tests de layout en navegador ocupaban el 45% de la ejecución, el typecheck corría dos veces y la caché del lint nunca acertaba en un checkout nuevo. Los tests de layout pasaron a una ejecución nocturna, el segundo typecheck desapareció y la caché ahora reconoce los archivos por su contenido."
+      "desc": "Trabajé en el pipeline de las pull requests: los tests de layout en navegador se ejecutan cada noche, cada comprobación corre una sola vez y la caché se basa en el contenido de los archivos."
     },
     "bundle": {
-      "desc": "El bundle de entrada tiene un presupuesto de 400 kB. Se rompió tres veces en seis meses, y cada vez el analizador de bundles llevó a imports que pasaban por archivos barrel; una sola línea de import había añadido 135 kB. Un arreglo lo bajó de 540 a 287 kB. Ahora cada una de 61 rutas tiene su propio presupuesto, y el build falla si alguna lo supera."
+      "desc": "Trabajé en lo que se carga antes de la primera pantalla: importaciones que traen solo lo que la página necesita, un presupuesto de tamaño por ruta y un build que lo hace cumplir."
     },
     "cls": {
-      "desc": "En un móvil con conexión lenta, la peor página marcaba 0,136 de layout shift, por encima del límite \"bueno\" de 0,1 de Google. Ahora los placeholders ocupan lo mismo que lo que los sustituye, las tarjetas esperan a sus datos antes de dibujarse (cinco segundos como máximo) y los encabezados que llegan tarde siguen ocultos hasta estar listos. Medí 16 páginas antes y después."
+      "desc": "Trabajé en la estabilidad del diseño en móviles: los huecos reservan el tamaño de lo que los sustituye, las tarjetas se dibujan cuando llegan sus datos y las cabeceras tardías aparecen cuando están listas."
     },
     "session": {
-      "desc": "Antes, cualquier fallo al refrescar el token contaba como sesión caducada, así que un error breve del servidor cerraba la sesión de la gente. Ahora la app distingue un token inválido (401) de una llamada fallida (5XX, timeout, sin conexión), repite dos veces las peticiones de arranque ante errores del servidor y da a cada API esencial su propia pantalla de recuperación. Un enlace a un registro borrado hace una sola petición y abre la vista por defecto."
+      "title": "Sesiones y recuperación",
+      "metric": "Estados claros cuando un servicio no responde",
+      "desc": "Trabajé en cómo la app gestiona el inicio de sesión y las llamadas de arranque: distinguir una sesión caducada de un servicio no disponible, reintentar cuando ayuda y ofrecer una pantalla de recuperación."
     },
     "errors": {
-      "desc": "En la app anterior con Redux-saga construí un framework de errores con cinco partes. El error boundary se usó en 141 sitios, mientras que los reintentos, la clasificación, los breadcrumbs y un mapa de API a componente nunca se llamaron. En la reescritura con TanStack mantuve el boundary y llevé el resto a donde nacen los errores: errores tipados desde un único cliente de API, reintentos en el query client y una sola vía de logging que usan 138 archivos."
+      "title": "Gestión de errores",
+      "metric": "Un solo camino para los errores",
+      "desc": "Trabajé en la gestión de errores compartida: errores tipados desde un único cliente de API, reintentos en la capa de consultas, límites de error y registro coherente."
     },
     "blocks": {
-      "desc": "Las tablas, los formularios y los campos de fecha se habían construido de varias maneras. Escribí una tabla configurable sobre TanStack Table y Virtual, un generador de formularios guiado por configuración y Zod, y uní cuatro selectores de fecha en uno, lo que además destapó un bug de locale en su etiqueta. Una tabla que había crecido hasta 900 filas y 44.000 píxeles ahora solo dibuja lo que está en pantalla."
+      "title": "Piezas compartidas",
+      "metric": "Tablas, formularios y fechas desde un solo sitio",
+      "desc": "Trabajé en tablas compartidas, formularios definidos por configuración y campos de fecha con TanStack Table, TanStack Virtual y Zod, para que las pantallas nuevas partan de las mismas piezas."
     },
     "jobs": {
-      "title": "Progreso honesto para trabajos largos",
-      "metric": "Nunca 100% antes de tiempo; pregunta antes de descartar cambios",
-      "desc": "Una ejecución de optimización tarda de segundos a minutos, y el servidor solo informa \"en curso\" o \"terminado\". Estimo la duración con una tabla de ejecuciones anteriores y dibujo una curva que se frena a medida que avanza y se detiene en el 92% hasta que el servidor confirma. Los valores que llegan tarde tienen sus propios indicadores de carga. Los escenarios guardados se abren con sus resultados, y la app pregunta antes de descartar cambios sin guardar."
+      "title": "Progreso en trabajos largos",
+      "metric": "Un progreso que se puede seguir",
+      "desc": "Algunas ejecuciones tardan. Trabajé en las pantallas que las rodean: una curva de progreso estimada, pequeños indicadores para los valores que llegan después, escenarios guardados que se reabren con sus resultados y un aviso antes de perder cambios sin guardar."
     },
     "firstload": {
-      "title": "Páginas con sesión que pintan antes",
-      "metric": "LCP de 1,1 a 1,6 s antes en 4 rutas, de 41 a 57 peticiones menos",
-      "desc": "Cada página esperaba a un provider de 77 kB que la mayoría de pantallas no usaba, y cargaba unos cien archivos de script pequeños. Retrasé el provider hasta después del primer pintado, uní los chunks de menos de 10 kB a sus vecinos y lancé a la vez las peticiones que no dependían entre sí."
+      "title": "Primer pintado más rápido con sesión iniciada",
+      "metric": "Menos trabajo antes de la primera pantalla",
+      "desc": "Trabajé en lo que se carga antes de que pinte una página con sesión: aplazar lo que una pantalla aún no necesita, agrupar archivos pequeños y lanzar a la vez las peticiones independientes."
     },
     "honest": {
-      "title": "Pantallas que dicen qué falló",
-      "metric": "Los errores ya no parecen datos vacíos",
-      "desc": "Hice fallar por turnos cada petición de una pantalla (error del servidor, no encontrado, sin acceso, sin conexión) y anoté lo que vería una persona. Algunos fallos parecían datos vacíos, un formulario mostraba éxito tras un temporizador sin servidor detrás y un diálogo bloqueado por el navegador dejaba un botón sin hacer nada. Ahora las pantallas comprueban carga, error, filtro vacío y vacío, en ese orden, y ofrecen reintentar."
+      "title": "Estados de carga, vacío y error",
+      "metric": "Cada estado tiene su pantalla",
+      "desc": "Trabajé en estados coherentes de carga, error, filtrado y vacío, con reintento cuando ayuda, y en tests que cubren cada uno."
     },
     "deploys": {
       "title": "Pestañas que detectan una versión nueva",
       "metric": "Sin recarga forzada",
-      "desc": "Tras una publicación, las pestañas abiertas seguían ejecutando código antiguo y pedían archivos que ya no existían. Ahora la app busca una nueva build cada cinco minutos y cada vez que la ventana recupera el foco, ofrece recargar en un aviso y se recupera sola una vez si un chunk de código no carga."
+      "desc": "Las pestañas que llevan mucho tiempo abiertas comprueban si hay una versión nueva, ofrecen recargar y se recuperan si un fragmento de código no carga."
     },
     "graph": {
       "title": "Un grafo de causa y efecto, de izquierda a derecha",
-      "metric": "Flechas en un solo sentido, disposición recordada",
-      "desc": "El primer layout ponía las tarjetas en tres columnas fijas, así que las cadenas largas se amontonaban en una columna y las flechas iban hacia atrás. Lo sustituí por un layering de camino más largo: entradas a la izquierda, resultados a la derecha y cada paso una columna después de su última causa. Catorce formas de grafo tienen fixtures de test, y la disposición de cada persona se guarda por grafo y se restablece con un botón."
+      "metric": "Las disposiciones se recuerdan",
+      "desc": "Trabajé en la disposición de un grafo de causa y efecto: entradas a la izquierda, resultados a la derecha, tests para las formas del grafo y disposiciones guardadas."
     },
     "report": {
       "title": "Un módulo de importación de datos e informes",
-      "metric": "Tus datos dentro, vista de impresión en 5 kB",
-      "desc": "Construí un módulo desde su primera pantalla hasta un resultado imprimible. La gente configura un análisis, trae sus propios datos desde archivos CSV o sus buckets de Amazon S3 y Google Cloud Storage, sigue los resultados día a día e imprime el informe final. La vista de impresión es un chunk de 5 kB que se carga bajo demanda, sin un servicio de PDF detrás."
+      "metric": "Datos propios dentro, informe imprimible fuera",
+      "desc": "Construí pantallas donde la gente configura un análisis, trae sus datos desde archivos CSV o almacenamiento en la nube, sigue los resultados e imprime un informe."
     },
     "microfrontend": {
       "title": "Microfrontends con Module Federation",
@@ -366,8 +372,8 @@
   "results": {
     "ci": {
       "title": "Comprobaciones de pull requests",
-      "before": "26 min",
-      "after": "menos de 8 min",
+      "before": "25 min",
+      "after": "unos 8 min",
       "replay": "Ver ambas ejecuciones, 300 veces más rápido"
     },
     "bundle": {
@@ -380,22 +386,6 @@
       "title": "Saltos en la peor página móvil",
       "before": "0,136",
       "after": "0,004"
-    },
-    "session": {
-      "title": "Espera tras un enlace borrado",
-      "before": "26 s",
-      "after": "6,6 s",
-      "replay": "Ver ambas esperas, 5 veces más rápido"
-    },
-    "errors": {
-      "title": "Código que maneja errores",
-      "before": "6.500 líneas",
-      "after": "2.100 líneas"
-    },
-    "blocks": {
-      "title": "Selectores de fecha que mantener",
-      "before": "4",
-      "after": "1"
     }
   },
   "open": {
