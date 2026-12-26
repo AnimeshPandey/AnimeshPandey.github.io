@@ -3,6 +3,7 @@
   if (!cv || !cv.getContext || window.koiPond) return;
   var api = window.koiPond = {};
   var box = cv.parentNode, cx = cv.getContext('2d'), root = document.documentElement, feed = box.classList.contains('pond');
+  var SPELL = cv.dataset.spell, nav = SPELL && box.querySelector('nav'), spelled = false;
   var sh = document.createElement('canvas'), sx = sh.getContext('2d'), SQ = .25;
   var rm = matchMedia('(prefers-reduced-motion: reduce)');
   var N = 10, PROF = [.1, .127, .137, .136, .127, .112, .094, .073, .053, .038], FAT = [.13, .168, .186, .184, .168, .145, .118, .088, .06, .04], PF = PROF, BEND = .32, TAU = 6.2832, PI = 3.1416;
@@ -13,6 +14,7 @@
   var lotus = [], weed = [], plants = [], petals = [], fry = [], dash = [], shoal = {}, cur = [0, 0], fl = [0, 0], gust = null, gt = 0, nextG = 20 + Math.random() * 15, pt = 0, nextP = 14 + Math.random() * 10;
   var boats = [], bt = 0, nextB = 9 + Math.random() * 6, fly = null, ft = 0, nextF = 16 + Math.random() * 10, ct = 0, nextC = 28 + Math.random() * 10, casey = null;
   var FALL = 240;
+  if (SPELL) { nextB = 6; nextF = 10; nextC = 14; }
   var t = function (k, d) { return (window.AP_I18N && window.AP_I18N.t(k)) || d; };
   var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   var wrap = function (a) { return Math.atan2(Math.sin(a), Math.cos(a)); };
@@ -244,7 +246,7 @@
   function ring(x, y, r, life, t0, k) { if (wet()) wv.drop(x, y, r, k || 1); rings.push({ x: x, y: y, r: r, life: life, t: t0, pr: 0, k: k || 1, ph: Math.random() * TAU }); if (rings.length > 24) rings.shift(); }
 
   function step(dt, now) {
-    var mx = Math.min(W, H) * .14, my = H * .13, mb = feed ? H * .3 : my;
+    var mx = Math.min(W, H) * .14, my = H * .13, mb = feed ? H * (nav ? .14 : .3) : my;
     if (form) formStep(dt);
     if (feed) life(dt, now);
     if (feed) {
@@ -343,6 +345,24 @@
   // Strokes of the letters AP, from tail to head, in units of the letter height.
   var AP = [[[0, 1], [.36, 0]], [[.72, 1], [.36, 0]], [[.98, 1], [.98, 0]], [[.98, 0], [1.13, .02], [1.23, .1], [1.25, .26], [1.2, .42], [1.1, .5], [.98, .52]], [[.15, .6], [.57, .6]]];
 
+  // "404" the same way; thinner koi keep the holes in the digits open.
+  var four = function (x) { return [[[x + .52, 1], [x + .52, 0]], [[x + .52, 0], [x, .68]], [[x, .68], [x + .74, .68]]]; };
+  var OH = [[[1.31, 1], [1.11, .9], [1.02, .7], [1, .5], [1.02, .3], [1.11, .1], [1.31, 0]], [[1.31, 0], [1.51, .1], [1.6, .3], [1.62, .5], [1.6, .7], [1.51, .9], [1.31, 1]]];
+  var WORD = SPELL ? { s: four(0).concat(OH, four(1.88)), w: 2.62 } : { s: AP, w: 1.26 };
+  var THIN = PROF.map(function (v) { return v * .7; });
+
+  // Where the word sits: in the open water above the lily-pad links, else mid-pond.
+  function place(len) {
+    var cy = nav ? nav.offsetTop / 2 : H * .42;
+    var h = Math.min(nav ? 170 : len * .95, nav ? cy * 1.5 : H * .5, W * (nav ? .8 : .75) / WORD.w);
+    return { h: h, x: W / 2 - h * WORD.w / 2, y: Math.max(nav ? H * .09 : 0, cy - h / 2), cy: cy };
+  }
+  // Lily pads drift above the koi, so none may start over the word.
+  function clearWord() {
+    var at = place(0), low = at.y + at.h + 24;
+    pads.forEach(function (p) { if (p.y - p.r < low && Math.abs(p.x - W / 2) < at.h * WORD.w / 2 + p.r) p.y = Math.min(H - p.r, low + p.r); });
+  }
+
   function along(P, n) {
     var d = [0], k, i, out = [];
     for (k = 1; k < P.length; k++) d.push(d[k - 1] + Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]));
@@ -360,20 +380,23 @@
   function gather() {
     if (!fish.length || form) return;
     var by = fish.slice().sort(function (a, b) { return b.L - a.L; }), ls = by.map(function (f) { return f.L; }).sort(function (a, b) { return a - b; });
-    var h = Math.min(ls[ls.length >> 1] * .95, H * .5, W * .6), x0 = W / 2 - h * .63, y0 = H * .42 - h / 2, used = by.slice(0, Math.min(5, by.length));
+    var at = place(ls[ls.length >> 1]), h = at.h, used = by.slice(0, Math.min(WORD.s.length, by.length));
     used.forEach(function (f, i) {
-      f.T = along(AP[i].map(function (q) { return [x0 + q[0] * h, y0 + q[1] * h]; }), N);
+      f.T = along(WORD.s[i].map(function (q) { return [at.x + q[0] * h, at.y + q[1] * h]; }), N);
       f.F = f.j.map(function (q) { return q.slice(); }); f.z0 = f.z; f.z = Math.min(f.z, .12); f.L0 = f.Lr || f.L; f.Lt = f.T.len / .9; tint(f);
+      if (nav) f.P0 = f.P, f.P = THIN;
     });
-    fish.forEach(function (f) { if (!f.T) { f.flee = 1.4; f.fx = W / 2; f.fy = H * .42; } });
-    if (raf) return void (form = { t: 0, used: used, cx: W / 2, cy: H * .42 });
-    // Still pond: show the letters for two seconds, then put the koi back.
+    fish.forEach(function (f) { if (!f.T) { f.flee = 1.4; f.fx = W / 2; f.fy = at.cy; } });
+    if (nav) cv.dataset.spelled = '1';
+    if (raf) return void (form = { t: 0, used: used, cx: W / 2, cy: at.cy });
+    // Still pond: the word stays until Play; on the home page the koi go back after two seconds.
     used.forEach(function (f) { f.j = f.T.map(function (q) { return q.slice(); }); f.L = f.Lt; });
+    if (nav) form = { t: 2, used: used, cx: W / 2, cy: at.cy };
     redraw();
-    setTimeout(function () { used.forEach(function (f) { f.j = f.F; done(f); f.L = f.L0; f.Lr = 0; }); redraw(); }, 2000);
+    if (!nav) setTimeout(function () { used.forEach(function (f) { f.j = f.F; done(f); f.L = f.L0; f.Lr = 0; }); redraw(); }, 2000);
   }
 
-  function done(f) { f.T = f.F = null; f.z = f.z0; f.Lr = f.L0; tint(f); }
+  function done(f) { f.T = f.F = null; f.z = f.z0; f.Lr = f.L0; if (f.P0) f.P = f.P0, f.P0 = null; tint(f); }
 
   function formStep(dt) {
     form.t += dt;
@@ -382,7 +405,7 @@
       f.j.forEach(function (q, i) { q[0] = f.F[i][0] + (f.T[i][0] - f.F[i][0]) * k; q[1] = f.F[i][1] + (f.T[i][1] - f.F[i][1]) * k; });
       f.a = f.ta = Math.atan2(f.j[0][1] - f.j[1][1], f.j[0][0] - f.j[1][0]); f.v = 0; f.tp += dt * 2; f.L = f.L0 + (f.Lt - f.L0) * k;
     });
-    if (t < 3.4) return true;
+    if (t < (nav ? 4.6 : 3.4)) return true;
     form.used.forEach(function (f) {
       f.sp = Math.hypot(f.j[0][0] - f.j[1][0], f.j[0][1] - f.j[1][1]); done(f);
       f.flee = 1; f.fx = form.cx; f.fy = form.cy; f.v = f.cruise * 2;
@@ -1224,9 +1247,10 @@
     if (wv) { uc.width = cv.width; uc.height = cv.height; ux.setTransform(dpr, 0, 0, dpr, 0, 0); wv.size(W, H, dpr); }
     sh.width = Math.ceil(W * SQ); sh.height = Math.ceil(H * SQ);
     if (fresh) {
-      var n = +cv.dataset.fish || Math.max(5, Math.min(10, Math.round(W * H / 60000)));
+      var n = +cv.dataset.fish || Math.max(WORD.s.length, 5, Math.min(10, Math.round(W * H / 60000)));
       for (var i = 0; i < n; i++) fish.push(make(i, n));
       if (feed) makePads();
+      if (nav) clearWord();
       for (i = 0; i < 120; i++) step(1 / 30, 0);
       rings = []; boats = []; fly = null;
       if (feed && Math.random() < 1 / 30) gold();
@@ -1342,7 +1366,19 @@
   btn.addEventListener('click', function () { want = !want; label(); tick(); });
   document.addEventListener('localechange', label);
   document.addEventListener('visibilitychange', tick);
-  new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; tick(); egg(); }).observe(box);
+  new IntersectionObserver(function (es) {
+    seen = es[es.length - 1].isIntersecting; tick(); egg();
+    if (nav && seen && !spelled) spelled = true, setTimeout(gather, 900);
+  }).observe(box);
+  // A pointed-at or focused link ripples the water, and two koi come to look.
+  if (nav) box.querySelectorAll('nav a').forEach(function (a) {
+    var lure = function () {
+      var r = a.getBoundingClientRect(), c = cv.getBoundingClientRect(), x = r.left + r.width / 2 - c.left, y = r.top + r.height / 2 - c.top;
+      if (!fish.length) return;
+      ring(x, y, 70, 1500, performance.now(), .7); nearest(x, y, 2).forEach(function (f) { f.look = 2.4; f.lx = x; f.ly = y; }); redraw();
+    };
+    a.addEventListener('pointerenter', lure); a.addEventListener('focus', lure);
+  });
   new ResizeObserver(size).observe(box);
   new MutationObserver(function () { colours(); redraw(); }).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-break', 'class'] });
   if (feed) {

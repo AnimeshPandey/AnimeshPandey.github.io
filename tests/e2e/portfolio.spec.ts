@@ -171,33 +171,39 @@ test.describe('Portfolio home', () => {
     await expect.poll(frame, { timeout: 5000 }).not.toBe(first);
   });
 
-  test('the missing page has a koi pond that never covers the words, and it feeds and pauses', async ({ page }) => {
+  test('the missing page is one wide pond: the ways out float on lily pads and the koi spell 404', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto('/404.html');
-    const koi = page.locator('.nf .pond #koi'), btn = page.locator('#koi-pause');
+    const koi = page.locator('.nf .pond #koi'), btn = page.locator('#koi-pause'), pads = page.locator('.nf .pond .lilies a');
     await expect(btn).toHaveClass(/ready/);
     await expect(btn).toHaveText('Pause the koi');
-    for (const [width, height] of [[1280, 720], [900, 700], [1024, 768], [375, 812], [320, 640]]) {
-      await page.setViewportSize({ width, height });
-      await page.evaluate(() => scrollTo(0, 0));
-      const covered = () => page.evaluate(() => {
-        const p = document.querySelector('.nf .pond')!.getBoundingClientRect();
-        return ['#h1 .line', '#nf', '.go', '#koi-pause', '.drawers'].filter((s) => [...document.querySelectorAll(s)].some((e) => {
-          const r = e.getBoundingClientRect();
-          return r.right > p.left + 1 && r.left < p.right - 1 && r.bottom > p.top + 1 && r.top < p.bottom - 1;
-        }));
+    await expect(pads).toHaveCount(5);
+    await koi.scrollIntoViewIfNeeded();
+    await expect(koi).toHaveAttribute('data-spelled', '1', { timeout: 10000 });
+    const wrong = () => page.evaluate(() => {
+      const pond = document.querySelector('.nf .pond')!.getBoundingClientRect(), out: string[] = [];
+      const rects = [...document.querySelectorAll('.lilies a')].map((a) => a.getBoundingClientRect());
+      if (pond.width < document.documentElement.clientWidth - 1) out.push('pond is not full width');
+      if (document.documentElement.scrollWidth > document.documentElement.clientWidth) out.push('sideways scroll');
+      rects.forEach((r, i) => {
+        if (r.left < pond.left || r.right > pond.right || r.top < pond.top || r.bottom > pond.bottom) out.push(`pad ${i} leaves the water`);
+        rects.slice(i + 1).forEach((o, j) => { if (r.right > o.left + 1 && r.left < o.right - 1 && r.bottom > o.top + 1 && r.top < o.bottom - 1) out.push(`pads ${i} and ${i + j + 1} overlap`); });
       });
-      await expect.poll(covered, `${width}x${height}`).toEqual([]);
-      expect((await page.locator('.nf .pond').boundingBox())!.width, `${width}x${height}`).toBeGreaterThan(240);
-      if (height > 700) await expect(koi, `${width}x${height}`).toBeInViewport({ ratio: .5 });
+      return out;
+    });
+    for (const [width, height] of [[1280, 720], [900, 700], [1024, 768], [375, 812], [320, 640], [280, 600]]) {
+      await page.setViewportSize({ width, height });
+      await expect.poll(wrong, `${width}x${height}`).toEqual([]);
     }
-    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.setViewportSize({ width: 375, height: 812 });
     const big = await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
-    expect((await page.locator('.nf .pond').boundingBox())!.width, 'text at 200%').toBeGreaterThan(240);
+    await expect.poll(wrong, 'text at 200%').toEqual([]);
     await big.evaluate((e) => (e as Element).remove());
-    await koi.click();
-    await expect(koi).toHaveAttribute('data-fed', /^[1-9]/, { timeout: 15000 });
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await koi.scrollIntoViewIfNeeded();
+    await koi.click({ position: { x: 200, y: 120 } });
+    await expect(koi).toHaveAttribute('data-fed', /^[1-9]/, { timeout: 20000 });
     const frame = () => koi.evaluate((c: HTMLCanvasElement) => c.toDataURL());
     const first = await frame();
     await expect.poll(frame).not.toBe(first);
@@ -206,7 +212,30 @@ test.describe('Portfolio home', () => {
     const held = await frame();
     await page.waitForTimeout(300);
     expect(await frame()).toBe(held);
+    await pads.filter({ hasText: 'Work' }).click();
+    await expect(page).toHaveURL(/\/#work$/);
     expect(errors).toEqual([]);
+  });
+
+  test('with reduced motion the still pond already reads 404', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/404.html');
+    const koi = page.locator('#koi');
+    await koi.scrollIntoViewIfNeeded();
+    await expect(koi).toHaveAttribute('data-spelled', '1', { timeout: 10000 });
+    await expect(page.locator('#koi-pause')).toHaveText('Play the koi');
+    const held = await koi.evaluate((c: HTMLCanvasElement) => c.toDataURL());
+    await page.waitForTimeout(300);
+    expect(await koi.evaluate((c: HTMLCanvasElement) => c.toDataURL())).toBe(held);
+  });
+
+  test('without scripting the missing page still lists the ways out', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto('/404.html');
+    await expect(page.getByRole('navigation', { name: 'Ways out' }).getByRole('link')).toHaveCount(5);
+    await expect(page.getByRole('link', { name: 'The Frontend Casebook' })).toBeVisible();
+    await context.close();
   });
 
   test('a guessed Spanish or Hindi address opens the real page in that language', async ({ page }) => {
