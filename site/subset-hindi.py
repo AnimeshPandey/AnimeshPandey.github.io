@@ -1,5 +1,5 @@
 """Cut Anek Devanagari down to the letter shapes hi.json uses (433 kB to about 110 kB)."""
-import io, json, pathlib, sys
+import io, json, pathlib, re, sys
 import uharfbuzz as hb
 from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont
@@ -28,8 +28,9 @@ shaper = hb.Font(hb.Face(flat(font)))
 used = set()
 for s in strings(json.loads((root / 'assets/i18n/locales/hi.json').read_text())):
     buf = hb.Buffer()
-    buf.add_str(s)
+    buf.add_str(re.sub('[^\u0900-\u097f\u200c\u200d\u25cc]+', ' ', s))  # Latin text uses the Latin font
     buf.guess_segment_properties()
+    buf.set_message_func(lambda m, b=buf: m.startswith(('start lookup', 'end lookup')) and used.update(g.codepoint for g in b.glyph_infos) or True)  # keeps in-between forms
     hb.shape(shaper, buf)
     used |= {g.codepoint for g in buf.glyph_infos}
 
