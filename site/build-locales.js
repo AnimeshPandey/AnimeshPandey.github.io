@@ -14,6 +14,7 @@ module.exports = function buildLocales(outDir) {
     i18n.applyTranslations(dict, document);
     i18n.applyLangMeta(loc, document);
     i18n.applyMeta(dict, document);
+    if (loc === 'hi') document.querySelector('link[rel="preload"][as="font"]').insertAdjacentHTML('afterend', '<link rel="preload" href="/assets/fonts/anek-devanagari.woff2" as="font" type="font/woff2" crossorigin />');
     document.querySelectorAll('[data-lang-control] input').forEach((r) => (r.value === loc ? r.setAttribute('checked', '') : r.removeAttribute('checked')));
     const set = (sel, attr, val) => { const el = document.querySelector(sel); if (el && val) el.setAttribute(attr, val); };
     set('link[rel="canonical"]', 'href', ORIGIN + '/' + loc + '/');
