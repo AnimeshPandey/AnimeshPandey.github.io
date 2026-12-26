@@ -33,7 +33,7 @@
   /* A · Dry garden: raked gravel and the Buddha where the path ends. */
   /* A · The Tian Tan Buddha on its altar, above raked gravel, mist and far ridges. */
   var A = (function () {
-    var bands = [], q = [], busy = false, artP = null, V = {};
+    var bands = [], q = [], busy = false, artP = null, V = {}, ph = {}, lite = (navigator.connection || {}).saveData || matchMedia('(prefers-reduced-data: reduce)').matches;
     // Drawn in lightness (0 dark, 1 light), then mapped to the theme's colours, or through its picture filter.
     function palette() {
       var pic = (getComputedStyle(root).getPropertyValue('--pic').match(/#(pic-[\w-]+)/) || [])[1], f = pic && document.getElementById(pic), k, v;
@@ -57,7 +57,12 @@
     function prof(t) { return Math.pow(Math.sin(Math.PI * (t - Math.floor(t))), .7); }
     function lit(day, night) { return V.dark ? night : day; }
     function load() {
-      return artP || (artP = new Promise(function (ok) { var s = document.createElement('script'); s.src = '/assets/buddha.js'; s.onload = s.onerror = ok; document.head.appendChild(s); }));
+      return artP || (artP = Promise.all([new Promise(function (ok) { var s = document.createElement('script'); s.src = '/assets/buddha.js'; s.onload = s.onerror = ok; document.head.appendChild(s); }), photo()]));
+    }
+    // The stone themes draw the statue from a toned photo; ink themes and Save-Data keep the trace.
+    function photo() {
+      if (V.ink || lite) return Promise.resolve();
+      return ph.p || (ph.p = new Promise(function (ok) { var i = new Image(); i.onload = function () { ph.img = i; ok(); }; i.onerror = ok; i.src = '/assets/buddha-photo.webp'; }));
     }
     // Phones centre it; wider bands set it right of centre. Sizes in CSS px.
     function plan(t) {
@@ -169,7 +174,7 @@
     }
     function statue(t) {
       var f = t.f;
-      window.TTB.draw(t.fg, { x: f.cx - f.fw / 2, y: f.top, w: f.fw, h: f.fh, d: t.d, dark: V.dark, ink: V.ink, css: css, inkC: Z.css(C.i), paperC: Z.css(C.g) });
+      window.TTB.draw(t.fg, { x: f.cx - f.fw / 2, y: f.top, w: f.fw, h: f.fh, d: t.d, dark: V.dark, ink: V.ink, photo: !V.ink && ph.img, tone: tone, css: css, inkC: Z.css(C.i), paperC: Z.css(C.g) });
     }
     // Bamboo, grass, cow and sparrows get their own layer, for wind.
     function life(t) {
@@ -307,7 +312,7 @@
         new IntersectionObserver(function (en) { el.classList.toggle('awake', en[en.length - 1].isIntersecting); }).observe(el);
         new ResizeObserver(function () { var w = el.clientWidth; if (w === b.w) return; b.w = w; if (b.live) want(b); }).observe(el);
       });
-      onTheme(function () { palette(); bands.forEach(function (b) { if (b.live) want(b); }); });
+      onTheme(function () { palette(); photo().then(function () { bands.forEach(function (b) { if (b.live) want(b); }); }); });
     };
   })();
   /* B · Leaf shadow: bamboo leans over the pond; a breeze stirs it when you scroll, then it settles. */
