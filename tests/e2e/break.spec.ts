@@ -177,3 +177,19 @@ test('forced colours keep the pressed bar, the switch and the bars apart from th
   expect(await bg('.swatch')).not.toBe('');
   await ctx.close();
 });
+
+test('long names offers the lines of CSS that hold it, read from the live style sheet', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#code')).toBeHidden();
+  await bar(page, 'long').click();
+  await page.getByRole('button', { name: 'Show the code' }).click();
+  const sheet = page.locator('#code-sheet');
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator('pre')).toContainText('[data-odd] {\n  overflow-wrap: anywhere;\n}');
+  await expect(sheet.locator('pre')).toContainText('font-stretch: 75%;');
+  await expect(sheet.locator('p')).toHaveCSS('color', await sheet.evaluate((d) => getComputedStyle(d).color));
+  expect(await sheet.evaluate((d) => d.scrollWidth - d.clientWidth)).toBe(0);
+  await sheet.getByRole('button', { name: 'Close' }).click();
+  await bar(page, 'real').click();
+  await expect(page.locator('#code')).toBeHidden();
+});

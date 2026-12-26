@@ -327,6 +327,9 @@
     "empty": "Empty",
     "fixes": "My fixes",
     "why": "Why?",
+    "code": "Show the code",
+    "codeTitle": "The lines that hold it",
+    "codeNote": "Read from this page's style sheet just now.",
     "width": "Page width",
     "cut": "Cut this page at another size"
   },

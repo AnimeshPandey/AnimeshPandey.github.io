@@ -204,6 +204,16 @@
   }
 
   function say(text) { $('out').textContent = text; }
+  var HOLDS = ['[data-odd]', '[data-break="long"]:not(.naive) .brand'];
+  function holding() {
+    return [].concat.apply([], [].map.call(document.styleSheets, function (sheet) { return [].slice.call(sheet.cssRules); }))
+      .filter(function (r) { return HOLDS.indexOf(r.selectorText) > -1; })
+      .map(function (r) {
+        var lines = ['overflow-wrap', 'white-space', 'flex', 'font-stretch'].map(function (p) { var v = r.style.getPropertyValue(p); return v && '  ' + p + ': ' + v + ';\n'; }).join('');
+        return r.selectorText + ' {\n' + lines + '}';
+      }).join('\n\n');
+  }
+  $('code').addEventListener('click', function () { $('code-lines').textContent = holding(); });
   function wide() { return Math.max(0, page.scrollWidth - page.clientWidth); }
 
   function apply(k, animate) {
@@ -217,6 +227,7 @@
     [].forEach.call(keys.children, function (b) { b.setAttribute('aria-pressed', b.dataset.key === k); });
     cut();
     $('why').hidden = !CASES[k];
+    $('code').hidden = k !== 'long';
     if (CASES[k]) { $('why').href = 'https://frontendcasebook.com/' + CASES[k][0] + '/'; $('why').setAttribute('aria-label', t('bars.why') + ' ' + CASES[k][1]); }
     if (FILL[k]) { FILL[k](s); s.dirty = true; }
     if (k === 'rows' || k === 'empty') { list.hidden = true; alt.hidden = false; $('work-note').hidden = k === 'empty'; }
