@@ -48,7 +48,7 @@ html[data-see="achromatopsia"] { filter: url(#see-achromatopsia); }
 }
 
 /* Page frame. The test card sits behind it and shows at the end. */
-#page { position: relative; width: var(--pw, 100%); overflow-x: clip; background: var(--tex) var(--bg); background-size: var(--tex-s, auto); padding-bottom: 5rem; margin-bottom: min(46svh, 26rem); }
+#page { position: relative; width: var(--pw, 100%); overflow-x: clip; background: var(--tex) var(--bg); background-size: var(--tex-s, auto); padding-bottom: 5rem; }
 .wrap { max-width: 82rem; margin-inline: auto; padding-inline: 1rem; container: sec / inline-size; }
 .sec { padding-top: clamp(3.75rem, 8vw, 7rem); }
 .bar { display: flex; flex-wrap: wrap; gap: 0 .9rem; align-items: center; min-height: 3.75rem; }
@@ -311,15 +311,14 @@ summary::-webkit-details-marker { display: none; }
 .tc { display: grid; grid-template-columns: repeat(8, 1fr); }
 .tc i, .keys button { background: var(--p, none) var(--c); background-size: var(--tex-s, auto); color: var(--k); }
 :is(.tc i, .keys button) + * { border-inline-start: var(--sep); }
-:is(.tc, .keys, .grade, .fan) > :nth-child(1) { --c: var(--real); --k: var(--real-i); --p: var(--real-p, none); }
-:is(.tc, .keys, .grade, .fan) > :nth-child(2) { --c: var(--long); --k: var(--long-i); --p: var(--long-p, none); }
-:is(.tc, .keys, .grade, .fan) > :nth-child(3) { --c: var(--missing); --k: var(--missing-i); --p: var(--missing-p, none); }
-:is(.tc, .keys, .grade, .fan) > :nth-child(4) { --c: var(--arabic); --k: var(--arabic-i); --p: var(--arabic-p, none); }
-:is(.tc, .keys, .grade, .fan) > :nth-child(5) { --c: var(--huge); --k: var(--huge-i); --p: var(--huge-p, none); }
-:is(.tc, .keys, .grade, .fan) > :nth-child(6) { --c: var(--rows); --k: var(--rows-i); --p: var(--rows-p, none); }
-:is(.tc, .keys, .grade, .fan) > :nth-child(7) { --c: var(--slow); --k: var(--slow-i); --p: var(--slow-p, none); }
-:is(.tc, .keys, .grade, .fan) > :nth-child(8) { --c: var(--empty); --k: var(--empty-i); }
-.end { position: fixed; inset: 0; z-index: -1; }
+:is(.tc, .keys, .grade, .fan, .cut-end) > :nth-child(1) { --c: var(--real); --k: var(--real-i); --p: var(--real-p, none); }
+:is(.tc, .keys, .grade, .fan, .cut-end) > :nth-child(2) { --c: var(--long); --k: var(--long-i); --p: var(--long-p, none); }
+:is(.tc, .keys, .grade, .fan, .cut-end) > :nth-child(3) { --c: var(--missing); --k: var(--missing-i); --p: var(--missing-p, none); }
+:is(.tc, .keys, .grade, .fan, .cut-end) > :nth-child(4) { --c: var(--arabic); --k: var(--arabic-i); --p: var(--arabic-p, none); }
+:is(.tc, .keys, .grade, .fan, .cut-end) > :nth-child(5) { --c: var(--huge); --k: var(--huge-i); --p: var(--huge-p, none); }
+:is(.tc, .keys, .grade, .fan, .cut-end) > :nth-child(6) { --c: var(--rows); --k: var(--rows-i); --p: var(--rows-p, none); }
+:is(.tc, .keys, .grade, .fan, .cut-end) > :nth-child(7) { --c: var(--slow); --k: var(--slow-i); --p: var(--slow-p, none); }
+:is(.tc, .keys, .grade, .fan, .cut-end) > :nth-child(8) { --c: var(--empty); --k: var(--empty-i); }
 
 /* The pattern piece: its seam is cut 1, and each other state's cut line fans from its corner. */
 .piece { --fan: 44px; --s: 3; --gap: 3; position: relative; margin: .25rem 0 calc(var(--fan) + .5rem); margin-inline-end: var(--fan); }
@@ -331,13 +330,16 @@ summary::-webkit-details-marker { display: none; }
 .fan { position: absolute; inset: 0; pointer-events: none; }
 .fan i { --u: calc(var(--s) * 1px); --o: calc((1 + var(--gap) + (var(--n) - 1) * (var(--s) + var(--gap))) * 1px); position: absolute; top: 0; left: 0; width: calc(100% + var(--o) + var(--u)); height: calc(100% + var(--o) + var(--u)); background: repeating-linear-gradient(90deg, var(--d)) 0 100% / 100% var(--u) no-repeat, repeating-linear-gradient(0deg, var(--d)) 100% 0 / var(--u) 100% no-repeat; }
 .fan i:first-child { display: none; }
-.fan > :nth-child(2) { --n: 1; --d: var(--c) 0 calc(6 * var(--u)), transparent 0 calc(8 * var(--u)); }
-.fan > :nth-child(3) { --n: 2; --d: var(--c) 0 calc(1 * var(--u)), transparent 0 calc(3 * var(--u)); }
-.fan > :nth-child(4) { --n: 3; --d: var(--c) 0 calc(4 * var(--u)), transparent 0 calc(5.5 * var(--u)), var(--c) 0 calc(6.5 * var(--u)), transparent 0 calc(8 * var(--u)); }
-.fan > :nth-child(5) { --n: 4; --d: var(--c) 0 calc(2 * var(--u)), transparent 0 calc(3.5 * var(--u)), var(--c) 0 calc(5.5 * var(--u)), transparent 0 calc(7 * var(--u)), var(--c) 0 calc(9 * var(--u)), transparent 0 calc(13 * var(--u)); }
-.fan > :nth-child(6) { --n: 5; --d: var(--c) 0 calc(2 * var(--u)), transparent 0 calc(3.5 * var(--u)); }
-.fan > :nth-child(7) { --n: 6; --d: var(--c) 0 calc(9 * var(--u)), transparent 0 calc(11 * var(--u)); }
-.fan > :nth-child(8) { --n: 7; --d: var(--c) 0 calc(1 * var(--u)), transparent 0 calc(2.5 * var(--u)), var(--c) 0 calc(3.5 * var(--u)), transparent 0 calc(7.5 * var(--u)); }
+.cut-end { --s: 3; --gap: 3; display: grid; gap: calc(var(--gap) * 1px); margin-top: clamp(2.5rem, 6vw, 4rem); }
+.cut-end i { --u: calc(var(--s) * 1px); height: var(--u); background: repeating-linear-gradient(90deg, var(--d)); }
+.cut-end i:first-child { display: none; }
+:is(.fan, .cut-end) > :nth-child(2) { --n: 1; --d: var(--c) 0 calc(6 * var(--u)), transparent 0 calc(8 * var(--u)); }
+:is(.fan, .cut-end) > :nth-child(3) { --n: 2; --d: var(--c) 0 calc(1 * var(--u)), transparent 0 calc(3 * var(--u)); }
+:is(.fan, .cut-end) > :nth-child(4) { --n: 3; --d: var(--c) 0 calc(4 * var(--u)), transparent 0 calc(5.5 * var(--u)), var(--c) 0 calc(6.5 * var(--u)), transparent 0 calc(8 * var(--u)); }
+:is(.fan, .cut-end) > :nth-child(5) { --n: 4; --d: var(--c) 0 calc(2 * var(--u)), transparent 0 calc(3.5 * var(--u)), var(--c) 0 calc(5.5 * var(--u)), transparent 0 calc(7 * var(--u)), var(--c) 0 calc(9 * var(--u)), transparent 0 calc(13 * var(--u)); }
+:is(.fan, .cut-end) > :nth-child(6) { --n: 5; --d: var(--c) 0 calc(2 * var(--u)), transparent 0 calc(3.5 * var(--u)); }
+:is(.fan, .cut-end) > :nth-child(7) { --n: 6; --d: var(--c) 0 calc(9 * var(--u)), transparent 0 calc(11 * var(--u)); }
+:is(.fan, .cut-end) > :nth-child(8) { --n: 7; --d: var(--c) 0 calc(1 * var(--u)), transparent 0 calc(2.5 * var(--u)), var(--c) 0 calc(3.5 * var(--u)), transparent 0 calc(7.5 * var(--u)); }
 header.piece { max-width: 42rem; margin-bottom: calc(var(--fan) + 2rem); }
 header.piece .seam { container-type: inline-size; }
 /* 15cqi keeps "Fundamentals" whole inside the box at any width. */
@@ -345,7 +347,7 @@ header.piece .title { font-size: clamp(1.75rem, 15cqi, 6.5rem); }
 .seam .note span { white-space: nowrap; }
 .seam .crumbs { padding-top: 0; }
 /* em follows the reader's text size: large text gets a slimmer fan. */
-@media (max-width: 22em) { .piece { --fan: 30px; --s: 2; --gap: 2; } .seam { padding-inline: 8px; } }
+@media (max-width: 22em) { .piece, .cut-end { --s: 2; --gap: 2; } .piece { --fan: 30px; } .seam { padding-inline: 8px; } }
 @media (max-width: 17em) { .piece { margin: .25rem 0 .5rem; } .seam { border: 0; padding: 0; } :is(.snip, .grade, .fan) { display: none; } }
 .grade { position: absolute; top: 0; inset-inline-start: 0; overflow: visible; pointer-events: none; fill: none; }
 [dir="rtl"] .grade { transform: scaleX(-1); }
@@ -523,8 +525,8 @@ html:not(.js) .js-only, .js .nojs { display: none; }
 .note-c p + p { margin-top: .5rem; }
 .js .desk:not(.done) .note-c, .js .desk:not(.done) ~ .verdict { display: none; }
 .desk-bar { position: fixed; inset: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; padding: .75rem max(1rem, calc((100% - 82rem) / 2 + 1rem)) calc(.75rem + env(safe-area-inset-bottom)); border-top: 2px solid var(--ink); background: var(--bg); }
-html.js body:has(.desk-bar) { padding-bottom: 9rem; }
-@media (max-height: 15rem) { .desk-bar { position: static; padding-inline: 0; } html.js body:has(.desk-bar) { padding-bottom: 0; } }
+html.js body:has(.desk-bar) #page { padding-bottom: 14rem; }
+@media (max-height: 15rem) { .desk-bar { position: static; padding-inline: 0; } html.js body:has(.desk-bar) #page { padding-bottom: 5rem; } }
 @media (max-width: 63.99rem), (pointer: coarse) { .ln { min-height: 2.75rem; align-content: center; align-items: baseline; } }
 .note-c a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 @media (max-width: 20rem) { .diff li, .ln { padding-inline: .25rem; column-gap: .5ch; } .diff :is(.n, code) { font-size: .85rem; } .prose .diff code { padding-inline-start: min(calc(var(--i, 0) * 1ch), 15%); } }
@@ -723,7 +725,7 @@ html.js body:has(.desk-bar) { padding-bottom: 9rem; }
   @keyframes sheet { from { transform: translateY(2rem); opacity: 0; } }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; } }
-@media (forced-colors: active) { .bars i, .marks i, .tc i, .fan i, .swatch { forced-color-adjust: none; } .snip { forced-color-adjust: none; border-top-color: CanvasText; } .snip + .snip + .snip { border-top-color: transparent; border-inline-end-color: CanvasText; } .btn, mark { border: 1px solid; } }
+@media (forced-colors: active) { .bars i, .marks i, .tc i, .fan i, .cut-end i, .swatch { forced-color-adjust: none; } .snip { forced-color-adjust: none; border-top-color: CanvasText; } .snip + .snip + .snip { border-top-color: transparent; border-inline-end-color: CanvasText; } .btn, mark { border: 1px solid; } }
 /* Easter eggs: Casey's walk, x-ray, the footer paw and the print line. */
 .walk { position: fixed; bottom: .25rem; inset-inline-start: 0; z-index: var(--z-sheet); width: 5.5rem; pointer-events: none; animation: walk-in 2.6s cubic-bezier(.3, .1, .3, 1) both; }
 .walk img { display: block; width: 100%; height: auto; animation: hop .3s ease-in-out 8 alternate; }
@@ -759,7 +761,7 @@ html.js body:has(.desk-bar) { padding-bottom: 9rem; }
 @media print {
   :root { --bg: Canvas; --ink: CanvasText; }
   #page { margin: 0; background: none; }
-  .skip-link, .dock, .grip, .end, .own, .acts, .to-pond, .form, .bar nav, .site-footer, .btn, .flip-btn, .face.back, .marks-cap, .more, .role summary, #live { display: none !important; }
+  .skip-link, .dock, .grip, .cut-end, .own, .acts, .to-pond, .form, .bar nav, .site-footer, .btn, .flip-btn, .face.back, .marks-cap, .more, .role summary, #live { display: none !important; }
   .fit { margin-bottom: 2rem; }
   .bars i, .marks i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   details::details-content { content-visibility: visible; block-size: auto; }
