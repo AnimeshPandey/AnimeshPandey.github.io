@@ -478,15 +478,16 @@ kbd { display: inline-block; min-width: 1.7em; padding: .1em .4em; border: 1.5px
 .crumbs { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-size: 1rem; padding-top: 1rem; }
 .crumbs a { padding-block: .7rem; }
 .go a { display: inline-block; padding-block: .6rem; font-weight: 600; overflow-wrap: anywhere; }
-.lost { display: grid; column-gap: 4rem; }
+.lost { display: grid; column-gap: 4rem; grid-template-columns: minmax(0, 1fr); grid-template-areas: "say" "water" "ways" "drawers"; }
+.nf-say { grid-area: say; } .nf-water { grid-area: water; margin-top: 2rem; } .nf-ways { grid-area: ways; }
 #pond { padding-top: clamp(1.5rem, 4vw, 3rem); }
 .pond { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(26rem, 46vw, 38rem); --koi: var(--rows); --pad: var(--arabic); --bloom: var(--huge); --stamen: var(--long); --fly: var(--missing); }
-:is([data-theme="blueprint"], [data-theme="high-contrast"], [data-break="rows"]) :is(.pond, .shoal) { --koi: var(--ink); }
-.nf { position: relative; isolation: isolate; }
-/* Faint enough that text over a spot keeps 4.5:1 in every theme. */
-.shoal { position: absolute; inset: 0 0 auto; height: min(100%, 100svh); z-index: -1; opacity: .4; pointer-events: none; --koi: var(--rows); }
-.shoal canvas { display: block; width: 100%; height: 100%; }
-:is([data-theme="blueprint"], [data-theme="thermal"]) .shoal { opacity: .25; }
+:is([data-theme="blueprint"], [data-theme="high-contrast"], [data-break="rows"])  .pond { --koi: var(--ink); }
+/* The 404 pond sits in its own water, so no koi ever swims behind text. */
+.nf .pond { min-height: 0; height: clamp(15rem, 24vw, 21rem); margin-bottom: 1.25rem; overflow: hidden; border-radius: 46% 54% 52% 48% / 44% 42% 58% 56%; --bg: var(--page); --ink: var(--text); background: radial-gradient(70% 60% at 50% 46%, color-mix(in srgb, var(--fly) 22%, var(--page)), color-mix(in srgb, var(--fly) 10%, var(--page))); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 35%, transparent); }
+.nf .pond canvas { -webkit-mask-image: none; mask-image: none; }
+.nf .pond-bar { justify-content: center; font-size: .8125rem; margin-bottom: 1rem; }
+@media (forced-colors: active) { .nf .pond { forced-color-adjust: none; } }
 /* The water fades out at the top and bottom instead of a frame. */
 #pond .pond { overflow: hidden; }
 @media (max-width: 63.99rem) { #pond .pond { min-height: calc(100svh - var(--dock) - env(safe-area-inset-bottom, 0px)); } }
@@ -508,12 +509,12 @@ kbd { display: inline-block; min-width: 1.7em; padding: .1em .4em; border: 1.5px
 :is([data-theme="high-contrast"], [data-theme="blueprint"]) #koi-pause::before { box-shadow: inset 0 0 0 1.5px var(--ink); }
 @media (hover: hover) and (pointer: fine) { #koi-pause:hover { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .2em; } #koi-pause:hover::before { translate: 0 -1px; } }
 @media (prefers-reduced-motion: reduce) { #koi-pause::before { transition: none; } }
-.drawers { max-width: 34rem; margin-top: 2.5rem; --hairline-plate: var(--bg); --hairline-hi: var(--ink); --hairline-edge: color-mix(in srgb, var(--ink) 62%, var(--bg)); --hairline-mid: color-mix(in srgb, var(--ink) 40%, var(--bg)); --hairline-lo: var(--tint); --hairline-stroke: 1.1; }
+.drawers { grid-area: drawers; max-width: 34rem; margin-top: 2.5rem; --hairline-plate: var(--bg); --hairline-hi: var(--ink); --hairline-edge: color-mix(in srgb, var(--ink) 62%, var(--bg)); --hairline-mid: color-mix(in srgb, var(--ink) 40%, var(--bg)); --hairline-lo: var(--tint); --hairline-stroke: 1.1; }
 #drawers { aspect-ratio: 5 / 4; touch-action: pan-y; }
 /* Lifts the read-out into the frame's empty bottom. */
 #drawers-read { margin-top: -8%; text-align: center; color: var(--soft); }
-@media (min-width: 56rem) { .lost { grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); } }
-@media (scripting: none) { .drawers, #pond, .shoal, #koi-pause { display: none; } }
+@media (min-width: 56rem) { .lost { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; grid-template-areas: "say water" "ways water" "ways drawers"; } }
+@media (scripting: none) { .drawers, #pond, .nf-water { display: none; } }
 .title { margin: 1rem 0 1rem; font-size: clamp(2.5rem, 11cqi, 6.5rem); line-height: .9; font-weight: 640; letter-spacing: -.015em; max-width: 16ch; text-wrap: balance; }
 .title code { font-size: .92em; }
 /* Review desk */

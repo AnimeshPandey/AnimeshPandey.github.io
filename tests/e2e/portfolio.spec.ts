@@ -171,14 +171,33 @@ test.describe('Portfolio home', () => {
     await expect.poll(frame, { timeout: 5000 }).not.toBe(first);
   });
 
-  test('the missing page has koi behind its text that a button pauses', async ({ page }) => {
+  test('the missing page has a koi pond that never covers the words, and it feeds and pauses', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto('/404.html');
-    const koi = page.locator('.shoal canvas'), btn = page.locator('#koi-pause');
+    const koi = page.locator('.nf .pond #koi'), btn = page.locator('#koi-pause');
     await expect(btn).toHaveClass(/ready/);
     await expect(btn).toHaveText('Pause the koi');
-    expect(await page.locator('.shoal').evaluate((e) => getComputedStyle(e).pointerEvents)).toBe('none');
+    for (const [width, height] of [[1280, 720], [900, 700], [1024, 768], [375, 812], [320, 640]]) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => scrollTo(0, 0));
+      const covered = () => page.evaluate(() => {
+        const p = document.querySelector('.nf .pond')!.getBoundingClientRect();
+        return ['#h1 .line', '#nf', '.go', '#koi-pause', '.drawers'].filter((s) => [...document.querySelectorAll(s)].some((e) => {
+          const r = e.getBoundingClientRect();
+          return r.right > p.left + 1 && r.left < p.right - 1 && r.bottom > p.top + 1 && r.top < p.bottom - 1;
+        }));
+      });
+      await expect.poll(covered, `${width}x${height}`).toEqual([]);
+      expect((await page.locator('.nf .pond').boundingBox())!.width, `${width}x${height}`).toBeGreaterThan(240);
+      if (height > 700) await expect(koi, `${width}x${height}`).toBeInViewport({ ratio: .5 });
+    }
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const big = await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    expect((await page.locator('.nf .pond').boundingBox())!.width, 'text at 200%').toBeGreaterThan(240);
+    await big.evaluate((e) => (e as Element).remove());
+    await koi.click();
+    await expect(koi).toHaveAttribute('data-fed', /^[1-9]/, { timeout: 15000 });
     const frame = () => koi.evaluate((c: HTMLCanvasElement) => c.toDataURL());
     const first = await frame();
     await expect.poll(frame).not.toBe(first);
@@ -188,6 +207,26 @@ test.describe('Portfolio home', () => {
     await page.waitForTimeout(300);
     expect(await frame()).toBe(held);
     expect(errors).toEqual([]);
+  });
+
+  test('a guessed Spanish or Hindi address opens the real page in that language', async ({ page }) => {
+    await page.goto('/hi/review-desk/?from=guess');
+    await expect(page).toHaveURL(/\/review-desk\/\?from=guess$/);
+    expect(new URL(page.url()).pathname).toBe('/review-desk/');
+    expect(await page.evaluate(() => localStorage.getItem('locale'))).toBe('hi');
+    await page.goto('/es/redesign-2026');
+    await expect(page).toHaveURL(/:\d+\/redesign-2026\/$/);
+    expect(await page.evaluate(() => localStorage.getItem('locale'))).toBe('es');
+  });
+
+  test('a language address with no page behind it stays a 404', async ({ page }) => {
+    for (const path of ['/hi/no-such-page/', '/es//example.com/']) {
+      await page.goto(path);
+      await expect(page.locator('h1')).toContainText('is missing');
+      await page.waitForTimeout(400);
+      expect(new URL(page.url()).pathname).toBe(path);
+      expect(await page.evaluate(() => localStorage.getItem('locale'))).toBeNull();
+    }
   });
 
   test('the pond starts still under reduced motion', async ({ page }) => {
