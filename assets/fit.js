@@ -93,7 +93,7 @@
     return best.lines;
   };
   window.fitInto = function (h1, text) {
-    var box = h1.parentNode.clientWidth, H = box < 448 ? 72 : box < 768 ? 36 : 24;
+    var box = h1.parentNode.clientWidth, H = box < 448 ? 72 : box < 768 && !window.fit.short.matches ? 36 : 24;
     h1.dir = rtl(text) ? 'rtl' : 'ltr';
     var lines = window.fit(text, 1000, H * 10, h1);
     h1.replaceChildren.apply(h1, lines.map(function (l) {
@@ -107,4 +107,5 @@
     lines.forEach(function (l, i) { if (l.cap > 0.99) h1.children[i].style.fontSize = l.size / 10 * Math.min(1.04, box / got[i]) + 'cqi'; });
   };
   window.fit.reset = function () { seen.clear(); };
+  window.fit.short = matchMedia('(orientation: landscape) and (max-height: 30rem)');
 })();
