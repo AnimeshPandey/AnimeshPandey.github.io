@@ -477,21 +477,32 @@ kbd { display: inline-block; min-width: 1.7em; padding: .1em .4em; border: 1.5px
 .audit small { font-size: .875rem; font-weight: 400; color: var(--soft); }
 .crumbs { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-size: 1rem; padding-top: 1rem; }
 .crumbs a { padding-block: .7rem; }
-.go a { display: inline-block; padding-block: .6rem; font-weight: 600; overflow-wrap: anywhere; }
-.lost { display: grid; column-gap: 4rem; grid-template-columns: minmax(0, 1fr); grid-template-areas: "say" "water" "ways" "drawers"; }
-.nf-say { grid-area: say; } .nf-water { grid-area: water; margin-top: 2rem; } .nf-ways { grid-area: ways; }
 #pond { padding-top: clamp(1.5rem, 4vw, 3rem); }
 .pond { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(26rem, 46vw, 38rem); --koi: var(--rows); --pad: var(--arabic); --bloom: var(--huge); --stamen: var(--long); --fly: var(--missing); }
 :is([data-theme="blueprint"], [data-theme="high-contrast"], [data-break="rows"])  .pond { --koi: var(--ink); }
-/* The 404 pond sits in its own water, so no koi ever swims behind text. */
-.nf .pond { min-height: 0; height: clamp(15rem, 24vw, 21rem); margin-bottom: 1.25rem; overflow: hidden; border-radius: 46% 54% 52% 48% / 44% 42% 58% 56%; --bg: var(--page); --ink: var(--text); background: radial-gradient(70% 60% at 50% 46%, color-mix(in srgb, var(--fly) 22%, var(--page)), color-mix(in srgb, var(--fly) 10%, var(--page))); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 35%, transparent); }
-.nf .pond canvas { -webkit-mask-image: none; mask-image: none; }
-.nf .pond-bar { justify-content: center; font-size: .8125rem; margin-bottom: 1rem; }
-@media (forced-colors: active) { .nf .pond { forced-color-adjust: none; } }
+/* The 404 pond runs the full width; the ways out float on it as lily pads, above the koi. */
+.nf-water { margin-top: 1.5rem; }
+.nf .pond { --bg: var(--page); --ink: var(--text); min-height: 38rem; overflow: hidden; }
+.nf .pond nav { position: relative; z-index: 1; padding: 0 var(--gr) 3rem var(--gl); pointer-events: none; }
+.lilies { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem .75rem; max-width: 72rem; margin-inline: auto; }
+.lilies li { display: flex; flex: 1 1 8rem; max-width: 12rem; }
+.lilies li:nth-child(even) { translate: 0 .9rem; }
+.lilies a { position: relative; isolation: isolate; display: grid; place-content: center; width: 100%; min-height: 5.5rem; padding: 1rem .75rem; text-align: center; text-wrap: balance; overflow-wrap: anywhere; font-weight: 600; line-height: 1.3; text-decoration: none; pointer-events: auto; }
+.lilies a::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: repeating-conic-gradient(from 8deg, color-mix(in srgb, var(--text) 18%, transparent) 0 .9deg, transparent .9deg 36deg), color-mix(in srgb, var(--arabic) 34%, var(--page)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--arabic) 70%, var(--text)); --cut: radial-gradient(closest-side, var(--ink) 58%, transparent 59%), conic-gradient(from var(--notch, 18deg), transparent 0 34deg, var(--ink) 34deg); -webkit-mask-image: var(--cut); mask-image: var(--cut); transition: rotate .4s cubic-bezier(.23, 1, .32, 1), scale .4s cubic-bezier(.23, 1, .32, 1); }
+.lilies li:nth-child(2) a { --notch: 318deg; } .lilies li:nth-child(3) a { --notch: 2deg; } .lilies li:nth-child(4) a { --notch: 300deg; } .lilies li:nth-child(5) a { --notch: 30deg; }
+.lilies a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; border-radius: 50%; }
+.lilies a:focus-visible::before { rotate: 8deg; scale: 1.05; }
+.lilies a:active::before { scale: .97; }
+@media (hover: hover) and (pointer: fine) { .lilies a:hover::before { rotate: 8deg; scale: 1.05; } .lilies a:hover { text-decoration: underline; text-underline-offset: .2em; } }
+@media (prefers-reduced-motion: reduce) { .lilies a::before { transition: none; } }
+:is([data-theme="high-contrast"], [data-theme="blueprint"]) .lilies a::before { background: var(--page); box-shadow: inset 0 0 0 1.5px var(--text); }
+.nf .pond #koi, .nf .pond #koi-water { -webkit-mask-image: linear-gradient(transparent, var(--ink) 7%, var(--ink) 90%, transparent); mask-image: linear-gradient(transparent, var(--ink) 7%, var(--ink) 90%, transparent); }
+.nf .pond-bar { justify-content: center; font-size: .8125rem; padding-inline: 1rem; }
+@media (forced-colors: active) { .nf .pond { forced-color-adjust: none; } .nf .pond nav { forced-color-adjust: auto; } .lilies a::before { background: Canvas; box-shadow: none; border: 2px solid LinkText; -webkit-mask-image: none; mask-image: none; } }
 /* The water fades out at the top and bottom instead of a frame. */
 #pond .pond { overflow: hidden; }
 @media (max-width: 63.99rem) { #pond .pond { min-height: calc(100svh - var(--dock) - env(safe-area-inset-bottom, 0px)); } }
-#pond .pond::before { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 46%, color-mix(in srgb, var(--fly) 20%, var(--bg)), color-mix(in srgb, var(--fly) 9%, var(--bg))); -webkit-mask-image: linear-gradient(transparent, var(--ink) 14%, var(--ink) 80%, transparent); mask-image: linear-gradient(transparent, var(--ink) 14%, var(--ink) 80%, transparent); pointer-events: none; }
+#pond .pond::before, .nf .pond::before { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 46%, color-mix(in srgb, var(--fly) 20%, var(--bg)), color-mix(in srgb, var(--fly) 9%, var(--bg))); -webkit-mask-image: linear-gradient(transparent, var(--ink) 14%, var(--ink) 80%, transparent); mask-image: linear-gradient(transparent, var(--ink) 14%, var(--ink) 80%, transparent); pointer-events: none; }
 .pond:has(#koi:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
 #koi:focus-visible { outline: none; }
 #koi, #koi-water { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; -webkit-mask-image: linear-gradient(transparent, var(--ink) 14%, var(--ink) 80%, transparent); mask-image: linear-gradient(transparent, var(--ink) 14%, var(--ink) 80%, transparent); }
@@ -509,12 +520,11 @@ kbd { display: inline-block; min-width: 1.7em; padding: .1em .4em; border: 1.5px
 :is([data-theme="high-contrast"], [data-theme="blueprint"]) #koi-pause::before { box-shadow: inset 0 0 0 1.5px var(--ink); }
 @media (hover: hover) and (pointer: fine) { #koi-pause:hover { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .2em; } #koi-pause:hover::before { translate: 0 -1px; } }
 @media (prefers-reduced-motion: reduce) { #koi-pause::before { transition: none; } }
-.drawers { grid-area: drawers; max-width: 34rem; margin-top: 2.5rem; --hairline-plate: var(--bg); --hairline-hi: var(--ink); --hairline-edge: color-mix(in srgb, var(--ink) 62%, var(--bg)); --hairline-mid: color-mix(in srgb, var(--ink) 40%, var(--bg)); --hairline-lo: var(--tint); --hairline-stroke: 1.1; }
+.drawers { max-width: 34rem; margin: 2.5rem auto 0; --hairline-plate: var(--bg); --hairline-hi: var(--ink); --hairline-edge: color-mix(in srgb, var(--ink) 62%, var(--bg)); --hairline-mid: color-mix(in srgb, var(--ink) 40%, var(--bg)); --hairline-lo: var(--tint); --hairline-stroke: 1.1; }
 #drawers { aspect-ratio: 5 / 4; touch-action: pan-y; }
 /* Lifts the read-out into the frame's empty bottom. */
 #drawers-read { margin-top: -8%; text-align: center; color: var(--soft); }
-@media (min-width: 56rem) { .lost { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; grid-template-areas: "say water" "ways water" "ways drawers"; } }
-@media (scripting: none) { .drawers, #pond, .nf-water { display: none; } }
+@media (scripting: none) { .drawers, #pond, .nf .pond canvas, .nf .pond-bar { display: none; } .nf .pond { min-height: 0; padding-top: 2rem; } }
 .title { margin: 1rem 0 1rem; font-size: clamp(2.5rem, 11cqi, 6.5rem); line-height: .9; font-weight: 640; letter-spacing: -.015em; max-width: 16ch; text-wrap: balance; }
 .title code { font-size: .92em; }
 /* Review desk */
