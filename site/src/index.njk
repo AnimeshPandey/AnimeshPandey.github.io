@@ -90,7 +90,9 @@ isHome: true
 </div>
 
 <section id="work" class="wrap sec" aria-labelledby="work-h">
+  <div class="bed" aria-hidden="true"></div>
   {% t "h2", "work.title", 'id="work-h"' %}
+  <div class="sumi" aria-hidden="true"></div>
   {% t "p", "work.note", 'class="note" id="work-note"' %}
   <p class="desk-link acts"><a class="btn line" href="/review-desk/">{% t "span", "work.review" %}</a><a class="btn line" href="/agent-console/">{% t "span", "work.agent" %}</a><a class="btn line" href="/break-any-page/">{% t "span", "work.stress" %}</a></p>
   <div id="rows">
@@ -118,7 +120,9 @@ isHome: true
 </section>
 
 <section id="open" class="wrap sec" aria-labelledby="open-h">
+  <div class="bed" aria-hidden="true"></div>
   {% t "h2", "open.title", 'id="open-h"' %}
+  <div class="sumi" aria-hidden="true"></div>
   <div class="shelf">
     <article class="item">
       <h3><a href="https://frontendcasebook.com/" data-odd>The Frontend Casebook</a></h3>
@@ -160,7 +164,9 @@ isHome: true
 </section>
 
 <section id="experience" class="wrap sec" aria-labelledby="experience-h">
+  <div class="bed" aria-hidden="true"></div>
   {% t "h2", "sections.experience.title", 'id="experience-h"' %}
+  <div class="sumi" aria-hidden="true"></div>
   {%- for j in home.jobs %}
   <article class="job">
     <img class="logo{{ ' logo-pad' if j.pad }}" src="/assets/logos/{{ j.logo }}.png" width="56" height="56" loading="lazy" decoding="async" alt="" />
@@ -188,7 +194,9 @@ isHome: true
 </section>
 
 <section id="projects" class="wrap sec" aria-labelledby="projects-h">
+  <div class="bed" aria-hidden="true"></div>
   {% t "h2", "sections.projects.title", 'id="projects-h"' %}
+  <div class="sumi" aria-hidden="true"></div>
   {%- for p in home.projects %}
   <details class="fold two" id="proj-{{ p.id }}">
     <summary>{% t "h3", "projects." + (p.key or p.id) + ".title", "data-odd" %}{% t "span", "projects." + (p.key or p.id) + ".metric", 'class="small"' %}</summary>
@@ -198,7 +206,9 @@ isHome: true
 </section>
 
 <section id="skills" class="wrap sec" aria-labelledby="skills-h">
+  <div class="bed" aria-hidden="true"></div>
   {% t "h2", "sections.skills.title", 'id="skills-h"' %}
+  <div class="sumi" aria-hidden="true"></div>
   {% t "p", "sections.skills.intro", 'class="note"' %}
   {%- for g in home.skills %}
   <div class="skill">
@@ -214,7 +224,9 @@ isHome: true
 </section>
 
 <section id="writing" class="wrap sec" aria-labelledby="writing-h">
+  <div class="bed" aria-hidden="true"></div>
   {% t "h2", "sections.writing.title", 'id="writing-h"' %}
+  <div class="sumi" aria-hidden="true"></div>
   {% t "p", "writing.casebookNote", 'class="note"' %}
   {%- for p in home.posts %}
   <article class="post">
@@ -237,7 +249,9 @@ isHome: true
 </section>
 
 <section id="about" class="wrap sec" aria-labelledby="about-h">
+  <div class="bed" aria-hidden="true"></div>
   {% t "h2", "sections.about.title", 'id="about-h"' %}
+  <div class="sumi" aria-hidden="true"></div>
   <div class="split">
     <div class="me"><img src="/assets/img/portrait-240.webp" width="240" height="240" loading="lazy" decoding="async" {% ta "alt", "about.photo" %} /></div>
     <div class="copy">
@@ -261,7 +275,9 @@ isHome: true
 </section>
 
 <section id="live" class="wrap sec" aria-labelledby="live-h">
+  <div class="bed" aria-hidden="true"></div>
   {% t "h2", "live.title", 'id="live-h"' %}
+  <div class="sumi" aria-hidden="true"></div>
   {% t "p", "live.wait", 'class="lead live" id="vitals"' %}
   <p class="acts">{% t "button", "live.run", 'type="button" class="btn" id="run"' %}</p>
   <ol class="tests" id="tests"></ol>
@@ -269,6 +285,7 @@ isHome: true
 </section>
 
 <section id="contact" class="wrap sec" aria-labelledby="contact-h">
+  <div class="bed" aria-hidden="true"></div>
   <div class="fit">{% t "h2", "contact.big", 'id="contact-h" class="big short"' %}</div>
   <div class="split">
     <div>
