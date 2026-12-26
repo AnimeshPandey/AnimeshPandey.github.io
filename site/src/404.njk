@@ -17,11 +17,16 @@ eleventyExcludeFromCollections: true
 <body id="top">
 {% include "partials/chrome.njk" %}
 <main id="main-content" class="wrap nf" lang="en">
-  <div class="shoal" aria-hidden="true"><canvas id="koi" data-fish="3"></canvas></div>
   <div class="fit"><h1 id="h1" class="big"><span style="--n:19;--nw:80;--m:15;--mw:100;--l:12;--lw:100">Page not found</span></h1></div>
   <div class="lost">
-    <div class="prose">
+    <div class="prose nf-say">
       <p class="lead" id="nf">Nothing lives at this address. The link is old, or the page has moved. Try one of these:</p>
+    </div>
+    <div class="nf-water">
+      <div class="pond"><canvas id="koi" role="img" aria-label="Koi swimming among lily pads. Tap to feed them."></canvas></div>
+      <p class="pond-bar"><span>Tap the water to feed them.</span> <span id="koi-keys" hidden>Press Enter or F to drop food for the koi.</span> <button type="button" class="btn line" id="koi-pause" data-pause="Pause the koi" data-play="Play the koi">Pause the koi</button></p>
+    </div>
+    <div class="prose nf-ways">
       <ul class="go">
         <li><a href="/">Animesh Pandey, the front page</a></li>
         <li><a href="/#work">Work</a></li>
@@ -29,7 +34,6 @@ eleventyExcludeFromCollections: true
         <li><a href="https://frontendcasebook.com/">The Frontend Casebook</a></li>
         <li><a href="https://frontendcasebook.com/search/">Search the Casebook</a></li>
       </ul>
-      <p><button type="button" class="btn line" id="koi-pause" data-pause="Pause the koi" data-play="Play the koi">Pause the koi</button></p>
     </div>
     <div class="drawers">
       <div id="drawers" data-hairline="catalogue" role="img" aria-label="A card catalogue drawn in thin lines. Every drawer you pull out is empty."></div>
@@ -45,6 +49,13 @@ eleventyExcludeFromCollections: true
 (function () {
   var moved = { '/fundamentals-of-functional-javascript': 1, '/how-well-do-you-know-this': 1 }, path = location.pathname.replace(/\/$/, '');
   if (moved[path]) return location.replace(path + '/' + location.search);
+  // A guessed /es/ or /hi/ address opens the real page in that language.
+  var lang = location.pathname.match(/^\/(es|hi)(\/(?!\/).*)$/);
+  if (lang) fetch(lang[2], { method: 'HEAD' }).then(function (r) {
+    if (!r.ok) return;
+    try { localStorage.setItem('locale', lang[1]); } catch (e) {}
+    location.replace(new URL(r.url).pathname + location.search + location.hash);
+  }).catch(function () {});
   // Old links into the book that lost its folder.
   if (/^\/((labs|designs)(\/|$)|CONTRIBUTING\.html$|\d{1,3}-[a-z0-9-]+(\/|$))/.test(location.pathname)) return location.replace('/frontend-design-mastery' + location.pathname + location.search + location.hash);
   // After load, so the koi never hold up the headline.
