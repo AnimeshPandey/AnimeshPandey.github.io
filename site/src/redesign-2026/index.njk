@@ -5,7 +5,7 @@ title: 'Redesign 2026: before and after'
 description: 'Two rebuilds of this site in December 2026, measured before and after: bytes, requests, page height, LCP, layout shift and the slowest interaction.'
 canonical: https://anmshpndy.com/redesign-2026/
 publishedAt: 2026-12-12
-updatedAt: 2026-12-18
+updatedAt: 2026-12-26
 ---
       <p>I rebuilt this site twice in December 2026. The first round cut the old page down and put a table in the hero that visitors could break with bad data. It still looked like a lot of other portfolios. In the second round the whole page became the thing you break. Both rounds are measured here the same way, against the version they replaced.</p>
 
@@ -33,6 +33,14 @@ updatedAt: 2026-12-18
         <li><strong>A page that checks itself.</strong> A button in the About section, <em>Try all seven on this screen</em>, puts the page through every state and reports anything that spills or gets cut off.</li>
       </ul>
       <p>What got worse: the page is longer, and pressing a bar costs more than breaking one table did, because it redraws everything. Layout shift went up as well. Both are still inside the limits Google calls good (200&nbsp;ms and 0.1).</p>
+
+      <h2>Three smaller fixes, measured</h2>
+      <p>Single problems found along the way, each measured on my laptop. Each links to the pull request with the change and the runs.</p>
+      <ul>
+        <li><strong>Layout shift from 0.12 to 0.001 or less.</strong> In the first build of a new hero at 1440&nbsp;px, the headline re-wrapped when its font arrived, so it got set line breaks. <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/pull/109">PR 109</a></li>
+        <li><strong>48&nbsp;ms off the largest paint.</strong> On the missing page at 412&nbsp;px, with the CPU slowed four times, a background script delayed the headline by that much. It now loads after the page. <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/pull/190">PR 190</a></li>
+        <li><strong>Layout shift from 0.018 to 0.000 on phones.</strong> A hint that appeared under my name after load pushed the page down. It is gone, and the name is underlined instead. <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/pull/126">PR 126</a></li>
+      </ul>
 
       <h2>Round one: fewer effects, more proof</h2>
       <p>The page before this had dozens of scripted effects, six colour themes, three scroll-progress widgets and a fake terminal in the hero. Round one kept the content and led with proof: a table you could throw bad data at, numbers you could check, and each project's write-up one tap away.</p>
