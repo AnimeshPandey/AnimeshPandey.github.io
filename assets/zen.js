@@ -1,7 +1,7 @@
-// The garden around the pond: raked gravel, bamboo leaf shadow and sumi ink. Decoration only.
+// Bamboo shade on the pond and the Buddha at the end of the path. Decoration only.
 (function () {
   'use strict';
-  var root = document.documentElement, page = document.getElementById('page') || document.body, TAU = Math.PI * 2;
+  var root = document.documentElement, TAU = Math.PI * 2;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var px = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   var Z = {
@@ -30,7 +30,7 @@
     io.observe(el);
   }
 
-  /* A · Dry garden: a bed of raked gravel opens each section; a mouse can rake it. */
+  /* A · Dry garden: raked gravel and the Buddha where the path ends. */
   var A = (function () {
     var LX = -.56, LY = -.66, beds = [], q = [], busy = false, K = {};
     function tones() {
@@ -58,120 +58,147 @@
       b.stones = spots.slice(0, n).map(function (s) { return { x: x0 + s[0] * R, y: y0 + s[1] * R, r: R * s[2], e: .66 + r() * .16, a: (r() - .5) * .5, n: [r() * TAU, r() * TAU, r() * TAU] }; });
     }
     // The last bed: the Buddha sits in meditation on a lotus and plinth where the path ends.
-    // Units are the knee width K; y runs down from the top of the ushnisha (legs end at 1.25, plinth at 1.515).
-    // Part: [group, x, y, rx, ry, slab, crown, bevel, tilt, roundness, rx at the bottom, blend]
-    var BODY = [
-      ['head', 0, .075, .085, .07, .018, .05, .03, 0, 2, 0, .04], ['head', 0, .235, .13, .15, .04, .05, .045, 0, 2, .115, .04], ['head', 0, .41, .085, .05, .05, .02, .03, 0, 2, 0, .04],
-      ['ear', -.14, .285, .022, .1, .03, .012, .012, -.05, 2, .032], ['ear', .14, .285, .022, .1, .03, .012, .012, .05, 2, .032],
-      ['body', 0, .5, .35, .09, .05, .03, .04, 0, 2, 0, .05], ['body', 0, .76, .31, .3, .055, .035, .03, 0, 2.6, .36, .05],
-      ['armL', -.3, .74, .07, .24, .07, .02, .03, .1], ['armL', -.22, 1, .13, .05, .085, .015, .025, .18],
-      ['armR', .3, .74, .07, .24, .07, .02, .03, -.1], ['armR', .22, 1, .13, .05, .085, .015, .025, -.18],
-      ['hand', 0, 1.025, .15, .052, .1, .015, .02],
-      ['leg', 0, 1.155, .5, .095, .07, .02, .03, 0, 2.8], ['leg', -.4, 1.16, .12, .085, .075, .02, .03], ['leg', .4, 1.16, .12, .085, .075, .02, .03],
-      ['plinth', 0, 1.44, .55, .075, .045, .006, .02, 0, 5],
-      ['moss', 0, 1.515, .74, .05, .012, .006, .03]];
-    var pk; for (pk = 0; pk < 6; pk++) BODY.push(['back' + pk, -.375 + pk * .15, 1.29, .02, .055, .035, .008, .012, 0, 2, .07]);
-    for (pk = 0; pk < 7; pk++) BODY.push(['petal' + pk, -.45 + pk * .15, 1.31, .02, .065, .05, .012, .014, (pk - 3) * .04, 2, .085]);
-    // Chisel cuts as [depth, width, points] in K: a steep wall toward the light, a long one away from it.
-    var CUTS = [[.006, .018, [[-.1, .198], [-.06, .188], [-.025, .195]]], [.006, .018, [[.025, .195], [.06, .188], [.1, .198]]],
-      [.006, .01, [[-.092, .232], [-.06, .24], [-.028, .233]]], [.006, .01, [[.028, .233], [.06, .24], [.092, .233]]],
-      [.004, .01, [[-.028, .318], [0, .321], [.028, .318]]], [.004, .012, [[-.07, .395], [0, .402], [.07, .395]]],
-      [.012, .022, [[-.14, .44], [-.11, .55], [0, .615], [.11, .55], [.14, .44]]]];
-    for (pk = 0; pk < 4; pk++) CUTS.push([.009, .026, [[-.21 - pk * .015, .6 + pk * .075], [-.1, .68 + pk * .08], [0, .7 + pk * .08], [.1, .68 + pk * .08], [.21 + pk * .015, .6 + pk * .075]]]);
-    for (pk = 0; pk < 3; pk++) CUTS.push([.008, .022, [[-.44, 1.11 + pk * .035], [-.18, 1.16 + pk * .03], [.18, 1.16 + pk * .03], [.44, 1.11 + pk * .035]]]);
-    var loop = []; for (pk = 0; pk <= 12; pk++) loop.push([Math.cos(pk / 12 * TAU) * .045, .99 + Math.sin(pk / 12 * TAU) * .016]);
-    CUTS.push([.006, .012, loop], [.005, .012, [[-.12, 1.038], [0, 1.045], [.12, 1.038]]]);
+    // Knee-width units, y down from the ushnisha: legs end at 1.25, plinth at 1.56.
+    // [group, x, y, rx, ry, height, edge, dome share, tilt, rx at the bottom, power]
+    var PARTS = [
+      ['head', 0, .055, .08, .055, .144, .009, .5], ['head', 0, .17, .1375, .1, .16, .01, .6], ['head', 0, .29, .12, .118, .198, .012, .6, 0, .112, 2.5],
+      ['earL', -.12, .3, .018, .1, .13, .005, .3, -.03, .032], ['earR', .12, .3, .018, .1, .13, .005, .3, .03, .032],
+      ['body', -.16, .5, .17, .055, .17, .02, .4, -.36], ['body', .16, .5, .17, .055, .17, .02, .4, .36],
+      ['body', -.32, .7, .07, .19, .18, .02, .4, .16, .09], ['body', .32, .7, .07, .19, .18, .02, .4, -.16, .09],
+      ['body', 0, .74, .25, .32, .198, .02, .35, 0, .3, 2.4],
+      ['fore', -.255, .95, .135, .045, .256, .015, .4, .38], ['fore', .255, .95, .135, .045, .256, .015, .4, -.38],
+      ['fore', -.27, 1.005, .12, .05, .24, .015, .4, .3], ['fore', .27, 1.005, .12, .05, .24, .015, .4, -.3],
+      ['hand', 0, 1.02, .13, .04, .272, .009, .4],
+      ['legs', 0, 1.16, .5, .09, .288, .02, .35, 0, 0, 3], ['legs', -.415, 1.16, .085, .085, .32, .02, .5], ['legs', .415, 1.16, .085, .085, .32, .02, .5],
+      ['plinth', 0, 1.485, .46, .075, .272, .02, .15, 0, 0, 6]], pk, th;
+    for (pk = -3; pk <= 3; pk++) { th = pk * .4486; PARTS.push(['p' + (pk + 3), .53 * Math.sin(th), 1.3, .018, .075, .304 - .03 * (1 - Math.cos(th)), .01, .45, 0, .12 * Math.cos(th)]); }
+    for (pk = 0; pk < 6; pk++) { th = (pk - 2.5) * .4486; PARTS.push(['q' + pk, .5 * Math.sin(th), 1.275, .016, .07, .27, .01, .45, 0, .1 * Math.cos(th)]); }
+    for (pk = 0; pk < 11; pk++) PARTS.push(['kae', -.46 + pk * .092, 1.385, .047, .03, .288 - .02 * Math.pow((pk - 5) / 5, 2), .01, .4]);
+    // Chisel cuts: [depth, long wall, points, inked in plain themes, fine size only].
+    var CUTS = [[.012, .02, [[-.13, .45], [-.09, .6], [0, .69], [.09, .6], [.13, .45]], 1], [.006, .012, [[-.11, 1.025], [0, 1.032], [.11, 1.025]], 1],
+      [.005, .008, [[-.034, .357], [0, .358], [.034, .357]], 0, 1], [.005, .01, [[-.06, .418], [0, .424], [.06, .418]], 0, 1]];
+    for (pk = 0; pk < 4; pk++) CUTS.push([.01, .018, [[-.15 - pk * .025, .66 + pk * .045], [-.08 - pk * .012, .74 + pk * .045], [0, .765 + pk * .045], [.08 + pk * .012, .74 + pk * .045], [.15 + pk * .025, .66 + pk * .045]], pk < 2, pk > 1]);
     [-1, 1].forEach(function (s) {
-      CUTS.push([.008, .02, [[s * .3, .62], [s * .36, .72]]], [.008, .02, [[s * .3, .72], [s * .37, .83]]], [.007, .018, [[s * .18, .98], [s * .3, 1.0]]]);
+      CUTS.push([.009, .016, [[s * .25, .56], [s * .265, .7], [s * .29, .84]], 0], [.007, .014, [[s * .34, .6], [s * .37, .7], [s * .39, .8]], 0, 1],
+        [.009, .02, [[s * .36, 1.1], [s * .22, 1.15], [s * .08, 1.19]], 0], [.008, .018, [[s * .42, 1.12], [s * .27, 1.19], [s * .12, 1.225]], 0, 1],
+        [.007, .014, [[s * .02, 1.07], [s * .06, 1.21]], 0], [.007, .014, [[s * .03, 1.07], [s * .12, 1.2]], 0, 1], [.006, .006, [[s * .128, .345], [s * .128, .38]], 0, 1]);
     });
-    var LX = -.45, LY = -.55, LZ = .7, LD = Math.hypot(LX, LY), SX = LX / LD, SY = LY / LD, RISE = LZ / LD * .85;
+    var LX = -.45, LY = -.55, LZ = .7, LD = Math.hypot(LX, LY), SX = LX / LD, SY = LY / LD, TE = LZ / LD;
     function rest(b) {
-      var W = b.W, H = b.H, T = H * .43, K = T / 1.53, cx = W * .62, yB = H * .86, k;
+      var W = b.W, H = b.H, T = H * .43, kw = T / 1.56, cx = W * .62, yB = H * .86;
       b.s = 7.5; b.seed = 4;
-      b.f = { F: K, fh: T, cx: cx, top: yB - 1.515 * K, yB: yB, yH: yB - .78 * K };
-      b.stones = [{ x: cx, y: yB - K * .03, r: K * .64, e: .3, a: 0, n: [0, 0, 0], hid: true }];
-      // Stepping stones come in from the left and stop a stone short of the plinth.
-      for (k = 0; k < 4; k++) b.stones.push({ x: cx - K * (1.12 + k * .5), y: yB + K * (.07 + k * .035), r: K * (.16 - k * .01), e: .36, a: (k % 2 ? .12 : -.1), n: [k, k * 2 + 1, 3 - k], flat: true });
+      b.f = { F: kw, fh: T, cx: cx, top: yB - 1.56 * kw, yB: yB, yH: yB - 1.08 * kw };
+      b.stones = [{ x: cx, y: yB - kw * .03, r: kw * .64, e: .3, a: 0, n: [0, 0, 0], hid: true }];
     }
     function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-    function smax(a, b, k) { var m = Math.max(k - Math.abs(a - b), 0) / k; return Math.max(a, b) + m * m * m * k / 6; }
+    function sstep(a, b, v) { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); }
     function fig(t) {
-      var f = t.f, d = t.d, F = f.F * d, ox = f.cx * d, oy = f.top * d;
-      f.P = BODY.map(function (q) {
-        var r = q[8] || 0;
-        return { g: q[0], x: ox + q[1] * F, y: oy + q[2] * F, rx: q[3] * F, ry: q[4] * F, s: q[5] * F, c: q[6] * F, b: q[7] * F, ca: Math.cos(r), sa: Math.sin(r), r: r, p: q[9] || 2, rb: (q[10] || 0) * F, k: (q[11] || .02) * F, m: Math.max(q[3], q[10] || 0, q[4]) * F * 1.05 };
+      var f = t.f, d = t.d, F = f.F * d, ox = f.cx * d, oy = f.top * d, fine = F >= 150, j = Z.rng(9);
+      f.P = PARTS.map(function (q) {
+        var r = q[8] || 0, js = 1 + (j() - .5) * .04, jd = 1 + (j() - .5) * .06;
+        return { g: q[0], x: ox + q[1] * F, y: oy + q[2] * F, rx: q[3] * F * js, ry: q[4] * F, D: q[5] * F * jd, w: Math.max(1.5, q[6] * F), dm: q[7], ca: Math.cos(r), sa: Math.sin(r), r: r, rb: (q[9] || 0) * F * js, p: q[10] || 2, m: Math.max(q[3], q[9] || 0, q[4]) * F * 1.15 };
       });
-      f.C = CUTS.map(function (c) {
+      f.C = CUTS.filter(function (c) { return fine || !c[4]; }).map(function (c) {
         var p = c[2].map(function (q) { return [ox + q[0] * F, oy + q[1] * F]; }), x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, w = c[1] * F;
         p.forEach(function (q) { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); });
-        return { p: p, d: c[0] * F, w: w, box: [x0 - w, y0 - w, x1 + w, y1 + w] };
+        return { p: p, k: c[2], d: Math.max(1, c[0] * F), w: w, ink: c[3], box: [x0 - w, y0 - w, x1 + w, y1 + w] };
       });
-      f.ox = ox; f.oy = oy; f.Fd = F;
-      f.x0 = Math.floor(ox - .78 * F); f.y0 = Math.floor(oy - .01 * F); f.bw = Math.ceil(1.56 * F); f.bh = Math.ceil(1.6 * F);
+      f.ox = ox; f.oy = oy; f.Fd = F; f.fine = fine; f.cell = Math.max(.017 * F, 3);
+      f.x0 = Math.floor(ox - .84 * F); f.y0 = Math.floor(oy - .01 * F); f.bw = Math.ceil(1.68 * F); f.bh = Math.ceil(1.63 * F);
       var n = f.bw * f.bh;
-      f.h = new Float32Array(n); f.a = new Float32Array(n); f.m = new Uint8Array(n); f.row = 0; f.sr = 0;
+      f.h = new Float32Array(n); f.a = new Float32Array(n); f.m = new Uint8Array(n); f.gi = new Uint8Array(n); f.pit = new Float32Array(n);
+      f.row = 0; f.dr = 0; f.sr = 0;
     }
-    // One part's height: a slab with a weathered bevel, crowned a little; returns -1 outside.
+    // A part's height: a slab with a worn edge and a slight crown, partly domed.
     function part(q, X, Y) {
       var u = X - q.x, v = Y - q.y, e;
-      part.t = -9;
+      part.s = -9;
       if (Math.abs(u) > q.m || Math.abs(v) > q.m) return -1;
       if (q.r) { e = u * q.ca + v * q.sa; v = -u * q.sa + v * q.ca; u = e; }
       var rx = q.rb ? q.rx + (q.rb - q.rx) * clamp((v / q.ry + 1) / 2) : q.rx, au = Math.abs(u) / rx, av = Math.abs(v) / q.ry, r, g;
-      if (au > 1.1 || av > 1.1) return -1;
+      if (au > 1.15 || av > 1.15) return -1;
       if (q.p === 2) { r = Math.sqrt(au * au + av * av); g = Math.sqrt(au * au / (rx * rx) + av * av / (q.ry * q.ry)) / (r || 1); }
       else { r = Math.pow(Math.pow(au, q.p) + Math.pow(av, q.p), 1 / q.p); g = 1 / Math.min(rx, q.ry); }
-      var t = g > 1e-9 ? (1 - r) / g : Math.min(rx, q.ry);
-      part.t = t;
-      if (t <= 0) return -1;
-      var s = t >= q.b ? 1 : 1 - (1 - t / q.b) * (1 - t / q.b);
-      return q.s * s + q.c * Math.max(0, 1 - r * r);
+      var s = g > 1e-9 ? (1 - r) / g : Math.min(rx, q.ry);
+      part.s = s;
+      if (s <= 0) return -1;
+      var tt = clamp(s / q.w), C = q.D * .15, slab = q.p > 4 ? (q.D - C) * tt : (q.D - C) * Math.sqrt(1 - (1 - tt) * (1 - tt));
+      slab += C * (1 - Math.exp(-s / (.3 * Math.min(rx, q.ry))));
+      return slab + (q.D * Math.sqrt(Math.max(0, 1 - r * r)) - slab) * q.dm;
+    }
+    // Groups join with a cut seam; parts inside a group flow together.
+    function carve(f, X, Y, i) {
+      var F = f.Fd, P = f.P, k, q, h, a = 0, gh = {}, nx = (X - f.ox) / F, ny = (Y - f.oy) / F, face = Math.abs(nx) < .13 && ny > .16 && ny < .41;
+      var wa = F * .008 * (face ? .3 : 1), wx = X + 2 * wa * vnoise(nx * 2.2, ny * 2.2), wy = Y + 2 * wa * vnoise(nx * 2.2 + 5.2, ny * 2.2 + 1.3);
+      for (k = 0; k < P.length; k++) {
+        q = P[k];
+        var rough = q.g === 'plinth' ? F * .004 * vnoise(nx * 9, ny * 9) : 0;
+        h = part(q, wx + rough, wy + rough * .6);
+        if (part.s > -.5) a = Math.max(a, clamp(part.s + .5));
+        if (h < 0) continue;
+        gh[q.g] = gh[q.g] === undefined ? h : smax(gh[q.g], h, F * (q.g === 'body' ? .08 : .025));
+      }
+      f.a[i] = a;
+      if (!a) return 0;
+      var h1 = 0, h2 = -1, g1 = '', g2 = '', G = Math.max(1, F * .0075), ks = Math.max(2, F * .015);
+      for (k in gh) { h = gh[k]; if (h > h1) { h2 = h1; g2 = g1; h1 = h; g1 = k; } else if (h > h2) { h2 = h; g2 = k; } }
+      if (h2 > 0 && !/ear/.test(g1 + g2)) h1 -= G * Math.pow(Math.max(0, 1 - (h1 - h2) / ks), 2);
+      f.gi[i] = g1 === 'head' ? 1 : g1 === 'earL' || g1 === 'earR' ? 2 : g1 === 'hand' ? 3 : g1 === 'plinth' ? 5 : g1 === 'legs' || g1.length < 4 ? 6 : 7;
+      f.m[i] = g1 === 'head' && face && ny > .16 + .09 * clamp((Math.abs(nx) - .085) / .045) ? 1 : 0;
+      return h1;
+    }
+    function smax(a, b, k) { var m = Math.max(k - Math.abs(a - b), 0) / k; return Math.max(a, b) + m * m * m * k / 6; }
+    // Worn tops soften, sheltered hollows keep their edges.
+    function weather(f) {
+      var w = f.bw, hh = f.bh, H = f.h, B = blur(H, w, hh, Math.max(1, Math.round(f.Fd * .012))), i, x, y;
+      for (y = 1; y < hh - 1; y++) for (x = 1; x < w - 1; x++) {
+        i = y * w + x; if (!f.a[i] || f.m[i] === 2) continue;
+        var up = clamp((H[i - w] - H[i + w]) * .5 + .3), ex = up * (1 - clamp((B[i] - H[i]) / (f.Fd * .006)));
+        H[i] += (B[i] - H[i]) * .5 * ex * (f.m[i] === 1 ? .4 : 1);
+      }
+      f.wx = true;
     }
     function cut(c, X, Y) {
       if (X < c.box[0] || X > c.box[2] || Y < c.box[1] || Y > c.box[3]) return 0;
-      var best = 1e9, sd = 0, j, a, b, vx, vy, tt, ex, ey, dd, end = 1e9;
+      var best = 1e9, sd = 0, j, a, b, vx, vy, tt, ex, ey, dd;
       for (j = 1; j < c.p.length; j++) {
         a = c.p[j - 1]; b = c.p[j]; vx = b[0] - a[0]; vy = b[1] - a[1];
         tt = clamp(((X - a[0]) * vx + (Y - a[1]) * vy) / (vx * vx + vy * vy)); ex = X - a[0] - vx * tt; ey = Y - a[1] - vy * tt; dd = ex * ex + ey * ey;
         if (dd < best) { best = dd; sd = (ex * -vy + ey * vx) * ((-vy * SX + vx * SY) > 0 ? 1 : -1); }
       }
       best = Math.sqrt(best);
-      var w = sd > 0 ? 1.3 : c.w;
-      if (best >= w) return 0;
+      var w = sd > 0 ? 1.2 : c.w, u = best / w;
+      if (u >= 1) return 0;
       a = c.p[0]; b = c.p[c.p.length - 1];
-      end = Math.min(Math.hypot(X - a[0], Y - a[1]), Math.hypot(X - b[0], Y - b[1]));
-      return c.d * (1 - best / w) * (1 - best / w) * clamp(end / (c.w * 1.5));
+      return c.d * (1 - u * u * (3 - 2 * u)) * clamp(Math.min(Math.hypot(X - a[0], Y - a[1]), Math.hypot(X - b[0], Y - b[1])) / (c.w * 1.5));
     }
-    // Plain max between groups with a seam where two surfaces meet; smooth joins inside a group.
-    function carve(f, X, Y, i) {
-      var F = f.Fd, P = f.P, k, q, h, a = 0, gh = {}, nx = (X - f.ox) / F, ny = (Y - f.oy) / F, face = Math.abs(nx) < .13 && ny > .14 && ny < .39;
-      var wa = F * .006 * (face ? .3 : 1), wx = X + wa * vnoise(nx * 7, ny * 7), wy = Y + wa * vnoise(nx * 7 + 19, ny * 7 + 4);
-      for (k = 0; k < P.length; k++) {
-        q = P[k];
-        var rough = q.g === 'plinth' ? F * .012 * vnoise(nx * 22, ny * 22) : q.g === 'moss' ? F * .02 * vnoise(nx * 30, ny * 30) : 0;
-        h = part(q, wx + rough, wy + rough * .6);
-        if (part.t > -.5) a = Math.max(a, clamp(part.t + .5));
-        if (h < 0) continue;
-        gh[q.g] = gh[q.g] === undefined ? h : smax(gh[q.g], h, q.k);
+    // Face, curls, cuts and grain go in after the weathering so they stay crisp.
+    function detail(f, row) {
+      var w = f.bw, F = f.Fd, p1 = 1 / F, x, i, k;
+      for (x = 0, i = row * w; x < w; x++, i++) {
+        if (!f.a[i]) continue;
+        var X = f.x0 + x + .5, Y = f.y0 + row + .5, nx = (X - f.ox) / F, ny = (Y - f.oy) / F, ax = Math.abs(nx), d = 0;
+        if (f.m[i] === 1) {
+          var yb = .203 + .02 * (ax / .102) * (ax / .102);
+          if (ax < .108 && ny > yb - .004 && ny < .33) d -= .009 * clamp((ny - yb) / p1 * .5 + .5) * clamp((.33 - ny) / .06) * clamp((.108 - ax) / .01);
+          if (ny > .205 && ny < .322) d += .026 * Math.max(0, 1 - ax / (.007 + .013 * (ny - .205) / .111)) * clamp((ny - .205) / .04) * clamp((.322 - ny) / .008);
+          var u = (ax - .057) / .033;
+          if (Math.abs(u) < 1) {
+            var o = .0065 * (1 - u * u), lo = .256 + o, e = ny - lo;
+            if (ny > .256 - o && ny < lo) d += .5 * p1 * (1 - Math.pow((ny - .256) / (o + 1e-6), 2));
+            d -= 1.2 * p1 * Math.sqrt(1 - u * u) * (e > 0 ? clamp(1 - e / p1) : clamp(1 + e / .01));
+          }
+        } else if (f.gi[i] === 1) {
+          var c = f.cell, gy = Y / (c * .866), rw = Math.floor(gy), of = rw & 1 ? .5 : 0, cx = (Math.floor(X / c - of) + .5 + of) * c, cy = (rw + .5) * c * .866;
+          var dd = Math.hypot(X - cx, Y - cy) / (c * .45);
+          d += .01 + (dd < 1 ? .25 * c * p1 * Math.sqrt(1 - dd * dd) * (.7 + .6 * hash(cx | 0, cy | 0)) : 0);
+          f.m[i] = 3;
+        }
+        var hv = f.h[i] + d * F;
+        for (k = 0; k < f.C.length; k++) hv -= cut(f.C[k], X, Y);
+        f.h[i] = hv;
+        f.pit[i] = .35 * (vnoise(X * .9, Y * .9) + .6 * (hash(X | 0, Y | 0) - .5));
       }
-      f.a[i] = a;
-      if (!a) return 0;
-      var h1 = 0, h2 = -1, g1 = '';
-      for (k in gh) { h = gh[k]; if (h > h1) { h2 = h1; h1 = h; g1 = k; } else if (h > h2) h2 = h; }
-      f.m[i] = g1 === 'moss' ? 2 : face ? 1 : 0;
-      if (h2 > 0) h1 -= F * .01 * Math.exp(-(h1 - h2) * (h1 - h2) / (F * F * .00002));
-      if (g1 === 'head' && ny < .155 + .9 * nx * nx) {
-        var cs = Math.max(3, F * .018), gx = X / cs, gy = Y / (cs * .866), row = Math.floor(gy), off = row & 1 ? .5 : 0, cx = (Math.floor(gx - off) + .5 + off) * cs, cy = (row + .5) * cs * .866;
-        var dd = Math.hypot(X - cx, Y - cy) / (cs * .5);
-        h1 += F * .004 + (dd < 1 ? F * .0045 * (1 - dd * dd) * (.8 + .4 * hash(cx | 0, cy | 0)) : 0);
-        f.m[i] = 3;
-      }
-      if (face) {
-        var nr = ny > .2 && ny < .292 ? F * .014 * clamp(1 - Math.abs(nx) / (.006 + (ny - .2) * .3)) * clamp((.292 - ny) / .02 + .3) : 0;
-        h1 += nr - F * .006 * Math.exp(-(Math.pow((Math.abs(nx) - .06) / .035, 2) + Math.pow((ny - .225) / .02, 2)));
-      }
-      for (k = 0; k < f.C.length; k++) h1 -= cut(f.C[k], X, Y);
-      return h1 + F * .003 * (vnoise(nx * 60, ny * 60) + .5 * vnoise(nx * 140 + 7, ny * 140)) * (face ? .4 : 1);
     }
     function blur(src, w, hh, R) {
       var T = new Float32Array(w * hh), B = new Float32Array(w * hh), n = 2 * R + 1, x, y, s;
@@ -179,67 +206,88 @@
       for (x = 0; x < w; x++) { for (s = 0, y = -R; y <= R; y++) s += T[Math.min(hh - 1, Math.max(0, y)) * w + x]; for (y = 0; y < hh; y++) { B[y * w + x] = s / n; s += T[Math.min(hh - 1, y + R + 1) * w + x] - T[Math.max(0, y - R) * w + x]; } }
       return B;
     }
-    // Theme-free channels: occlusion at three radii, rain stains under ledges, lichen spots.
+    // Occlusion at three radii, curvature, rain under ledges, lichen; then the theme's tones.
     function cavity(f) {
       var w = f.bw, hh = f.bh, H = f.h, F = f.Fd, x, y, i, r = Z.rng(31);
-      f.B1 = blur(blur(H, w, hh, Math.max(1, Math.round(F * .008))), w, hh, Math.max(1, Math.round(F * .008)));
-      f.B2 = blur(H, w, hh, Math.max(2, Math.round(F * .025)));
-      f.B3 = blur(H, w, hh, Math.max(4, Math.round(F * .075)));
+      f.R = [.007, .02, .06].map(function (k) { return Math.max(1, Math.round(F * k)); });
+      f.B = f.R.map(function (R) { return blur(H, w, hh, R); });
+      f.B0 = blur(H, w, hh, 1);
       var S = f.S = new Float32Array(w * hh);
       for (x = 0; x < w; x++) for (y = 1; y < hh; y++) { i = y * w + x; S[i] = f.a[i] ? S[i - w] * .975 + Math.max(0, H[i - w] - H[i] - F * .004) / F * 6 : 0; }
       f.L = [];
-      for (i = 0; i < 400 && f.L.length < 9; i++) {
-        x = r() * w | 0; y = r() * hh | 0; var j = y * w + x;
-        if (f.a[j] < 1 || f.m[j] === 1 || f.m[j] === 2 || y < 2 || H[j] - H[j - 2 * w] < F * .002) continue;
+      for (i = 0; i < 600 && f.L.length < 10; i++) {
+        x = r() * w | 0; y = r() * hh | 0; var j = y * w + x, g = f.gi[j];
+        if (f.a[j] < 1 || f.m[j] === 1 || f.m[j] === 2 || g === 2 || g === 3 || (g !== 5 && g !== 6 && !(f.m[j] === 3 && f.L.length < 2))) continue;
         f.L.push([x, y, Math.max(1.5, F * (.006 + r() * .012)), r() * TAU]);
       }
       f.cv = document.createElement('canvas'); f.cv.width = w; f.cv.height = hh; f.img = f.cv.getContext('2d').createImageData(w, hh);
-      var Lt = C.lit ? [255, 255, 255] : C.i, Dk = C.lit ? C.i : [0, 0, 0], st = C.lit ? Z.mix(C.g, C.i, .4) : Z.mix(C.g, C.i, .42), mo = Z.mix(K.moss, st, .3);
-      f.K = { sd: Z.mix(st, Dk, .42), ht: Z.mix(st, Dk, .14), st: st, lt: Z.mix(st, Lt, .2), ac: Z.mix(st, Dk, .62), ml: Z.mix(mo, Lt, .12), md: Z.mix(mo, Dk, .45), li: Z.mix(Z.mix(st, Lt, .45), K.moss, .2), warm: Z.mix(st, [120, 92, 60], .18), rim: Z.mix(st, Lt, .55) };
+      var Lt = C.lit ? [255, 255, 255] : C.i, Dk = C.lit ? C.i : [0, 0, 0], st = Z.mix(C.g, C.i, C.lit ? .34 : .4), mo = Z.mix(K.moss, st, .3), sh = Z.mix(st, Dk, .34), lit = Z.mix(st, Lt, .26), cap = Z.mix(st, Lt, .3);
+      f.K = { st: st, ct: Z.mix(st, Dk, .5), ml: Z.mix(mo, Lt, .1), md: Z.mix(mo, Dk, .42), li: Z.mix(Z.mix(st, Lt, .4), K.moss, .18), warm: Z.mix(st, [120, 92, 60], .16), rim: Z.mix(st, Lt, .5) };
+      f.LUT = [];
+      for (i = 0; i < 160; i++) {
+        var t = i / 100;
+        f.LUT.push(t <= .45 ? Z.mix(sh, Z.mix(sh, st, .12), t / .45) : t <= 1 ? Z.mix(sh, st, (t - .45) / .55) : t <= 1.25 ? Z.mix(st, lit, (t - 1) / .25) : Z.mix(lit, cap, clamp((t - 1.25) / .1)));
+      }
     }
-    // Lights are modelled, shadows stay one flat family; creases carry the darkest accents.
+    // Model the lights, keep the shadows one family, and darken only where forms touch.
     function paintFig(t, y0, y1) {
-      var f = t.f, w = f.bw, hh = f.bh, H = f.h, A = f.a, M = f.m, F = f.Fd, d = t.d, p = f.img.data, k = f.K, x, y, i, o, j;
-      for (y = y0; y < y1; y++) for (x = 0; x < w; x++) {
+      var f = t.f, w = f.bw, hh = f.bh, H = f.h, A = f.a, M = f.m, Gi = f.gi, F = f.Fd, d = t.d, p = f.img.data, k = f.K, x, y, i, o, j, B = f.B, R = f.R, B0 = f.B0;
+      for (y = Math.max(1, y0); y < Math.min(hh - 1, y1); y++) for (x = 1; x < w - 1; x++) {
         i = y * w + x; o = i * 4; if (!A[i]) continue;
-        var c1 = (f.B1[i] - H[i]) / (F * .006), c2 = (f.B2[i] - H[i]) / (F * .02), c3 = (f.B3[i] - H[i]) / (F * .05);
         var e = Math.max(1, Math.round(d)), edge = A[i] > .5 && (A[i - e] < .5 || A[i + e] < .5 || A[i - e * w] < .5 || A[i + e * w] < .5);
         if (C.plain) {
-          var q = edge ? C.i : Z.mix(C.g, C.i, clamp((c1 - .5) * 1.2) * (M[i] === 3 ? .35 : 1));
+          var jump = H[i] - Math.min(H[i + 1], H[i + w], H[i - 1], H[i - w]) > F * .015 && M[i] !== 2;
+          var q = edge || jump ? C.i : C.g;
           p[o] = q[0]; p[o + 1] = q[1]; p[o + 2] = q[2]; p[o + 3] = (edge ? 1 : A[i]) * 255; continue;
         }
-        var nx = H[i - (x > 0)] - H[i + (x < w - 1)], ny = H[i - (y > 0) * w] - H[i + (y < hh - 1) * w], l = Math.sqrt(nx * nx + ny * ny + 4);
-        var lam = Math.max(0, (LX * nx + LY * ny + 2 * LZ) / l), sh = 1, sx = x, sy = y, hr = H[i];
-        for (j = 1; j <= 20 && lam > 0; j++) {
-          sx += SX * 1.6; sy += SY * 1.6; hr += RISE * 1.6;
-          if (sx < 0 || sy < 0 || sx >= w - 1 || sy >= hh - 1) break;
-          var hs = H[(sy | 0) * w + (sx | 0)];
-          if (hs > hr) sh = Math.min(sh, clamp(1 - (hs - hr) / (F * .012)));
+        var mz = M[i] === 2 ? F * .012 * vnoise(x * .5, y * .5) : 0;
+        var hl = H[i - 1] + f.pit[i - 1], hr = H[i + 1] + f.pit[i + 1], hu = H[i - w] + f.pit[i - w], hd = H[i + w] + f.pit[i + w];
+        var nx = hl - hr, ny = hu - hd, nl = Math.sqrt(nx * nx + ny * ny + 4), Nx = nx / nl, Ny = ny / nl, Nz = 2 / nl;
+        if (mz) { Nx += mz * .02; Ny -= mz * .015; }
+        var ndl = Nx * LX + Ny * LY + Nz * LZ, sh = 1, tt = 1, sx, sy, hs;
+        for (j = 0; j < 24 && ndl > 0 && sh > 0; j++, tt *= 1.18) {
+          sx = x + SX * tt; sy = y + SY * tt; if (sx < 0 || sy < 0 || sx >= w - 1 || sy >= hh - 1) break;
+          hs = H[(sy | 0) * w + (sx | 0)]; sh = Math.min(sh, 8 * (H[i] + tt * TE - hs) / tt);
         }
-        var ao = clamp(1 - .45 * clamp(c1) - .3 * clamp(c2) - .25 * clamp(c3)), key = lam * sh, sky = (.55 + .45 * 2 / l) * ao;
-        var c = key < .22 ? Z.mix(k.ac, k.sd, clamp(sky * 1.25)) : Z.mix(k.sd, k.st, clamp((key - .22) / .53) * (.75 + .25 * ao));
-        if (key > .75) c = Z.mix(k.st, k.lt, clamp((key - .75) / .25) * ao);
-        if (c1 < -.6 && -ny / l > .1 && !edge) c = Z.mix(c, k.lt, clamp(-c1 - .6) * .3);
-        var X = x / d, Y = y / d, up = -ny / l, m = 0;
+        sh = clamp(sh); if (M[i] === 1) sh = .5 + .5 * sh;
+        var ao = 1 - clamp(.5 * Math.max(0, B[0][i] - H[i]) / R[0] + .3 * Math.max(0, B[1][i] - H[i]) / R[1] + .2 * Math.max(0, B[2][i] - H[i]) / R[2]);
+        var kap = (B0[i - 1] + B0[i + 1] + B0[i - w] + B0[i + w] - 4 * B0[i]) * .9, cc = sstep(.12, .5, kap), cv = sstep(.12, .5, -kap);
+        var sun = Math.max(0, ndl) * sh, sky = (.55 + .45 * (-.6 * Ny + .8 * Nz)) * ao, tv = (.7 * sun + .45 * sky + .06 * clamp(Ny) * ao) / .9;
+        tv *= 1 - .4 * cc;
+        tv += cv * clamp((-Ny + .2) * 2) * (.07 * sun + .03) * 2;
+        var c = f.LUT[Math.min(159, Math.max(0, tv * 100 | 0))];
+        if (cc > .3 && ao < .75) c = Z.mix(c, k.ct, clamp((.75 - ao) * 2.5) * cc);
+        var X = x / d, Y = (y + f.y0) / d, nyK = (y + f.y0 - f.oy) / F, m = 0;
         if (M[i] === 2) m = 1;
-        else if (M[i] !== 1) m = clamp((up - .25) * 2.5 + clamp(c2) * .8) * clamp(vnoise(X * .11 + 7, Y * .11) * 3 + .35) * (M[i] === 3 ? .35 : .85);
-        if (m > .04) {
-          var mt = clamp(.35 + .9 * key * (.8 + .2 * vnoise(X * .9, Y * .9))), mc = Z.mix(k.md, k.ml, mt);
-          c = Z.mix(c, mc, m > .55 ? 1 : (m - .04) / .51);
-        }
+        else if (Gi[i] === 5) m = clamp((nyK - 1.5 + .035 * vnoise(X * .4, 3)) * 30);
+        else if (Gi[i] === 6 && nyK > 1.36) m = clamp((nyK - 1.39) * 25) * clamp(vnoise(X * .3 + 7, Y * .3) * 4 + .5);
+        if (m > .04) c = Z.mix(c, Z.mix(k.md, k.ml, clamp(.15 + 1.1 * sun * (.85 + .3 * vnoise(X * .9, Y * .9)))), m > .6 ? 1 : (m - .04) / .56);
         if (M[i] !== 2) {
-          c = Z.mix(c, k.ac, clamp(f.S[i]) * .35 * clamp(vnoise(X * .6, 3) + .7));
-          var lo = (y + f.y0) / F - (f.oy / F + 1.22);
-          if (lo > 0) c = Z.mix(c, k.warm, clamp(lo * 3) * .5);
-          var fl = hash(x, y + f.y0); if (fl > .985) c = Z.mix(c, k.ac, .18); else if (fl < .012) c = Z.mix(c, k.lt, .22);
-          if (M[i] !== 1) for (j = 0; j < f.L.length; j++) {
+          c = Z.mix(c, k.ct, clamp(f.S[i]) * .28 * clamp(vnoise(X * .6, 3) + .7));
+          if (Gi[i] === 5) c = Z.mix(c, k.warm, clamp((nyK - 1.44) * 8) * .45);
+          var fl = hash(x, y + f.y0); if (fl > .988) c = Z.mix(c, k.ct, .14); else if (fl < .01) c = Z.mix(c, k.rim, .16);
+          if (M[i] !== 1 && Gi[i] !== 2 && Gi[i] !== 3) for (j = 0; j < f.L.length; j++) {
             var L = f.L[j], dx = x - L[0], dy = y - L[1], rr = Math.hypot(dx, dy), lr = L[2] * (1 + .25 * Math.sin(5 * Math.atan2(dy, dx) + L[3]));
-            if (rr < lr) c = Z.mix(c, k.li, (rr > lr - 1.2 ? .55 : .35));
+            if (rr < lr) c = Z.mix(c, k.li, rr > lr - 1.2 ? .5 : .3);
           }
-          if (!C.lit && edge && nx < 0 && ny < 0) c = Z.mix(c, k.rim, .5);
+          if (!C.lit && edge && Gi[i] !== 1 && Gi[i] !== 2) c = Z.mix(c, k.rim, clamp(Math.pow(1 - Nz, 3) * 4 * Math.max(0, -(Nx * SX + Ny * SY))) * .6);
         }
         p[o] = c[0]; p[o + 1] = c[1]; p[o + 2] = c[2]; p[o + 3] = A[i] * 255;
       }
+    }
+    // Plain themes add the carved lines over the silhouette and contours.
+    function inkFig(t) {
+      var g = t.g, f = t.f, F = f.F, ox = f.cx, oy = f.top, L = [];
+      f.C.forEach(function (c) { if (c.ink) L.push(c.k); });
+      [-1, 1].forEach(function (s) {
+        var br = [], lid = [], u;
+        for (u = .02; u <= .1021; u += .0205) br.push([s * u, .203 + .02 * (u / .102) * (u / .102) - .004]);
+        for (u = -1; u <= 1.001; u += .25) lid.push([s * (.057 + .033 * u), .256 + .0065 * (1 - u * u)]);
+        L.push(br, lid);
+      });
+      g.save(); g.strokeStyle = Z.css(C.i); g.lineWidth = Math.max(.8, 1 / t.d); g.lineCap = 'round'; g.lineJoin = 'round';
+      L.forEach(function (pl) { g.beginPath(); pl.forEach(function (q, i) { g[i ? 'lineTo' : 'moveTo'](ox + q[0] * F, oy + q[1] * F); }); g.stroke(); });
+      g.restore();
     }
     function seat(t) {
       var g = t.g, f = t.f, F = f.F;
@@ -249,62 +297,7 @@
         g.fillStyle = sh; g.fillRect(-F * .8, -F * .8, F * 1.6, F * 1.6); g.restore();
       }
       g.setTransform(1, 0, 0, 1, 0, 0); f.cv.getContext('2d').putImageData(f.img, 0, 0); g.drawImage(f.cv, f.x0, f.y0); g.setTransform(t.d, 0, 0, t.d, 0, 0);
-      koro(t);
-    }
-    // The gravel plane recedes behind the figure and gives way to empty paper above its shoulders.
-    function horizon(t) {
-      var g = t.g, f = t.f, gr = g.createLinearGradient(0, f.yH - f.fh * .22, 0, f.yH + f.fh * .08);
-      gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, '#000');
-      g.save(); g.globalCompositeOperation = 'destination-in'; g.fillStyle = gr; g.fillRect(0, 0, t.W, t.H); g.restore();
-    }
-    // A small stone incense burner at the plinth's front left, with one stick.
-    function koro(t) {
-      var g = t.g, f = t.f, F = f.F, x = f.cx - .66 * F, y = f.yB + .13 * F, w = .085 * F, h = .085 * F, P = new Path2D();
-      var Lt = C.lit ? [255, 255, 255] : C.i, Dk = C.lit ? C.i : [0, 0, 0], st = C.plain ? C.g : K.st, gr;
-      P.moveTo(x - w, y - h); P.lineTo(x + w, y - h); P.bezierCurveTo(x + w, y - h * .25, x + w * .55, y, x, y); P.bezierCurveTo(x - w * .55, y, x - w, y - h * .25, x - w, y - h); P.closePath();
-      if (!C.plain) {
-        g.save(); g.translate(x + w * .5, y); g.scale(1, .3); gr = g.createRadialGradient(0, 0, 0, 0, 0, w * 1.6); gr.addColorStop(0, Z.css(K.lo, .5)); gr.addColorStop(1, Z.css(K.lo, 0)); g.fillStyle = gr; g.fillRect(-w * 2, -w * 2, w * 4, w * 4); g.restore();
-        gr = g.createLinearGradient(x - w, 0, x + w, 0); gr.addColorStop(0, Z.css(Z.mix(st, Lt, .3))); gr.addColorStop(.45, Z.css(st)); gr.addColorStop(1, Z.css(Z.mix(st, Dk, .45)));
-        g.fillStyle = gr; g.fill(P);
-      } else { g.fillStyle = Z.css(C.g); g.fill(P); g.strokeStyle = Z.css(C.i); g.lineWidth = 1.2; g.stroke(P); }
-      g.beginPath(); g.ellipse(x, y - h, w, w * .3, 0, 0, TAU);
-      g.fillStyle = Z.css(C.plain ? C.g : Z.mix(st, Lt, .45)); g.fill(); g.lineWidth = C.plain ? 1.2 : .8; g.strokeStyle = Z.css(C.plain ? C.i : Z.mix(st, Dk, .3)); g.stroke();
-      var sx = x + w * .15, sy = y - h - w * .05, tx = x + w * .24, ty = sy - .2 * F;
-      g.beginPath(); g.moveTo(sx, sy); g.lineTo(tx, ty); g.lineWidth = Math.max(.8, F * .008); g.lineCap = 'round'; g.strokeStyle = Z.css(C.plain ? C.i : Z.mix(st, Dk, .55)); g.stroke();
-      g.beginPath(); g.arc(tx, ty, Math.max(.9, F * .007), 0, TAU); g.fillStyle = C.plain ? Z.css(C.i) : Z.css(Z.mix([214, 96, 38], st, C.lit ? .25 : .1)); g.fill();
-      f.tip = [tx, ty];
-    }
-    // Incense smoke: one wisp drifting left, away from the face; the scroll breeze stirs it, then it stands still.
-    function smoke(b) {
-      var f = b.f, F = f.F, Hs = Math.max(20, f.tip[1] - (f.top + .3 * F)), L = f.tip[0] - .5 * F, T = f.tip[1] - Hs - 6;
-      var c = b.sm || b.el.appendChild(document.createElement('canvas')), g = c.getContext('2d'), d = b.d, ph = 1.3, wind = 0, last = 0, raf = 0;
-      c.className = 'smoke'; c.style.left = L + 'px'; c.style.top = T + 'px'; c.style.width = .75 * F + 'px'; c.style.height = Hs + 12 + 'px';
-      c.width = Math.ceil(.75 * F * d); c.height = Math.ceil((Hs + 12) * d);
-      var col = C.plain ? C.i : Z.mix(C.g, C.i, .5), top = C.plain ? .5 : C.lit ? .22 : .26;
-      function draw() {
-        g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, c.width, c.height); g.lineCap = 'round';
-        [[0, 1], [.9, .55]].forEach(function (sd) {
-          var px = f.tip[0] - L, py = f.tip[1] - T, k, u, x, y;
-          for (k = 1; k <= 48; k++) {
-            u = k / 48; if (sd[0] && u < .35) { px = f.tip[0] - L - Math.pow(u, 2) * .3 * F; py = f.tip[1] - T - u * Hs; continue; }
-            y = f.tip[1] - T - u * Hs;
-            x = f.tip[0] - L - u * u * .32 * F + (.025 + .06 * u) * F * (1 + wind * .4) * Math.sin(u * 6.5 + ph + sd[0]) * u + .012 * F * Math.sin(u * 15 + ph * 1.7 + sd[0] * 2);
-            g.globalAlpha = (C.plain ? 1 : sd[1]) * top * Math.pow(1 - u, 1.3); g.lineWidth = C.plain ? .9 : .7 + u * 2.4; g.strokeStyle = Z.css(col);
-            g.beginPath(); g.moveTo(px, py); g.lineTo(x, y); g.stroke(); px = x; py = y;
-          }
-        });
-        g.globalAlpha = 1;
-      }
-      function stir(dd) { wind = Math.min(2.5, wind + dd * .004); if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-      function frame(now) {
-        if (b.stir !== stir) return;
-        var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
-        wind *= Math.exp(-dt * 1.1); ph += dt * (.5 + wind * .9); draw();
-        raf = wind > .02 ? requestAnimationFrame(frame) : 0;
-      }
-      draw(); b.stir = stir;
-      if (!b.sm) { var sy = scrollY; addEventListener('scroll', function () { var dd = Math.abs(scrollY - sy); sy = scrollY; if (!C.plain && !still) b.stir(dd); }, { passive: true }); }
-      b.sm = c;
+      if (C.plain) inkFig(t);
     }
     function ringD(b, x, y) {
       var best = 1e9, k, s, dx, dy, ca, sa, u, v;
@@ -410,45 +403,27 @@
           if (!f.P) fig(t);
           for (; f.row < f.bh && performance.now() - t0 < 8; f.row++) for (x = 0, i = f.row * f.bw; x < f.bw; x++, i++) f.h[i] = carve(f, f.x0 + x + .5, f.y0 + f.row + .5, i);
           if (f.row < f.bh) return setTimeout(step, 0);
-          if (!f.B1) cavity(f);
+          if (!f.wx) weather(f);
+          for (; f.dr < f.bh && performance.now() - t0 < 8; f.dr++) detail(f, f.dr);
+          if (f.dr < f.bh) return setTimeout(step, 0);
+          if (!f.B) cavity(f);
           for (; f.sr < f.bh && performance.now() - t0 < 8; f.sr += 8) paintFig(t, f.sr, Math.min(f.bh, f.sr + 8));
           if (f.sr < f.bh) return setTimeout(step, 0);
         }
-        t.g.setTransform(d, 0, 0, d, 0, 0); grains(t); stones(t); if (f) { horizon(t); seat(t); } t.g.setTransform(1, 0, 0, 1, 0, 0);
+        t.g.setTransform(d, 0, 0, d, 0, 0); grains(t); stones(t); if (f) seat(t); t.g.setTransform(1, 0, 0, 1, 0, 0);
         b.c.width = t.cw; b.c.height = t.ch;
         var g = b.c.getContext('2d', { willReadFrequently: true }); g.drawImage(oc, 0, 0);
         Object.assign(b, t, { g: g, done: true }); b.el.classList.add('on');
-        if (f) smoke(b);
         done();
       })();
     }
     function want(b) { if (q.indexOf(b) < 0) q.push(b); if (!busy) pump(); }
     function pump() { var b = q[0]; busy = !!b; if (b) bake(b, function () { q.shift(); setTimeout(pump, 0); }); }
-    function rake(b, p, s) {
-      var d = b.d, w = b.s, R = w * 1.6, x0 = Math.max(0, Math.floor((Math.min(p[0], s[0]) - R) * d)), y0 = Math.max(0, Math.floor((Math.min(p[1], s[1]) - R) * d));
-      var x1 = Math.min(b.cw, Math.ceil((Math.max(p[0], s[0]) + R) * d)), y1 = Math.min(b.ch, Math.ceil((Math.max(p[1], s[1]) + R) * d));
-      var vx = s[0] - p[0], vy = s[1] - p[1], L = Math.hypot(vx, vy) || 1, nx = -vy / L, ny = vx / L, x, y;
-      if (x1 <= x0 || y1 <= y0) return;
-      for (y = y0; y < y1; y++) for (x = x0; x < x1; x++) {
-        var X = x / d, Y = y / d, t = Math.max(0, Math.min(1, ((X - p[0]) * vx + (Y - p[1]) * vy) / (L * L))), ex = X - p[0] - vx * t, ey = Y - p[1] - vy * t;
-        var k = Math.min(1, Math.max(0, (R - Math.hypot(ex, ey)) / (w * .4)));
-        if (!k || ringD(b, X, Y) < 0) continue;
-        var i = y * b.cw + x;
-        b.h[i] += (prof((ex * nx + ey * ny) / w + .5) + .1 * vnoise(X * .85, Y * .85) - b.h[i]) * k;
-      }
-      var m = Math.ceil(2 * d);
-      shade(b, Math.max(0, x0 - m), Math.max(0, y0 - m), Math.min(b.cw, x1 + m), Math.min(b.ch, y1 + m));
-      b.g.setTransform(d, 0, 0, d, 0, 0); stones(b); b.g.setTransform(1, 0, 0, 1, 0, 0);
-    }
     return function () {
       tones();
-      document.querySelectorAll('.bed').forEach(function (el, i) {
-        var c = el.appendChild(document.createElement('canvas')), b = { i: i, el: el, c: c, gen: 0, last: null, w: 0, rest: el.classList.contains('rest') };
+      document.querySelectorAll('.bed.rest').forEach(function (el, i) {
+        var c = el.appendChild(document.createElement('canvas')), b = { i: i, el: el, c: c, gen: 0, w: 0, rest: true };
         beds.push(b);
-        if (!b.rest) c.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || !b.done) return; c.setPointerCapture(e.pointerId); b.last = pt(e); e.preventDefault(); });
-        c.addEventListener('pointermove', function (e) { if (!b.last) return; var p = pt(e); if (Math.hypot(p[0] - b.last[0], p[1] - b.last[1]) < 2) return; rake(b, b.last, p); b.last = p; });
-        ['pointerup', 'pointercancel'].forEach(function (n) { c.addEventListener(n, function () { b.last = null; }); });
-        function pt(e) { var r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
         seen(el, function () { b.live = true; want(b); }, '400px 0px');
         new ResizeObserver(function () { var w = el.clientWidth; if (w === b.w) return; b.w = w; if (b.live) want(b); }).observe(el);
       });
@@ -456,12 +431,11 @@
     };
   })();
 
-  /* B · Leaf shadow: bamboo outside an unseen window; a breeze stirs it when you scroll, then it settles. */
+  /* B · Leaf shadow: bamboo leans over the pond; a breeze stirs it when you scroll, then it settles. */
   var B = (function () {
-    var L = [], W = 0, H = 0, S = .5, br = [], wind = 0, sy = scrollY, last = 0, raf = 0, K = {};
+    var L = [], W = 0, H = 0, S = .5, box, br = [], wind = 0, sy = scrollY, last = 0, raf = 0, K = {};
     function tones() {
       K.sh = C.lit ? Z.mix(C.i, [24, 40, 64], .35) : Z.mix(C.g, [0, 0, 0], .6);
-      K.moon = C.lit ? null : Z.mix(C.i, [190, 210, 255], .25);
       K.a = C.lit ? [.17, .1] : [.1, .07];
       root.classList.toggle('kb-off', C.plain);
     }
@@ -482,7 +456,7 @@
         br.push(b);
       });
     }
-    function size() { W = innerWidth; H = innerHeight; L.forEach(function (c) { c.width = Math.ceil(W * S); c.height = Math.ceil(H * S); }); grow(); }
+    function size() { W = box.clientWidth; H = box.clientHeight; L.forEach(function (c) { c.width = Math.ceil(W * S); c.height = Math.ceil(H * S); }); grow(); }
     function leafPath(g, x, y, ang, l) {
       var c = Math.cos(ang), s = Math.sin(ang), len = l.len, w = l.w;
       function P(u, v) { return [x + c * u - s * v, y + s * u + c * v]; }
@@ -494,12 +468,7 @@
       L.forEach(function (c, depth) {
         var g = c.getContext('2d');
         g.setTransform(S, 0, 0, S, 0, 0); g.clearRect(0, 0, W, H);
-        // Moonlight: a soft wash with the far leaves cut out; near leaves are drawn in the ground colour over it.
-        if (K.moon && depth) {
-          var rg = g.createRadialGradient(W * .92, -H * .05, 0, W * .92, -H * .05, Math.max(W, H) * .95);
-          rg.addColorStop(0, Z.css(K.moon, K.a[0])); rg.addColorStop(.6, Z.css(K.moon, K.a[0] * .45)); rg.addColorStop(1, Z.css(K.moon, 0)); g.fillStyle = rg; g.fillRect(0, 0, W, H);
-          g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000';
-        } else g.fillStyle = K.moon ? Z.css(C.g, .92) : Z.css(K.sh, K.a[depth]);
+        g.fillStyle = Z.css(K.sh, K.a[depth]);
         g.beginPath();
         br.forEach(function (b) {
           if (b.depth !== depth) return;
@@ -536,203 +505,20 @@
     }
     function stir() { if (C.plain || still || raf) return; last = performance.now(); raf = requestAnimationFrame(frame); }
     return function () {
-      var box = document.createElement('div');
+      var pd = document.querySelector('#pond .pond');
+      if (!pd) return;
+      box = document.createElement('div');
       box.className = 'komorebi'; box.setAttribute('aria-hidden', 'true');
       ['far', 'near'].forEach(function (n) { var c = document.createElement('canvas'); c.className = n; box.appendChild(c); L.push(c); });
       L.reverse();
-      page.insertBefore(box, page.firstChild);
+      pd.insertBefore(box, pd.querySelector('.pond-bar'));
       tones(); size(); draw(0);
-      var w = innerWidth;
-      addEventListener('resize', function () { if (innerWidth === w && Math.abs(innerHeight - H) < 120) return; w = innerWidth; size(); draw(0); });
+      new ResizeObserver(function () { if (box.clientWidth === W && Math.abs(box.clientHeight - H) < 120) return; size(); draw(0); }).observe(box);
       addEventListener('scroll', function () { var d = Math.abs(scrollY - sy); sy = scrollY; wind = Math.min(3, wind + d * .004); stir(); }, { passive: true });
       onTheme(function () { tones(); draw(0); });
     };
   })();
 
-  /* C · Sumi ink: a brush signs each heading, an ensō rings the pond cue, bamboo is painted by the footer. */
-  var I = (function () {
-    var works = [], fib = null, tc = null;
-    function bez(P, t) {
-      var u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
-      return [a * P[0][0] + b * P[1][0] + c * P[2][0] + d * P[3][0], a * P[0][1] + b * P[1][1] + c * P[2][1] + d * P[3][1]];
-    }
-    function samples(P, pf) {
-      var L = 0, q = bez(P, 0), i, t, n, out = [];
-      for (i = 1; i <= 40; i++) { t = bez(P, i / 40); L += Math.hypot(t[0] - q[0], t[1] - q[1]); q = t; }
-      n = Math.max(8, Math.round(L / .8));
-      for (i = 0; i <= n; i++) { t = bez(P, i / n); out.push({ x: t[0], y: t[1], p: pf(i / n) }); }
-      for (i = 0; i <= n; i++) {
-        var a = out[Math.max(0, i - 2)], b = out[Math.min(n, i + 2)], dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1;
-        out[i].nx = -dy / l; out[i].ny = dx / l;
-      }
-      return out;
-    }
-    // A brush of bristles that each carry their own ink and run dry at their own rate.
-    function stroke(P, pf, o) {
-      var r = Z.rng(o.seed || 1), N = Math.max(10, Math.min(40, Math.round(o.w * 1.6))), br = [], k;
-      for (k = 0; k < N; k++) br.push({ o: (k / (N - 1) * 2 - 1) * (.9 + r() * .1) + (r() - .5) * .08, L: .8 + r() * .2, dep: .55 + r() * .9, wd: .7 + r() * .7, ph: r() * 9 });
-      return { s: samples(P, pf), br: br, w: o.w, dry: o.dry == null ? .8 : o.dry, tone: o.tone || 1, k: 0, dur: o.dur || 500 };
-    }
-    // One solid body of ink with ragged edges; bristles that run dry erase streaks along their track.
-    function paint(st, k1) {
-      var s = st.s, k0 = st.k, N = st.br.length, o = st.off, j, m;
-      if (k1 <= k0) return;
-      o.fillStyle = '#000'; o.beginPath();
-      var a = Math.max(0, k0 - 1), L = [], R = [];
-      for (j = a; j <= k1; j++) { var q = s[j], hw = st.w * q.p / 2 * (1 + .06 * Math.sin(j * .7 + st.br[0].ph) * Math.sin(j * .23)); L.push([q.x + q.nx * hw, q.y + q.ny * hw]); R.push([q.x - q.nx * hw, q.y - q.ny * hw]); }
-      o.moveTo(L[0][0], L[0][1]); L.forEach(function (p) { o.lineTo(p[0], p[1]); }); for (m = R.length - 1; m >= 0; m--) o.lineTo(R[m][0], R[m][1]); o.closePath(); o.fill();
-      if (k0 === 0) { o.beginPath(); o.arc(s[0].x, s[0].y, st.w * s[0].p / 2, 0, TAU); o.fill(); }
-      if (k1 === s.length - 1) { var z = s[k1]; o.beginPath(); o.arc(z.x, z.y, Math.max(.3, st.w * z.p / 2), 0, TAU); o.fill(); }
-      o.save(); o.globalCompositeOperation = 'destination-out'; o.lineCap = 'butt'; o.lineJoin = 'round';
-      st.br.forEach(function (b) {
-        for (j = Math.max(1, a); j <= k1; j += 10) {
-          var e = Math.min(k1, j + 10), u = j / (s.length - 1), q = s[j];
-          var load = b.L - b.dep * st.dry * Math.pow(u, 1.6) * (1 + .5 * Math.sin(b.ph + u * 14)) - (q.p < .35 ? (.35 - q.p) * 1.5 : 0);
-          var gone = load < .5 ? Math.min(1, (.5 - load) * 2.4) : (b.wd > 1.3 ? .07 : 0);
-          if (!gone) continue;
-          o.globalAlpha = gone; o.lineWidth = Math.max(.5, st.w * q.p / N * 1.5 * b.wd);
-          o.beginPath();
-          for (m = j - 1; m <= e; m++) { var Q = s[m], hw = st.w * Q.p / 2; o[m === j - 1 ? 'moveTo' : 'lineTo'](Q.x + Q.nx * b.o * hw, Q.y + Q.ny * b.o * hw); }
-          o.stroke();
-        }
-      });
-      o.restore();
-      st.k = k1;
-    }
-    function tint(src) {
-      tc = tc || document.createElement('canvas');
-      if (tc.width !== src.width || tc.height !== src.height) { tc.width = src.width; tc.height = src.height; }
-      var t = tc.getContext('2d'); t.globalCompositeOperation = 'copy'; t.drawImage(src, 0, 0);
-      t.globalCompositeOperation = 'source-in'; t.fillStyle = Z.css(C.i); t.fillRect(0, 0, tc.width, tc.height); t.globalCompositeOperation = 'source-over';
-      return tc;
-    }
-    function inkIn(g, src, tone) {
-      var t = tint(src);
-      g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
-      if (!C.plain) { g.shadowColor = Z.css(C.i, .35 * tone); g.shadowBlur = 2.5; }
-      g.globalAlpha = C.plain ? 1 : tone * .94; g.drawImage(t, 0, 0); g.restore();
-    }
-    function show(job, st) {
-      var g = job.g;
-      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, g.canvas.width, g.canvas.height); g.drawImage(job.done, 0, 0);
-      if (st) inkIn(g, st.off.canvas, st.tone);
-    }
-    // Washi: the fibres of the paper break the ink a little.
-    function fibres() {
-      if (fib) return fib;
-      var c = document.createElement('canvas'), g = c.getContext('2d'), r = Z.rng(5), i;
-      c.width = c.height = 256; g.strokeStyle = '#000'; g.lineCap = 'round';
-      for (i = 0; i < 260; i++) {
-        var x = r() * 256, y = r() * 256, a = r() * TAU, l = 6 + r() * 26;
-        g.globalAlpha = .25 + r() * .5; g.lineWidth = .4 + r() * .7;
-        g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a + .6) * l * .5, y + Math.sin(a + .6) * l * .5, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
-      }
-      return (fib = c);
-    }
-    function grain(job) {
-      if (!C.plain) { var g = job.dg; g.save(); g.globalCompositeOperation = 'destination-out'; g.globalAlpha = .13; g.fillStyle = g.createPattern(fibres(), 'repeat'); g.fillRect(0, 0, job.done.width, job.done.height); g.restore(); }
-      show(job, null);
-    }
-    function canvasFor(el, W, H) {
-      var c = el.querySelector('canvas') || el.appendChild(document.createElement('canvas')), d = Z.dpr();
-      c.width = Math.round(W * d); c.height = Math.round(H * d); c.style.width = W + 'px'; c.style.height = H + 'px';
-      return c.getContext('2d');
-    }
-    function prep(job) {
-      var c = job.g.canvas, d = c.width / job.W;
-      job.done = document.createElement('canvas'); job.done.width = c.width; job.done.height = c.height; job.dg = job.done.getContext('2d');
-      job.list.forEach(function (st) { var oc = document.createElement('canvas'); oc.width = c.width; oc.height = c.height; st.off = oc.getContext('2d'); st.off.setTransform(d, 0, 0, d, 0, 0); });
-    }
-    function finish(job, st) { st.k = 0; paint(st, st.s.length - 1); inkIn(job.dg, st.off.canvas, st.tone); }
-    function play(job) {
-      var i = 0, t0 = null, id = job.id;
-      prep(job);
-      if (still) { job.list.forEach(function (st) { finish(job, st); }); return grain(job); }
-      requestAnimationFrame(function tick(now) {
-        if (id !== job.id) return;
-        var st = job.list[i];
-        if (!st) return grain(job);
-        if (t0 == null) t0 = now;
-        var f = Math.max(0, Math.min(1, (now - t0) / st.dur));
-        paint(st, Math.round((1 - Math.pow(1 - f, 2.2)) * (st.s.length - 1)));
-        if (f >= 1) { inkIn(job.dg, st.off.canvas, st.tone); show(job, null); i++; t0 = null; } else show(job, st);
-        requestAnimationFrame(tick);
-      });
-    }
-    function heading(el) {
-      var h = el.previousElementSibling, rg = document.createRange(); rg.selectNodeContents(h);
-      var tw = rg.getBoundingClientRect().width, H = el.clientHeight, W = Math.min(el.clientWidth, Math.max(120, tw * 1.06));
-      var g = canvasFor(el, W, H), w = Math.max(7, Math.min(20, H * .52)), y = H * .52, seed = el.dataset.i * 17 + 3;
-      var P = [[w * .7, y + 1.5], [W * .3, y - 2.5], [W * .7, y + 1], [W - w * .4, y - 1.5]];
-      var pf = function (u) { return u < .05 ? .55 + u / .05 * .45 : u < .82 ? .86 + .08 * Math.sin(u * 7) : Math.max(.18, .9 - (u - .82) * 4.2); };
-      var entry = stroke([[w * 1.25, y - w * .35], [w * .9, y - w * .3], [w * .55, y], [w * .8, y + 1.5]], function (u) { return .45 + u * .4; }, { w: w, seed: seed, dur: 90, dry: 0 });
-      return { g: g, W: W, H: H, list: [entry, stroke(P, pf, { w: w, seed: seed + 1, dur: 520, dry: .95 })] };
-    }
-    function enso(el) {
-      var S = el.parentElement.offsetWidth + 18, g = canvasFor(el, S, S), c = S / 2, R = S / 2 - 9, a0 = -1.9, sw = 5.55, n = 4, out = [], k;
-      for (k = 0; k < n; k++) {
-        var t0 = a0 + sw * k / n, t1 = a0 + sw * (k + 1) / n, h = 4 / 3 * Math.tan((t1 - t0) / 4) * R, r0 = R * (1 + .025 * Math.sin(k * 1.7)), r1 = R * (1 + .025 * Math.sin((k + 1) * 1.7));
-        var p0 = [c + Math.cos(t0) * r0, c + Math.sin(t0) * r0], p3 = [c + Math.cos(t1) * r1, c + Math.sin(t1) * r1];
-        out.push(stroke([p0, [p0[0] - Math.sin(t0) * h, p0[1] + Math.cos(t0) * h], [p3[0] + Math.sin(t1) * h, p3[1] - Math.cos(t1) * h], p3], (function (i) {
-          return function (u) { var U = (i + u) / n; return U < .04 ? .6 + U / .04 * .4 : U < .7 ? .95 - U * .25 : Math.max(.1, .78 - (U - .7) * 2.2); };
-        })(k), { w: Math.max(4.5, S * .058), seed: 40 + k, dur: 260, dry: k === n - 1 ? 1.1 : .25 + k * .15 }));
-      }
-      return { g: g, W: S, H: S, list: out };
-    }
-    // Sumi-e bamboo, painted in the classic order: culm, nodes, branches, leaves.
-    function bamboo(el) {
-      var W = el.clientWidth, H = el.clientHeight, g = canvasFor(el, W, H), r = Z.rng(77), out = [], x = W * .5, y = H + 4, seg, k, nodes = [], tips = [];
-      var cw = Math.max(10, W * .085), lean = -.05, sc = Math.min(1, W / 190);
-      for (k = 0; k < 4; k++) {
-        seg = H * (.29 + k * .01) + r() * 6;
-        var y1 = y - seg, x1 = x + lean * seg;
-        out.push(stroke([[x, y - 2], [x + (x1 - x) * .33, y - seg * .33], [x + (x1 - x) * .66, y - seg * .66], [x1, y1 + 3]], function (u) { return u < .06 ? .8 + u * 3 : u > .94 ? .8 + (1 - u) * 3 : .9; }, { w: cw, seed: 100 + k, dur: 240, dry: .35, tone: .5 }));
-        nodes.push([x1, y1]); x = x1; y = y1 - 4;
-      }
-      nodes.forEach(function (n, i) {
-        out.push(stroke([[n[0] - cw * .55, n[1] + 1], [n[0] - cw * .2, n[1] - 1.5], [n[0] + cw * .2, n[1] + 1.5], [n[0] + cw * .6, n[1]]], function (u) { return u < .2 ? .5 + u * 2.5 : 1 - u * .5; }, { w: 3.2, seed: 200 + i, dur: 90, dry: .3 }));
-      });
-      [[0, -1, .9], [1, 1, 1.1], [1, -1, .8], [2, 1, .9]].forEach(function (s, i) {
-        var n = nodes[s[0]], a = -Math.PI / 2 + s[1] * (.75 + r() * .2), L = (40 + r() * 30) * s[2] * sc, tx = n[0] + Math.cos(a) * L, ty = n[1] + Math.sin(a) * L;
-        out.push(stroke([[n[0], n[1]], [n[0] + Math.cos(a) * L * .35, n[1] + Math.sin(a) * L * .35 - 4], [tx - Math.cos(a) * L * .25, ty - Math.sin(a) * L * .25], [tx, ty]], function (u) { return .7 - u * .35; }, { w: 2.6, seed: 300 + i, dur: 160, dry: .4, tone: .8 }));
-        tips.push([tx, ty, a]);
-      });
-      tips.forEach(function (t, i) {
-        var n = 3 + (i % 2), j, side = Math.cos(t[2]) > 0 ? 1 : -1;
-        for (j = 0; j < n; j++) {
-          var a = Math.PI / 2 - side * (.25 + j / (n - 1 || 1) * 1.05) + (r() - .5) * .25, L = (50 + r() * 34) * sc, ex = t[0] + Math.cos(a) * L, ey = t[1] + Math.sin(a) * L, bend = side * (6 + r() * 8);
-          out.push(stroke([[t[0], t[1]], [t[0] + Math.cos(a) * L * .3 - bend, t[1] + Math.sin(a) * L * .3], [t[0] + Math.cos(a) * L * .7 + bend, t[1] + Math.sin(a) * L * .7 + L * .12], [ex, ey]],
-            function (u) { return u < .22 ? .25 + u / .22 * .75 : Math.max(0, 1 - (u - .22) / .78 * 1.05); }, { w: 10.5 * sc, seed: 400 + i * 9 + j, dur: 170, dry: .2, tone: i === 3 ? .55 : .95 }));
-        }
-      });
-      return { g: g, W: W, H: H, list: out };
-    }
-    function add(el, build) {
-      var job = { el: el, build: build, id: 0 };
-      works.push(job);
-      seen(el, function () { job.id++; Object.assign(job, build(el)); play(job); }, '0px 0px -18% 0px');
-    }
-    function redo() {
-      works.forEach(function (j) {
-        if (!j.id) return;
-        j.id++; Object.assign(j, j.build(j.el)); prep(j); j.list.forEach(function (st) { finish(j, st); }); grain(j);
-      });
-    }
-    return function () {
-      document.querySelectorAll('.sumi').forEach(function (el, i) { el.dataset.i = i; add(el, heading); });
-      var pu = document.querySelector('.to-pond .puddle');
-      if (pu) { var e = document.createElement('span'); e.className = 'enso'; e.setAttribute('aria-hidden', 'true'); pu.appendChild(e); add(e, enso); }
-      var ft = document.querySelector('.site-footer');
-      if (ft) { var b = document.createElement('div'); b.className = 'take'; b.setAttribute('aria-hidden', 'true'); ft.appendChild(b); add(b, bamboo); }
-      var w = innerWidth, pend = 0;
-      function soon() { clearTimeout(pend); pend = setTimeout(redo, 120); }
-      addEventListener('resize', function () { if (innerWidth === w) return; w = innerWidth; soon(); });
-      new MutationObserver(soon).observe(root, { attributes: true, attributeFilter: ['data-break', 'class'] });
-      new MutationObserver(soon).observe(page, { attributes: true, attributeFilter: ['dir'] });
-      onTheme(redo);
-    };
-  })();
-
   colours();
-  B(); A(); I();
+  B(); A();
 })();
