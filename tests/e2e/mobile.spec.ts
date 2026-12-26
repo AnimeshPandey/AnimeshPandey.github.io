@@ -59,6 +59,24 @@ test('the bars thin out once the headline has gone, and come back with it', asyn
   await expect(dock).not.toHaveClass(/thin/);
 });
 
+test('on its side, the headline clears the bars and the text clears the notch', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'safe-area insets need CDP');
+  await page.setViewportSize({ width: 844, height: 390 });
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setSafeAreaInsetsOverride' as any, { insets: { top: 0, left: 47, right: 47, bottom: 21 } });
+  for (const path of ['/', '/es/', '/hi/']) {
+    await page.goto(path);
+    const got = await page.evaluate(() => {
+      const h = document.getElementById('h1')!.getBoundingClientRect(), dock = document.getElementById('dock')!.getBoundingClientRect();
+      const pads = [...document.querySelectorAll('.wrap, .say > div')].flatMap((e) => { const s = getComputedStyle(e); return [parseFloat(s.paddingLeft), parseFloat(s.paddingRight)]; });
+      return { below: Math.round(h.bottom - dock.top), left: Math.round(h.left), pad: Math.min(...pads) };
+    });
+    expect(got.below, `${path} headline under the bars`).toBeLessThanOrEqual(0);
+    expect(got.left, path).toBeGreaterThanOrEqual(47);
+    expect(got.pad, path).toBeGreaterThanOrEqual(47);
+  }
+});
+
 test.describe('Language switch', () => {
   const pick = (page: Page, lang: string) => page.locator(`.langs label:has(input[value=${lang}])`).click();
 

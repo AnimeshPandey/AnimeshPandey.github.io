@@ -375,8 +375,10 @@
   new IntersectionObserver(function (es) { dock.classList.toggle('thin', !es[es.length - 1].isIntersecting); }, { rootMargin: '-60px 0px 0px' }).observe(h1);
   new IntersectionObserver(function (es) { dock.classList.toggle('away', es[es.length - 1].isIntersecting); }, { rootMargin: '0px 0px -20% 0px' }).observe($('contactForm'));
 
-  var shape = function () { var w = h1.parentNode.clientWidth; return w < 448 ? 0 : w < 768 ? 1 : 2; }, last = shape();
-  new ResizeObserver(function () { if (shape() !== last) { last = shape(); if (kind !== 'real' || !fixed) { turn++; title(kind); } } }).observe(h1.parentNode);
+  var shape = function () { var w = h1.parentNode.clientWidth; return w < 448 ? 0 : w < 768 && !window.fit.short.matches ? 1 : 2; }, last = shape();
+  var reshape = function () { if (shape() !== last) { last = shape(); if (kind !== 'real' || !fixed) { turn++; title(kind); } } };
+  new ResizeObserver(reshape).observe(h1.parentNode);
+  window.fit.short.addEventListener('change', reshape);
 
   var start = new URLSearchParams(location.search).get('break');
   Promise.all([document.fonts.load('640 100px Anek'), window.AP_I18N.ready]).then(function () {
