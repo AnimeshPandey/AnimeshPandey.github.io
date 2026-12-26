@@ -14,8 +14,10 @@ var TTB = (function () {
       g.save(); g.translate(365, 770); g.scale(1, .07); g.fillStyle = q; g.fillRect(-330, -330, 660, 660); g.restore();
       if (o.photo) {
         // The photo's grays mapped through the theme's tones, clipped to the traced outline.
-        var c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }), im, p, i, v, M = [];
-        for (i = 0; i < 256; i++) M.push(o.tone(T[0] + i / 255 * (T[4] + .08 - T[0])));
+        var c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }), im, p, i, v, lo, hi, M = [];
+        // A gentle S-curve that reaches into the highlights, for the bronze's sheen.
+        for (i = 0, lo = T[0] - .03, hi = Math.min(.97, T[4] + .22); i < 256; i++) { v = i / 255; v += .5 * v * (1 - v) * (v - .35); M.push(o.tone(lo + v * (hi - lo))); }
+        x.imageSmoothingQuality = 'high';
         c.width = Math.max(1, Math.round(PH[2] * s * o.d)); c.height = Math.max(1, Math.round(PH[3] * s * o.d));
         x.drawImage(o.photo, 0, 0, c.width, c.height); im = x.getImageData(0, 0, c.width, c.height); p = im.data;
         for (i = 0; i < p.length; i += 4) { v = M[p[i]]; p[i] = v[0]; p[i + 1] = v[1]; p[i + 2] = v[2]; p[i + 3] = 255; }
