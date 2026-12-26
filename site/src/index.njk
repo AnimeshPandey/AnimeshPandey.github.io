@@ -77,9 +77,15 @@ isHome: true
   </div><svg class="grade" id="grade" aria-hidden="true"></svg></div>
 </section>
 
+<dialog id="code-sheet" class="sheet" aria-labelledby="code-h">
+  <div class="sheet-head">{% t "h2", "bars.codeTitle", 'id="code-h"' %}<button type="button" class="x" data-close {% ta "aria-label", "a11y.close" %}><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <pre id="code-lines" dir="ltr"></pre>
+  {% t "p", "bars.codeNote" %}
+</dialog>
+
 <div class="dock" id="dock" dir="ltr" role="region" {% ta "aria-label", "bars.label" %}>
   <div class="say"><div>
-    <p><output id="out">{% t "span", "bars.cut" %}</output> {% t "a", "bars.why", 'id="why" hidden' %}</p>
+    <p><output id="out">{% t "span", "bars.cut" %}</output> {% t "a", "bars.why", 'id="why" hidden' %} {% t "button", "bars.code", 'type="button" class="code" id="code" data-dialog="code-sheet" aria-haspopup="dialog" hidden' %}</p>
     <button type="button" class="sw" id="sw" role="switch" aria-checked="true">{% t "span", "bars.fixes" %}<i aria-hidden="true"></i></button>
   </div></div>
   <div class="keys" id="keys">

@@ -376,6 +376,7 @@ header.piece .title { font-size: clamp(1.75rem, 15cqi, 6.5rem); }
 .thin:not(.on) .say > div { visibility: hidden; }
 .say p { flex: 1 1 8rem; padding-block: .5rem; font-weight: 600; line-height: 1.15; text-wrap: balance; }
 .say a { font-weight: 400; }
+.say .code { margin-block: -.75rem; padding: .75rem 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 400; text-decoration: underline; cursor: pointer; }
 .say :focus-visible { outline-color: var(--bg); outline-offset: -2px; }
 .sw { display: flex; flex: none; align-items: center; gap: .5rem; min-height: 3rem; padding: 0; border: 0; background: none; font-weight: 600; white-space: nowrap; }
 .sw i { position: relative; width: 46px; height: 26px; border-radius: 13px; background: var(--bg); transition: background-color .2s; }
@@ -417,6 +418,8 @@ header.piece .title { font-size: clamp(1.75rem, 15cqi, 6.5rem); }
 .sheet::backdrop { background: color-mix(in srgb, var(--bg) 70%, transparent); }
 .sheet-head { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
 .sheet-head h2 { margin: 0 auto 0 0; font-size: 1.75rem; }
+.sheet pre { margin: 0 0 1rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; }
+.sheet pre + p { font-size: .875rem; }
 .x { flex: none; width: 2.75rem; height: 2.75rem; border: 0; background: none; padding: .75rem; }
 .x svg { display: block; width: 100%; height: 100%; }
 .sheet-wide { width: min(64rem, 100% - 2rem); height: 88dvh; }

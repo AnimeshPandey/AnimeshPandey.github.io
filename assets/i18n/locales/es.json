@@ -327,6 +327,9 @@
     "empty": "Vacío",
     "fixes": "Mis arreglos",
     "why": "¿Por qué?",
+    "code": "Ver el código",
+    "codeTitle": "Las líneas que lo sostienen",
+    "codeNote": "Leídas ahora mismo de la hoja de estilos de esta página.",
     "width": "Ancho de la página",
     "cut": "Corta esta página a otra talla"
   },
