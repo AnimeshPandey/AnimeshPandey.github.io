@@ -319,7 +319,6 @@ summary::-webkit-details-marker { display: none; }
 :is(.tc, .keys, .grade, .fan, .cut-end) > :nth-child(6) { --c: var(--rows); --k: var(--rows-i); --p: var(--rows-p, none); }
 :is(.tc, .keys, .grade, .fan, .cut-end) > :nth-child(7) { --c: var(--slow); --k: var(--slow-i); --p: var(--slow-p, none); }
 :is(.tc, .keys, .grade, .fan, .cut-end) > :nth-child(8) { --c: var(--empty); --k: var(--empty-i); }
-.end { position: fixed; inset: 0; z-index: -1; }
 
 /* The pattern piece: its seam is cut 1, and each other state's cut line fans from its corner. */
 .piece { --fan: 44px; --s: 3; --gap: 3; position: relative; margin: .25rem 0 calc(var(--fan) + .5rem); margin-inline-end: var(--fan); }
@@ -762,7 +761,7 @@ html.js body:has(.desk-bar) #page { padding-bottom: 14rem; }
 @media print {
   :root { --bg: Canvas; --ink: CanvasText; }
   #page { margin: 0; background: none; }
-  .skip-link, .dock, .grip, .end, .cut-end, .own, .acts, .to-pond, .form, .bar nav, .site-footer, .btn, .flip-btn, .face.back, .marks-cap, .more, .role summary, #live { display: none !important; }
+  .skip-link, .dock, .grip, .cut-end, .own, .acts, .to-pond, .form, .bar nav, .site-footer, .btn, .flip-btn, .face.back, .marks-cap, .more, .role summary, #live { display: none !important; }
   .fit { margin-bottom: 2rem; }
   .bars i, .marks i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   details::details-content { content-visibility: visible; block-size: auto; }
