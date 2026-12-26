@@ -84,6 +84,7 @@ test.describe('Language switch', () => {
       expect(html).toContain(`rel="canonical" href="https://anmshpndy.com/${loc}/"`);
       expect(html).toContain('hreflang="x-default" href="https://anmshpndy.com/"');
       expect(html).toMatch(new RegExp(`<input[^>]*value="${loc}"[^>]*checked|<input checked[^>]*value="${loc}"`));
+      expect(html.includes('href="/assets/fonts/anek-devanagari.woff2" as="font"')).toBe(loc === 'hi');
     }
   });
 

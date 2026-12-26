@@ -25,6 +25,11 @@ Everything readable is in the HTML. Without JavaScript the page still reads, fol
 | `contact.js` | home | Web3Forms, with the draft kept until the tab closes |
 | `constellation.js` | on request | The skills globe |
 | `koi.js` | home, when the pond nears the screen; 404, after `load` | The koi pond on a canvas; three koi behind the 404 text |
+| `koi-water.js` | home, once the pond plays in a colour theme with WebGL2 | The GPU water: waves that bend the pond floor and the koi |
+| `zen.js` | home, when the browser is idle | Leaf shade on the pond and the Tian Tan Buddha band (`tiantan.webp`) |
+| `eggs.js` | on request, from the `?` list or a typed word | The site-wide easter eggs: x-ray, Casey, print and the rest |
+| `review.js` | /review-desk/ | The code review desk |
+| `sw-migrate.js` | every page | Clears old service-worker caches and workers once |
 | `hairline/kernel.js`, `hairline/drawers.js` | 404 | The drawer catalogue: the Hairline kernel (MIT, unchanged) and the figure |
 
 They are separate files with no imports. What they share is on `window`: `AP_I18N`, `applyTheme`, `flood`, `tintBar`, `toast`, `fit`, `fitInto`, `breakAudit`, `openConstellation`, `koiPond`, and on the 404 `HL` and `hairline`. Events on `document` carry the rest: `beforelocale`, `localechange` and `barkey`.
