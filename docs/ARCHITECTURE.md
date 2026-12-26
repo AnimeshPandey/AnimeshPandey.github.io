@@ -27,7 +27,7 @@ Everything readable is in the HTML. Without JavaScript the page still reads, fol
 | `koi.js` | home, when the pond nears the screen; 404, after `load` | The koi pond on a canvas; three koi behind the 404 text |
 | `koi-water.js` | home, once the pond plays in a colour theme with WebGL2 | The GPU water: waves that bend the pond floor and the koi |
 | `zen.js` | home, when the browser is idle | Leaf shade on the pond and the Tian Tan Buddha band |
-| `buddha.js` | home, when the rest band nears the screen | The Buddha figure, drawn for `zen.js` |
+| `buddha.js` | home, when the rest band nears the screen | The Buddha figure for `zen.js`, traced from a CC BY-SA 4.0 photograph (the file is CC BY-SA 4.0) |
 | `eggs.js` | on request, from the `?` list or a typed word | The site-wide easter eggs: x-ray, Casey, print and the rest |
 | `review.js` | /review-desk/ | The code review desk |
 | `sw-migrate.js` | every page | Clears old service-worker caches and workers once |
