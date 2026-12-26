@@ -45,6 +45,17 @@ test.describe('Portfolio home', () => {
     await expect.poll(() => page.locator('h1').evaluate((h) => Math.round(Math.max(...[...h.children].map((s) => s.getBoundingClientRect().right))))).toBeLessThanOrEqual(305);
     await page.goto('/how-well-do-you-know-this');
     await expect(page).toHaveURL(/\/how-well-do-you-know-this\/$/);
+    for (const p of ['/labs/index.html', '/designs/index.html', '/CONTRIBUTING.html', '/104-desktop-shells-and-long-lived-clients/index.html']) {
+      await page.goto(p);
+      await expect(page).toHaveURL(new RegExp(`/frontend-design-mastery${p.replace(/\./g, '\\.')}$`));
+    }
+  });
+
+  test('local runs never load the analytics beacon', async ({ page }) => {
+    const beacon: string[] = [];
+    page.on('request', (r) => { if (r.url().includes('cloudflareinsights')) beacon.push(r.url()); });
+    for (const p of ['/', '/this-route-does-not-exist-xyz']) await page.goto(p, { waitUntil: 'load' });
+    expect(beacon).toEqual([]);
   });
 
   test('the missing page draws a catalogue whose drawers come out empty', async ({ page }) => {
