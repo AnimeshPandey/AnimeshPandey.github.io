@@ -63,8 +63,8 @@
     },
     "lifesight": {
       "role": "Senior Software Engineer",
-      "desc": "Frontend for a data-heavy analytics product, on both its older React and Redux app and the Vite and TanStack rewrite. I build the screens where people set up jobs that run for minutes and read what comes back: multi-step setup, progress that tells the truth and recovers when a job fails, data imports and printable reports. I also look after the app's health: build budgets that stop a slow page from shipping, and an error framework that keeps people signed in when a server call fails.",
-      "outcome": "Made a large React app faster to ship and steadier to use: checks in under 8 minutes instead of 26, and worst phone-page layout shift down from 0.136 to 0.004."
+      "desc": "I am part of the team building a new AI-native, analytics-heavy platform, and also work on the React and Redux app before it. I work on planning, attribution and data screens, shared UI layers, browser-side data collection and some Java APIs, along with speed and error handling.",
+      "outcome": "Helped make a large React app faster to ship and steadier to use: checks in about 8 minutes instead of 25, and worst phone-page layout shift down from 0.136 to 0.004."
     },
     "tekion": {
       "role": "Software Engineer",
@@ -246,52 +246,58 @@
   },
   "projects": {
     "ci": {
-      "desc": "Checks on every pull request had a 26-minute median, and nobody had measured why. I timed each step: browser layout tests took 45% of the run, the typecheck ran twice, and the lint cache never hit on a fresh checkout. Layout tests moved to a nightly run, the second typecheck went, and the cache now matches files by content."
+      "desc": "I worked on the pull request pipeline: browser layout tests run on a nightly schedule, each check runs once, and the cache is keyed on file content."
     },
     "bundle": {
-      "desc": "The entry bundle has a 400 kB budget. It broke three times in six months, and each time the bundle analyzer led back to imports routed through barrel files; one import line had added 135 kB. One fix took the bundle from 540 to 287 kB. Each of 61 routes now has its own budget, and the build fails when one is crossed."
+      "desc": "I worked on what loads before the first screen: imports that bring in only what a page needs, a size budget for each route, and a build that enforces it."
     },
     "cls": {
-      "desc": "On a phone with a slow connection, the worst page scored 0.136 for layout shift, past Google's 0.1 limit for \"good\". Placeholders now take the size of what replaces them, cards wait for their data before drawing (for five seconds at most), and headers that arrive late stay hidden until they are ready. I measured 16 pages before and after."
+      "desc": "I worked on layout stability on phones: placeholders take the size of what replaces them, cards draw once their data arrives, and late headers appear when they are ready."
     },
     "session": {
-      "desc": "Any failed token refresh used to count as an expired session, so a brief server error signed people out. The app now tells an invalid token (401) apart from a failed call (5XX, timeout, offline), retries its start-up requests twice on server errors, and gives each essential API a recovery screen. A link to a deleted record makes one request and opens the default view."
+      "title": "Sessions and recovery",
+      "metric": "Clear states when a service is unavailable",
+      "desc": "I worked on how the app handles sign-in and start-up calls: telling an expired session apart from an unavailable service, retrying where it helps and offering a recovery screen."
     },
     "errors": {
-      "desc": "In the older Redux-saga app I built an error framework with five parts. The error boundary went into 141 places, while retries, classification, breadcrumbs and an API-to-component map were never called. In the TanStack rewrite I kept the boundary and moved the rest to where errors happen: typed errors from one API client, retries in the query client, and one logging path that 138 files use."
+      "title": "Error handling",
+      "metric": "One path for errors",
+      "desc": "I worked on shared error handling: typed errors from one API client, retries in the query layer, error boundaries and consistent logging."
     },
     "blocks": {
-      "desc": "Tables, forms and date inputs had each been built several ways. I wrote one config-driven table on TanStack Table and Virtual, a form builder driven by config and Zod, and merged four date pickers into one, which also exposed a locale bug in its label. One table that had grown to 900 rows and 44,000 pixels now renders only what is on screen."
+      "title": "Shared building blocks",
+      "metric": "Tables, forms and dates from one place",
+      "desc": "I worked on shared tables, config-driven forms and date inputs with TanStack Table, TanStack Virtual and Zod, so new screens start from the same parts."
     },
     "jobs": {
-      "title": "Honest progress for long jobs",
-      "metric": "Never 100% early; asks before dropping edits",
-      "desc": "An optimisation run takes seconds to minutes, and the server only reports \"running\" or \"done\". I estimate the duration from a table of past runs and draw a curve that slows as it goes, stopping at 92% until the server confirms. Values that arrive late get their own small loaders. Saved scenarios reopen with their results, and the app asks before it drops unsaved edits."
+      "title": "Progress for long jobs",
+      "metric": "Progress people can follow",
+      "desc": "Some runs take a while. I worked on the screens around them: an estimated progress curve, small loaders for values that arrive later, saved scenarios that reopen with their results and a prompt before unsaved edits are dropped."
     },
     "firstload": {
-      "title": "Signed-in pages paint sooner",
-      "metric": "LCP 1.1 to 1.6 s sooner on 4 routes, 41 to 57 fewer requests",
-      "desc": "Every page waited for a 77 kB provider that most screens never used, and pulled in about a hundred small script files. I deferred the provider until after first paint, folded chunks under 10 kB into their neighbours, and started requests that did not depend on each other at the same time."
+      "title": "Faster first paint on signed-in pages",
+      "metric": "Less work before the first screen",
+      "desc": "I worked on what loads before a signed-in page paints: deferring what a screen does not need yet, grouping small script files and starting independent requests together."
     },
     "honest": {
-      "title": "Screens that say what failed",
-      "metric": "Errors no longer pass as empty data",
-      "desc": "I made each request on a screen fail in turn (server error, not found, no access, offline) and wrote down what a person would see. Some failures looked like empty data, a form reported success after a timer with no server behind it, and a blocked browser dialog left a button doing nothing. Screens now check for loading, error, filtered and empty states in that order, and offer a retry."
+      "title": "Loading, empty and error states",
+      "metric": "Each state has its own screen",
+      "desc": "I worked on consistent loading, error, filtered and empty states, with a retry where it helps, and tests that cover each one."
     },
     "deploys": {
       "title": "Tabs that notice a release",
       "metric": "No hard refresh needed",
-      "desc": "After a release, tabs left open kept running old code and asked for files that no longer existed. The app now checks for a new build every five minutes and whenever the window regains focus, offers a reload in a toast, and recovers once by itself if a code chunk fails to load."
+      "desc": "Long-lived tabs check for a new build, offer a reload and recover if a code chunk does not load."
     },
     "graph": {
       "title": "A cause-and-effect graph, left to right",
-      "metric": "Arrows run one way, arrangements remembered",
-      "desc": "The first layout put cards in three fixed columns, so long chains piled into one column and arrows ran backwards. I replaced it with longest-path layering: inputs on the left, outcomes on the right, and each step one column after its latest cause. Fourteen graph shapes have test fixtures, and a person's own arrangement is saved per graph and reset with one button."
+      "metric": "Arrangements remembered",
+      "desc": "I worked on the layout of a cause-and-effect graph: inputs on the left, outcomes on the right, tests for the graph shapes and saved arrangements."
     },
     "report": {
       "title": "A data-import and reporting module",
-      "metric": "Own data in, print view in 5 kB",
-      "desc": "I built one module from its first screen to a printable result. People set up an analysis, bring their own data from CSV files or their Amazon S3 and Google Cloud Storage buckets, follow results day by day, and print the finished report. The print view is a 5 kB chunk loaded on demand, with no PDF service behind it."
+      "metric": "Own data in, printable report out",
+      "desc": "I built screens where people set up an analysis, bring their own data from CSV files or cloud storage, follow the results and print a report."
     },
     "microfrontend": {
       "title": "Microfrontends on Module Federation",
@@ -366,8 +372,8 @@
   "results": {
     "ci": {
       "title": "Pull request checks",
-      "before": "26 min",
-      "after": "under 8 min",
+      "before": "25 min",
+      "after": "about 8 min",
       "replay": "Replay both runs, 300 times faster"
     },
     "bundle": {
@@ -380,22 +386,6 @@
       "title": "Layout shift, worst phone page",
       "before": "0.136",
       "after": "0.004"
-    },
-    "session": {
-      "title": "Wait after a deleted link",
-      "before": "26 s",
-      "after": "6.6 s",
-      "replay": "Replay both waits, 5 times faster"
-    },
-    "errors": {
-      "title": "Code that handles errors",
-      "before": "6,500 lines",
-      "after": "2,100 lines"
-    },
-    "blocks": {
-      "title": "Date pickers to maintain",
-      "before": "4",
-      "after": "1"
     }
   },
   "open": {

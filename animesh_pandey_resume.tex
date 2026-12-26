@@ -62,7 +62,7 @@ Proven track record of shipping customer-facing platforms serving \textbf{50k+ d
 \section*{Highlights}
 \begin{itemize}
   \item Delivered scalable frontend platform systems powering enterprise SaaS products and customer workflows for \textbf{50k+ daily active users}.
-  \item Cut the checks on every merge from a \textbf{26-minute median to under 8 minutes}, and layout shift on the worst phone page from \textbf{0.136 to 0.004}, on a large analytics SaaS app.
+  \item Cut the checks on every merge from about \textbf{25 to 8 minutes}, and layout shift on the worst phone page from \textbf{0.136 to 0.004} in lab tests, on an analytics-heavy platform.
   \item Built reusable design systems, \textbf{Storybook}-documented component libraries, and frontend standards, reducing duplicate code by \textbf{25\%} and improving delivery velocity across multiple squads.
   \item Introduced \textbf{AI-driven engineering workflows} (agentic AI, LLM-assisted tooling) that reduced repetitive developer effort by \textbf{30\%}, freeing engineers for higher-leverage product work.
 \end{itemize}
@@ -74,7 +74,7 @@ Proven track record of shipping customer-facing platforms serving \textbf{50k+ d
 \textbf{Testing:} Jest, Vitest, React Testing Library, Playwright, Cypress, Mock Service Worker (MSW), axe-core, Unit / Integration / End-to-End (E2E) Testing \\
 \textbf{Build \& Tooling:} Vite, Webpack, Eleventy, GitHub Actions, CI/CD, Git, Docker, knip, Agile, Scrum \\
 \textbf{Analytics \& Data Visualization:} REST APIs, Highcharts, Leaflet, D3.js, Reporting Dashboards, A/B Testing, Multi-Touch Attribution (MTA) \\
-\textbf{Backend \& Cloud:} Node.js, Express, Microservices, Cloudflare Workers, AWS, Azure \\
+\textbf{Backend \& Cloud:} Java, Spring Boot, Google Cloud Spanner, Node.js, Express, Microservices, Cloudflare Workers, AWS, Azure \\
 \textbf{AI \& Automation:} Agentic AI, LLM Streaming UIs (Server-Sent Events), CopilotKit, OpenAI API, LangChain, Claude Code, GitHub Copilot, LLM-powered Developer Tooling \\
 \textbf{Languages:} JavaScript, TypeScript, Python, Java
 
@@ -84,12 +84,14 @@ Proven track record of shipping customer-facing platforms serving \textbf{50k+ d
 \companyfirst{Lifesight, Bangalore}
 \role{Senior Software Engineer}{Dec 2025 -- Present}
 \begin{itemize}
-  \item Frontend for a data-heavy \textbf{analytics SaaS} product, on its older \textbf{React} and \textbf{Redux-saga} app and the rewrite on \textbf{Vite}, \textbf{TanStack Router/Query} and \textbf{Zustand}.
-  \item Built the screens for \textbf{jobs that run for minutes}: a multi-step setup wizard, progress that tells the truth and recovers when a run fails, saved scenarios that reopen with their own results, and a warning before unsaved edits are lost.
-  \item Built a \textbf{data-import and reporting module} end to end: imports from CSV, Amazon S3 and Google Cloud Storage, daily results and a printable report; plus a \textbf{virtualised table} for large breakdowns and an interactive graph view.
-  \item Led \textbf{frontend platform health}: checks on every change from a \textbf{26-minute median to under 8}, so each change lands about 18 minutes sooner; the entry bundle from 540 back to \textbf{287 kB}, under a 400 kB budget, with budgets on 61 routes; layout shift on the worst phone page from \textbf{0.136 to 0.004}; unused code removed with \textbf{knip}.
-  \item Built a \textbf{context-aware error framework} in both apps: a failing essential API shows a recovery screen instead of signing people out, bad data is caught where it enters, and every report carries what is needed to reproduce the bug; in the older app also route guards, workspace switching and \textbf{PostHog} product analytics.
-  \item Wrote tests with \textbf{Vitest}, \textbf{React Testing Library}, \textbf{Mock Service Worker} and \textbf{Playwright}.
+  \item Part of the team building a new \textbf{AI-native, analytics-heavy platform} with \textbf{React}, \textbf{TypeScript}, \textbf{Vite}, \textbf{TanStack Router/Query} and \textbf{Zustand}; also work on the older \textbf{React} and \textbf{Redux-saga} app.
+  \item Work on planning, attribution and data import screens: long-running simulations, saved scenarios, CSV and cloud imports, large \textbf{virtualised tables} and printable reports.
+  \item Contribute to shared table, form and \textbf{error handling} layers, and to product analytics.
+  \item Worked on browser-side \textbf{data collection} for web and e-commerce, with visitor consent and privacy controls.
+  \item Work with \textbf{Java} and \textbf{Spring Boot} APIs on \textbf{Cloud Spanner} behind those screens.
+  \item Improved speed and delivery: checks on each change from about \textbf{25 to 8 minutes}, the entry bundle from 540 to \textbf{287 kB}, and layout shift on the worst phone page from \textbf{0.136 to 0.004} in lab tests.
+  \item On the older app, worked on configuration-driven screens, error recovery and automated tests.
+  \item Tests with \textbf{Vitest}, \textbf{React Testing Library}, \textbf{Mock Service Worker} and \textbf{Playwright}.
 \end{itemize}
 
 \company{Tekion, Bangalore}
@@ -128,8 +130,14 @@ Proven track record of shipping customer-facing platforms serving \textbf{50k+ d
 \section*{Projects}
 \role{The Frontend Casebook (frontendcasebook.com)}{May 2026 -- Present}
 \begin{itemize}
-  \item Interactive library of production frontend bugs: each case is a short scroll story with a live broken demo, the fix, and the principle, written at junior, mid, and staff depth; 229 cases planned, 31 live.
+  \item Interactive library of production frontend bugs: each case is a short scroll story with a live broken demo, the fix, and the principle, written at junior, mid, and staff depth; \textbf{235 cases} live.
   \item Built with \textbf{Eleventy} and vanilla \textbf{JavaScript}; \textbf{axe-core} accessibility checks across 6 themes and \textbf{Playwright} end-to-end tests in CI; JSON-LD structured data, llms.txt, and Markdown versions for search engines and AI agents.
+\end{itemize}
+
+\rolenext{Open source tools and an open book}{}
+\begin{itemize}
+  \item \textbf{Seven npm packages} under \texttt{@frontendcasebook} (lint rules, layout, truncation and browser-support checks, report explainers, pull request screenshots) and \textbf{Claude Code plugins} that catch those bugs early.
+  \item \href{https://anmshpndy.com/frontend-design-mastery/}{Frontend Design Mastery}: an open book on frontend system design, 143 chapters of runnable code.
 \end{itemize}
 
 % ===== Education =====
