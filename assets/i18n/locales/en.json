@@ -399,7 +399,7 @@
     "cover": "Back to the cover",
     "all": "Read it online",
     "toolsTitle": "Open source tools",
-    "tools": "tools that catch the faults the cases cover: three npm packages under MIT with no runtime dependencies, and three Claude Code plugins. Every finding links its case.",
+    "tools": "tools that catch the faults the cases cover: seven npm packages under MIT with no runtime dependencies, and Claude Code plugins, seven of them in Claude's plugin directory. Every finding links its case.",
     "tool": {
       "lint": "ESLint and Stylelint rules for the faults the cases cover, with a CLI and PR annotations.",
       "explain": "Explains Lighthouse JSON, axe results, HAR files, headers, bundle stats, Chrome traces and logs, and fails a build when mocks or devtools reach production.",

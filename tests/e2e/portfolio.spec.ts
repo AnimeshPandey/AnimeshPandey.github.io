@@ -265,6 +265,7 @@ test.describe('Portfolio home', () => {
     await koi.scrollIntoViewIfNeeded();
     await expect(btn).toHaveClass(/ready/);
     await expect(btn).toHaveText('Play');
+    await expect.poll(() => koi.evaluate((c: HTMLCanvasElement) => c.width)).not.toBe(300);
     const held = await koi.evaluate((c: HTMLCanvasElement) => c.toDataURL());
     await page.waitForTimeout(300);
     expect(await koi.evaluate((c: HTMLCanvasElement) => c.toDataURL())).toBe(held);
