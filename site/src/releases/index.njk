@@ -1,0 +1,25 @@
+---
+layout: layouts/article.njk
+permalink: /releases/index.html
+title: 'Release notes'
+titleHtml: 'Release notes'
+description: 'What was merged into this site, the Frontend Casebook and my other public projects, newest first.'
+noindex: true
+eleventyExcludeFromCollections: true
+---
+<div class="releases" data-releases>
+  <p class="lead">Changes merged into this site, the Casebook and my other public projects, newest first, read from GitHub as you open this page. Merged is not the same as live: a change whose deploy failed still shows.</p>
+  <p><label for="releases-project">Project</label> <select id="releases-project" data-project><option value="">All projects</option></select></p>
+  <p role="status" data-status></p>
+  <div data-list></div>
+  <p><button type="button" class="btn line" data-more hidden>Show older</button></p>
+  <noscript><p>This list needs JavaScript. The same changes are on <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/pulls?q=is%3Apr+is%3Amerged">GitHub</a>.</p></noscript>
+</div>
+<style>
+  .releases { overflow-wrap: anywhere; }
+  .releases select { max-width: 100%; min-height: 2.75rem; font: inherit; color: inherit; background: var(--bg); }
+  .releases li { margin-block: .5rem; }
+  .releases h2 { font-size: 1.75rem; margin-top: 2.5rem; }
+  .releases h3 { font-size: 1.2rem; }
+</style>
+<script type="module" src="/assets/releases.js"></script>

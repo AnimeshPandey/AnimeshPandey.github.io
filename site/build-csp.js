@@ -6,7 +6,7 @@ const POLICY = [
   "default-src 'self'",
   "script-src 'self' https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
-  "connect-src 'self' https://api.web3forms.com https://frontendcasebook.com https://cloudflareinsights.com",
+  "connect-src 'self' https://api.web3forms.com https://api.github.com https://frontendcasebook.com https://cloudflareinsights.com",
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'self'",
