@@ -12,7 +12,8 @@ eleventyExcludeFromCollections: true
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The Frontend Casebook has moved</title>
+<title>Moved: frontendcasebook.com/{{ target }}</title>
+<meta name="description" content="This page of the Frontend Casebook is now at {{ url }}.">
 <link rel="canonical" href="{{ url }}">
 <meta http-equiv="refresh" content="0; url={{ url }}">
 <script>location.replace({{ url | dump | safe }} + location.search + location.hash);</script>
