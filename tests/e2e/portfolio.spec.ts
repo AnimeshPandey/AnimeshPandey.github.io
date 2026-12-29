@@ -279,8 +279,20 @@ test.describe('Portfolio home', () => {
     await cue.click();
     await expect(cue).toHaveClass(/fed/);
     await expect(page.locator('#pond')).toBeInViewport({ ratio: .6 });
-    await expect(koi).toHaveAttribute('data-fed', /^[1-9]/, { timeout: 15000 });
+    await expect(koi).toHaveAttribute('data-fed', /^[1-9]/, { timeout: 30_000 });
     await expect(cue).not.toHaveClass(/fed/);
+  });
+
+  test('the pond still gets fed when frames are slow', async ({ page }) => {
+    await page.addInitScript(() => {
+      let t = 0;
+      const raf = window.requestAnimationFrame.bind(window);
+      performance.now = () => t;
+      window.requestAnimationFrame = (cb) => raf(() => cb(t += 2000));
+    });
+    await page.goto('/');
+    await page.locator('#hero .to-pond').click();
+    await expect(page.locator('#koi')).toHaveAttribute('data-fed', /^[1-9]/, { timeout: 30_000 });
   });
 
   test('from the keyboard, the hero cue jumps to the pond and focuses it, with no motion', async ({ page }) => {

@@ -163,6 +163,12 @@
     "moreCases": "más",
     "bookChapter": "libro, capítulo"
   },
+  "news": {
+    "label": "Novedades",
+    "since": "novedades desde tu última visita",
+    "first": "Recién publicado",
+    "dismiss": "Cerrar"
+  },
   "footer": {
     "copyEmail": "Copiar correo",
     "copied": "Copiado",
@@ -176,6 +182,7 @@
     "paw": "Llama a Casey",
     "printed": "¿Imprimiste una web? Hablemos.",
     "role": "Ingeniero frontend sénior en Bangalore, India.",
+    "releases": "Notas de versión",
     "redesign": "Antes y después del rediseño de 2026",
     "build": "Compilación",
     "deployed": "publicada",

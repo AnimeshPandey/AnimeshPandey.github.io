@@ -163,6 +163,12 @@
     "moreCases": "more",
     "bookChapter": "book, chapter"
   },
+  "news": {
+    "label": "What is new",
+    "since": "new since you last looked",
+    "first": "Just shipped",
+    "dismiss": "Dismiss"
+  },
   "footer": {
     "copyEmail": "Copy email",
     "copied": "Copied",
@@ -176,6 +182,7 @@
     "paw": "Call Casey",
     "printed": "Printed a website? Let's talk.",
     "role": "Senior Frontend Engineer in Bangalore, India.",
+    "releases": "Release notes",
     "redesign": "Before and after the 2026 redesign",
     "build": "Build",
     "deployed": "deployed",
