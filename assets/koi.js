@@ -1213,8 +1213,10 @@
     // 120 Hz screens get 60 frames a second; the pond looks the same at half the work.
     if (now - last < 12) { raf = requestAnimationFrame(frame); return; }
     raf = 0;
-    var dt = Math.min(.05, (now - last) / 1000 || 0);
+    var gap = now - last || 0, dt = Math.min(.05, gap / 1000);
     last = now;
+    // Food ages on the fish's clock, so slow devices still feed.
+    if (gap > 50) food.forEach(function (p) { p.t += gap - 50; });
     ema += (dt - ema) * .05;
     // Long frames: first fewer pixels, then fewer fish.
     if (ema > .028) { if (++slow > 90) { slow = 0; if (wet()) wv.off = 1; else if (PX > 1e6) { PX /= 2; size(); } else if (fish.length > 4) { fish.pop(); fry.length = Math.max(0, fry.length - 4); weed.length = weed.length * .7 | 0; } } } else slow = 0;
