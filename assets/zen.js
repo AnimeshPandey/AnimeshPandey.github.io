@@ -318,16 +318,31 @@
   /* B · Leaf shadow: bamboo leans over the pond; a breeze stirs it when you scroll, then it settles. */
   var B = (function () {
     var L = [], W = 0, H = 0, S = .5, box, br = [], wind = 0, sy = scrollY, last = 0, raf = 0, K = {};
+    var SPRIGS = [[3, 32, 122, 80], [131, 14, 122, 116], [259, 17, 122, 109], [3, 165, 122, 102], [131, 174, 122, 83], [259, 173, 122, 86]];
+    var fc = matchMedia('(forced-colors: active)'), pr = matchMedia('print');
+    var bm = null, bok = false, bcache = [null, null];
+    function tintMask(depth) {
+      if (!bok) return null;
+      if (bcache[depth]) return bcache[depth];
+      var c = document.createElement('canvas'), g = c.getContext('2d');
+      c.width = bm.naturalWidth; c.height = bm.naturalHeight;
+      g.drawImage(bm, 0, 0);
+      g.globalCompositeOperation = 'source-in';
+      g.fillStyle = Z.css(K.sh, K.a[depth]);
+      g.fillRect(0, 0, c.width, c.height);
+      return bcache[depth] = c;
+    }
     function tones() {
       K.sh = C.lit ? Z.mix(C.i, [24, 40, 64], .35) : Z.mix(C.g, [0, 0, 0], .6);
       K.a = C.lit ? [.17, .1] : [.1, .07];
+      bcache = [null, null];
       root.classList.toggle('kb-off', C.plain);
     }
     function leaf(r, len) { return { len: len, w: len * (.12 + r() * .04), ph: r() * TAU, f: 1.4 + r() * 1.6 }; }
     function fan(r, k) {
       var n = 3 + (r() * 4 | 0), lv = [], j, sc = W < 700 ? .72 : 1;
       for (j = 0; j < n; j++) { var l = leaf(r, (40 + r() * 38) * sc); l.a = (j / (n - 1 || 1) - .5) * (1.3 + r() * .5) + (r() - .5) * .2; lv.push(l); }
-      return { len: (16 + r() * 34) * sc * k, a: (r() < .5 ? -1 : 1) * (.5 + r() * .5), leaves: lv };
+      return { len: (16 + r() * 34) * sc * k, a: (r() < .5 ? -1 : 1) * (.5 + r() * .5), leaves: lv, sp: (r() * SPRIGS.length) | 0, sc: (.78 + r() * .42) * sc, flip: r() < .5 ? -1 : 1, ph: r() * TAU, f: 1.4 + r() * 1.2 };
     }
     function grow() {
       var r = Z.rng(11), n, k, b, base = Math.max(W, H * .9);
@@ -349,8 +364,9 @@
       g.quadraticCurveTo(f[0], f[1], (f[0] + h[0]) / 2, (f[1] + h[1]) / 2); g.quadraticCurveTo(h[0], h[1], a[0], a[1]);
     }
     function draw(t) {
+      var useSprigs = !!(bok && !C.plain && !fc.matches && !pr.matches);
       L.forEach(function (c, depth) {
-        var g = c.getContext('2d');
+        var g = c.getContext('2d'), stamps = [], sheet = useSprigs ? tintMask(depth) : null;
         g.setTransform(S, 0, 0, S, 0, 0); g.clearRect(0, 0, W, H);
         g.fillStyle = Z.css(K.sh, K.a[depth]);
         g.beginPath();
@@ -367,13 +383,28 @@
             if (!tg) return;
             var ta = a + tg.a + sway * 1.5, tx = x + Math.cos(ta) * tg.len, ty = y + Math.sin(ta) * tg.len;
             g.moveTo(x, y); g.lineTo(tx, ty); g.lineTo(tx + .9, ty + .9); g.lineTo(x + 1.2, y + 1.2); g.closePath();
-            tg.leaves.forEach(function (l) {
-              var la = ta + l.a + Math.sin(t * l.f + l.ph) * wind * .22;
-              leafPath(g, tx, ty, la + (Math.PI / 2 - la) * .32, l);
-            });
+            if (sheet) {
+              stamps.push([tx, ty, ta + Math.sin(t * tg.f + tg.ph) * wind * .18, tg]);
+            } else {
+              tg.leaves.forEach(function (l) {
+                var la = ta + l.a + Math.sin(t * l.f + l.ph) * wind * .22;
+                leafPath(g, tx, ty, la + (Math.PI / 2 - la) * .32, l);
+              });
+            }
           });
         });
         g.fill();
+        if (sheet && stamps.length) {
+          stamps.forEach(function (s) {
+            var r = SPRIGS[s[3].sp], dw = r[2] * s[3].sc, dh = r[3] * s[3].sc;
+            g.save();
+            g.translate(s[0], s[1]);
+            g.rotate(s[2] + (Math.PI / 2 - s[2]) * .25);
+            if (s[3].flip < 0) g.scale(1, -1);
+            g.drawImage(sheet, r[0], r[1], r[2], r[3], -dw * .14, -dh * .45, dw, dh);
+            g.restore();
+          });
+        }
         // The window is up and to the right: the light, and its shadows, fade away from it.
         g.globalCompositeOperation = 'destination-in';
         var fo = g.createRadialGradient(W * 1.02, -H * .08, 0, W * 1.02, -H * .08, Math.hypot(W, H) * (W < 700 ? 1.05 : .82));
@@ -397,6 +428,11 @@
       L.reverse();
       pd.insertBefore(box, pd.querySelector('.pond-bar'));
       tones(); size(); draw(0);
+      bm = new Image(); bm.decoding = 'async';
+      bm.onload = function () { bok = true; bcache = [null, null]; draw(0); };
+      bm.src = '/assets/bamboo-mask.webp';
+      if (fc.addEventListener) fc.addEventListener('change', function () { draw(0); });
+      if (pr.addEventListener) pr.addEventListener('change', function () { draw(0); });
       new ResizeObserver(function () { if (box.clientWidth === W && Math.abs(box.clientHeight - H) < 120) return; size(); draw(0); }).observe(box);
       addEventListener('scroll', function () { var d = Math.abs(scrollY - sy); sy = scrollY; wind = Math.min(3, wind + d * .004); stir(); }, { passive: true });
       onTheme(function () { tones(); draw(0); });
