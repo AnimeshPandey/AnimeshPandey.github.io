@@ -8,31 +8,67 @@ noindex: true
 eleventyExcludeFromCollections: true
 ---
 <div class="releases" data-releases>
-  <p class="lead">Changes merged into this site, the Casebook and my other public projects, newest first, read from GitHub as you open this page. Merged is not the same as live: a change whose deploy failed still shows.</p>
-  <p><label for="releases-project">Project</label> <select id="releases-project" data-project><option value="">All projects</option></select></p>
+  <p class="lead">What shipped on this site, the Casebook and my other public projects. Open the page that changed, or read every change behind it.</p>
+  <div class="releases__tools" data-tools hidden>
+    <div class="releases__kinds" role="group" aria-label="Show">
+      <button type="button" data-show="new" aria-pressed="true">New <b></b></button>
+      <button type="button" data-show="fixed" aria-pressed="true">Fixed <b></b></button>
+      <button type="button" data-show="improved" aria-pressed="true">Improved <b></b></button>
+      <button type="button" data-show="behind" aria-pressed="false">Behind the scenes <b></b></button>
+    </div>
+    <p class="releases__pick">
+      <label>Find <input type="search" data-find autocomplete="off"></label>
+      <label>Project <select data-project><option value="">All projects</option></select></label>
+    </p>
+  </div>
   <p role="status" data-status></p>
   <div data-list></div>
   <p><button type="button" class="btn line" data-more hidden>Show older</button></p>
-  <noscript><p>This list needs JavaScript. The same changes are on <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/pulls?q=is%3Apr+is%3Amerged">GitHub</a>.</p></noscript>
+  <noscript><p>This list needs JavaScript. The Casebook keeps <a href="https://frontendcasebook.com/releases/">its own release notes</a>, and every change is on <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/pulls?q=is%3Apr+is%3Amerged">GitHub</a>.</p></noscript>
 </div>
 <style>
   .releases { overflow-wrap: anywhere; }
-  .releases select { max-width: 100%; min-height: 2.75rem; padding-inline: .75rem; border: 2px solid var(--ink); border-radius: .4rem; font: inherit; color: inherit; background: var(--bg); }
-  .releases section { display: grid; gap: .5rem 1.5rem; margin: 0; }
-  .releases section > div { position: relative; min-width: 0; padding: 0 0 2.5rem 1.5rem; border-inline-start: 2px solid var(--ink); margin-inline-start: .4rem; }
-  .releases section > div::before { content: ''; position: absolute; top: .3rem; inset-inline-start: -.45rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--ink); }
-  .releases h2 { margin: 0; font-size: 1.25rem; line-height: 1.3; }
-  .releases h3 { margin: 0 0 .35rem; font-size: .95rem; font-weight: 700; color: var(--soft); }
-  .releases ul { margin: 0 0 1.25rem; padding: 0; list-style: none; }
-  .releases li { position: relative; min-height: 2.75rem; padding-block: .45rem; }
-  .releases li a::after { content: ''; position: absolute; inset: 0; }
-  .releases li a { unicode-bidi: isolate; }
-  .releases li.is-new::after { content: ''; position: absolute; top: calc(.45rem + .55em); inset-inline-start: -.9rem; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
-  .releases .releases__id { color: var(--soft); font-size: .85em; white-space: nowrap; }
-  .releases summary { min-height: 2.75rem; padding-block: .6rem; text-decoration: underline 2px; text-underline-offset: .16em; cursor: pointer; }
-  .releases [data-status].has-new::before { content: ''; display: inline-block; width: .5rem; height: .5rem; margin-inline-end: .4rem; border-radius: 50%; background: var(--ink); }
+  .releases [hidden] { display: none; }
+  .releases__tools { display: grid; gap: .75rem; margin-block: 1.25rem .5rem; }
+  .releases__kinds { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .releases__kinds button, .releases input[type="search"], .releases select { box-sizing: border-box; min-height: 2.75rem; max-width: 100%; border: 2px solid var(--ink); border-radius: .4rem; font: inherit; color: inherit; background: var(--bg); }
+  .releases__kinds button { padding: .25rem .9rem; cursor: pointer; text-align: start; }
+  .releases__kinds b:empty { display: none; }
+  .releases__kinds b { margin-inline-start: .25rem; font-variant-numeric: tabular-nums; }
+  .releases__kinds button[aria-pressed="true"] { box-shadow: inset 0 -4px 0 var(--ink); }
+  .releases__kinds button[aria-pressed="false"] { border-style: dashed; color: var(--soft); }
+  .releases__pick { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 0; }
+  .releases__pick label { display: flex; flex: 1 1 14rem; align-items: center; gap: .5rem; min-width: 0; }
+  .releases input[type="search"], .releases select { flex: 1 1 0; width: 100%; min-width: 0; padding-inline: .75rem; }
+
+  .releases .rel-day { margin: 0; padding-block: 1.25rem .5rem; border-top: 2px solid var(--ink); }
+  .releases .rel-day h2 { margin: 0 0 .5rem; font-size: 1.25rem; line-height: 1.3; }
+  .releases .rel-kind { margin: 0 0 .75rem; }
+  .releases h3 { margin: .75rem 0 .1rem; font-size: 1rem; }
+  .releases ul { margin: 0; padding: 0; list-style: none; }
+  .releases li { margin: 0; }
+  .releases .rel-kind > ul > li, .releases .rel-behind > ul > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .75rem; padding-block: .65rem; border-bottom: 1px solid var(--soft); }
+  .releases .rel-what { grid-column: 1 / -1; color: var(--soft); font-size: .9rem; }
+  .releases .rel-body { min-width: 0; }
+  .releases .rel-title { display: block; min-height: 1.75rem; font-weight: 700; line-height: 1.45; text-decoration: none; unicode-bidi: isolate; }
+  .releases .rel-title:hover, .releases .rel-title:focus-visible { text-decoration: underline; }
+  .releases .rel-note { margin: .1rem 0 0; color: var(--soft); font-size: .95rem; line-height: 1.5; }
+  .releases .rel-pages a { display: flex; align-items: center; min-height: 2.75rem; }
+  .releases .rel-ref { align-self: end; min-width: 2.75rem; min-height: 1.75rem; color: var(--soft); font-size: .9rem; font-variant-numeric: tabular-nums; text-align: end; }
+  .releases li.is-new .rel-what::before, .releases [data-status].has-new::before { content: ''; display: inline-block; width: .5rem; height: .5rem; margin-inline-end: .4rem; border-radius: 50%; background: var(--ink); }
+  .releases summary { min-height: 2.75rem; padding-block: .6rem; color: var(--soft); cursor: pointer; }
+  .releases .rel-behind .rel-title { font-weight: 400; }
+
   @media (min-width: 46rem) {
-    .releases section { grid-template-columns: 9rem minmax(0, 1fr); }
-    .releases h2 { position: sticky; top: 1rem; align-self: start; }
+    .releases .rel-day { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0 1.5rem; }
+    .releases .rel-day h2 { align-self: start; position: sticky; top: 1rem; font-size: 1.1rem; }
+    .releases .rel-day h3:first-child { margin-top: 0; }
+    .releases .rel-kind > ul > li, .releases .rel-behind > ul > li { grid-template-columns: 7rem minmax(0, 1fr) auto; }
+    .releases .rel-what { grid-column: auto; padding-top: .15rem; }
+    .releases .rel-ref { align-self: start; }
+  }
+  @media (forced-colors: active) {
+    .releases__kinds button[aria-pressed="true"] { border: 4px solid Highlight; }
+    .releases li.is-new .rel-what::before { background: Highlight; forced-color-adjust: none; }
   }
 </style>
