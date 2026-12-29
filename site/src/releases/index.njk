@@ -17,9 +17,22 @@ eleventyExcludeFromCollections: true
 </div>
 <style>
   .releases { overflow-wrap: anywhere; }
-  .releases select { max-width: 100%; min-height: 2.75rem; font: inherit; color: inherit; background: var(--bg); }
-  .releases li { margin-block: .5rem; }
-  .releases h2 { font-size: 1.75rem; margin-top: 2.5rem; }
-  .releases h3 { font-size: 1.2rem; }
+  .releases select { max-width: 100%; min-height: 2.75rem; padding-inline: .75rem; border: 2px solid var(--ink); border-radius: .4rem; font: inherit; color: inherit; background: var(--bg); }
+  .releases section { display: grid; gap: .5rem 1.5rem; margin: 0; }
+  .releases section > div { position: relative; min-width: 0; padding: 0 0 2.5rem 1.5rem; border-inline-start: 2px solid var(--ink); margin-inline-start: .4rem; }
+  .releases section > div::before { content: ''; position: absolute; top: .3rem; inset-inline-start: -.45rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--ink); }
+  .releases h2 { margin: 0; font-size: 1.25rem; line-height: 1.3; }
+  .releases h3 { margin: 0 0 .35rem; font-size: .95rem; font-weight: 700; color: var(--soft); }
+  .releases ul { margin: 0 0 1.25rem; padding: 0; list-style: none; }
+  .releases li { position: relative; min-height: 2.75rem; padding-block: .45rem; }
+  .releases li a::after { content: ''; position: absolute; inset: 0; }
+  .releases li a { unicode-bidi: isolate; }
+  .releases li.is-new::after { content: ''; position: absolute; top: calc(.45rem + .55em); inset-inline-start: -.9rem; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+  .releases .releases__id { color: var(--soft); font-size: .85em; white-space: nowrap; }
+  .releases summary { min-height: 2.75rem; padding-block: .6rem; text-decoration: underline 2px; text-underline-offset: .16em; cursor: pointer; }
+  .releases [data-status].has-new::before { content: ''; display: inline-block; width: .5rem; height: .5rem; margin-inline-end: .4rem; border-radius: 50%; background: var(--ink); }
+  @media (min-width: 46rem) {
+    .releases section { grid-template-columns: 9rem minmax(0, 1fr); }
+    .releases h2 { position: sticky; top: 1rem; align-self: start; }
+  }
 </style>
-<script type="module" src="/assets/releases.js"></script>

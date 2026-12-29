@@ -66,6 +66,11 @@ jobs:
 
           echo "✓ Staged $(find _deploy -type f | wc -l) files"
 
+      - name: List the newest changes for the home page note
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/latest-releases.mjs _deploy
+
       - name: Build resume PDF from source
         run: |
           set -euo pipefail

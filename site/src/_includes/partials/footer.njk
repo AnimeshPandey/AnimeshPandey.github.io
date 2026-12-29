@@ -41,7 +41,7 @@
   </nav>
   <p><button type="button" class="paw" data-egg="casey"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><ellipse cx="5.6" cy="10.4" rx="2.1" ry="2.7"/><ellipse cx="9.6" cy="6.4" rx="2.1" ry="2.8"/><ellipse cx="14.4" cy="6.4" rx="2.1" ry="2.8"/><ellipse cx="18.4" cy="10.4" rx="2.1" ry="2.7"/></svg>{% t "span", "footer.paw" %}</button></p>
   <p class="fine small">Animesh Pandey<a href="https://anmshpndy.com/happy-anniversary/" class="plain heart" aria-hidden="true" tabindex="-1"><svg><use href="#i-heart"/></svg></a>, {% t "span", "footer.role" %} {% t "span", "footer.stack" %}</p>
-  <p class="fine small meta">{% t "a", "footer.redesign", 'href="/redesign-2026/"' %} {% t "button", "shortcuts.open", 'type="button" data-dialog="shortcuts" aria-haspopup="dialog"' %} <span class="build">{% t "span", "footer.build" %} <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/commit/__AP_BUILD_ID__">__AP_BUILD_ID__</a>, {% t "span", "footer.deployed" %} <time datetime="__AP_BUILD_TIME__">__AP_BUILD_TIME__</time></span></p>
+  <p class="fine small meta"><a class="ships" data-ships href="/releases/"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M3 0v16"/><circle cx="3" cy="4" r="2.6"/><circle cx="3" cy="12" r="2.6"/><path d="M7 4h5M7 12h3"/></svg>{% t "span", "footer.releases" %}</a> {% t "a", "footer.redesign", 'href="/redesign-2026/"' %} {% t "button", "shortcuts.open", 'type="button" data-dialog="shortcuts" aria-haspopup="dialog"' %} <span class="build">{% t "span", "footer.build" %} <a href="https://github.com/AnimeshPandey/AnimeshPandey.github.io/commit/__AP_BUILD_ID__">__AP_BUILD_ID__</a>, {% t "span", "footer.deployed" %} <time datetime="__AP_BUILD_TIME__">__AP_BUILD_TIME__</time></span></p>
   {%- if isHome %}
   {% t "p", "footer.colophon", 'class="fine small"' %}
   {%- endif %}
@@ -103,10 +103,24 @@
   <div class="sheet-head">{% t "h2", "resume.modalTitle", 'id="resume-h"' %}{% t "a", "resume.downloadPdf", 'href="/resume.pdf" download="Animesh_Pandey_Resume.pdf" class="btn line"' %}<button type="button" class="x" data-close {% ta "aria-label", "resume.closePreview" %}><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <iframe data-src="/resume.pdf#view=FitH&amp;toolbar=0&amp;navpanes=0" {% ta "title", "resume.iframeTitle" %}></iframe>
 </dialog>
+{%- if isHome %}
+<aside class="news" dir="ltr" data-news hidden {% ta "aria-label", "news.label" %}>
+  <div class="news__tag">
+    <div class="news__face">
+      <p class="news__kicker"><span data-news-since><span data-news-count></span> {% t "span", "news.since" %}</span>{% t "span", "news.first", 'data-news-first hidden' %}</p>
+      <p class="news__title" data-news-title lang="en"></p>
+      <p class="news__meta"><a class="news__go" href="/releases/">{% t "span", "footer.releases" %} <span aria-hidden="true">→</span></a> <span data-news-project lang="en"></span></p>
+      <button type="button" class="news__x" data-news-close {% ta "aria-label", "news.dismiss" %}>×</button>
+    </div>
+  </div>
+  <svg class="news__thread" viewBox="0 0 32 60" preserveAspectRatio="none" aria-hidden="true"><path d="M28 58C6 46 0 20 10 6s24 0 14 14"/></svg>
+</aside>
+{%- endif %}
 <div class="toast" id="toast" role="status"></div>
 <script src="/assets/theme.js?v=__AP_BUILD_ID__" defer></script>
 <script src="/assets/i18n/i18n.js?v=__AP_BUILD_ID__" defer></script>
 <script src="/assets/site.js?v=__AP_BUILD_ID__" defer></script>
+<script type="module" src="/assets/releases.js?v=__AP_BUILD_ID__"></script>
 {%- if isHome %}
 <script src="/assets/fit.js?v=__AP_BUILD_ID__" defer></script>
 <script src="/assets/break.js?v=__AP_BUILD_ID__" defer></script>
