@@ -11,8 +11,11 @@ const item = (number: number, title: string) => ({
   pull_request: { merged_at: new Date(Date.UTC(2026, 11, 28) - number * 36e5).toISOString() },
 });
 
-const stub = (page: Page, items: object[]) => page.route('https://api.github.com/**', (route) =>
-  route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { total_count: items.length, items } }));
+const stub = async (page: Page, items: object[], built: object[] = []) => {
+  const headers = { 'access-control-allow-origin': '*' };
+  await page.route('https://frontendcasebook.com/releases/log.json', (route) => route.fulfill({ headers, json: { items: built } }));
+  await page.route('https://api.github.com/**', (route) => route.fulfill({ headers, json: { total_count: items.length, items } }));
+};
 
 test('release notes list merged changes under the page policy and fit a narrow screen', async ({ page }) => {
   const blocked: string[] = [];
@@ -21,22 +24,36 @@ test('release notes list merged changes under the page policy and fit a narrow s
   await stub(page, [item(1, '<img src=x onerror=alert(1)>'), item(2, `${'a'.repeat(120)} 🎉 नमस्ते`)]);
   await page.goto('/releases/');
   await expect(page.getByRole('link', { name: '<img src=x onerror=alert(1)>' })).toBeVisible();
-  await expect(page.locator('[data-status]')).toHaveText('2 of 2 merged changes');
+  await expect(page.locator('[data-status]')).toContainText('2 changes since');
   await expect(page.locator('[data-list] img')).toHaveCount(0);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   expect(blocked).toEqual([]);
 });
 
-test('the footer button opens the release notes, one rail entry per day', async ({ page }) => {
+test('the footer button opens the release notes, one entry per day', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await stub(page, [item(1, 'Add a thing'), item(2, 'Fix a thing'), item(40, 'Add an older thing')]);
   await page.goto('/');
   await page.getByRole('contentinfo').getByRole('link', { name: 'Release notes' }).click();
   await expect(page).toHaveURL(/\/releases\/$/);
-  await expect(page.locator('[data-list] section')).toHaveCount(2);
+  await expect(page.locator('.rel-day')).toHaveCount(2);
   await expect(page.locator('[data-list] h2')).toHaveCount(2);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test('links the page a Casebook change added, filters by kind, and passes axe', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await stub(page, [item(2, 'Fix a thing'), item(3, 'CI: shard the tests')], [{ at: new Date(Date.UTC(2026, 11, 28)).toISOString(), project: 'frontendcasebook', kind: 'new', number: 1, title: 'Add a case on labels', url: 'https://github.com/AnimeshPandey/frontendcasebook/pull/1', pages: [{ url: '/labels/', title: 'The labels', type: 'Case' }] }]);
+  await page.goto('/releases/');
+  await expect(page.getByRole('link', { name: 'The labels' })).toHaveAttribute('href', 'https://frontendcasebook.com/labels/');
+  await expect(page.getByRole('link', { name: 'CI: shard the tests' })).toBeHidden();
+  await page.getByRole('group', { name: 'Show' }).getByRole('button', { name: 'New 1' }).click();
+  await expect(page.getByRole('link', { name: 'The labels' })).toHaveCount(0);
+  await page.getByRole('searchbox', { name: 'Find' }).fill('fix a');
+  await expect(page.locator('[data-status]')).toContainText('1 match since');
+  await page.evaluate(axeSource);
+  expect(await page.evaluate(async () => (await (window as any).axe.run('main', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } })).violations.map((v: any) => `${v.id}: ${v.nodes[0].target}`))).toEqual([]);
 });
 
 const changes = (hoursAgo: number[], titles: string[]) => ({
